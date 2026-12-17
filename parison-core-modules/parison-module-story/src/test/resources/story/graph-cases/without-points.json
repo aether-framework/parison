@@ -1,0 +1,113 @@
+{
+  "about": "A story whose questions are partly answered and that has no point yet: nothing to point out",
+  "story": {
+    "id": "story",
+    "name": "Story",
+    "content": {
+      "logline": "",
+      "setting": "",
+      "ending": "",
+      "shape": "",
+      "answers": {},
+      "threads": [
+        {
+          "id": "main",
+          "name": "The way home",
+          "color": "",
+          "question": ""
+        },
+        {
+          "id": "rival",
+          "name": "",
+          "color": "",
+          "question": ""
+        }
+      ],
+      "slots": [
+        {
+          "id": "s1",
+          "shapeSlot": "hook",
+          "answer": "A letter arrives",
+          "state": "open"
+        },
+        {
+          "id": "s2",
+          "shapeSlot": "first-turn",
+          "answer": "",
+          "state": "ask-later"
+        },
+        {
+          "id": "s3",
+          "shapeSlot": "low-point",
+          "answer": "  ",
+          "state": "open"
+        },
+        {
+          "id": "s4",
+          "shapeSlot": "climax",
+          "answer": "",
+          "state": "filled"
+        }
+      ]
+    }
+  },
+  "points": [],
+  "arcs": [],
+  "surroundings": {
+    "characters": {},
+    "flags": {}
+  },
+  "expected": {
+    "points": [],
+    "notPlaced": [],
+    "slots": [
+      {
+        "id": "s1",
+        "progress": "filled",
+        "points": []
+      },
+      {
+        "id": "s2",
+        "progress": "later",
+        "points": []
+      },
+      {
+        "id": "s3",
+        "progress": "open",
+        "points": []
+      },
+      {
+        "id": "s4",
+        "progress": "open",
+        "points": []
+      }
+    ],
+    "threads": [
+      {
+        "id": "main",
+        "points": []
+      },
+      {
+        "id": "rival",
+        "points": []
+      }
+    ],
+    "people": [],
+    "flags": [],
+    "counts": {
+      "points": 0,
+      "ideas": 0,
+      "drafted": 0,
+      "agreed": 0,
+      "planned": 0,
+      "slots": 4,
+      "filledSlots": 1,
+      "laterSlots": 1,
+      "openSlots": 2,
+      "threads": 2,
+      "people": 0,
+      "arcs": 0
+    },
+    "findings": []
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "parison-fixture-css-inline",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A module UI that imports a stylesheet with ?inline, which the preset refuses.",
+  "license": "Apache-2.0",
+  "type": "module"
+}

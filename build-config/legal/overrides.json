@@ -1,0 +1,4 @@
+{
+  "comment": "Corrections per component: 'license' replaces a missing or wrong declaration, 'copyright' supplies lines when the component's texts carry none. Every entry names its reason.",
+  "overrides": []
+}

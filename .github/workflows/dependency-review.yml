@@ -1,0 +1,38 @@
+# ---------------------------------------------------------------------------------------------
+# Dependency review.
+#
+# Runs on pull requests only, and compares the dependency graph before and after, for Maven and
+# npm alike. It catches what a human reviewer reliably misses in a pom or lock file diff: a
+# direct or transitive dependency with a known vulnerability.
+#
+# Licenses are not judged here. The build owns that decision: every component the server ships is
+# checked against build-config/legal/allowed.json in `mvn verify`, with the dual licenses and
+# elections that list records, and a second, coarser list here would only disagree with it.
+# ---------------------------------------------------------------------------------------------
+name: Dependency review
+
+on:
+  pull_request:
+
+concurrency:
+  group: dependency-review-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    name: Review
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: moderate
+          comment-summary-in-pr: on-failure
+          show-openssf-scorecard: true

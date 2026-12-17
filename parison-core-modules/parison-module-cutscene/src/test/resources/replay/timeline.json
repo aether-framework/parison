@@ -1,0 +1,747 @@
+{
+  "of" : "test",
+  "steps" : {
+    "free" : {
+      "from" : {
+        "known" : true,
+        "stretch" : 0,
+        "millis" : 0
+      },
+      "to" : {
+        "known" : true,
+        "stretch" : 0,
+        "millis" : 500
+      },
+      "length" : {
+        "known" : true,
+        "millis" : 500
+      },
+      "reached" : true,
+      "waitsFor" : [ ],
+      "ways" : [ ],
+      "before" : { },
+      "route" : [ {
+        "x" : 24.0,
+        "y" : 24.0
+      }, {
+        "x" : 24.0,
+        "y" : 56.0
+      } ],
+      "assumes" : [ "pace" ],
+      "rests" : [ ]
+    },
+    "look" : {
+      "from" : {
+        "known" : true,
+        "stretch" : 0,
+        "millis" : 500
+      },
+      "to" : {
+        "known" : true,
+        "stretch" : 0,
+        "millis" : 900
+      },
+      "length" : {
+        "known" : true,
+        "millis" : 400
+      },
+      "reached" : true,
+      "waitsFor" : [ "free" ],
+      "ways" : [ ],
+      "before" : {
+        "since" : "free",
+        "people" : {
+          "mira" : {
+            "where" : "here",
+            "map" : "village",
+            "at" : {
+              "x" : 24.0,
+              "y" : 56.0
+            },
+            "look" : "cape"
+          }
+        }
+      },
+      "assumes" : [ ],
+      "rests" : [ "pace" ]
+    },
+    "pay" : {
+      "from" : {
+        "known" : true,
+        "stretch" : 0,
+        "millis" : 900
+      },
+      "to" : {
+        "known" : true,
+        "stretch" : 0,
+        "millis" : 900
+      },
+      "length" : {
+        "known" : true,
+        "millis" : 0
+      },
+      "reached" : true,
+      "waitsFor" : [ ],
+      "ways" : [ ],
+      "before" : {
+        "since" : "look",
+        "camera" : {
+          "at" : {
+            "x" : 24.0,
+            "y" : 72.0
+          },
+          "zoom" : 2.0
+        }
+      },
+      "assumes" : [ ],
+      "rests" : [ "pace" ]
+    },
+    "ring" : {
+      "from" : {
+        "known" : true,
+        "stretch" : 0,
+        "millis" : 900
+      },
+      "to" : {
+        "known" : true,
+        "stretch" : 0,
+        "millis" : 900
+      },
+      "length" : {
+        "known" : true,
+        "millis" : 0
+      },
+      "reached" : true,
+      "waitsFor" : [ ],
+      "ways" : [ ],
+      "before" : {
+        "since" : "pay",
+        "facts" : {
+          "fact:core.items:held carrot #" : {
+            "integer" : 4
+          },
+          "variable:0198d0c0-0000-7000-8000-000000000004" : {
+            "integer" : -3
+          }
+        }
+      },
+      "assumes" : [ ],
+      "rests" : [ "pace" ],
+      "sound" : {
+        "channel" : "bells",
+        "file" : "00000000-0000-0001-0000-000000000001",
+        "volume" : 0.5,
+        "loops" : false
+      }
+    },
+    "music" : {
+      "from" : {
+        "known" : true,
+        "stretch" : 0,
+        "millis" : 900
+      },
+      "to" : {
+        "known" : true,
+        "stretch" : 0,
+        "millis" : 900
+      },
+      "length" : {
+        "known" : true,
+        "millis" : 0
+      },
+      "reached" : true,
+      "waitsFor" : [ ],
+      "ways" : [ ],
+      "before" : {
+        "since" : "ring"
+      },
+      "assumes" : [ ],
+      "rests" : [ "pace" ],
+      "sound" : {
+        "channel" : "music",
+        "file" : "00000000-0000-0001-0000-000000000001",
+        "volume" : 1.0,
+        "loops" : true
+      }
+    },
+    "then" : {
+      "from" : {
+        "known" : true,
+        "stretch" : 0,
+        "millis" : 900
+      },
+      "to" : {
+        "known" : true,
+        "stretch" : 0,
+        "millis" : 2900
+      },
+      "length" : {
+        "known" : true,
+        "millis" : 0
+      },
+      "reached" : true,
+      "waitsFor" : [ ],
+      "ways" : [ {
+        "outcome" : "inside",
+        "taken" : true,
+        "steps" : [ "stroll" ],
+        "from" : {
+          "known" : true,
+          "stretch" : 0,
+          "millis" : 900
+        },
+        "to" : {
+          "known" : true,
+          "stretch" : 0,
+          "millis" : 2900
+        },
+        "rests" : [ "pace" ]
+      } ],
+      "before" : {
+        "since" : "music",
+        "sounds" : {
+          "music" : {
+            "file" : "00000000-0000-0001-0000-000000000001",
+            "volume" : 1.0,
+            "known" : true
+          }
+        }
+      },
+      "assumes" : [ ],
+      "rests" : [ "pace" ]
+    },
+    "stroll" : {
+      "from" : {
+        "known" : true,
+        "stretch" : 0,
+        "millis" : 900
+      },
+      "to" : {
+        "known" : true,
+        "stretch" : 0,
+        "millis" : 2900
+      },
+      "length" : {
+        "known" : true,
+        "millis" : 2000
+      },
+      "reached" : true,
+      "waitsFor" : [ ],
+      "ways" : [ ],
+      "before" : {
+        "since" : "then",
+        "people" : {
+          "jon" : {
+            "where" : "here",
+            "map" : "village",
+            "at" : {
+              "x" : 136.0,
+              "y" : 136.0
+            },
+            "look" : "young"
+          }
+        },
+        "variant" : {
+          "season" : "winter"
+        }
+      },
+      "route" : [ {
+        "x" : 136.0,
+        "y" : 136.0
+      }, {
+        "x" : 136.0,
+        "y" : 72.0
+      } ],
+      "assumes" : [ ],
+      "rests" : [ "pace" ]
+    },
+    "ask" : {
+      "from" : {
+        "known" : true,
+        "stretch" : 0,
+        "millis" : 2900
+      },
+      "to" : {
+        "known" : true,
+        "stretch" : 1,
+        "millis" : 250
+      },
+      "length" : {
+        "known" : false,
+        "why" : "player",
+        "step" : "ask"
+      },
+      "reached" : true,
+      "waitsFor" : [ ],
+      "ways" : [ {
+        "outcome" : "stay",
+        "taken" : true,
+        "steps" : [ "stays" ],
+        "from" : {
+          "known" : true,
+          "stretch" : 1,
+          "millis" : 0
+        },
+        "to" : {
+          "known" : true,
+          "stretch" : 1,
+          "millis" : 250
+        },
+        "rests" : [ "answer", "pace" ]
+      }, {
+        "outcome" : "go",
+        "taken" : false,
+        "steps" : [ "goes" ],
+        "from" : {
+          "known" : true,
+          "stretch" : 3,
+          "millis" : 0
+        },
+        "to" : {
+          "known" : false,
+          "stretch" : 3,
+          "why" : "no-way",
+          "step" : "goes"
+        },
+        "rests" : [ "answer", "pace" ]
+      } ],
+      "before" : {
+        "since" : "then"
+      },
+      "assumes" : [ "answer" ],
+      "rests" : [ "pace" ]
+    },
+    "stays" : {
+      "from" : {
+        "known" : true,
+        "stretch" : 1,
+        "millis" : 0
+      },
+      "to" : {
+        "known" : true,
+        "stretch" : 1,
+        "millis" : 250
+      },
+      "length" : {
+        "known" : true,
+        "millis" : 250
+      },
+      "reached" : true,
+      "waitsFor" : [ ],
+      "ways" : [ ],
+      "before" : {
+        "since" : "ask"
+      },
+      "assumes" : [ ],
+      "rests" : [ "answer", "pace" ]
+    },
+    "goes" : {
+      "from" : {
+        "known" : true,
+        "stretch" : 3,
+        "millis" : 0
+      },
+      "to" : {
+        "known" : false,
+        "stretch" : 3,
+        "why" : "no-way",
+        "step" : "goes"
+      },
+      "length" : {
+        "known" : false,
+        "why" : "no-way",
+        "step" : "goes"
+      },
+      "reached" : false,
+      "waitsFor" : [ ],
+      "ways" : [ ],
+      "before" : {
+        "since" : "ask"
+      },
+      "blocked" : {
+        "x" : 152.0,
+        "y" : 40.0
+      },
+      "assumes" : [ ],
+      "rests" : [ "answer", "pace" ]
+    },
+    "line" : {
+      "from" : {
+        "known" : true,
+        "stretch" : 1,
+        "millis" : 250
+      },
+      "to" : {
+        "known" : false,
+        "stretch" : 1,
+        "why" : "player",
+        "step" : "line"
+      },
+      "length" : {
+        "known" : false,
+        "why" : "player",
+        "step" : "line"
+      },
+      "reached" : true,
+      "waitsFor" : [ ],
+      "ways" : [ ],
+      "before" : {
+        "since" : "stays"
+      },
+      "assumes" : [ ],
+      "rests" : [ "answer", "pace" ],
+      "reading" : 2000
+    },
+    "hidden" : {
+      "from" : {
+        "known" : true,
+        "stretch" : 2,
+        "millis" : 0
+      },
+      "to" : {
+        "known" : false,
+        "stretch" : 2,
+        "why" : "no-map",
+        "step" : "hidden"
+      },
+      "length" : {
+        "known" : false,
+        "why" : "no-map",
+        "step" : "hidden"
+      },
+      "reached" : true,
+      "waitsFor" : [ ],
+      "ways" : [ ],
+      "before" : {
+        "since" : "line"
+      },
+      "assumes" : [ ],
+      "rests" : [ "answer", "pace" ]
+    },
+    "never" : {
+      "from" : {
+        "known" : true,
+        "stretch" : 2,
+        "millis" : 0
+      },
+      "to" : {
+        "known" : true,
+        "stretch" : 2,
+        "millis" : 9000
+      },
+      "length" : {
+        "known" : true,
+        "millis" : 9000
+      },
+      "reached" : false,
+      "waitsFor" : [ ],
+      "ways" : [ ],
+      "before" : {
+        "since" : "hidden"
+      },
+      "assumes" : [ ],
+      "rests" : [ "answer", "pace" ]
+    },
+    "dance" : {
+      "from" : {
+        "known" : false,
+        "stretch" : 2,
+        "why" : "no-map",
+        "step" : "hidden"
+      },
+      "to" : {
+        "known" : false,
+        "stretch" : 2,
+        "why" : "module-off",
+        "step" : "dance"
+      },
+      "length" : {
+        "known" : false,
+        "why" : "module-off",
+        "step" : "dance"
+      },
+      "reached" : true,
+      "waitsFor" : [ "hidden" ],
+      "ways" : [ ],
+      "before" : {
+        "since" : "hidden"
+      },
+      "assumes" : [ ],
+      "rests" : [ "answer", "pace" ]
+    },
+    "if" : {
+      "from" : {
+        "known" : false,
+        "stretch" : 2,
+        "why" : "module-off",
+        "step" : "dance"
+      },
+      "to" : {
+        "known" : false,
+        "stretch" : 2,
+        "why" : "module-off",
+        "step" : "dance"
+      },
+      "length" : {
+        "known" : true,
+        "millis" : 0
+      },
+      "reached" : true,
+      "waitsFor" : [ ],
+      "ways" : [ {
+        "outcome" : "then",
+        "taken" : true,
+        "steps" : [ "walk" ],
+        "from" : {
+          "known" : false,
+          "stretch" : 2,
+          "why" : "module-off",
+          "step" : "dance"
+        },
+        "to" : {
+          "known" : false,
+          "stretch" : 2,
+          "why" : "module-off",
+          "step" : "dance"
+        },
+        "rests" : [ "plays", "way", "answer", "pace" ]
+      }, {
+        "outcome" : "else",
+        "taken" : false,
+        "steps" : [ ],
+        "from" : {
+          "known" : false,
+          "stretch" : 2,
+          "why" : "module-off",
+          "step" : "dance"
+        },
+        "to" : {
+          "known" : false,
+          "stretch" : 2,
+          "why" : "module-off",
+          "step" : "dance"
+        },
+        "rests" : [ "way", "answer", "pace" ]
+      } ],
+      "before" : {
+        "since" : "dance",
+        "people" : {
+          "mira" : {
+            "where" : "unknown",
+            "look" : "cape"
+          },
+          "jon" : {
+            "where" : "unknown"
+          },
+          "bo" : {
+            "where" : "unknown"
+          },
+          "guest" : {
+            "where" : "unknown"
+          }
+        },
+        "sounds" : {
+          "music" : {
+            "file" : "00000000-0000-0001-0000-000000000001",
+            "volume" : 1.0,
+            "known" : false
+          }
+        },
+        "unsure" : [ "map", "camera", "sounds", "variant" ],
+        "gone" : [ "facts" ]
+      },
+      "assumes" : [ "way" ],
+      "rests" : [ "answer", "pace" ]
+    },
+    "walk" : {
+      "from" : {
+        "known" : false,
+        "stretch" : 2,
+        "why" : "module-off",
+        "step" : "dance"
+      },
+      "to" : {
+        "known" : false,
+        "stretch" : 2,
+        "why" : "module-off",
+        "step" : "dance"
+      },
+      "length" : {
+        "known" : false,
+        "why" : "module-off",
+        "step" : "dance"
+      },
+      "reached" : true,
+      "waitsFor" : [ ],
+      "ways" : [ ],
+      "before" : {
+        "since" : "if"
+      },
+      "assumes" : [ "plays" ],
+      "rests" : [ "way", "answer", "pace" ]
+    },
+    "end" : {
+      "from" : {
+        "known" : false,
+        "stretch" : 2,
+        "why" : "module-off",
+        "step" : "dance"
+      },
+      "to" : {
+        "known" : false,
+        "stretch" : 2,
+        "why" : "module-off",
+        "step" : "dance"
+      },
+      "length" : {
+        "known" : true,
+        "millis" : 0
+      },
+      "reached" : true,
+      "waitsFor" : [ ],
+      "ways" : [ ],
+      "before" : {
+        "since" : "walk",
+        "people" : {
+          "mira" : {
+            "where" : "here",
+            "map" : "village",
+            "at" : {
+              "x" : 24.0,
+              "y" : 24.0
+            },
+            "look" : "cape"
+          }
+        }
+      },
+      "assumes" : [ ],
+      "rests" : [ "plays", "way", "answer", "pace" ]
+    },
+    "behind" : {
+      "from" : {
+        "known" : false,
+        "stretch" : 2,
+        "why" : "module-off",
+        "step" : "dance"
+      },
+      "to" : {
+        "known" : false,
+        "stretch" : 2,
+        "why" : "module-off",
+        "step" : "dance"
+      },
+      "length" : {
+        "known" : true,
+        "millis" : 700
+      },
+      "reached" : false,
+      "waitsFor" : [ ],
+      "ways" : [ ],
+      "before" : {
+        "since" : "end"
+      },
+      "assumes" : [ ],
+      "rests" : [ "plays", "way", "answer", "pace" ]
+    }
+  },
+  "order" : [ "free", "look", "pay", "ring", "music", "then", "stroll", "ask", "stays", "goes", "line", "hidden", "never", "dance", "if", "walk", "end", "behind" ],
+  "stretches" : [ {
+    "length" : {
+      "known" : false,
+      "why" : "player",
+      "step" : "ask"
+    },
+    "taken" : true
+  }, {
+    "opened" : {
+      "known" : false,
+      "why" : "player",
+      "step" : "ask"
+    },
+    "length" : {
+      "known" : false,
+      "why" : "player",
+      "step" : "line"
+    },
+    "taken" : true
+  }, {
+    "opened" : {
+      "known" : false,
+      "why" : "player",
+      "step" : "line"
+    },
+    "length" : {
+      "known" : false,
+      "why" : "module-off",
+      "step" : "dance"
+    },
+    "taken" : true
+  }, {
+    "opened" : {
+      "known" : false,
+      "why" : "player",
+      "step" : "ask"
+    },
+    "length" : {
+      "known" : false,
+      "why" : "no-way",
+      "step" : "goes"
+    },
+    "taken" : false
+  } ],
+  "end" : {
+    "known" : false,
+    "stretch" : 2,
+    "why" : "module-off",
+    "step" : "dance"
+  },
+  "rests" : [ "plays", "way", "answer", "pace" ],
+  "start" : {
+    "map" : "village",
+    "people" : {
+      "mira" : {
+        "where" : "here",
+        "map" : "village",
+        "at" : {
+          "x" : 24.0,
+          "y" : 24.0
+        },
+        "look" : "cape"
+      },
+      "jon" : {
+        "where" : "here",
+        "map" : "village",
+        "at" : {
+          "x" : 24.0,
+          "y" : 40.0
+        }
+      },
+      "bo" : {
+        "where" : "here"
+      },
+      "guest" : {
+        "where" : "away"
+      }
+    },
+    "facts" : {
+      "flag:0198d0c0-0000-7000-8000-000000000001" : {
+        "integer" : 0
+      },
+      "flag:0198d0c0-0000-7000-8000-000000000002" : {
+        "integer" : 0
+      },
+      "variable:0198d0c0-0000-7000-8000-000000000004" : {
+        "integer" : 0
+      }
+    },
+    "camera" : {
+      "zoom" : 1.0
+    },
+    "sounds" : { },
+    "variant" : { },
+    "unsure" : [ ]
+  },
+  "after" : {
+    "since" : "end"
+  }
+}

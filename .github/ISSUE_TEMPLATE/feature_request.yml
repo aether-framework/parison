@@ -1,0 +1,64 @@
+name: ✨ Feature request
+description: Something Parison should help you do and cannot.
+title: "[Feature]: "
+labels: [ enhancement, needs-triage ]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the problem before the solution. A request that starts from what you were trying to do in your game
+        project is far more likely to end in something that helps everyone.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to do, who on your team does it, and where does Parison stop you?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What you would like
+      description: The behavior you have in mind. A sketch or a screenshot of how another tool does it helps.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Translation module
+        - Maps module
+        - World module
+        - Characters module
+        - Story module
+        - Dialogs module
+        - Cutscenes module
+        - Glazz2D module
+        - A new module
+        - Projects, folders and files
+        - Live editing, comments, history and undo
+        - Import and export
+        - Accounts, sign-in and administration
+        - AI agents (MCP endpoint)
+        - Installation and configuration
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What you do instead today
+      description: Workarounds you use, and why they are not enough.
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched the existing issues for this
+          required: true
+        - label: I am willing to work on this

@@ -1,0 +1,137 @@
+/*
+ * Copyright (c) 2026 Splatgames.de Software and Contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+/*
+ * The stylesheet of the Parison shell: Tailwind, the fonts, the theme variables, the kit's theme mapping, utilities and
+ * component classes, and the shell's own base rules.
+ */
+
+@import "tailwindcss";
+@import "./fonts.css";
+@import "tw-animate-css";
+@import "./styles/tokens.css";
+@import "@parison/ui/theme.css";
+@import "@parison/ui/utilities.css";
+@import "@parison/ui/components.css";
+
+@layer components {
+  /* What the editor's glass floats on: the ink glass of the account screens by night, a pale sky by day. The day sky
+     is an even fall of cold light from top to bottom, with no bright spot: color on the screen belongs to meaning,
+     and a glow would be color without one. */
+  .editor-backdrop {
+    background: linear-gradient(180deg, #e9eef7, #dfe5f0);
+  }
+  .dark .editor-backdrop {
+    background: #08090d var(--still-image) right / cover no-repeat;
+  }
+  /* The actions of a welcome page on a phone: while they float docked over the pane going on below, a dense glass in
+     the pane's tint, since inside the pane's own blur the content under them would show through clearly; solid where
+     glass is not wanted; at the pane's foot, the pane itself. */
+  @media (max-width: 39.99rem) {
+    .welcome-dock[data-docked] {
+      background: rgb(238 241 252);
+      backdrop-filter: blur(14px) saturate(1.5);
+      box-shadow: 0 -12px 24px -20px rgb(0 0 0 / 0.35);
+    }
+    .dark .welcome-dock[data-docked] {
+      background: rgb(24 27 52 / 0.96);
+    }
+  }
+  /* The stage of a file's tab is a canvas: the solid glass, so an image reads against an even ground whatever the
+     backdrop does. */
+  .file-stage {
+    background: var(--glass-solid);
+  }
+  /* What lies under a transparent pixel: the checks image tools use, drawn from the foreground at a whisper, so they
+     belong to the theme and never compete with the image. */
+  .checkered {
+    background: repeating-conic-gradient(color-mix(in oklab, var(--foreground) 9%, transparent) 0 25%, transparent 0 50%) 0 0 / 16px 16px;
+  }
+  /* The swipe's slider in the ink of the text: it moves between two images and means no state and no place. */
+  .file-swipe {
+    accent-color: var(--foreground);
+  }
+  /* Without the blur where the browser draws in software; the dock is all but opaque already. */
+  .software-rendering .welcome-dock[data-docked] {
+    backdrop-filter: none;
+  }
+  @media (max-width: 39.99rem) and ((prefers-reduced-transparency: reduce) or (prefers-contrast: more)) {
+    .welcome-dock[data-docked],
+    .dark .welcome-dock[data-docked] {
+      background: var(--card);
+      backdrop-filter: none;
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+    font-feature-settings: "kern";
+    font-variation-settings: "MONO" 0, "CASL" 0;
+  }
+  /* Keys, ids, paths and figures that line up: the same face as the labels, set monospaced, with a slashed zero so
+     an id never reads O for 0. */
+  .font-mono,
+  code,
+  kbd,
+  samp {
+    font-variation-settings: "MONO" 1, "CASL" 0;
+    font-feature-settings: "kern", "zero";
+  }
+  /* The parts of the page the browser draws itself follow the palette too. */
+  ::selection {
+    background: color-mix(in oklab, var(--ring) 30%, transparent);
+  }
+  html {
+    accent-color: var(--primary);
+    caret-color: var(--primary);
+    scrollbar-color: var(--input) transparent;
+  }
+  :focus-visible {
+    outline-color: var(--ring);
+  }
+  /* Password fields bring their own show/hide button; the one some browsers add would make two. */
+  input::-ms-reveal,
+  input::-ms-clear {
+    display: none;
+  }
+  /* Japanese breaks between phrases instead of between any two characters, where the browser supports it. */
+  :lang(ja) {
+    word-break: auto-phrase;
+    line-break: strict;
+  }
+}
+
+/*
+ * In forced colors backgrounds give way to the system's, so a selection drawn as a tint would vanish: the selected
+ * row of a tree keeps a frame in the highlight color instead, and a focused row a frame in the text color (the
+ * focus ring is a shadow, which forced colors drop). Outside every layer, so the rows' own outline utilities do not
+ * win over it.
+ */
+@media (forced-colors: active) {
+  [role="treeitem"][aria-selected="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  [role="treeitem"]:focus-visible {
+    outline: 2px solid CanvasText;
+    outline-offset: -2px;
+  }
+}

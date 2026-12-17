@@ -1,0 +1,200 @@
+{
+ "of": "4862491a87d5dcf52dffedec123d6d2e",
+ "steps": {
+  "mira-asks": {
+   "from": {
+    "known": true,
+    "stretch": 0,
+    "millis": 0
+   },
+   "to": {
+    "known": false,
+    "stretch": 0,
+    "why": "player",
+    "step": "mira-asks"
+   },
+   "length": {
+    "known": false,
+    "why": "player",
+    "step": "mira-asks"
+   },
+   "reached": true,
+   "waitsFor": [],
+   "ways": [],
+   "before": {},
+   "assumes": [],
+   "rests": [],
+   "reading": 2667
+  },
+  "tom-answers": {
+   "from": {
+    "known": true,
+    "stretch": 1,
+    "millis": 0
+   },
+   "to": {
+    "known": false,
+    "stretch": 1,
+    "why": "player",
+    "step": "tom-answers"
+   },
+   "length": {
+    "known": false,
+    "why": "player",
+    "step": "tom-answers"
+   },
+   "reached": true,
+   "waitsFor": [],
+   "ways": [],
+   "before": {
+    "since": "mira-asks"
+   },
+   "assumes": [],
+   "rests": [],
+   "reading": 1867
+  },
+  "both-think": {
+   "from": {
+    "known": true,
+    "stretch": 2,
+    "millis": 0
+   },
+   "to": {
+    "known": true,
+    "stretch": 2,
+    "millis": 1200
+   },
+   "length": {
+    "known": true,
+    "millis": 1200
+   },
+   "reached": true,
+   "waitsFor": [],
+   "ways": [],
+   "before": {
+    "since": "tom-answers"
+   },
+   "assumes": [],
+   "rests": [],
+   "reading": 2267
+  },
+  "mira-decides": {
+   "from": {
+    "known": true,
+    "stretch": 2,
+    "millis": 1200
+   },
+   "to": {
+    "known": false,
+    "stretch": 2,
+    "why": "player",
+    "step": "mira-decides"
+   },
+   "length": {
+    "known": false,
+    "why": "player",
+    "step": "mira-decides"
+   },
+   "reached": true,
+   "waitsFor": [],
+   "ways": [],
+   "before": {
+    "since": "both-think"
+   },
+   "assumes": [],
+   "rests": [],
+   "reading": 1600
+  }
+ },
+ "order": [
+  "mira-asks",
+  "tom-answers",
+  "both-think",
+  "mira-decides"
+ ],
+ "stretches": [
+  {
+   "length": {
+    "known": false,
+    "why": "player",
+    "step": "mira-asks"
+   },
+   "taken": true
+  },
+  {
+   "opened": {
+    "known": false,
+    "why": "player",
+    "step": "mira-asks"
+   },
+   "length": {
+    "known": false,
+    "why": "player",
+    "step": "tom-answers"
+   },
+   "taken": true
+  },
+  {
+   "opened": {
+    "known": false,
+    "why": "player",
+    "step": "tom-answers"
+   },
+   "length": {
+    "known": false,
+    "why": "player",
+    "step": "mira-decides"
+   },
+   "taken": true
+  },
+  {
+   "opened": {
+    "known": false,
+    "why": "player",
+    "step": "mira-decides"
+   },
+   "length": {
+    "known": true,
+    "millis": 0
+   },
+   "taken": true
+  }
+ ],
+ "end": {
+  "known": true,
+  "stretch": 3,
+  "millis": 0
+ },
+ "rests": [],
+ "start": {
+  "map": "01a27a12-bc50-7510-a868-ebc98caf61c5",
+  "people": {
+   "mira": {
+    "where": "here",
+    "map": "01a27a12-bc50-7510-a868-ebc98caf61c5",
+    "at": {
+     "x": 120.0,
+     "y": 152.0
+    }
+   },
+   "tom": {
+    "where": "here",
+    "map": "01a27a12-bc50-7510-a868-ebc98caf61c5",
+    "at": {
+     "x": 136.0,
+     "y": 104.0
+    }
+   }
+  },
+  "facts": {},
+  "camera": {
+   "zoom": 1.0
+  },
+  "sounds": {},
+  "variant": {},
+  "unsure": []
+ },
+ "after": {
+  "since": "mira-decides"
+ }
+}

@@ -1,0 +1,121 @@
+{
+  "key": "mira_hub",
+  "cast": [
+    {
+      "id": "mira",
+      "who": {
+        "character": {
+          "document": "0193b0a0-0000-7000-8000-000000000002"
+        }
+      }
+    },
+    {
+      "id": "player",
+      "who": {
+        "player": true
+      }
+    },
+    {
+      "id": "bell",
+      "who": {
+        "extra": "The bell"
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "topics",
+      "name": "Topics",
+      "kind": "choice",
+      "choice": {
+        "answers": [
+          {
+            "id": "tower"
+          },
+          {
+            "id": "rumor",
+            "once": true
+          },
+          {
+            "id": "bye"
+          }
+        ]
+      }
+    },
+    {
+      "id": "tower_line",
+      "in": {
+        "node": "topics",
+        "outcome": "tower"
+      },
+      "kind": "line",
+      "line": {
+        "speaker": "mira"
+      }
+    },
+    {
+      "id": "tower_back",
+      "in": {
+        "node": "topics",
+        "outcome": "tower"
+      },
+      "kind": "jump",
+      "target": "topics"
+    },
+    {
+      "id": "rumor_line",
+      "in": {
+        "node": "topics",
+        "outcome": "rumor"
+      },
+      "kind": "line",
+      "line": {
+        "speaker": "mira"
+      }
+    },
+    {
+      "id": "rumor_song",
+      "in": {
+        "node": "topics",
+        "outcome": "rumor"
+      },
+      "kind": "contributed",
+      "payload": {
+        "$payload": "acme.songs:song",
+        "version": 1,
+        "data": {
+          "song": "harbor",
+          "loud": true
+        }
+      }
+    },
+    {
+      "id": "rumor_back",
+      "in": {
+        "node": "topics",
+        "outcome": "rumor"
+      },
+      "kind": "jump",
+      "target": "topics"
+    },
+    {
+      "id": "chime",
+      "in": {
+        "node": "topics",
+        "outcome": "bye"
+      },
+      "kind": "line",
+      "line": {
+        "speaker": "bell"
+      }
+    },
+    {
+      "id": "leave",
+      "in": {
+        "node": "topics",
+        "outcome": "bye"
+      },
+      "kind": "end"
+    }
+  ]
+}

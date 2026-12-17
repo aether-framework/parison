@@ -1,0 +1,52 @@
+{
+  "comment": "Parison's own fixed notices, shown under Legal information in English, German and Japanese. They need nothing from the operator and are always shown.",
+  "name": "Parison",
+  "publisher": "Splatgames.de Software",
+  "license": "Apache-2.0",
+  "copyright": "Copyright 2026 Splatgames.de Software and Contributors",
+  "securityContact": "security@splatgames.de",
+  "texts": {
+    "about": {
+      "en": "Parison is published by Splatgames.de Software under the Apache License, Version 2.0. You may use, copy, modify and distribute it under the terms of that license; the full text and Parison's NOTICE file are linked below.",
+      "de": "Parison wird von Splatgames.de Software unter der Apache License, Version 2.0 veröffentlicht. Du darfst es nach den Bedingungen dieser Lizenz nutzen, kopieren, ändern und weitergeben; der vollständige Text und Parisons NOTICE-Datei sind unten verlinkt.",
+      "ja": "Parison は Splatgames.de Software が Apache License, Version 2.0 のもとで公開しています。このライセンスの条件に従って、使用、複製、改変、再配布できます。ライセンスの全文と Parison の NOTICE ファイルは下のリンクから読めます。"
+    },
+    "scope": {
+      "en": "These notices apply to the original software as published by Splatgames.de Software, the version people host. Whoever distributes a modified version (a fork) is responsible for its notices and must keep the obligations of the license: the Apache 2.0 notices, the attribution and the marking of changes. Parison's notices and trademarks do not vouch for modified versions.",
+      "de": "Diese Hinweise gelten für die Originalsoftware, wie Splatgames.de Software sie veröffentlicht, also die Version, die betrieben wird. Wer eine veränderte Fassung (einen Fork) weitergibt, ist für deren Hinweise selbst verantwortlich und muss die Pflichten der Lizenz einhalten: die Hinweise der Apache 2.0, die Namensnennung und die Kennzeichnung von Änderungen. Parisons Hinweise und Marken stehen nicht für veränderte Fassungen ein.",
+      "ja": "これらの表示は、Splatgames.de Software が公開したオリジナルのソフトウェア、つまり実際に運用されるバージョンに適用されます。改変したバージョン（フォーク）を配布する人は、その表示に自ら責任を負い、ライセンスの義務（Apache 2.0 の表示、帰属表示、変更箇所の明示）を守らなければなりません。Parison の表示と商標は、改変されたバージョンを保証するものではありません。"
+    },
+    "thirdParty": {
+      "en": "Parison is built on open-source software. Every library and font it ships is listed here with its version, its license and the full license text, grouped by license. Where a library ships no license text of its own, the canonical text of its license from the SPDX License List is shown, and marked as such.",
+      "de": "Parison baut auf Open-Source-Software auf. Jede Bibliothek und jede Schrift, die es mitbringt, steht hier mit Version, Lizenz und vollständigem Lizenztext, nach Lizenz gruppiert. Bringt eine Bibliothek keinen eigenen Lizenztext mit, steht hier der kanonische Text ihrer Lizenz aus der SPDX License List, als solcher gekennzeichnet.",
+      "ja": "Parison はオープンソースソフトウェアの上に構築されています。同梱しているすべてのライブラリとフォントを、バージョン、ライセンス、ライセンス全文とともに、ライセンスごとにまとめて掲載しています。ライブラリ自体にライセンス文が含まれていない場合は、SPDX License List にあるそのライセンスの正式な文面を、その旨を示したうえで掲載しています。"
+    },
+    "artwork": {
+      "en": "Parison's logo, icons, illustrations, the animated sign-in background and its shader were created for Parison by Splatgames.de Software and are covered by Parison's license. Icons in the interface come from Lucide; the fonts are Recursive and IBM Plex Sans JP under the SIL Open Font License 1.1, listed with their copyright lines among the open-source software.",
+      "de": "Parisons Logo, Symbole, Illustrationen, der animierte Anmeldehintergrund und sein Shader wurden von Splatgames.de Software für Parison geschaffen und fallen unter Parisons Lizenz. Die Symbole der Oberfläche stammen von Lucide; die Schriften sind Recursive und IBM Plex Sans JP unter der SIL Open Font License 1.1 und stehen mit ihren Copyright-Zeilen bei der Open-Source-Software.",
+      "ja": "Parison のロゴ、アイコン、イラスト、アニメーションするサインイン画面の背景とそのシェーダーは、Splatgames.de Software が Parison のために制作したもので、Parison のライセンスの対象です。画面上のアイコンは Lucide のものです。フォントは SIL Open Font License 1.1 のもとで提供される Recursive と IBM Plex Sans JP で、著作権表示とともにオープンソースソフトウェアの一覧に掲載しています。"
+    },
+    "security": {
+      "en": "To report a vulnerability in Parison itself, write to security@splatgames.de. Please include the version shown here, what you found and how to reproduce it, and give us time to release a fix before you publish details. Questions about this particular server, its accounts or its data go to the people who run it.",
+      "de": "Eine Schwachstelle in Parison selbst meldest du an security@splatgames.de. Nenne bitte die hier angezeigte Version, was du gefunden hast und wie es sich nachstellen lässt, und gib uns Zeit für eine Korrektur, bevor du Einzelheiten veröffentlichst. Fragen zu diesem Server, seinen Konten oder seinen Daten gehen an die Leute, die ihn betreiben.",
+      "ja": "Parison 自体の脆弱性は security@splatgames.de までご報告ください。ここに表示されているバージョン、見つけた内容、再現手順を添えて、詳細を公表する前に修正版をリリースする時間をいただけると助かります。このサーバー固有の事柄（アカウントやデータなど）については、サーバーの運営者にお問い合わせください。"
+    }
+  },
+  "trademarks": [
+    {
+      "en": "Parison, Glazz2D and Splatgames.de Software are names and marks of Splatgames.de Software.",
+      "de": "Parison, Glazz2D und Splatgames.de Software sind Namen und Marken von Splatgames.de Software.",
+      "ja": "Parison、Glazz2D、Splatgames.de Software は Splatgames.de Software の名称および標章です。"
+    },
+    {
+      "en": "IBM Plex is a trademark of IBM Corp., registered in many jurisdictions worldwide.",
+      "de": "IBM Plex ist eine Marke der IBM Corp., in vielen Ländern weltweit eingetragen.",
+      "ja": "IBM Plex は IBM Corp. の商標であり、世界の多くの国で登録されています。"
+    },
+    {
+      "en": "Other names that appear in Parison, such as those of game engines, editors, file formats and AI services, belong to their owners. Parison uses them only to name the software it works with; their use implies no endorsement.",
+      "de": "Andere Namen in Parison, etwa von Spiel-Engines, Editoren, Dateiformaten und KI-Diensten, gehören ihren Inhabern. Parison nennt sie nur, um die Software zu bezeichnen, mit der es zusammenarbeitet; daraus folgt keine Empfehlung oder Billigung.",
+      "ja": "Parison に登場するその他の名称（ゲームエンジン、エディター、ファイル形式、AI サービスなど）は、それぞれの所有者に帰属します。Parison は連携するソフトウェアを示す目的でのみこれらの名称を使用しており、推奨や保証を意味するものではありません。"
+    }
+  ]
+}

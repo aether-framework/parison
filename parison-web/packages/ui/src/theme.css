@@ -1,0 +1,132 @@
+/*
+ * Copyright (c) 2026 Splatgames.de Software and Contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+/*
+ * The mapping of Parison's theme variables to Tailwind's theme (`@theme inline`) and the dark variant. The variables
+ * themselves belong to the shell, which defines them before it imports this file; `inline` makes every utility refer
+ * to the variable itself, so the utilities follow the active theme at run time.
+ *
+ * Utilities a module may use beyond Tailwind's own:
+ *
+ * - state, for a meaning that is also written as an icon and a word: `bg-state-missing` (marks),
+ *   `text-state-missing-text` (words and small icons), `bg-state-missing-wash` (cell and row tints), likewise for
+ *   `progress`, `outdated`, `problem`, `done`, `unsaved`, `offline` and `readonly`;
+ * - the middle step of text: `text-text-secondary`, for descriptions, notes and labels;
+ * - module identity, only for a module's icon tile: `text-identity-1` … `text-identity-4`;
+ * - the type scale: `text-caption`, `text-ui`, `text-heading`, `text-reading`, `text-title`, `text-count`, each with
+ *   its line height and weight; and for reading pages only, such as the changelog, `text-feature` for the title of a
+ *   section of a story and `text-display` for the headline of a release.
+ */
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Recursive", "IBM Plex Sans JP", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Recursive", "IBM Plex Sans JP", ui-monospace, monospace;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-field-edge: var(--field-edge);
+  --color-ring: var(--ring);
+  --color-accent-text: var(--accent-text);
+  --color-live: var(--live);
+  --color-glass-hover: var(--glass-hover);
+  --color-glass-selected: var(--glass-selected);
+  --color-glass-solid: var(--glass-solid);
+  --color-warning: var(--warning);
+  --color-rail: var(--rail);
+  --color-rail-foreground: var(--rail-foreground);
+  --color-rail-muted: var(--rail-muted);
+  --color-rail-raised: var(--rail-raised);
+  --color-text-secondary: var(--text-secondary);
+  --color-state-missing: var(--state-missing);
+  --color-state-missing-text: var(--state-missing-text);
+  --color-state-missing-wash: var(--state-missing-wash);
+  --color-state-progress: var(--state-progress);
+  --color-state-progress-text: var(--state-progress-text);
+  --color-state-progress-wash: var(--state-progress-wash);
+  --color-state-outdated: var(--state-outdated);
+  --color-state-outdated-text: var(--state-outdated-text);
+  --color-state-outdated-wash: var(--state-outdated-wash);
+  --color-state-problem: var(--state-problem);
+  --color-state-problem-text: var(--state-problem-text);
+  --color-state-problem-wash: var(--state-problem-wash);
+  --color-state-done: var(--state-done);
+  --color-state-done-text: var(--state-done-text);
+  --color-state-done-wash: var(--state-done-wash);
+  --color-state-unsaved: var(--state-unsaved);
+  --color-state-unsaved-text: var(--state-unsaved-text);
+  --color-state-unsaved-wash: var(--state-unsaved-wash);
+  --color-state-offline: var(--state-offline);
+  --color-state-offline-text: var(--state-offline-text);
+  --color-state-offline-wash: var(--state-offline-wash);
+  --color-state-readonly: var(--state-readonly);
+  --color-state-readonly-text: var(--state-readonly-text);
+  --color-state-readonly-wash: var(--state-readonly-wash);
+  --color-identity-1: var(--identity-1);
+  --color-identity-2: var(--identity-2);
+  --color-identity-3: var(--identity-3);
+  --color-identity-4: var(--identity-4);
+}
+
+/*
+ * The type scale. Its variables share their names with the theme keys, so the mapping is a reference only: the shell's
+ * own definitions stay the ones in force, and the utilities read them at run time (`font-size: var(--text-ui)`).
+ */
+@theme inline reference {
+  --text-caption: var(--text-caption);
+  --text-caption--line-height: var(--text-caption--line-height);
+  --text-caption--font-weight: var(--text-caption--font-weight);
+  --text-ui: var(--text-ui);
+  --text-ui--line-height: var(--text-ui--line-height);
+  --text-ui--font-weight: var(--text-ui--font-weight);
+  --text-heading: var(--text-heading);
+  --text-heading--line-height: var(--text-heading--line-height);
+  --text-heading--font-weight: var(--text-heading--font-weight);
+  --text-reading: var(--text-reading);
+  --text-reading--line-height: var(--text-reading--line-height);
+  --text-reading--font-weight: var(--text-reading--font-weight);
+  --text-title: var(--text-title);
+  --text-title--line-height: var(--text-title--line-height);
+  --text-title--font-weight: var(--text-title--font-weight);
+  --text-count: var(--text-count);
+  --text-count--line-height: var(--text-count--line-height);
+  --text-count--font-weight: var(--text-count--font-weight);
+  --text-feature: var(--text-feature);
+  --text-feature--line-height: var(--text-feature--line-height);
+  --text-feature--font-weight: var(--text-feature--font-weight);
+  --text-feature--letter-spacing: var(--text-feature--letter-spacing);
+  --text-display: var(--text-display);
+  --text-display--line-height: var(--text-display--line-height);
+  --text-display--font-weight: var(--text-display--font-weight);
+  --text-display--letter-spacing: var(--text-display--letter-spacing);
+}

@@ -1,0 +1,114 @@
+{
+  "sourceLocale": "en",
+  "locales": [
+    "en",
+    "de",
+    "ja",
+    "pt-BR"
+  ],
+  "entries": [
+    {
+      "id": "019a0000-0000-7000-8000-000000000001",
+      "key": "menu.start",
+      "texts": {
+        "en": {
+          "text": "Start"
+        },
+        "de": {
+          "text": "Starten",
+          "basis": "e4bb9f1ece9af926"
+        },
+        "ja": {
+          "text": "スタート",
+          "basis": "e4bb9f1ece9af926"
+        }
+      },
+      "note": "Main menu button 🎮",
+      "approved": true,
+      "v4.context": {
+        "screen": "title",
+        "limits": [
+          12,
+          2.5,
+          null
+        ]
+      }
+    },
+    {
+      "id": "019a0000-0000-7000-8000-000000000002",
+      "key": "dialog.fire",
+      "texts": {
+        "de": {
+          "text": "Feuer!",
+          "basis": "685d84c2e78e8ec9"
+        },
+        "en": {
+          "text": "Fire!"
+        }
+      },
+      "speaker": "Mira",
+      "maxLength": 12,
+      "v1.earlierSources": {
+        "e4bb9f1ece9af926": "Start"
+      }
+    },
+    {
+      "id": "019a0000-0000-7000-8000-000000000003",
+      "key": "dialog.greeting",
+      "texts": {
+        "en": {
+          "text": "Hi"
+        },
+        "ja": {
+          "text": "やあ",
+          "basis": "3639efcd08abb273"
+        }
+      },
+      "v1.v1.speaker": "",
+      "v1.speaker": "taken",
+      "v1.maxLength": "long"
+    },
+    {
+      "id": "019a0000-0000-7000-8000-000000000004",
+      "key": "no.source",
+      "texts": {
+        "de": {
+          "text": "Nur Deutsch"
+        }
+      }
+    },
+    {
+      "id": "019a0000-0000-7000-8000-000000000005",
+      "key": "hud.blank",
+      "texts": {
+        "en": {
+          "text": " "
+        },
+        "de": {
+          "text": " ",
+          "basis": "36a9e7f1c95b82ff"
+        },
+        "pt-BR": {
+          "text": "",
+          "basis": "36a9e7f1c95b82ff"
+        }
+      }
+    },
+    {
+      "id": "019a0000-0000-7000-8000-000000000006",
+      "key": "empty",
+      "texts": {}
+    },
+    {
+      "id": "019a0000-0000-7000-8000-000000000007",
+      "key": "no.texts"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Mira",
+      "locked": true
+    }
+  ],
+  "v1.review": "yes"
+}

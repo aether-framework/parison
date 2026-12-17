@@ -1,0 +1,16 @@
+{
+  "formatVersion": 1,
+  "sdk": "0.1.0",
+  "react": "19.3.1",
+  "radix": "1.8.1",
+  "tailwindcss": "4.3.5",
+  "imports": {
+    "@parison/module-sdk": "/assets/shared-module-sdk-AAAAAAAA.js",
+    "@parison/ui": "/assets/shared-ui-BBBBBBBB.js",
+    "react": "/assets/shared-react-CCCCCCCC.js",
+    "react-dom": "/assets/shared-react-dom-DDDDDDDD.js",
+    "react/jsx-runtime": "/assets/shared-react-jsx-runtime-EEEEEEEE.js"
+  },
+  "importMapSha256": "sha256-47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=",
+  "futureField": "ignored by this server"
+}

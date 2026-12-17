@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~ Copyright (c) 2026 Splatgames.de Software and Contributors
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~     http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>de.splatgames.parison</groupId>
+        <artifactId>parison-parent</artifactId>
+        <version>0.1.0</version>
+    </parent>
+    <artifactId>parison-web</artifactId>
+    <name>Parison Web</name>
+    <description>
+        The Parison shell, built with Vite and packaged as static resources that the Parison server serves.
+    </description>
+
+    <properties>
+        <parison.automatic.module.name>de.splatgames.parison.web</parison.automatic.module.name>
+        <!--
+            The npm executable on the PATH. Node.js 22 or newer must be installed; the build does not download one,
+            so it also works where nodejs.org is unreachable.
+        -->
+        <npm.executable>npm</npm.executable>
+        <!--
+            What the build runs of the shell: verify (every check and the build, the default), or build (the Vite build
+            only, for the jar) when the checks ran elsewhere; parison.web.shell.skip=true runs nothing. The script
+            that runs only what a change touches sets them; -Dparison.web.skip=true skips every web build.
+        -->
+        <parison.web.shell.script>verify</parison.web.shell.script>
+        <parison.web.shell.skip>${parison.web.skip}</parison.web.shell.skip>
+    </properties>
+
+    <build>
+        <plugins>
+            <!-- The web packages build into their own target directories, which a clean removes as well. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-clean-plugin</artifactId>
+                <configuration>
+                    <filesets>
+                        <fileset>
+                            <directory>${project.basedir}/packages</directory>
+                            <includes>
+                                <include>*/target/**</include>
+                            </includes>
+                        </fileset>
+                    </filesets>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <configuration>
+                    <executable>${npm.executable}</executable>
+                    <skip>${parison.web.skip}</skip>
+                </configuration>
+                <executions>
+                    <!--
+                        Installs exactly the versions in the root package-lock.json for the whole npm workspace (the
+                        shell, its packages and the module UIs) with npm ci, without running any install script. The
+                        install is skipped when node_modules was installed from the same lock file and workspace
+                        manifests (scripts/install-workspace.mjs); deleting node_modules forces it.
+                    -->
+                    <execution>
+                        <id>npm-ci</id>
+                        <phase>initialize</phase>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                        <configuration>
+                            <arguments>
+                                <argument>run</argument>
+                                <argument>--silent</argument>
+                                <argument>install:workspace</argument>
+                            </arguments>
+                        </configuration>
+                    </execution>
+                    <!--
+                        License headers, ESLint with the TSDoc rules, the type check, the build of the web packages,
+                        the pure and the component tests, and the Vite build.
+                    -->
+                    <execution>
+                        <id>npm-verify</id>
+                        <phase>generate-resources</phase>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                        <configuration>
+                            <skip>${parison.web.shell.skip}</skip>
+                            <environmentVariables>
+                                <PARISON_SEEDS>${parison.seeds}</PARISON_SEEDS>
+                            </environmentVariables>
+                            <arguments>
+                                <argument>run</argument>
+                                <argument>${parison.web.shell.script}</argument>
+                            </arguments>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <!-- The web module has no Java sources and therefore no JavaDoc. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <configuration>
+                    <skip>true</skip>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

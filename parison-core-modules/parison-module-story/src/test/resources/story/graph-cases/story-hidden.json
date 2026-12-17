@@ -1,0 +1,83 @@
+{
+  "about": "The points are there and the story document is not: nothing is said about slots and threads",
+  "story": null,
+  "points": [
+    {
+      "id": "p1",
+      "name": "Village",
+      "content": {
+        "title": "Village",
+        "summary": "",
+        "slotId": "s1",
+        "rank": "1",
+        "threads": [
+          {
+            "id": "main"
+          }
+        ],
+        "people": [],
+        "flags": [],
+        "state": "idea",
+        "notes": [],
+        "serves": []
+      }
+    },
+    {
+      "id": "p2",
+      "name": "Gate",
+      "content": {
+        "title": "Gate",
+        "summary": "",
+        "slotId": "",
+        "rank": "2",
+        "threads": [],
+        "people": [],
+        "flags": [],
+        "state": "idea",
+        "notes": [],
+        "serves": []
+      }
+    }
+  ],
+  "arcs": [],
+  "surroundings": {
+    "characters": {},
+    "flags": {}
+  },
+  "expected": {
+    "points": [
+      "p1",
+      "p2"
+    ],
+    "notPlaced": [
+      "p1",
+      "p2"
+    ],
+    "slots": [],
+    "threads": [],
+    "people": [],
+    "flags": [],
+    "counts": {
+      "points": 2,
+      "ideas": 2,
+      "drafted": 0,
+      "agreed": 0,
+      "planned": 0,
+      "slots": 0,
+      "filledSlots": 0,
+      "laterSlots": 0,
+      "openSlots": 0,
+      "threads": 0,
+      "people": 0,
+      "arcs": 0
+    },
+    "findings": [
+      {
+        "code": "point-loose",
+        "document": "p2",
+        "path": "",
+        "text": "\"Gate\" is in no thread and no part of the story yet."
+      }
+    ]
+  }
+}

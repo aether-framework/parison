@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=http://localhost:8080/api/v1/schemas/folder-template.schema.json
+format: 1
+name: By region
+description: A folder per region of the world, with its maps, and one for what every region shares
+translations:
+  de:
+    name: Nach Regionen
+    description: Ein Ordner pro Region der Welt mit ihren Karten und einer für das, was alle Regionen teilen
+  ja:
+    name: 地域ごと
+    description: 世界の地域ごとのフォルダーとそのマップ、すべての地域で共有するもののフォルダー
+folders:
+  - name: Regions
+    translations: { de: Regionen, ja: 地域 }
+    folders:
+      - name: Harbor
+        translations: { de: Hafen, ja: 港 }
+        modules: [acme.cartography]
+      - name: Forest
+        translations: { de: Wald, ja: 森 }
+        modules: [acme.cartography]
+  - name: Shared
+    translations: { de: Gemeinsam, ja: 共有 }
+    modules: [acme.cartography]

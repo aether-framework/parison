@@ -1,0 +1,165 @@
+{
+  "about": "How the content history names places and which leaves differ between two contents. The server and the module SDK both pass every case. A path segment is a property name (string) or an element of an array of objects with unique string ids ({\"id\": ...}). In a change, a missing 'before' or 'after' means the leaf is absent on that side; null is the JSON value null.",
+  "paths": [
+    { "segments": [], "path": "" },
+    { "segments": ["entries", { "id": "019a0000-0000-7000-8000-000000000001" }, "texts", "ja", "text"], "path": "/entries/{019a0000-0000-7000-8000-000000000001}/texts/ja/text" },
+    { "segments": ["a/b"], "path": "/a~1b" },
+    { "segments": ["~"], "path": "/~0" },
+    { "segments": ["~1"], "path": "/~01" },
+    { "segments": ["{x}"], "path": "/~2x}" },
+    { "segments": ["a{b"], "path": "/a~2b" },
+    { "segments": ["a}b"], "path": "/a}b" },
+    { "segments": [""], "path": "/" },
+    { "segments": ["", ""], "path": "//" },
+    { "segments": [{ "id": "a/b~{c}" }], "path": "/{a~1b~0{c}}" },
+    { "segments": [{ "id": "" }], "path": "/{}" },
+    { "segments": ["日本語", "😀", "é"], "path": "/日本語/😀/é" }
+  ],
+  "invalid": ["a", "/~", "/~3", "/a~", "/a{b", "/{a", "/{", "/{a~2}", "/x/{y"],
+  "within": [
+    { "path": "/a", "prefix": "", "within": true },
+    { "path": "/a", "prefix": "/a", "within": true },
+    { "path": "/a/b", "prefix": "/a", "within": true },
+    { "path": "/a/{1}/c", "prefix": "/a/{1}", "within": true },
+    { "path": "/ab", "prefix": "/a", "within": false },
+    { "path": "/a-b", "prefix": "/a", "within": false },
+    { "path": "/a", "prefix": "/a/b", "within": false },
+    { "path": "/a/{10}", "prefix": "/a/{1}", "within": false }
+  ],
+  "diffs": [
+    {
+      "name": "a changed property",
+      "before": { "title": "a", "count": 1 },
+      "after": { "title": "b", "count": 1 },
+      "changes": [{ "path": "/title", "before": "a", "after": "b" }]
+    },
+    {
+      "name": "no change",
+      "before": { "title": "a", "list": [{ "id": "1", "v": [1, 2] }] },
+      "after": { "list": [{ "v": [1, 2], "id": "1" }], "title": "a" },
+      "changes": []
+    },
+    {
+      "name": "a new nested property is recorded at its leaf",
+      "before": { "texts": {} },
+      "after": { "texts": { "ja": { "text": "火を灯せ！" } } },
+      "changes": [{ "path": "/texts/ja/text", "after": "火を灯せ！" }]
+    },
+    {
+      "name": "a removed property",
+      "before": { "key": "k", "note": "x" },
+      "after": { "key": "k" },
+      "changes": [{ "path": "/note", "before": "x" }]
+    },
+    {
+      "name": "elements with ids keep their path when others move or arrive",
+      "before": { "entries": [{ "id": "a", "key": "A" }, { "id": "b", "key": "B" }] },
+      "after": { "entries": [{ "id": "c", "key": "C" }, { "id": "b", "key": "B2" }, { "id": "a", "key": "A" }] },
+      "changes": [
+        { "path": "/entries/{b}/key", "before": "B", "after": "B2" },
+        { "path": "/entries/{c}/id", "after": "c" },
+        { "path": "/entries/{c}/key", "after": "C" }
+      ]
+    },
+    {
+      "name": "moving elements with ids changes nothing",
+      "before": { "entries": [{ "id": "a", "key": "A" }, { "id": "b", "key": "B" }] },
+      "after": { "entries": [{ "id": "b", "key": "B" }, { "id": "a", "key": "A" }] },
+      "changes": []
+    },
+    {
+      "name": "a removed element with an id",
+      "before": { "entries": [{ "id": "a", "key": "A" }] },
+      "after": { "entries": [] },
+      "changes": [
+        { "path": "/entries/{a}/id", "before": "a" },
+        { "path": "/entries/{a}/key", "before": "A" }
+      ]
+    },
+    {
+      "name": "other arrays are one leaf",
+      "before": { "locales": ["en"], "matrix": [[1], [2]] },
+      "after": { "locales": ["en", "ja"], "matrix": [[1], [3]] },
+      "changes": [
+        { "path": "/locales", "before": ["en"], "after": ["en", "ja"] },
+        { "path": "/matrix", "before": [[1], [2]], "after": [[1], [3]] }
+      ]
+    },
+    {
+      "name": "an array with a repeated id is one leaf",
+      "before": { "list": [{ "id": "a", "v": 1 }, { "id": "a", "v": 2 }] },
+      "after": { "list": [{ "id": "a", "v": 1 }, { "id": "a", "v": 3 }] },
+      "changes": [{ "path": "/list", "before": [{ "id": "a", "v": 1 }, { "id": "a", "v": 2 }], "after": [{ "id": "a", "v": 1 }, { "id": "a", "v": 3 }] }]
+    },
+    {
+      "name": "an array whose ids are not all strings is one leaf",
+      "before": { "list": [{ "id": "a" }, { "id": 2 }] },
+      "after": { "list": [{ "id": "a" }, { "id": 3 }] },
+      "changes": [{ "path": "/list", "before": [{ "id": "a" }, { "id": 2 }], "after": [{ "id": "a" }, { "id": 3 }] }]
+    },
+    {
+      "name": "an array that gains unique ids is compared leaf by leaf",
+      "before": { "list": [{ "id": "a", "v": 1 }, { "id": "a", "v": 2 }] },
+      "after": { "list": [{ "id": "a", "v": 1 }] },
+      "changes": [
+        { "path": "/list", "before": [{ "id": "a", "v": 1 }, { "id": "a", "v": 2 }] },
+        { "path": "/list/{a}/id", "after": "a" },
+        { "path": "/list/{a}/v", "after": 1 }
+      ]
+    },
+    {
+      "name": "null is a value, not an absence",
+      "before": { "a": null, "b": 1 },
+      "after": { "b": null, "c": null },
+      "changes": [
+        { "path": "/a", "before": null },
+        { "path": "/b", "before": 1, "after": null },
+        { "path": "/c", "after": null }
+      ]
+    },
+    {
+      "name": "a leaf that becomes an object",
+      "before": { "a": "x" },
+      "after": { "a": { "b": 1 } },
+      "changes": [
+        { "path": "/a", "before": "x" },
+        { "path": "/a/b", "after": 1 }
+      ]
+    },
+    {
+      "name": "elements with ids that become a plain array",
+      "before": { "list": [{ "id": "a", "v": 1 }] },
+      "after": { "list": [1] },
+      "changes": [
+        { "path": "/list/{a}/id", "before": "a" },
+        { "path": "/list/{a}/v", "before": 1 },
+        { "path": "/list", "after": [1] }
+      ]
+    },
+    {
+      "name": "empty objects and arrays have no leaves",
+      "before": { "a": {} },
+      "after": { "a": [], "b": {}, "c": [] },
+      "changes": []
+    },
+    {
+      "name": "names and ids are escaped",
+      "before": { "a/b": { "~x": 1 }, "{k}": 2, "list": [{ "id": "x/y~z", "v": "1" }] },
+      "after": { "a/b": { "~x": 3 }, "{k}": 4, "list": [{ "id": "x/y~z", "v": "2" }] },
+      "changes": [
+        { "path": "/a~1b/~0x", "before": 1, "after": 3 },
+        { "path": "/~2k}", "before": 2, "after": 4 },
+        { "path": "/list/{x~1y~0z}/v", "before": "1", "after": "2" }
+      ]
+    },
+    {
+      "name": "new content has every leaf as added",
+      "after": { "k": "v", "e": [{ "id": "1", "t": "x" }], "empty": {} },
+      "changes": [
+        { "path": "/k", "after": "v" },
+        { "path": "/e/{1}/id", "after": "1" },
+        { "path": "/e/{1}/t", "after": "x" }
+      ]
+    }
+  ]
+}

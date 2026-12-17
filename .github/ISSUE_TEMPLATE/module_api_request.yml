@@ -1,0 +1,58 @@
+name: 🧩 Module API request
+description: Your module needs something the module API does not offer.
+title: "[Module API]: "
+labels: [ module-api, needs-triage ]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The module API is what every module, ours included, is built on. A module that has to work around it is a
+        gap in the API, so tell us what you were building and where it stopped you.
+
+  - type: textarea
+    id: module
+    attributes:
+      label: The module you are writing
+      description: What it holds and who uses it, in a few sentences.
+    validations:
+      required: true
+
+  - type: textarea
+    id: gap
+    attributes:
+      label: What you need and cannot do
+      description: The call, extension point, event, UI hook or test helper you are missing.
+    validations:
+      required: true
+
+  - type: textarea
+    id: sketch
+    attributes:
+      label: How you would like to write it
+      description: A sketch of the code in your module, as you would like it to look.
+      render: java
+
+  - type: dropdown
+    id: side
+    attributes:
+      label: Side
+      options:
+        - Java (parison-module-api or a -api artifact)
+        - TypeScript (@parison/module-sdk or @parison/ui)
+        - Both
+    validations:
+      required: true
+
+  - type: textarea
+    id: workaround
+    attributes:
+      label: Your workaround today
+      description: If you found one, show it. It tells us what the API should make unnecessary.
+
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: "0.1.0"
+    validations:
+      required: true

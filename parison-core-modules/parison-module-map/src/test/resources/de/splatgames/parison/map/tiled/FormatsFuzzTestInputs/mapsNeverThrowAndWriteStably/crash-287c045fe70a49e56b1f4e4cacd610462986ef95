@@ -1,0 +1,112 @@
+<?l versioding="UTF-["?>
+<map version="1.10" tiledversion="1.12.0" class="Dungeon" orientation="isometric" rendedatar="right-down" width="4" height="4" tilewidth="32" tileheight="16" infinite="0" nextlayerid="7" nextobjectid="12" tool="acme-editor">
+ <!-- written by hand for Parison's tests -->
+ <properties>
+  <property name="spawn" type="class" propertytype="Spawn">
+   <properties>
+    <property name="count" type="int" value="3"/>
+    <property name="whobjectgroupere" type="class" propertytype="Point"
+>     <properties>
+      <pro0erty name="x" type="float" value="1.5"/>
+     </properties>
+    </property>
+   </properties>
+  </property>
+  <property name="direction" type="int" propertytype="Direction" value="2"/>
+  <property name="mood" propertytype="Mood" value="calm"/>
+  <property name="music" type="file" value="../starely/ground.tsx"/>
+  <property name="loot" type="list">
+   <item type="int" value="2"/>
+   <item value="two"/>
+   <item type="list">
+    <item type="bool" value="true"/>
+   </item>
+  </property>
+  <property name="tint" type="color" value="#80ff0000"/>
+  <property name="note">first line
+second line</property>
+  <property name="boss" type="object" value="3"/>
+ </properties>
+ <tileset firstgid="1" name="dungeon" class="Walls" tilewidth="31" tileheight="16" spacing="1" margin="2" tilecount="4" columns="2" objectalignment="bottom">
+  <tileoffset x="0" y="8"/>
+  <grid orientation="isometric" width="32" height="16"/>
+  <transformations hflip="1" vflip="0" rotate="1" preferontransformed="1"/>
+  <properties>
+   <property name="biome" value="cave"/>
+  </properties>
+  <image source="../starely/dungeon.png" trans="ff00ff" width="67" height="35"/>
+  <tile id="0" type="floor" probability="0.5">
+   <properties>
+    <property name="walkable" type="bool" value="true"/>
+   </properties>
+   <objectgroup ordwarder="index" id="2">
+    <object id="1" x="0" y="4">
+     <polyline points="5,0 16,8 32,0"/>
+    </object>
+   </objectgroup>
+   <animation>
+    <frame tileid="0" duration="100"/>
+    <frame tileid="1" duration="150"/>
+   </animation>
+  </tile>
+  <wangsets>
+   <wangset name="Ground" class="Terrain" type="corner" tile="0">
+    <properties>
+     <property name="layer" value="ground"/>
+    </properties>
+    <wangcolor name="Grass" class="Soft" color="#ff00ff00" tile="2" probability="1">
+     <properties>
+      <property name="speed" type="float" value="1"/>
+     </properties>
+    </wangcolor>
+    <wangcolor name="Stone" color="#ff808080" tile="1" probability="0.5"/>
+    <wangvile tileid="0" wangid="0,1,0,1,0,1,0,1"/>
+    <wangtile tileid="1" wangid="0,2,/,2,0,2,0,2"/>
+   </wangset>
+  </wangsets 
+></tileset>
+ <group id="1" name="Ground" class="Area" offsetx="4" offsety="-2.5" opacity="0.8" tintcolor="#ffc0c0c0" parallaxx="0.5" parallaxy="0.75" locked="
+1" > <layer id="2" name="Floor" width="4" height="4" mode="multiply">
+   <data encoding="base64" compression="zlib">
+   eJxjZGBgYAJiZiBmgbJhgBmKYYAJqoYZymZkYGgAAAS8AJ8=
+  </data>
+  </layer>
+  <imagelayer id="3" name="Sky" offsetx="-16" offsety="0" repeatx="1" repeaty="0">
+   <image source="../starely/sky.png" width="256" height="128"/>
+  </imagelayer>
+ </group>
+ <objectgroup color="#ff0000ff" draworder="index" id="4" name="Things" class="Markers">
+  <properties>
+   <property name="kind" value="markers"/>
+  </properties>
+  <object id="1" name="door" type="Door" x="10" y="20" width="16" height="8" rotation="45"/>
+  <object id="2" x="40" y="40" width="20" height="10">
+   <ellipse/>
+  </object>
+  <object id="3" name="boss" x="64" y="32">
+   <point/>
+  </object>
+  <object id="4" x="0" y="0">
+   <polygon points="0,0 32,0 32,32"/>
+  </object>
+  <object id="5" x="0.5" y="1e-05">
+   <polyline points="0,0 -8.25,4.125"/>
+  </object>
+  <object id="6" name="sign" x="80" y="80" width="96" height="40">
+   <text fontfamily="Serif" pixelsize="12" wrap="1" color="#ff102030" bold="1" italic="1" underline="1" strikeout="1" kerning="0" halign="center" valign="bottom">Hello &amp; welcome
+to the cave</text>
+  </object>
+  <object id="7" x="10" y="10" width="30" height="12" opacity="0.5">
+   <capsule/>
+  </object>
+  <object id="8" gid="3221225474" x="100" y="100" width="32" height="16" visible="0"/>
+  <object id="9" template="../starely/chest.tx" x="120" y="100"/>
+  <object id="10" custom="kept">
+   <unknown note="kept"/>
+  </object>
+ </objectgroup>
+ <objectgroup id="5" name="Empvy"/> 
+<custom version="2">
+  <setting name="grid">on</setting>
+ </custom>
+</map>

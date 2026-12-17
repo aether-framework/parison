@@ -1,0 +1,169 @@
+{
+  "key": "mira_smith",
+  "formerKeys": [
+    "mira"
+  ],
+  "inherits": {
+    "archetype": {
+      "document": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8e06"
+    }
+  },
+  "values": {
+    "name": {
+      "table": {
+        "document": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8e01"
+      },
+      "entry": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8e16"
+    },
+    "description": {
+      "table": {
+        "document": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8e01"
+      },
+      "entry": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8e17"
+    },
+    "role": "merchant",
+    "homes": [
+      {
+        "id": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8e18",
+        "when": {
+          "all": []
+        },
+        "at": {
+          "map": {
+            "document": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8e02"
+          },
+          "object": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8e19"
+        }
+      }
+    ],
+    "appearance": {
+      "look": {
+        "layered": {
+          "rig": {
+            "rig": {
+              "document": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8e04"
+            }
+          },
+          "bodyType": "adult",
+          "parts": {
+            "hair": {
+              "part": {
+                "rig": {
+                  "document": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8e04"
+                },
+                "part": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8e10"
+              }
+            }
+          },
+          "locked": true,
+          "recolors": {}
+        }
+      },
+      "variants": []
+    },
+    "portraits": {
+      "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8e09": {
+        "asset": "3f2a1b4c-5d6e-4f70-8a9b-0c1d2e3f4a5b",
+        "revision": 3
+      }
+    },
+    "schedule": {
+      "planSets": [
+        {
+          "id": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8e14",
+          "name": "Always",
+          "when": {
+            "all": []
+          },
+          "plans": [
+            {
+              "id": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8e15",
+              "name": "Market day",
+              "when": {
+                "term": "core.world/flag",
+                "subject": "here",
+                "params": {
+                  "flag": {
+                    "world": {
+                      "document": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8e03"
+                    },
+                    "flag": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8e11"
+                  }
+                }
+              },
+              "body": {
+                "stops": [
+                  {
+                    "id": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8e12",
+                    "at": {
+                      "map": {
+                        "document": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8e02"
+                      },
+                      "object": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8e13"
+                    },
+                    "time": {
+                      "arriveBy": 480
+                    },
+                    "activity": {
+                      "cast": {
+                        "document": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8e05"
+                      },
+                      "activity": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8e08"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "onNoPlan": "STAY_HOME"
+        }
+      ]
+    },
+    "relations": [
+      {
+        "id": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8e20",
+        "other": {
+          "character": {
+            "document": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8e07"
+          }
+        },
+        "kind": "friend",
+        "note": "Met at the market"
+      }
+    ],
+    "social": {
+      "birthday": {
+        "period": "spring",
+        "day": 12
+      },
+      "romanceable": false,
+      "gifts": [
+        {
+          "id": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8e21",
+          "item": "apple",
+          "reaction": "LOVE"
+        }
+      ]
+    },
+    "walkSpeed": 1.5
+  },
+  "aspects": [
+    {
+      "$payload": "acme.quests:giver",
+      "version": 2,
+      "data": {
+        "quest": "q1"
+      }
+    }
+  ],
+  "fields": {
+    "lore": {
+      "document": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8e01"
+    },
+    "voice": {
+      "asset": "3f2a1b4c-5d6e-4f70-8a9b-0c1d2e3f4a5b"
+    },
+    "health": 80
+  },
+  "instanceLimit": 1
+}

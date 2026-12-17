@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.10.2" orientation="hexagonal" renderorder="left-up" compressionlevel="9" width="3" height="3" tilewidth="28" tileheight="24" infinite="0" hexsidelength="14" staggeraxis="y" staggerindex="odd" parallaxoriginx="12.5" parallaxoriginy="-3" backgroundcolor="#ff202830" nextlayerid="2" nextobjectid="1">
+ <tileset firstgid="1" source="../starely/ground.tsx"/>
+ <layer id="1" name="Hexes" width="3" height="3">
+  <data encoding="base64" compression="gzip">
+   H4sIAAAAAAAAA2NlYGBgA2J2BghgxcIHAP16jbEkAAAA
+  </data>
+ </layer>
+</map>

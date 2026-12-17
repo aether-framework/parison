@@ -1,0 +1,93 @@
+{
+  "version": "1.10",
+  "tiledVersion": "1.11.1",
+  "name": "ground",
+  "className": "",
+  "tileWidth": 16,
+  "tileHeight": 16,
+  "spacing": 0,
+  "margin": 0,
+  "tileCount": 256,
+  "columns": 16,
+  "image": {
+    "source": "../map-assets/ground.png",
+    "width": 256,
+    "height": 256,
+    "variants": []
+  },
+  "properties": [],
+  "wangSets": [
+    {
+      "name": "Paths",
+      "className": "",
+      "type": "corner",
+      "tile": -1,
+      "properties": [],
+      "colors": [
+        {
+          "name": "Dirt",
+          "className": "",
+          "color": "#ff0000",
+          "tile": -1,
+          "probability": 1,
+          "properties": []
+        },
+        {
+          "name": "Sand",
+          "className": "",
+          "color": "#00ff00",
+          "tile": -1,
+          "probability": 1,
+          "properties": []
+        }
+      ],
+      "tiles": [
+        {
+          "tileId": 16,
+          "wangId": "0,1,0,1,0,1,0,1"
+        },
+        {
+          "tileId": 17,
+          "wangId": "0,1,0,2,0,1,0,0"
+        }
+      ]
+    }
+  ],
+  "tiles": [
+    {
+      "id": 0,
+      "type": "",
+      "probability": 1,
+      "properties": [],
+      "animation": [
+        {
+          "tileId": 0,
+          "duration": 140
+        },
+        {
+          "tileId": 1,
+          "duration": 90
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "Grass",
+      "probability": 0.5,
+      "properties": [
+        {
+          "name": "speed",
+          "type": "float",
+          "value": "1.5"
+        }
+      ],
+      "animation": []
+    }
+  ],
+  "file": {
+    "newline": "\r\n",
+    "byteOrderMark": false,
+    "finalNewline": true,
+    "indent": 1
+  }
+}

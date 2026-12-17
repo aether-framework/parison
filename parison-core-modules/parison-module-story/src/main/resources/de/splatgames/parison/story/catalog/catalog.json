@@ -1,0 +1,598 @@
+{
+  "questions": [
+    {
+      "id": "setting",
+      "kind": "text",
+      "question": {
+        "en": "Where does your game take place, and what do players notice there first?",
+        "de": "Wo spielt dein Spiel, und was fällt einem dort als Erstes auf?",
+        "ja": "ゲームの舞台はどこですか？ プレイヤーがそこで最初に気づくものは何ですか？"
+      },
+      "hint": {
+        "en": "A place you can picture is enough. A single room counts as much as a whole planet.",
+        "de": "Ein Ort, den du vor dir siehst, reicht. Ein einzelnes Zimmer zählt genauso wie ein ganzer Planet.",
+        "ja": "頭に思い浮かぶ場所がひとつあれば十分です。小さな部屋でも、惑星まるごとでもかまいません。"
+      },
+      "example": {
+        "en": "Puzzle game: a lighthouse whose rooms swap places every night.",
+        "de": "Rätselspiel: ein Leuchtturm, dessen Zimmer jede Nacht die Plätze tauschen.",
+        "ja": "パズルゲーム：毎晩、部屋の並びが入れ替わる灯台。"
+      }
+    },
+    {
+      "id": "lead",
+      "kind": "character",
+      "question": {
+        "en": "Who is your game about, and what does this person do while you play?",
+        "de": "Um wen geht es in deinem Spiel, und was tut diese Figur, während man spielt?",
+        "ja": "このゲームは誰の物語ですか？ その人物は、プレイ中に何をしますか？"
+      },
+      "hint": {
+        "en": "Usually the one players control or follow. An animal, a robot or a whole crew is fine too.",
+        "de": "Meist die Figur, die man steuert oder begleitet. Ein Tier, ein Roboter oder eine ganze Mannschaft geht auch.",
+        "ja": "たいていは、プレイヤーが操作する、または見守る相手です。動物やロボット、チーム全員でもかまいません。"
+      },
+      "example": {
+        "en": "Racing game: Juno, a courier who drives the parcels nobody else will take.",
+        "de": "Rennspiel: Juno, eine Kurierin, die Pakete fährt, die sonst keiner annimmt.",
+        "ja": "レースゲーム：誰も引き受けない荷物を運ぶ配達人、ジュノ。"
+      }
+    },
+    {
+      "id": "opposition",
+      "kind": "character",
+      "question": {
+        "en": "Who or what makes it hard for your main character?",
+        "de": "Wer oder was macht es deiner Hauptfigur schwer?",
+        "ja": "主人公の邪魔をするのは、誰、または何ですか？"
+      },
+      "hint": {
+        "en": "It does not have to be a villain. The weather, too little time or an old promise works as well.",
+        "de": "Ein Bösewicht muss es nicht sein. Das Wetter, zu wenig Zeit oder ein altes Versprechen geht genauso.",
+        "ja": "悪役でなくてもかまいません。天気、足りない時間、昔の約束なども立派な壁になります。"
+      },
+      "example": {
+        "en": "Survival game: the winter. Every day, firewood is a little farther away.",
+        "de": "Survival-Spiel: der Winter. Jeden Tag liegt das Brennholz ein Stück weiter weg.",
+        "ja": "サバイバルゲーム：冬。薪のある場所が、日ごとに少しずつ遠くなる。"
+      }
+    },
+    {
+      "id": "logline",
+      "kind": "text",
+      "question": {
+        "en": "Your game in one sentence: who wants what, and what stands in the way?",
+        "de": "Dein Spiel in einem Satz: Wer will was, und was steht im Weg?",
+        "ja": "ゲームを一文で言うと？ 誰が何を望み、何がそれを阻んでいますか？"
+      },
+      "hint": {
+        "en": "This is the sentence you can tell a friend. It may sound clumsy, and you can change it at any time.",
+        "de": "Das ist der Satz, den du einem Freund erzählen kannst. Er darf holprig sein, ändern kannst du ihn jederzeit.",
+        "ja": "友だちに話すときの一文です。ぎこちなくても大丈夫。いつでも書き直せます。"
+      },
+      "example": {
+        "en": "Stealth game: a retired thief wants to put a stolen painting back, but the museum is guarded better than ever.",
+        "de": "Schleichspiel: Ein Dieb im Ruhestand will ein gestohlenes Bild zurückhängen, doch das Museum ist besser bewacht denn je.",
+        "ja": "ステルスゲーム：引退した泥棒が、盗んだ絵を美術館に戻そうとする。だが警備はかつてなく厳しい。"
+      }
+    },
+    {
+      "id": "change",
+      "kind": "text",
+      "question": {
+        "en": "What does your main character do at the end that they would never have done at the start?",
+        "de": "Was tut deine Hauptfigur am Ende, das sie am Anfang nie getan hätte?",
+        "ja": "最初の主人公なら絶対にしなかったのに、最後にはすることは何ですか？"
+      },
+      "hint": {
+        "en": "Ideally, it is something players do themselves. If your character stays the same, write what changes around them.",
+        "de": "Am besten etwas, das man selbst spielt. Bleibt deine Figur, wie sie ist, dann schreib auf, was sich um sie herum ändert.",
+        "ja": "プレイヤー自身が操作して行うことだと理想的です。主人公が変わらないなら、まわりの何が変わるかを書きましょう。"
+      },
+      "example": {
+        "en": "Adventure game: Mira always walks ahead alone. At the last gate, she waits for the others.",
+        "de": "Adventure: Mira geht immer allein voraus. Am letzten Tor wartet sie auf die anderen.",
+        "ja": "アドベンチャー：いつもひとりで先を行くミラが、最後の門の前で仲間を待つ。"
+      }
+    },
+    {
+      "id": "ending",
+      "kind": "ending",
+      "question": {
+        "en": "How should your game end?",
+        "de": "Wie soll dein Spiel ausgehen?",
+        "ja": "ゲームはどんな終わり方にしたいですか？"
+      },
+      "hint": {
+        "en": "Your answer only suggests a shape for your story. You can pick another one, now or later.",
+        "de": "Deine Antwort schlägt dir nur eine Form für deine Geschichte vor. Du kannst jetzt oder später eine andere nehmen.",
+        "ja": "答えに合わせて、物語の形をひとつおすすめします。別の形を選ぶことも、あとで変えることもできます。"
+      },
+      "example": {
+        "en": "Horror game: badly. The door opens, but someone has to stay behind.",
+        "de": "Horrorspiel: schlecht. Die Tür geht auf, aber einer muss zurückbleiben.",
+        "ja": "ホラーゲーム：悲しい結末。扉は開くが、誰かひとりが残らなければならない。"
+      }
+    }
+  ],
+  "endings": [
+    {
+      "id": "well",
+      "shape": "three-acts",
+      "label": {
+        "en": "Well: the goal is reached",
+        "de": "Gut: Das Ziel ist erreicht",
+        "ja": "よい結末：目的を果たす"
+      }
+    },
+    {
+      "id": "badly",
+      "shape": "three-acts",
+      "label": {
+        "en": "Badly: the goal is lost or costs too much",
+        "de": "Schlecht: Das Ziel ist verloren oder kostet zu viel",
+        "ja": "悲しい結末：目的を果たせない、または代償が大きすぎる"
+      }
+    },
+    {
+      "id": "open",
+      "shape": "seasons",
+      "label": {
+        "en": "Open: the game goes on for as long as you like",
+        "de": "Offen: Das Spiel geht weiter, solange man mag",
+        "ja": "終わりなし：好きなだけ遊び続けられる"
+      }
+    },
+    {
+      "id": "",
+      "shape": "spine",
+      "label": {
+        "en": "I do not know yet",
+        "de": "Weiß ich noch nicht",
+        "ja": "まだわからない"
+      }
+    }
+  ],
+  "shapes": [
+    {
+      "id": "spine",
+      "name": {
+        "en": "Backbone",
+        "de": "Grundgerüst",
+        "ja": "骨組み"
+      },
+      "fits": {
+        "en": "Fits almost any game where someone sets out to do something. A good choice if you are not sure.",
+        "de": "Passt zu fast jedem Spiel, in dem jemand etwas vorhat. Eine gute Wahl, wenn du unsicher bist.",
+        "ja": "誰かが何かをしようとするゲームなら、ほとんど何にでも合います。迷ったらこれがおすすめです。"
+      },
+      "exampleGame": {
+        "en": "A diving game about Tove, who repairs cables on the sea floor",
+        "de": "Ein Tauchspiel über Tove, die am Meeresgrund Kabel repariert",
+        "ja": "海底ケーブルを修理するトーヴェのダイビングゲーム"
+      },
+      "slots": [
+        {
+          "id": "spine-before",
+          "label": {
+            "en": "Before it starts",
+            "de": "Bevor es losgeht",
+            "ja": "始まる前"
+          },
+          "question": {
+            "en": "What does a normal day look like for your main character, and what is missing in it?",
+            "de": "Wie sieht ein normaler Tag deiner Hauptfigur aus, und was fehlt ihr dabei?",
+            "ja": "主人公のいつもの一日はどんなものですか？ そこに足りないものは何ですか？"
+          },
+          "example": {
+            "en": "Tove dives, mends, surfaces. She has not talked to anyone on land for months.",
+            "de": "Tove taucht, flickt, taucht auf. Mit jemandem an Land hat sie seit Monaten nicht geredet.",
+            "ja": "トーヴェは潜り、直し、浮上する。陸の誰とも、もう何か月も話していない。"
+          }
+        },
+        {
+          "id": "spine-push",
+          "label": {
+            "en": "What sets it off",
+            "de": "Was es auslöst",
+            "ja": "きっかけ"
+          },
+          "question": {
+            "en": "What happens that gives players their first real goal?",
+            "de": "Was passiert, sodass man beim Spielen das erste richtige Ziel hat?",
+            "ja": "何が起きて、プレイヤーに最初のはっきりした目標ができますか？"
+          },
+          "example": {
+            "en": "A cable that was cut off years ago starts sending a signal.",
+            "de": "Ein Kabel, das seit Jahren abgeschaltet ist, sendet plötzlich ein Signal.",
+            "ja": "何年も前に切られたはずのケーブルから、突然信号が届く。"
+          }
+        },
+        {
+          "id": "spine-away",
+          "label": {
+            "en": "Into the unknown",
+            "de": "Ins Unbekannte",
+            "ja": "知らない場所へ"
+          },
+          "question": {
+            "en": "Where do players go now that is new, and what can they do there that they could not do before?",
+            "de": "Wohin geht es jetzt, wo man noch nie war, und was kann man dort tun, das vorher nicht ging?",
+            "ja": "プレイヤーは次に、どんな新しい場所へ行きますか？ そこで初めてできるようになることは何ですか？"
+          },
+          "example": {
+            "en": "Down into the trench. It is dark there, so Tove finds her way by sound.",
+            "de": "Hinab in den Graben. Dort ist es dunkel, also orientiert sich Tove am Klang.",
+            "ja": "海溝の底へ。真っ暗なので、トーヴェは音を頼りに進む。"
+          }
+        },
+        {
+          "id": "spine-harder",
+          "label": {
+            "en": "It gets harder",
+            "de": "Es wird schwerer",
+            "ja": "難しくなる"
+          },
+          "question": {
+            "en": "What goes wrong, so that the old way of playing is no longer enough?",
+            "de": "Was geht schief, sodass man mit dem bisherigen Vorgehen nicht mehr weiterkommt?",
+            "ja": "何がうまくいかなくなり、これまでのやり方では進めなくなりますか？"
+          },
+          "example": {
+            "en": "Her own noise drowns out the signal. From here on, she has to turn off her engine and drift.",
+            "de": "Im eigenen Lärm geht das Signal unter. Ab hier muss Tove den Motor abstellen und sich treiben lassen.",
+            "ja": "自分の出す音が信号をかき消してしまう。ここからはエンジンを切り、流れに身を任せるしかない。"
+          }
+        },
+        {
+          "id": "spine-price",
+          "label": {
+            "en": "What it costs",
+            "de": "Was es kostet",
+            "ja": "代償"
+          },
+          "question": {
+            "en": "What do your main character or the players have to give up to reach the goal?",
+            "de": "Was müssen deine Hauptfigur oder die Spieler aufgeben, um ans Ziel zu kommen?",
+            "ja": "目標にたどり着くために、主人公やプレイヤーは何を手放さなければなりませんか？"
+          },
+          "example": {
+            "en": "The air is enough for one more dive. Tove leaves her tools behind to go deeper.",
+            "de": "Die Luft reicht für einen letzten Tauchgang. Tove lässt ihr Werkzeug zurück, um tiefer zu kommen.",
+            "ja": "空気はあと一回分。もっと深く潜るため、トーヴェは工具を置いていく。"
+          }
+        },
+        {
+          "id": "spine-after",
+          "label": {
+            "en": "What is different now",
+            "de": "Was jetzt anders ist",
+            "ja": "変わったこと"
+          },
+          "question": {
+            "en": "What can players see or do at the end that shows something has changed?",
+            "de": "Was kann man am Ende sehen oder tun, woran man merkt, dass sich etwas geändert hat?",
+            "ja": "最後に何を見たり、したりすることで、何かが変わったとわかりますか？"
+          },
+          "example": {
+            "en": "Same boat, same morning. This time, players pick up the radio and someone answers.",
+            "de": "Dasselbe Boot, derselbe Morgen. Diesmal greift man zum Funkgerät, und jemand antwortet.",
+            "ja": "同じ船、同じ朝。今度はプレイヤーが無線機を取ると、誰かが答える。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "three-acts",
+      "name": {
+        "en": "Three acts",
+        "de": "Drei Akte",
+        "ja": "三幕"
+      },
+      "fits": {
+        "en": "Fits games with one big goal and a clear ending. An act is a large section: beginning, middle or end.",
+        "de": "Passt zu Spielen mit einem großen Ziel und einem klaren Ende. Ein Akt ist ein großer Abschnitt: Anfang, Mitte oder Schluss.",
+        "ja": "大きな目標がひとつあり、はっきり終わるゲームに合います。幕とは、始まり・中盤・終わりという大きな区切りのことです。"
+      },
+      "exampleGame": {
+        "en": "A platformer about Pim, a small robot in a closed toy factory",
+        "de": "Ein Jump ’n’ Run über Pim, einen kleinen Roboter in einer stillgelegten Spielzeugfabrik",
+        "ja": "閉鎖されたおもちゃ工場の小さなロボット、ピムのアクションゲーム"
+      },
+      "slots": [
+        {
+          "id": "three-acts-situation",
+          "label": {
+            "en": "Beginning: how things are",
+            "de": "Anfang: So ist es",
+            "ja": "始まり：いまの状況"
+          },
+          "question": {
+            "en": "What do players learn about your main character in the first few minutes, just by playing?",
+            "de": "Was erfährt man in den ersten Minuten über deine Hauptfigur, allein durchs Spielen?",
+            "ja": "最初の数分で、プレイヤーは遊ぶだけで主人公について何を知りますか？"
+          },
+          "example": {
+            "en": "Pim sorts parts on a belt that has been empty for years, and still does it carefully.",
+            "de": "Pim sortiert Teile an einem Band, das seit Jahren leer ist, und tut es immer noch sorgfältig.",
+            "ja": "ピムは、何年も空っぽのベルトの前で、今も丁寧に部品を仕分けている。"
+          }
+        },
+        {
+          "id": "three-acts-no-return",
+          "label": {
+            "en": "Beginning: no way back",
+            "de": "Anfang: Kein Zurück",
+            "ja": "始まり：もう戻れない"
+          },
+          "question": {
+            "en": "What happens that makes it impossible for your main character to carry on as before?",
+            "de": "Was passiert, sodass deine Hauptfigur nicht einfach weitermachen kann wie bisher?",
+            "ja": "何が起きて、主人公はこれまでどおりではいられなくなりますか？"
+          },
+          "example": {
+            "en": "The power is cut. Pim has one battery and leaves the hall for the first time.",
+            "de": "Der Strom wird abgestellt. Pim hat noch eine Batterie und verlässt zum ersten Mal die Halle.",
+            "ja": "電気が止められる。残りの電池はひとつ。ピムは初めて作業場の外へ出る。"
+          }
+        },
+        {
+          "id": "three-acts-turn",
+          "label": {
+            "en": "Middle: it looks different now",
+            "de": "Mitte: Plötzlich sieht es anders aus",
+            "ja": "中盤：見え方が変わる"
+          },
+          "question": {
+            "en": "What do players find out halfway through that gives their goal a new meaning?",
+            "de": "Was findet man in der Mitte des Spiels heraus, das dem Ziel einen neuen Sinn gibt?",
+            "ja": "ゲームの真ん中で何がわかり、目標の意味が変わりますか？"
+          },
+          "example": {
+            "en": "The power was not cut by accident. Someone in the building is trying to save it.",
+            "de": "Der Strom ist nicht aus Versehen weg. Jemand im Gebäude versucht, ihn zu sparen.",
+            "ja": "停電は事故ではなかった。建物の中の誰かが、電気を節約しようとしている。"
+          }
+        },
+        {
+          "id": "three-acts-lowest",
+          "label": {
+            "en": "Middle: the lowest moment",
+            "de": "Mitte: Der tiefste Punkt",
+            "ja": "中盤：いちばん苦しいとき"
+          },
+          "question": {
+            "en": "When does everything seem lost, and what can players no longer do at that moment?",
+            "de": "Wann scheint alles verloren, und was kann man in diesem Moment nicht mehr tun?",
+            "ja": "すべてが失われたように見えるのはいつですか？ そのとき、プレイヤーは何ができなくなりますか？"
+          },
+          "example": {
+            "en": "The battery is almost flat. Pim can no longer jump, only roll slowly.",
+            "de": "Die Batterie ist fast leer. Pim kann nicht mehr springen, nur noch langsam rollen.",
+            "ja": "電池はほとんど空。ピムはもう跳べず、ゆっくり転がることしかできない。"
+          }
+        },
+        {
+          "id": "three-acts-ending",
+          "label": {
+            "en": "End: how it turns out",
+            "de": "Schluss: So geht es aus",
+            "ja": "終わり：結末"
+          },
+          "question": {
+            "en": "What is the last important thing players do, and what comes of it?",
+            "de": "Welche wichtige Sache tut man im Spiel als Letztes, und was wird daraus?",
+            "ja": "プレイヤーが最後にする大事なことは何ですか？ その結果、どうなりますか？"
+          },
+          "example": {
+            "en": "Players put Pim's battery into the main switch. The whole factory lights up, and the others carry Pim.",
+            "de": "Man setzt Pims Batterie in den Hauptschalter ein. Die ganze Fabrik leuchtet auf, und die anderen tragen Pim.",
+            "ja": "プレイヤーはピムの電池を主電源に入れる。工場じゅうに明かりがともり、仲間たちがピムを運んでいく。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "four-part",
+      "name": {
+        "en": "Four steps",
+        "de": "Vier Schritte",
+        "ja": "起承転結"
+      },
+      "fits": {
+        "en": "Fits calm games that need no enemy. Instead of a fight, a new view brings the turn. In East Asia it is known as kishōtenketsu.",
+        "de": "Passt zu ruhigen Spielen ohne Gegner. Statt eines Kampfes bringt ein neuer Blick die Wende. In Ostasien heißt das Kishōtenketsu.",
+        "ja": "敵のいない、穏やかなゲームに合います。戦いではなく、新しい見方が物語を動かします。"
+      },
+      "exampleGame": {
+        "en": "A cozy game about a small tea house at a train station",
+        "de": "Ein gemütliches Spiel über ein kleines Teehaus am Bahnhof",
+        "ja": "駅にある小さな茶屋の、のんびりしたゲーム"
+      },
+      "slots": [
+        {
+          "id": "four-part-normal",
+          "label": {
+            "en": "This is how it is here",
+            "de": "So ist es hier",
+            "ja": "起：ここの日常"
+          },
+          "question": {
+            "en": "Who lives here, and what do players do here on an ordinary day?",
+            "de": "Wer lebt hier, und was tut man hier an einem gewöhnlichen Tag?",
+            "ja": "ここには誰が暮らしていますか？ いつもの日に、プレイヤーは何をしますか？"
+          },
+          "example": {
+            "en": "Players brew tea for people waiting for their train and remember who drinks what.",
+            "de": "Man kocht Tee für Leute, die auf ihren Zug warten, und merkt sich, wer was trinkt.",
+            "ja": "プレイヤーは列車を待つ人にお茶をいれ、誰が何を飲むかを覚えていく。"
+          }
+        },
+        {
+          "id": "four-part-closer",
+          "label": {
+            "en": "Getting to know it",
+            "de": "Man lernt es besser kennen",
+            "ja": "承：もっと知る"
+          },
+          "question": {
+            "en": "What do players get to know better when they come back again and again?",
+            "de": "Was lernt man besser kennen, wenn man immer wiederkommt?",
+            "ja": "何度も通ううちに、プレイヤーは何をより深く知るようになりますか？"
+          },
+          "example": {
+            "en": "One guest orders two cups every evening and only drinks one.",
+            "de": "Ein Gast bestellt jeden Abend zwei Tassen und trinkt nur eine.",
+            "ja": "ある客は毎晩二杯頼み、一杯しか飲まない。"
+          }
+        },
+        {
+          "id": "four-part-new-view",
+          "label": {
+            "en": "A new view",
+            "de": "Ein neuer Blick",
+            "ja": "転：新しい見方"
+          },
+          "question": {
+            "en": "What new thing makes players see what they already know in a different way?",
+            "de": "Was kommt Neues dazu, durch das man das Bekannte mit anderen Augen sieht?",
+            "ja": "どんな新しいことが加わって、見慣れたものが違って見えるようになりますか？"
+          },
+          "example": {
+            "en": "One evening, players stand on the platform themselves and see the tea house from outside, glowing in the dark.",
+            "de": "Eines Abends steht man selbst am Bahnsteig und sieht das Teehaus von außen, hell in der Dunkelheit.",
+            "ja": "ある晩、プレイヤーは自分がホームに立ち、暗がりに光る茶屋を外から眺める。"
+          }
+        },
+        {
+          "id": "four-part-together",
+          "label": {
+            "en": "It comes together",
+            "de": "Es fügt sich zusammen",
+            "ja": "結：ひとつになる"
+          },
+          "question": {
+            "en": "How do the old and the new fit together, and what do players do differently from now on?",
+            "de": "Wie passen Altes und Neues zusammen, und was macht man von nun an anders?",
+            "ja": "これまでのことと新しいことは、どう結びつきますか？ これから、プレイヤーは何を変えますか？"
+          },
+          "example": {
+            "en": "Players leave the lamp on at night. The second cup is for whoever arrives late.",
+            "de": "Man lässt nachts die Lampe an. Die zweite Tasse ist für den, der spät ankommt.",
+            "ja": "夜もランプをつけたままにする。二杯目は、遅れて着く誰かのために。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "seasons",
+      "name": {
+        "en": "Seasons",
+        "de": "Jahreszeiten",
+        "ja": "季節のめぐり"
+      },
+      "fits": {
+        "en": "Fits games that go on and on, such as life sims. One round can be a year, a week or a single run.",
+        "de": "Passt zu Spielen, die immer weitergehen, etwa Lebenssimulationen. Eine Runde kann ein Jahr, eine Woche oder ein Durchlauf sein.",
+        "ja": "生活シミュレーションのように、ずっと続くゲームに合います。ひとめぐりは一年でも、一週間でも、一回のプレイでもかまいません。"
+      },
+      "exampleGame": {
+        "en": "A life sim about the only post office on an island",
+        "de": "Eine Lebenssimulation über das einzige Postamt einer Insel",
+        "ja": "島にひとつだけの郵便局の生活シミュレーション"
+      },
+      "slots": [
+        {
+          "id": "seasons-arrival",
+          "label": {
+            "en": "Arriving",
+            "de": "Ankommen",
+            "ja": "到着"
+          },
+          "question": {
+            "en": "Why do players come here, and who do they meet first?",
+            "de": "Warum kommt man hierher, und wem begegnet man zuerst?",
+            "ja": "プレイヤーはなぜここへ来ますか？ 最初に出会うのは誰ですか？"
+          },
+          "example": {
+            "en": "The post office needs someone for the summer. The ferryman hands over the key and a sack of old letters.",
+            "de": "Das Postamt sucht jemanden für den Sommer. Der Fährmann übergibt den Schlüssel und einen Sack alter Briefe.",
+            "ja": "郵便局が夏のあいだの働き手を探している。渡し船の船頭が、鍵と古い手紙の袋を渡してくれる。"
+          }
+        },
+        {
+          "id": "seasons-returning",
+          "label": {
+            "en": "What keeps coming back",
+            "de": "Was immer wiederkehrt",
+            "ja": "くり返し訪れるもの"
+          },
+          "question": {
+            "en": "Which day or event comes back in every round, and what do players look forward to?",
+            "de": "Welcher Tag oder welches Ereignis kehrt in jeder Runde wieder, und worauf freut man sich dabei?",
+            "ja": "めぐるたびに必ず訪れる日や出来事は何ですか？ プレイヤーは何を楽しみにしますか？"
+          },
+          "example": {
+            "en": "On the first night of autumn, everyone sends a paper boat. Players fold one more each year.",
+            "de": "In der ersten Herbstnacht schickt jeder ein Papierboot los. Man faltet jedes Jahr eins mehr.",
+            "ja": "秋の最初の夜、みんなが紙の船を流す。プレイヤーが折る船は、毎年ひとつずつ増えていく。"
+          }
+        },
+        {
+          "id": "seasons-trust",
+          "label": {
+            "en": "Someone opens up",
+            "de": "Jemand öffnet sich",
+            "ja": "誰かが心を開く"
+          },
+          "question": {
+            "en": "Who trusts players more over time, and what do players have to do for it?",
+            "de": "Wer fasst mit der Zeit Vertrauen, und was muss man dafür tun?",
+            "ja": "時間とともに心を開いてくれるのは誰ですか？ そのためにプレイヤーは何をしますか？"
+          },
+          "example": {
+            "en": "The baker never gets mail. If players stop by anyway, she tells them one day who she is waiting for.",
+            "de": "Die Bäckerin bekommt nie Post. Wer trotzdem vorbeischaut, erfährt eines Tages, auf wen sie wartet.",
+            "ja": "パン屋の女主人には手紙が届かない。それでも顔を出し続けると、ある日、誰を待っているのかを話してくれる。"
+          }
+        },
+        {
+          "id": "seasons-hard-time",
+          "label": {
+            "en": "The hard time",
+            "de": "Die harte Zeit",
+            "ja": "厳しい時期"
+          },
+          "question": {
+            "en": "When do players have less of something than usual, and who helps whom?",
+            "de": "Wann hat man von etwas weniger als sonst, und wer hilft dann wem?",
+            "ja": "いつもより何かが足りなくなるのはいつですか？ そのとき、誰が誰を助けますか？"
+          },
+          "example": {
+            "en": "In winter, the ferry stays away. Players share out what is left in the parcels.",
+            "de": "Im Winter bleibt die Fähre aus. Man verteilt, was in den Paketen noch übrig ist.",
+            "ja": "冬は船が来ない。プレイヤーは小包に残ったものをみんなに分ける。"
+          }
+        },
+        {
+          "id": "seasons-next-round",
+          "label": {
+            "en": "It starts again",
+            "de": "Es beginnt von vorn",
+            "ja": "また始まる"
+          },
+          "question": {
+            "en": "What is different when the next round begins, so that players want to go on?",
+            "de": "Was ist anders, wenn die nächste Runde beginnt, sodass man weiterspielen will?",
+            "ja": "次のめぐりが始まるとき、何が変わっていて、もっと続けたくなりますか？"
+          },
+          "example": {
+            "en": "In spring, a second desk stands in the post office. Players decide who gets to sit there.",
+            "de": "Im Frühling steht ein zweiter Schreibtisch im Postamt. Man entscheidet, wer dort sitzen darf.",
+            "ja": "春、郵便局に二つ目の机が置かれる。そこに誰が座るかは、プレイヤーが決める。"
+          }
+        }
+      ]
+    }
+  ]
+}

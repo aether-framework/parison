@@ -1,0 +1,2544 @@
+{
+  "rig": {
+    "document": "01900000-0000-7000-8000-0000000000aa",
+    "content": {
+      "frameWidth": 16,
+      "frameHeight": 32,
+      "columns": 4,
+      "foot": {
+        "x": 8,
+        "y": 30,
+        "width": 6,
+        "height": 2
+      },
+      "directions": [
+        {
+          "key": "down",
+          "name": "Down"
+        },
+        {
+          "key": "left",
+          "name": "Left"
+        },
+        {
+          "key": "right",
+          "name": "Right"
+        },
+        {
+          "key": "up",
+          "name": "Up"
+        }
+      ],
+      "animations": [
+        {
+          "key": "idle",
+          "name": "Idle",
+          "first": 0,
+          "frames": 2,
+          "durations": [
+            500,
+            500
+          ],
+          "directions": [
+            "down",
+            "left",
+            "right",
+            "up"
+          ],
+          "loop": true
+        },
+        {
+          "key": "walk",
+          "name": "Walk",
+          "first": 8,
+          "frames": 3,
+          "durations": [
+            100,
+            100,
+            100
+          ],
+          "directions": [
+            "down",
+            "up"
+          ],
+          "loop": true
+        }
+      ],
+      "bodyTypes": [
+        {
+          "key": "slim",
+          "name": "Slim",
+          "drawOrder": []
+        },
+        {
+          "key": "broad",
+          "name": "Broad",
+          "drawOrder": [
+            "hair",
+            "base"
+          ]
+        }
+      ],
+      "slots": [
+        {
+          "key": "base",
+          "name": "Body",
+          "required": true
+        },
+        {
+          "key": "feet",
+          "name": "Feet",
+          "required": false
+        },
+        {
+          "key": "hair",
+          "name": "Hair",
+          "required": false
+        },
+        {
+          "key": "hat",
+          "name": "Hat",
+          "required": false
+        }
+      ],
+      "parts": [
+        {
+          "id": "01900000-0000-7000-8000-000000000001",
+          "slot": "base",
+          "name": "Body",
+          "sheet": {
+            "asset": "a0000000-0000-4000-8000-000000000001"
+          },
+          "bodyTypes": [],
+          "palettes": [
+            "skin"
+          ],
+          "license": "CC-BY-SA-4.0",
+          "credits": "Example Artist"
+        },
+        {
+          "id": "01900000-0000-7000-8000-000000000002",
+          "slot": "base",
+          "name": "Broad body",
+          "sheet": {
+            "asset": "a0000000-0000-4000-8000-000000000002"
+          },
+          "bodyTypes": [
+            "broad"
+          ],
+          "palettes": [
+            "skin"
+          ]
+        },
+        {
+          "id": "01900000-0000-7000-8000-000000000003",
+          "slot": "feet",
+          "name": "Boots",
+          "sheet": {
+            "asset": "a0000000-0000-4000-8000-000000000003"
+          },
+          "bodyTypes": [],
+          "palettes": []
+        },
+        {
+          "id": "01900000-0000-7000-8000-000000000004",
+          "slot": "hair",
+          "name": "Long hair",
+          "sheet": {
+            "asset": "a0000000-0000-4000-8000-000000000004"
+          },
+          "bodyTypes": [],
+          "palettes": [
+            "hair"
+          ]
+        },
+        {
+          "id": "01900000-0000-7000-8000-000000000005",
+          "slot": "hair",
+          "name": "Short hair",
+          "sheet": {
+            "asset": "a0000000-0000-4000-8000-000000000005"
+          },
+          "bodyTypes": [],
+          "palettes": [
+            "hair"
+          ]
+        },
+        {
+          "id": "01900000-0000-7000-8000-000000000006",
+          "slot": "hat",
+          "name": "Straw hat",
+          "sheet": {
+            "asset": "a0000000-0000-4000-8000-000000000006"
+          },
+          "bodyTypes": [],
+          "palettes": []
+        },
+        {
+          "id": "01900000-0000-7000-8000-000000000007",
+          "slot": "hat",
+          "name": "Hood",
+          "sheet": {
+            "asset": "a0000000-0000-4000-8000-000000000007"
+          },
+          "bodyTypes": [],
+          "palettes": []
+        }
+      ],
+      "rules": [
+        {
+          "id": "01900000-0000-7000-8000-00000000000a",
+          "name": "A straw hat shortens long hair",
+          "slot": "hat",
+          "parts": [
+            "01900000-0000-7000-8000-000000000006"
+          ],
+          "hides": [],
+          "swaps": {
+            "01900000-0000-7000-8000-000000000004": "01900000-0000-7000-8000-000000000005"
+          }
+        },
+        {
+          "id": "01900000-0000-7000-8000-00000000000b",
+          "name": "A hood hides the hair",
+          "slot": "hat",
+          "parts": [
+            "01900000-0000-7000-8000-000000000007"
+          ],
+          "hides": [
+            "hair"
+          ],
+          "swaps": {}
+        }
+      ],
+      "palettes": [
+        {
+          "key": "skin",
+          "name": "Skin",
+          "source": [
+            "#f0c090",
+            "#c08060"
+          ],
+          "ramps": [
+            {
+              "key": "dark",
+              "name": "Dark",
+              "colors": [
+                "#8a5a3a",
+                "#5a3a20"
+              ]
+            },
+            {
+              "key": "pale",
+              "name": "Pale",
+              "colors": [
+                "#fff0e0",
+                "#e0c0a0"
+              ]
+            }
+          ]
+        },
+        {
+          "key": "hair",
+          "name": "Hair",
+          "source": [
+            "#806040"
+          ],
+          "ramps": [
+            {
+              "key": "red",
+              "name": "Red",
+              "colors": [
+                "#c03020"
+              ]
+            },
+            {
+              "key": "black",
+              "name": "Black",
+              "colors": [
+                "#101010"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "sheetSize": {
+    "width": 64,
+    "height": 128
+  },
+  "drawList": [
+    {
+      "name": "slim draws the rig's order",
+      "look": {
+        "layered": {
+          "rig": {
+            "rig": {
+              "document": "01900000-0000-7000-8000-0000000000aa"
+            }
+          },
+          "bodyType": "slim",
+          "parts": {
+            "hair": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000004"
+              }
+            },
+            "base": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000001"
+              }
+            },
+            "feet": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000003"
+              }
+            }
+          },
+          "locked": false,
+          "recolors": {}
+        }
+      },
+      "expect": [
+        {
+          "slot": "base",
+          "part": "01900000-0000-7000-8000-000000000001",
+          "sheet": {
+            "asset": "a0000000-0000-4000-8000-000000000001"
+          },
+          "recolor": {}
+        },
+        {
+          "slot": "feet",
+          "part": "01900000-0000-7000-8000-000000000003",
+          "sheet": {
+            "asset": "a0000000-0000-4000-8000-000000000003"
+          },
+          "recolor": {}
+        },
+        {
+          "slot": "hair",
+          "part": "01900000-0000-7000-8000-000000000004",
+          "sheet": {
+            "asset": "a0000000-0000-4000-8000-000000000004"
+          },
+          "recolor": {}
+        }
+      ]
+    },
+    {
+      "name": "a straw hat swaps long hair for short",
+      "look": {
+        "layered": {
+          "rig": {
+            "rig": {
+              "document": "01900000-0000-7000-8000-0000000000aa"
+            }
+          },
+          "bodyType": "slim",
+          "parts": {
+            "base": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000001"
+              }
+            },
+            "hair": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000004"
+              }
+            },
+            "hat": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000006"
+              }
+            }
+          },
+          "locked": false,
+          "recolors": {}
+        }
+      },
+      "expect": [
+        {
+          "slot": "base",
+          "part": "01900000-0000-7000-8000-000000000001",
+          "sheet": {
+            "asset": "a0000000-0000-4000-8000-000000000001"
+          },
+          "recolor": {}
+        },
+        {
+          "slot": "hair",
+          "part": "01900000-0000-7000-8000-000000000005",
+          "sheet": {
+            "asset": "a0000000-0000-4000-8000-000000000005"
+          },
+          "recolor": {}
+        },
+        {
+          "slot": "hat",
+          "part": "01900000-0000-7000-8000-000000000006",
+          "sheet": {
+            "asset": "a0000000-0000-4000-8000-000000000006"
+          },
+          "recolor": {}
+        }
+      ]
+    },
+    {
+      "name": "a hood hides the hair",
+      "look": {
+        "layered": {
+          "rig": {
+            "rig": {
+              "document": "01900000-0000-7000-8000-0000000000aa"
+            }
+          },
+          "bodyType": "slim",
+          "parts": {
+            "base": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000001"
+              }
+            },
+            "hair": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000004"
+              }
+            },
+            "hat": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000007"
+              }
+            }
+          },
+          "locked": false,
+          "recolors": {}
+        }
+      },
+      "expect": [
+        {
+          "slot": "base",
+          "part": "01900000-0000-7000-8000-000000000001",
+          "sheet": {
+            "asset": "a0000000-0000-4000-8000-000000000001"
+          },
+          "recolor": {}
+        },
+        {
+          "slot": "hat",
+          "part": "01900000-0000-7000-8000-000000000007",
+          "sheet": {
+            "asset": "a0000000-0000-4000-8000-000000000007"
+          },
+          "recolor": {}
+        }
+      ]
+    },
+    {
+      "name": "a broad body draws its own order first",
+      "look": {
+        "layered": {
+          "rig": {
+            "rig": {
+              "document": "01900000-0000-7000-8000-0000000000aa"
+            }
+          },
+          "bodyType": "broad",
+          "parts": {
+            "base": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000002"
+              }
+            },
+            "hair": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000005"
+              }
+            },
+            "feet": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000003"
+              }
+            }
+          },
+          "locked": false,
+          "recolors": {}
+        }
+      },
+      "expect": [
+        {
+          "slot": "hair",
+          "part": "01900000-0000-7000-8000-000000000005",
+          "sheet": {
+            "asset": "a0000000-0000-4000-8000-000000000005"
+          },
+          "recolor": {}
+        },
+        {
+          "slot": "base",
+          "part": "01900000-0000-7000-8000-000000000002",
+          "sheet": {
+            "asset": "a0000000-0000-4000-8000-000000000002"
+          },
+          "recolor": {}
+        },
+        {
+          "slot": "feet",
+          "part": "01900000-0000-7000-8000-000000000003",
+          "sheet": {
+            "asset": "a0000000-0000-4000-8000-000000000003"
+          },
+          "recolor": {}
+        }
+      ]
+    },
+    {
+      "name": "a part for another body is passed over",
+      "look": {
+        "layered": {
+          "rig": {
+            "rig": {
+              "document": "01900000-0000-7000-8000-0000000000aa"
+            }
+          },
+          "bodyType": "slim",
+          "parts": {
+            "base": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000002"
+              }
+            },
+            "hair": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000005"
+              }
+            }
+          },
+          "locked": false,
+          "recolors": {}
+        }
+      },
+      "expect": [
+        {
+          "slot": "hair",
+          "part": "01900000-0000-7000-8000-000000000005",
+          "sheet": {
+            "asset": "a0000000-0000-4000-8000-000000000005"
+          },
+          "recolor": {}
+        }
+      ]
+    },
+    {
+      "name": "recolors follow the part's palettes",
+      "look": {
+        "layered": {
+          "rig": {
+            "rig": {
+              "document": "01900000-0000-7000-8000-0000000000aa"
+            }
+          },
+          "bodyType": "slim",
+          "parts": {
+            "base": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000001"
+              }
+            },
+            "hair": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000004"
+              }
+            }
+          },
+          "locked": false,
+          "recolors": {
+            "skin": "dark",
+            "hair": "red",
+            "eyes": "blue"
+          }
+        }
+      },
+      "expect": [
+        {
+          "slot": "base",
+          "part": "01900000-0000-7000-8000-000000000001",
+          "sheet": {
+            "asset": "a0000000-0000-4000-8000-000000000001"
+          },
+          "recolor": {
+            "#f0c090": "#8a5a3a",
+            "#c08060": "#5a3a20"
+          }
+        },
+        {
+          "slot": "hair",
+          "part": "01900000-0000-7000-8000-000000000004",
+          "sheet": {
+            "asset": "a0000000-0000-4000-8000-000000000004"
+          },
+          "recolor": {
+            "#806040": "#c03020"
+          }
+        }
+      ]
+    },
+    {
+      "name": "an unknown ramp keeps the colors",
+      "look": {
+        "layered": {
+          "rig": {
+            "rig": {
+              "document": "01900000-0000-7000-8000-0000000000aa"
+            }
+          },
+          "bodyType": "slim",
+          "parts": {
+            "base": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000001"
+              }
+            }
+          },
+          "locked": false,
+          "recolors": {
+            "skin": "green"
+          }
+        }
+      },
+      "expect": [
+        {
+          "slot": "base",
+          "part": "01900000-0000-7000-8000-000000000001",
+          "sheet": {
+            "asset": "a0000000-0000-4000-8000-000000000001"
+          },
+          "recolor": {}
+        }
+      ]
+    },
+    {
+      "name": "a part in the wrong slot or missing is passed over",
+      "look": {
+        "layered": {
+          "rig": {
+            "rig": {
+              "document": "01900000-0000-7000-8000-0000000000aa"
+            }
+          },
+          "bodyType": "slim",
+          "parts": {
+            "hair": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000003"
+              }
+            },
+            "feet": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-0000000000ff"
+              }
+            }
+          },
+          "locked": false,
+          "recolors": {}
+        }
+      },
+      "expect": []
+    },
+    {
+      "name": "a part of another rig is passed over",
+      "look": {
+        "layered": {
+          "rig": {
+            "rig": {
+              "document": "01900000-0000-7000-8000-0000000000aa"
+            }
+          },
+          "bodyType": "slim",
+          "parts": {
+            "base": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000ab"
+                },
+                "part": "01900000-0000-7000-8000-000000000001"
+              }
+            },
+            "feet": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000003"
+              }
+            }
+          },
+          "locked": false,
+          "recolors": {}
+        }
+      },
+      "expect": [
+        {
+          "slot": "feet",
+          "part": "01900000-0000-7000-8000-000000000003",
+          "sheet": {
+            "asset": "a0000000-0000-4000-8000-000000000003"
+          },
+          "recolor": {}
+        }
+      ]
+    },
+    {
+      "name": "an unknown body and slot draw the rig's order",
+      "look": {
+        "layered": {
+          "rig": {
+            "rig": {
+              "document": "01900000-0000-7000-8000-0000000000aa"
+            }
+          },
+          "bodyType": "giant",
+          "parts": {
+            "wings": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000003"
+              }
+            },
+            "hat": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000006"
+              }
+            },
+            "base": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000001"
+              }
+            }
+          },
+          "locked": false,
+          "recolors": {}
+        }
+      },
+      "expect": [
+        {
+          "slot": "base",
+          "part": "01900000-0000-7000-8000-000000000001",
+          "sheet": {
+            "asset": "a0000000-0000-4000-8000-000000000001"
+          },
+          "recolor": {}
+        },
+        {
+          "slot": "hat",
+          "part": "01900000-0000-7000-8000-000000000006",
+          "sheet": {
+            "asset": "a0000000-0000-4000-8000-000000000006"
+          },
+          "recolor": {}
+        }
+      ]
+    },
+    {
+      "name": "a sheet is one layer with every recolor",
+      "look": {
+        "sheet": {
+          "rig": {
+            "rig": {
+              "document": "01900000-0000-7000-8000-0000000000aa"
+            }
+          },
+          "sheet": {
+            "asset": "a0000000-0000-4000-8000-000000000009"
+          },
+          "recolors": {
+            "skin": "pale",
+            "hair": "black"
+          }
+        }
+      },
+      "expect": [
+        {
+          "sheet": {
+            "asset": "a0000000-0000-4000-8000-000000000009"
+          },
+          "recolor": {
+            "#f0c090": "#fff0e0",
+            "#c08060": "#e0c0a0",
+            "#806040": "#101010"
+          }
+        }
+      ]
+    },
+    {
+      "name": "a look without a body draws the slots in the rig's order and only parts for every body",
+      "look": {
+        "layered": {
+          "rig": {
+            "rig": {
+              "document": "01900000-0000-7000-8000-0000000000aa"
+            }
+          },
+          "parts": {
+            "hair": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000004"
+              }
+            },
+            "base": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000002"
+              }
+            },
+            "feet": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000003"
+              }
+            }
+          },
+          "locked": false,
+          "recolors": {}
+        }
+      },
+      "expect": [
+        {
+          "slot": "feet",
+          "part": "01900000-0000-7000-8000-000000000003",
+          "sheet": {
+            "asset": "a0000000-0000-4000-8000-000000000003"
+          },
+          "recolor": {}
+        },
+        {
+          "slot": "hair",
+          "part": "01900000-0000-7000-8000-000000000004",
+          "sheet": {
+            "asset": "a0000000-0000-4000-8000-000000000004"
+          },
+          "recolor": {}
+        }
+      ]
+    },
+    {
+      "name": "a look without a body draws a part made for every body",
+      "look": {
+        "layered": {
+          "rig": {
+            "rig": {
+              "document": "01900000-0000-7000-8000-0000000000aa"
+            }
+          },
+          "parts": {
+            "base": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000001"
+              }
+            }
+          },
+          "locked": false,
+          "recolors": {}
+        }
+      },
+      "expect": [
+        {
+          "slot": "base",
+          "part": "01900000-0000-7000-8000-000000000001",
+          "sheet": {
+            "asset": "a0000000-0000-4000-8000-000000000001"
+          },
+          "recolor": {}
+        }
+      ]
+    }
+  ],
+  "effective": [
+    {
+      "name": "a variant changes and adds slots",
+      "base": {
+        "layered": {
+          "rig": {
+            "rig": {
+              "document": "01900000-0000-7000-8000-0000000000aa"
+            }
+          },
+          "bodyType": "slim",
+          "parts": {
+            "base": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000001"
+              }
+            },
+            "hair": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000004"
+              }
+            }
+          },
+          "locked": false,
+          "recolors": {
+            "skin": "dark"
+          }
+        }
+      },
+      "variant": {
+        "layered": {
+          "rig": {
+            "rig": {
+              "document": "01900000-0000-7000-8000-0000000000aa"
+            }
+          },
+          "bodyType": "broad",
+          "parts": {
+            "hat": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000006"
+              }
+            },
+            "hair": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000005"
+              }
+            }
+          },
+          "locked": false,
+          "recolors": {
+            "skin": "pale",
+            "hair": "red"
+          }
+        }
+      },
+      "expect": {
+        "layered": {
+          "rig": {
+            "rig": {
+              "document": "01900000-0000-7000-8000-0000000000aa"
+            }
+          },
+          "bodyType": "broad",
+          "parts": {
+            "base": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000001"
+              }
+            },
+            "hair": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000005"
+              }
+            },
+            "hat": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000006"
+              }
+            }
+          },
+          "locked": false,
+          "recolors": {
+            "skin": "pale",
+            "hair": "red"
+          }
+        }
+      }
+    },
+    {
+      "name": "a locked look only takes what it leaves open",
+      "base": {
+        "layered": {
+          "rig": {
+            "rig": {
+              "document": "01900000-0000-7000-8000-0000000000aa"
+            }
+          },
+          "bodyType": "slim",
+          "parts": {
+            "base": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000001"
+              }
+            },
+            "hair": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000004"
+              }
+            }
+          },
+          "locked": true,
+          "recolors": {
+            "skin": "dark"
+          }
+        }
+      },
+      "variant": {
+        "layered": {
+          "rig": {
+            "rig": {
+              "document": "01900000-0000-7000-8000-0000000000aa"
+            }
+          },
+          "bodyType": "broad",
+          "parts": {
+            "hat": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000006"
+              }
+            },
+            "hair": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000005"
+              }
+            }
+          },
+          "locked": false,
+          "recolors": {
+            "skin": "pale",
+            "hair": "red"
+          }
+        }
+      },
+      "expect": {
+        "layered": {
+          "rig": {
+            "rig": {
+              "document": "01900000-0000-7000-8000-0000000000aa"
+            }
+          },
+          "bodyType": "slim",
+          "parts": {
+            "base": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000001"
+              }
+            },
+            "hair": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000004"
+              }
+            },
+            "hat": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000006"
+              }
+            }
+          },
+          "locked": true,
+          "recolors": {
+            "skin": "dark",
+            "hair": "red"
+          }
+        }
+      }
+    },
+    {
+      "name": "a sheet variant replaces an open look",
+      "base": {
+        "layered": {
+          "rig": {
+            "rig": {
+              "document": "01900000-0000-7000-8000-0000000000aa"
+            }
+          },
+          "bodyType": "slim",
+          "parts": {
+            "base": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000001"
+              }
+            },
+            "hair": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000004"
+              }
+            }
+          },
+          "locked": false,
+          "recolors": {
+            "skin": "dark"
+          }
+        }
+      },
+      "variant": {
+        "sheet": {
+          "rig": {
+            "rig": {
+              "document": "01900000-0000-7000-8000-0000000000aa"
+            }
+          },
+          "sheet": {
+            "asset": "a0000000-0000-4000-8000-000000000009"
+          },
+          "recolors": {}
+        }
+      },
+      "expect": {
+        "sheet": {
+          "rig": {
+            "rig": {
+              "document": "01900000-0000-7000-8000-0000000000aa"
+            }
+          },
+          "sheet": {
+            "asset": "a0000000-0000-4000-8000-000000000009"
+          },
+          "recolors": {}
+        }
+      }
+    },
+    {
+      "name": "a locked look keeps itself against a sheet",
+      "base": {
+        "layered": {
+          "rig": {
+            "rig": {
+              "document": "01900000-0000-7000-8000-0000000000aa"
+            }
+          },
+          "bodyType": "slim",
+          "parts": {
+            "base": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000001"
+              }
+            },
+            "hair": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000004"
+              }
+            }
+          },
+          "locked": true,
+          "recolors": {
+            "skin": "dark"
+          }
+        }
+      },
+      "variant": {
+        "sheet": {
+          "rig": {
+            "rig": {
+              "document": "01900000-0000-7000-8000-0000000000aa"
+            }
+          },
+          "sheet": {
+            "asset": "a0000000-0000-4000-8000-000000000009"
+          },
+          "recolors": {}
+        }
+      },
+      "expect": {
+        "layered": {
+          "rig": {
+            "rig": {
+              "document": "01900000-0000-7000-8000-0000000000aa"
+            }
+          },
+          "bodyType": "slim",
+          "parts": {
+            "base": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000001"
+              }
+            },
+            "hair": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000004"
+              }
+            }
+          },
+          "locked": true,
+          "recolors": {
+            "skin": "dark"
+          }
+        }
+      }
+    },
+    {
+      "name": "a variant on another rig replaces an open look",
+      "base": {
+        "layered": {
+          "rig": {
+            "rig": {
+              "document": "01900000-0000-7000-8000-0000000000aa"
+            }
+          },
+          "bodyType": "slim",
+          "parts": {
+            "base": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000001"
+              }
+            },
+            "hair": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000004"
+              }
+            }
+          },
+          "locked": false,
+          "recolors": {
+            "skin": "dark"
+          }
+        }
+      },
+      "variant": {
+        "layered": {
+          "rig": {
+            "rig": {
+              "document": "01900000-0000-7000-8000-0000000000ab"
+            }
+          },
+          "bodyType": "slim",
+          "parts": {
+            "base": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000001"
+              }
+            }
+          },
+          "locked": false,
+          "recolors": {}
+        }
+      },
+      "expect": {
+        "layered": {
+          "rig": {
+            "rig": {
+              "document": "01900000-0000-7000-8000-0000000000ab"
+            }
+          },
+          "bodyType": "slim",
+          "parts": {
+            "base": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000001"
+              }
+            }
+          },
+          "locked": false,
+          "recolors": {}
+        }
+      }
+    },
+    {
+      "name": "a layered variant replaces a sheet",
+      "base": {
+        "sheet": {
+          "rig": {
+            "rig": {
+              "document": "01900000-0000-7000-8000-0000000000aa"
+            }
+          },
+          "sheet": {
+            "asset": "a0000000-0000-4000-8000-000000000009"
+          },
+          "recolors": {}
+        }
+      },
+      "variant": {
+        "layered": {
+          "rig": {
+            "rig": {
+              "document": "01900000-0000-7000-8000-0000000000aa"
+            }
+          },
+          "bodyType": "broad",
+          "parts": {
+            "hat": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000006"
+              }
+            },
+            "hair": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000005"
+              }
+            }
+          },
+          "locked": false,
+          "recolors": {
+            "skin": "pale",
+            "hair": "red"
+          }
+        }
+      },
+      "expect": {
+        "layered": {
+          "rig": {
+            "rig": {
+              "document": "01900000-0000-7000-8000-0000000000aa"
+            }
+          },
+          "bodyType": "broad",
+          "parts": {
+            "hat": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000006"
+              }
+            },
+            "hair": {
+              "part": {
+                "rig": {
+                  "document": "01900000-0000-7000-8000-0000000000aa"
+                },
+                "part": "01900000-0000-7000-8000-000000000005"
+              }
+            }
+          },
+          "locked": false,
+          "recolors": {
+            "skin": "pale",
+            "hair": "red"
+          }
+        }
+      }
+    },
+    {
+      "name": "a variant that names no body keeps the base's",
+      "base": {
+        "layered": {
+          "rig": {
+            "rig": {
+              "document": "01900000-0000-7000-8000-0000000000aa"
+            }
+          },
+          "bodyType": "slim",
+          "parts": {},
+          "locked": false,
+          "recolors": {}
+        }
+      },
+      "variant": {
+        "layered": {
+          "rig": {
+            "rig": {
+              "document": "01900000-0000-7000-8000-0000000000aa"
+            }
+          },
+          "parts": {},
+          "locked": false,
+          "recolors": {}
+        }
+      },
+      "expect": {
+        "layered": {
+          "rig": {
+            "rig": {
+              "document": "01900000-0000-7000-8000-0000000000aa"
+            }
+          },
+          "bodyType": "slim",
+          "parts": {},
+          "locked": false,
+          "recolors": {}
+        }
+      }
+    },
+    {
+      "name": "a variant's body applies over a base that names none",
+      "base": {
+        "layered": {
+          "rig": {
+            "rig": {
+              "document": "01900000-0000-7000-8000-0000000000aa"
+            }
+          },
+          "parts": {},
+          "locked": false,
+          "recolors": {}
+        }
+      },
+      "variant": {
+        "layered": {
+          "rig": {
+            "rig": {
+              "document": "01900000-0000-7000-8000-0000000000aa"
+            }
+          },
+          "bodyType": "broad",
+          "parts": {},
+          "locked": false,
+          "recolors": {}
+        }
+      },
+      "expect": {
+        "layered": {
+          "rig": {
+            "rig": {
+              "document": "01900000-0000-7000-8000-0000000000aa"
+            }
+          },
+          "bodyType": "broad",
+          "parts": {},
+          "locked": false,
+          "recolors": {}
+        }
+      }
+    },
+    {
+      "name": "a locked base without a body keeps none",
+      "base": {
+        "layered": {
+          "rig": {
+            "rig": {
+              "document": "01900000-0000-7000-8000-0000000000aa"
+            }
+          },
+          "parts": {},
+          "locked": true,
+          "recolors": {}
+        }
+      },
+      "variant": {
+        "layered": {
+          "rig": {
+            "rig": {
+              "document": "01900000-0000-7000-8000-0000000000aa"
+            }
+          },
+          "bodyType": "broad",
+          "parts": {},
+          "locked": false,
+          "recolors": {}
+        }
+      },
+      "expect": {
+        "layered": {
+          "rig": {
+            "rig": {
+              "document": "01900000-0000-7000-8000-0000000000aa"
+            }
+          },
+          "parts": {},
+          "locked": true,
+          "recolors": {}
+        }
+      }
+    }
+  ],
+  "frames": [
+    {
+      "animation": "idle",
+      "direction": "down",
+      "index": 0,
+      "expect": {
+        "x": 0,
+        "y": 0,
+        "width": 16,
+        "height": 32
+      }
+    },
+    {
+      "animation": "idle",
+      "direction": "up",
+      "index": 1,
+      "expect": {
+        "x": 48,
+        "y": 32,
+        "width": 16,
+        "height": 32
+      }
+    },
+    {
+      "animation": "walk",
+      "direction": "up",
+      "index": 2,
+      "expect": {
+        "x": 16,
+        "y": 96,
+        "width": 16,
+        "height": 32
+      }
+    },
+    {
+      "animation": "walk",
+      "direction": "left",
+      "index": 0,
+      "expect": null
+    },
+    {
+      "animation": "idle",
+      "direction": "down",
+      "index": 2,
+      "expect": null
+    },
+    {
+      "animation": "idle",
+      "direction": "down",
+      "index": -1,
+      "expect": null
+    },
+    {
+      "animation": "run",
+      "direction": "down",
+      "index": 0,
+      "expect": null
+    }
+  ],
+  "variants": [
+    {
+      "name": "nothing holds",
+      "characterId": "01900000-0000-7000-8000-0000000000c1",
+      "day": 0,
+      "variants": [
+        {
+          "id": "01900000-0000-7000-8000-0000000000b1",
+          "precedence": 0,
+          "weight": 1,
+          "holds": false
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b2",
+          "precedence": 3,
+          "weight": 2,
+          "holds": false
+        }
+      ],
+      "expect": null
+    },
+    {
+      "name": "one holds",
+      "characterId": "01900000-0000-7000-8000-0000000000c1",
+      "day": 0,
+      "variants": [
+        {
+          "id": "01900000-0000-7000-8000-0000000000b1",
+          "precedence": 0,
+          "weight": 1,
+          "holds": false
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b2",
+          "precedence": 0,
+          "weight": 5,
+          "holds": true
+        }
+      ],
+      "expect": "01900000-0000-7000-8000-0000000000b2"
+    },
+    {
+      "name": "one holds",
+      "characterId": "01900000-0000-7000-8000-0000000000c2",
+      "day": 7,
+      "variants": [
+        {
+          "id": "01900000-0000-7000-8000-0000000000b1",
+          "precedence": 0,
+          "weight": 1,
+          "holds": false
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b2",
+          "precedence": 0,
+          "weight": 5,
+          "holds": true
+        }
+      ],
+      "expect": "01900000-0000-7000-8000-0000000000b2"
+    },
+    {
+      "name": "the highest precedence wins",
+      "characterId": "01900000-0000-7000-8000-0000000000c1",
+      "day": 0,
+      "variants": [
+        {
+          "id": "01900000-0000-7000-8000-0000000000b3",
+          "precedence": 9,
+          "weight": 1,
+          "holds": false
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b1",
+          "precedence": 1,
+          "weight": 50,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b2",
+          "precedence": 2,
+          "weight": 1,
+          "holds": true
+        }
+      ],
+      "expect": "01900000-0000-7000-8000-0000000000b2"
+    },
+    {
+      "name": "the highest precedence wins",
+      "characterId": "01900000-0000-7000-8000-0000000000c1",
+      "day": 1,
+      "variants": [
+        {
+          "id": "01900000-0000-7000-8000-0000000000b3",
+          "precedence": 9,
+          "weight": 1,
+          "holds": false
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b1",
+          "precedence": 1,
+          "weight": 50,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b2",
+          "precedence": 2,
+          "weight": 1,
+          "holds": true
+        }
+      ],
+      "expect": "01900000-0000-7000-8000-0000000000b2"
+    },
+    {
+      "name": "the highest precedence wins",
+      "characterId": "01900000-0000-7000-8000-0000000000c2",
+      "day": 2,
+      "variants": [
+        {
+          "id": "01900000-0000-7000-8000-0000000000b3",
+          "precedence": 9,
+          "weight": 1,
+          "holds": false
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b1",
+          "precedence": 1,
+          "weight": 50,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b2",
+          "precedence": 2,
+          "weight": 1,
+          "holds": true
+        }
+      ],
+      "expect": "01900000-0000-7000-8000-0000000000b2"
+    },
+    {
+      "name": "weights share the highest precedence",
+      "characterId": "01900000-0000-7000-8000-0000000000c1",
+      "day": 0,
+      "variants": [
+        {
+          "id": "01900000-0000-7000-8000-0000000000b3",
+          "precedence": 0,
+          "weight": 1,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b1",
+          "precedence": 0,
+          "weight": 3,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b2",
+          "precedence": 0,
+          "weight": 1,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b4",
+          "precedence": -1,
+          "weight": 9,
+          "holds": true
+        }
+      ],
+      "expect": "01900000-0000-7000-8000-0000000000b2"
+    },
+    {
+      "name": "weights share the highest precedence",
+      "characterId": "01900000-0000-7000-8000-0000000000c1",
+      "day": 1,
+      "variants": [
+        {
+          "id": "01900000-0000-7000-8000-0000000000b3",
+          "precedence": 0,
+          "weight": 1,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b1",
+          "precedence": 0,
+          "weight": 3,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b2",
+          "precedence": 0,
+          "weight": 1,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b4",
+          "precedence": -1,
+          "weight": 9,
+          "holds": true
+        }
+      ],
+      "expect": "01900000-0000-7000-8000-0000000000b3"
+    },
+    {
+      "name": "weights share the highest precedence",
+      "characterId": "01900000-0000-7000-8000-0000000000c1",
+      "day": 2,
+      "variants": [
+        {
+          "id": "01900000-0000-7000-8000-0000000000b3",
+          "precedence": 0,
+          "weight": 1,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b1",
+          "precedence": 0,
+          "weight": 3,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b2",
+          "precedence": 0,
+          "weight": 1,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b4",
+          "precedence": -1,
+          "weight": 9,
+          "holds": true
+        }
+      ],
+      "expect": "01900000-0000-7000-8000-0000000000b1"
+    },
+    {
+      "name": "weights share the highest precedence",
+      "characterId": "01900000-0000-7000-8000-0000000000c1",
+      "day": 3,
+      "variants": [
+        {
+          "id": "01900000-0000-7000-8000-0000000000b3",
+          "precedence": 0,
+          "weight": 1,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b1",
+          "precedence": 0,
+          "weight": 3,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b2",
+          "precedence": 0,
+          "weight": 1,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b4",
+          "precedence": -1,
+          "weight": 9,
+          "holds": true
+        }
+      ],
+      "expect": "01900000-0000-7000-8000-0000000000b1"
+    },
+    {
+      "name": "weights share the highest precedence",
+      "characterId": "01900000-0000-7000-8000-0000000000c1",
+      "day": 4,
+      "variants": [
+        {
+          "id": "01900000-0000-7000-8000-0000000000b3",
+          "precedence": 0,
+          "weight": 1,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b1",
+          "precedence": 0,
+          "weight": 3,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b2",
+          "precedence": 0,
+          "weight": 1,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b4",
+          "precedence": -1,
+          "weight": 9,
+          "holds": true
+        }
+      ],
+      "expect": "01900000-0000-7000-8000-0000000000b1"
+    },
+    {
+      "name": "weights share the highest precedence",
+      "characterId": "01900000-0000-7000-8000-0000000000c1",
+      "day": 5,
+      "variants": [
+        {
+          "id": "01900000-0000-7000-8000-0000000000b3",
+          "precedence": 0,
+          "weight": 1,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b1",
+          "precedence": 0,
+          "weight": 3,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b2",
+          "precedence": 0,
+          "weight": 1,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b4",
+          "precedence": -1,
+          "weight": 9,
+          "holds": true
+        }
+      ],
+      "expect": "01900000-0000-7000-8000-0000000000b1"
+    },
+    {
+      "name": "weights share the highest precedence",
+      "characterId": "01900000-0000-7000-8000-0000000000c1",
+      "day": 6,
+      "variants": [
+        {
+          "id": "01900000-0000-7000-8000-0000000000b3",
+          "precedence": 0,
+          "weight": 1,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b1",
+          "precedence": 0,
+          "weight": 3,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b2",
+          "precedence": 0,
+          "weight": 1,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b4",
+          "precedence": -1,
+          "weight": 9,
+          "holds": true
+        }
+      ],
+      "expect": "01900000-0000-7000-8000-0000000000b3"
+    },
+    {
+      "name": "weights share the highest precedence",
+      "characterId": "01900000-0000-7000-8000-0000000000c1",
+      "day": 7,
+      "variants": [
+        {
+          "id": "01900000-0000-7000-8000-0000000000b3",
+          "precedence": 0,
+          "weight": 1,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b1",
+          "precedence": 0,
+          "weight": 3,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b2",
+          "precedence": 0,
+          "weight": 1,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b4",
+          "precedence": -1,
+          "weight": 9,
+          "holds": true
+        }
+      ],
+      "expect": "01900000-0000-7000-8000-0000000000b1"
+    },
+    {
+      "name": "weights share the highest precedence",
+      "characterId": "01900000-0000-7000-8000-0000000000c2",
+      "day": 0,
+      "variants": [
+        {
+          "id": "01900000-0000-7000-8000-0000000000b3",
+          "precedence": 0,
+          "weight": 1,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b1",
+          "precedence": 0,
+          "weight": 3,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b2",
+          "precedence": 0,
+          "weight": 1,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b4",
+          "precedence": -1,
+          "weight": 9,
+          "holds": true
+        }
+      ],
+      "expect": "01900000-0000-7000-8000-0000000000b1"
+    },
+    {
+      "name": "weights share the highest precedence",
+      "characterId": "01900000-0000-7000-8000-0000000000c2",
+      "day": 1,
+      "variants": [
+        {
+          "id": "01900000-0000-7000-8000-0000000000b3",
+          "precedence": 0,
+          "weight": 1,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b1",
+          "precedence": 0,
+          "weight": 3,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b2",
+          "precedence": 0,
+          "weight": 1,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b4",
+          "precedence": -1,
+          "weight": 9,
+          "holds": true
+        }
+      ],
+      "expect": "01900000-0000-7000-8000-0000000000b3"
+    },
+    {
+      "name": "weights share the highest precedence",
+      "characterId": "01900000-0000-7000-8000-0000000000c2",
+      "day": 2,
+      "variants": [
+        {
+          "id": "01900000-0000-7000-8000-0000000000b3",
+          "precedence": 0,
+          "weight": 1,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b1",
+          "precedence": 0,
+          "weight": 3,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b2",
+          "precedence": 0,
+          "weight": 1,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b4",
+          "precedence": -1,
+          "weight": 9,
+          "holds": true
+        }
+      ],
+      "expect": "01900000-0000-7000-8000-0000000000b1"
+    },
+    {
+      "name": "weights share the highest precedence",
+      "characterId": "01900000-0000-7000-8000-0000000000c2",
+      "day": 3,
+      "variants": [
+        {
+          "id": "01900000-0000-7000-8000-0000000000b3",
+          "precedence": 0,
+          "weight": 1,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b1",
+          "precedence": 0,
+          "weight": 3,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b2",
+          "precedence": 0,
+          "weight": 1,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b4",
+          "precedence": -1,
+          "weight": 9,
+          "holds": true
+        }
+      ],
+      "expect": "01900000-0000-7000-8000-0000000000b2"
+    },
+    {
+      "name": "weights share the highest precedence",
+      "characterId": "01900000-0000-7000-8000-0000000000c2",
+      "day": 4,
+      "variants": [
+        {
+          "id": "01900000-0000-7000-8000-0000000000b3",
+          "precedence": 0,
+          "weight": 1,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b1",
+          "precedence": 0,
+          "weight": 3,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b2",
+          "precedence": 0,
+          "weight": 1,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b4",
+          "precedence": -1,
+          "weight": 9,
+          "holds": true
+        }
+      ],
+      "expect": "01900000-0000-7000-8000-0000000000b1"
+    },
+    {
+      "name": "weights share the highest precedence",
+      "characterId": "01900000-0000-7000-8000-0000000000c2",
+      "day": 5,
+      "variants": [
+        {
+          "id": "01900000-0000-7000-8000-0000000000b3",
+          "precedence": 0,
+          "weight": 1,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b1",
+          "precedence": 0,
+          "weight": 3,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b2",
+          "precedence": 0,
+          "weight": 1,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b4",
+          "precedence": -1,
+          "weight": 9,
+          "holds": true
+        }
+      ],
+      "expect": "01900000-0000-7000-8000-0000000000b2"
+    },
+    {
+      "name": "weights share the highest precedence",
+      "characterId": "01900000-0000-7000-8000-0000000000c2",
+      "day": 6,
+      "variants": [
+        {
+          "id": "01900000-0000-7000-8000-0000000000b3",
+          "precedence": 0,
+          "weight": 1,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b1",
+          "precedence": 0,
+          "weight": 3,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b2",
+          "precedence": 0,
+          "weight": 1,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b4",
+          "precedence": -1,
+          "weight": 9,
+          "holds": true
+        }
+      ],
+      "expect": "01900000-0000-7000-8000-0000000000b1"
+    },
+    {
+      "name": "weights share the highest precedence",
+      "characterId": "01900000-0000-7000-8000-0000000000c2",
+      "day": 7,
+      "variants": [
+        {
+          "id": "01900000-0000-7000-8000-0000000000b3",
+          "precedence": 0,
+          "weight": 1,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b1",
+          "precedence": 0,
+          "weight": 3,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b2",
+          "precedence": 0,
+          "weight": 1,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b4",
+          "precedence": -1,
+          "weight": 9,
+          "holds": true
+        }
+      ],
+      "expect": "01900000-0000-7000-8000-0000000000b1"
+    },
+    {
+      "name": "weights share the highest precedence",
+      "characterId": "01900000-0000-7000-8000-0000000000c1",
+      "day": 120,
+      "variants": [
+        {
+          "id": "01900000-0000-7000-8000-0000000000b3",
+          "precedence": 0,
+          "weight": 1,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b1",
+          "precedence": 0,
+          "weight": 3,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b2",
+          "precedence": 0,
+          "weight": 1,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b4",
+          "precedence": -1,
+          "weight": 9,
+          "holds": true
+        }
+      ],
+      "expect": "01900000-0000-7000-8000-0000000000b3"
+    },
+    {
+      "name": "weights share the highest precedence",
+      "characterId": "01900000-0000-7000-8000-0000000000c1",
+      "day": 2147483648,
+      "variants": [
+        {
+          "id": "01900000-0000-7000-8000-0000000000b3",
+          "precedence": 0,
+          "weight": 1,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b1",
+          "precedence": 0,
+          "weight": 3,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b2",
+          "precedence": 0,
+          "weight": 1,
+          "holds": true
+        },
+        {
+          "id": "01900000-0000-7000-8000-0000000000b4",
+          "precedence": -1,
+          "weight": 9,
+          "holds": true
+        }
+      ],
+      "expect": "01900000-0000-7000-8000-0000000000b1"
+    }
+  ],
+  "rolls": [
+    {
+      "characterId": "01900000-0000-7000-8000-0000000000c1",
+      "day": 0,
+      "expect": 2663492303
+    },
+    {
+      "characterId": "01900000-0000-7000-8000-0000000000c1",
+      "day": 1,
+      "expect": 1306072664
+    },
+    {
+      "characterId": "01900000-0000-7000-8000-0000000000c2",
+      "day": 0,
+      "expect": 4125744217
+    },
+    {
+      "characterId": "01900000-0000-7000-8000-0000000000c2",
+      "day": 365,
+      "expect": 975271814
+    },
+    {
+      "characterId": "ä/ß",
+      "day": 3,
+      "expect": 937920339
+    },
+    {
+      "characterId": "01900000-0000-7000-8000-0000000000c1",
+      "day": -1,
+      "expect": 3734946807
+    }
+  ],
+  "pixels": [
+    {
+      "name": "a clear pixel keeps what is below",
+      "below": [
+        "#ff102030"
+      ],
+      "layers": [
+        {
+          "pixels": [
+            "#00ffffff"
+          ],
+          "recolor": {}
+        }
+      ],
+      "expect": [
+        "#ff102030"
+      ]
+    },
+    {
+      "name": "an opaque pixel covers",
+      "below": [
+        "#ff102030"
+      ],
+      "layers": [
+        {
+          "pixels": [
+            "#ff405060"
+          ],
+          "recolor": {}
+        }
+      ],
+      "expect": [
+        "#ff405060"
+      ]
+    },
+    {
+      "name": "half white over black",
+      "below": [
+        "#ff000000"
+      ],
+      "layers": [
+        {
+          "pixels": [
+            "#80ffffff"
+          ],
+          "recolor": {}
+        }
+      ],
+      "expect": [
+        "#ff808080"
+      ]
+    },
+    {
+      "name": "half blue over half red",
+      "below": [
+        "#80ff0000"
+      ],
+      "layers": [
+        {
+          "pixels": [
+            "#800000ff"
+          ],
+          "recolor": {}
+        }
+      ],
+      "expect": [
+        "#c05500aa"
+      ]
+    },
+    {
+      "name": "half white over nothing",
+      "below": [
+        "#00000000"
+      ],
+      "layers": [
+        {
+          "pixels": [
+            "#80ffffff"
+          ],
+          "recolor": {}
+        }
+      ],
+      "expect": [
+        "#80ffffff"
+      ]
+    },
+    {
+      "name": "nothing over nothing",
+      "below": [
+        "#00000000"
+      ],
+      "layers": [
+        {
+          "pixels": [
+            "#00000000"
+          ],
+          "recolor": {}
+        }
+      ],
+      "expect": [
+        "#00000000"
+      ]
+    },
+    {
+      "name": "a recolor keeps the opacity",
+      "below": [
+        "#00000000",
+        "#00000000",
+        "#00000000",
+        "#00000000"
+      ],
+      "layers": [
+        {
+          "pixels": [
+            "#ff806040",
+            "#00806040",
+            "#80806040",
+            "#ff806041"
+          ],
+          "recolor": {
+            "#806040": "#c03020"
+          }
+        }
+      ],
+      "expect": [
+        "#ffc03020",
+        "#00000000",
+        "#80c03020",
+        "#ff806041"
+      ]
+    },
+    {
+      "name": "layers stack in order",
+      "below": [
+        "#00000000",
+        "#00000000"
+      ],
+      "layers": [
+        {
+          "pixels": [
+            "#ff112233",
+            "#ff112233"
+          ],
+          "recolor": {
+            "#112233": "#445566"
+          }
+        },
+        {
+          "pixels": [
+            "#00000000",
+            "#ff778899"
+          ],
+          "recolor": {}
+        }
+      ],
+      "expect": [
+        "#ff445566",
+        "#ff778899"
+      ]
+    }
+  ]
+}

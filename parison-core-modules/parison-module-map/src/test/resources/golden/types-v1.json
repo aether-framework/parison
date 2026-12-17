@@ -1,0 +1,134 @@
+{
+  "types" : [ {
+    "id" : 1,
+    "name" : "Spawn",
+    "type" : "class",
+    "color" : "#ffa0a0a4",
+    "drawFill" : true,
+    "useAs" : [ "property", "object" ],
+    "members" : [ {
+      "name" : "count",
+      "type" : "int",
+      "value" : {
+        "kind" : "number",
+        "text" : "0",
+        "members" : [ ],
+        "items" : [ ]
+      },
+      "unknown" : [ ]
+    }, {
+      "name" : "where",
+      "type" : "class",
+      "propertyType" : "Point",
+      "value" : {
+        "kind" : "object",
+        "text" : "",
+        "members" : [ ],
+        "items" : [ ]
+      },
+      "unknown" : [ ]
+    } ],
+    "values" : [ ],
+    "unknown" : [ ]
+  }, {
+    "id" : 2,
+    "name" : "Point",
+    "type" : "class",
+    "color" : "#ff000000",
+    "drawFill" : false,
+    "useAs" : [ "property" ],
+    "members" : [ {
+      "name" : "x",
+      "type" : "float",
+      "value" : {
+        "kind" : "number",
+        "text" : "0.5",
+        "members" : [ ],
+        "items" : [ ]
+      },
+      "unknown" : [ ]
+    } ],
+    "values" : [ ],
+    "unknown" : [ ]
+  }, {
+    "id" : 3,
+    "name" : "Direction",
+    "type" : "enum",
+    "useAs" : [ ],
+    "members" : [ ],
+    "storageType" : "int",
+    "values" : [ "North", "East", "South", "West" ],
+    "valuesAsFlags" : false,
+    "unknown" : [ ]
+  }, {
+    "id" : 4,
+    "name" : "Mood",
+    "type" : "enum",
+    "useAs" : [ ],
+    "members" : [ ],
+    "storageType" : "string",
+    "values" : [ "calm", "angry" ],
+    "valuesAsFlags" : true,
+    "unknown" : [ ]
+  } ],
+  "unknown" : [ {
+    "name" : "automappingRulesFile",
+    "value" : {
+      "kind" : "string",
+      "text" : "",
+      "members" : [ ],
+      "items" : [ ]
+    }
+  }, {
+    "name" : "commands",
+    "value" : {
+      "kind" : "array",
+      "text" : "",
+      "members" : [ ],
+      "items" : [ ]
+    }
+  }, {
+    "name" : "compatibilityVersion",
+    "value" : {
+      "kind" : "number",
+      "text" : "1100",
+      "members" : [ ],
+      "items" : [ ]
+    }
+  }, {
+    "name" : "extensionsPath",
+    "value" : {
+      "kind" : "string",
+      "text" : "extensions",
+      "members" : [ ],
+      "items" : [ ]
+    }
+  }, {
+    "name" : "folders",
+    "value" : {
+      "kind" : "array",
+      "text" : "",
+      "members" : [ ],
+      "items" : [ {
+        "kind" : "string",
+        "text" : ".",
+        "members" : [ ],
+        "items" : [ ]
+      } ]
+    }
+  }, {
+    "name" : "properties",
+    "value" : {
+      "kind" : "array",
+      "text" : "",
+      "members" : [ ],
+      "items" : [ ]
+    }
+  } ],
+  "file" : {
+    "newline" : "\n",
+    "byteOrderMark" : false,
+    "finalNewline" : true,
+    "indent" : 4
+  }
+}

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+  <g data-layer="wash">
+    <rect x="8" y="8" width="144" height="84" rx="8" fill="#000" opacity="0.16"/>
+  </g>
+  <g data-layer="accent">
+    <path d="M16 62h64v22H20a4 4 0 0 1-4-4z" fill="#000" opacity="0.85"/>
+    <rect x="80" y="62" width="32" height="22" fill="#000" opacity="0.5"/>
+    <rect x="48" y="40" width="32" height="22" fill="#000" opacity="0.5"/>
+  </g>
+  <g data-layer="ink" fill="none" stroke="#000" stroke-width="1.5" opacity="0.25">
+    <rect x="16.75" y="18.75" width="126.5" height="64.5" rx="3.25"/>
+    <path d="M48 18v66M80 18v66M112 18v66M16 40h128M16 62h128"/>
+  </g>
+</svg>

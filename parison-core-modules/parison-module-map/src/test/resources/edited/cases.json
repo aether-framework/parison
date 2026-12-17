@@ -1,0 +1,35 @@
+[
+  {
+    "name": "ground",
+    "source": "corpus/starely/ground.tsx",
+    "edits": [
+      { "op": "setAnimation", "tile": 0, "frames": [{ "tileId": 0, "duration": 140 }, { "tileId": 1, "duration": 90 }] },
+      { "op": "setTileClass", "tile": 5, "className": "Grass" },
+      { "op": "setProbability", "tile": 5, "probability": 0.5 },
+      { "op": "setTileProperties", "tile": 5, "properties": [{ "name": "speed", "type": "float", "value": "1.5" }] },
+      { "op": "setTileClass", "tile": 9, "className": "Gone" },
+      { "op": "setTileClass", "tile": 9, "className": "" },
+      { "op": "addWangSet", "name": "Paths", "type": "corner" },
+      { "op": "addWangColor", "set": 0, "name": "Dirt", "color": "#ff0000" },
+      { "op": "addWangColor", "set": 0, "name": "Sand", "color": "#00ff00" },
+      { "op": "addWangColor", "set": 0, "name": "Mud", "color": "#0000ff" },
+      { "op": "setWangId", "set": 0, "tile": 17, "ids": [0, 1, 0, 2, 0, 1, 0, 3] },
+      { "op": "setWangId", "set": 0, "tile": 16, "ids": [0, 1, 0, 1, 0, 1, 0, 1] },
+      { "op": "setWangId", "set": 0, "tile": 18, "ids": [0, 3, 0, 3, 0, 3, 0, 3] },
+      { "op": "removeWangColor", "set": 0, "color": 3 }
+    ]
+  },
+  {
+    "name": "south41",
+    "source": "corpus/starely/south41.tsx",
+    "edits": [
+      {
+        "op": "setCollision",
+        "tile": 20,
+        "objects": [{ "x": 0, "y": 4, "width": 40, "height": 10, "order": "00000" }],
+        "layerId": "019a0000-0000-7000-8000-0000000000c1"
+      },
+      { "op": "resizeFirstCollision", "tile": 21, "width": 30 }
+    ]
+  }
+]

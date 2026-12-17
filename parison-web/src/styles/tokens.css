@@ -1,0 +1,267 @@
+/*
+ * Copyright (c) 2026 Splatgames.de Software and Contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+/*
+ * Parison's theme variables: the colors, the radius and the glass of the light theme on `:root` and of the dark
+ * theme on `.dark`, the type scale, plus the overrides for users who ask for reduced transparency or more contrast.
+ *
+ * They are public: the kit's Tailwind mapping (`@parison/ui/theme.css`) refers to them, and module stylesheets compile
+ * utilities against that mapping, so a module follows the active theme without defining a variable of its own. Names
+ * only ever get added; a name is never removed or given a different meaning.
+ *
+ * Color is spent on meaning, in three families that never stand in for each other:
+ *
+ * - state (`--state-*`): what needs someone, and how urgently. Every state is shown with an icon and a word too,
+ *   never by its color alone. Each has a mark (dots, bar segments, cell edges, icons of 16 px and more), a text color
+ *   (text and small icons, at least 4.5:1 on the solid glass) and a wash (cell and row tints);
+ * - cobalt (`--primary`, `--ring`, `--accent-text`): you, here, go. Navigation, the current place, the selection,
+ *   focus and the one primary action of a view; never a state;
+ * - module identity (`--identity-*`): which content area something belongs to, only ever as the module's icon tile.
+ *
+ * The five state marks and cobalt were checked together for lightness, chroma, separation under color vision
+ * deficiencies and contrast, in both themes; a unit test repeats the checks against the values in this file.
+ */
+
+:root {
+  --radius: 0.625rem;
+
+  /* Neutral by day, cooled slightly toward the ink blue of the mark so the grays belong to Parison. Color lives in
+     the data and in one accent: cobalt, the blue of the mark, kept for actions, the selection and states. */
+  --background: #f5f7f9;
+  --foreground: #12161d;
+  --card: #fcfdff;
+  --card-foreground: #12161d;
+  --primary: #145ec1;
+  --primary-foreground: #ffffff;
+  --secondary: #eceff3;
+  --secondary-foreground: #12161d;
+  --muted: #eceff3;
+  /* Three steps of text: the foreground for the work itself, names and titles; the secondary text for descriptions,
+     notes and labels; the muted text for keys, timestamps and metadata. */
+  --text-secondary: #3d4450;
+  --muted-foreground: #5d646e;
+  --accent: #e6eaf0;
+  --accent-foreground: #12161d;
+  --destructive: #c62828;
+  /* Text on the destructive red: 5.6:1 by day. */
+  --destructive-foreground: #ffffff;
+  --border: #dee1e7;
+  --input: #cdd2da;
+  /* The edge of a field a user types into or ticks, at least 3:1 against the ground and the glass around it. */
+  --field-edge: #848b96;
+  --ring: #145ec1;
+  /* The accent as text on the ground: links, the current place, counts that ask for work. */
+  --accent-text: #145ec1;
+  /* Someone at work right now, and something that needs a look. Never the only carrier of a meaning. The look is the
+     outdated state, so "needs attention" has one color everywhere. */
+  --live: #1f8a5b;
+  --warning: var(--state-outdated);
+
+  /* The rail of the working screens. */
+  --rail: #0d0f15;
+  --rail-foreground: #eef1f6;
+  --rail-muted: #9aa3b5;
+  --rail-raised: #1b1f2a;
+
+  /* Prism panes: tinted glass, its edge, and the glass tile stacked behind the main pane. */
+  --pane-fill: rgb(246 248 255 / 0.6);
+  --pane-edge: rgb(78 89 181 / 0.22);
+  --pane-tile: rgb(88 101 199 / 0.18);
+
+  /* The editor's glass: the panes that float on the ink glass, a denser one where text is read, and the veil that
+     brightens the ink glass in the light theme. */
+  --glass-fill: rgb(248 250 255 / 0.62);
+  --glass-fill-strong: rgb(251 252 255 / 0.84);
+  --glass-edge: rgb(255 255 255 / 0.75);
+  --glass-shine: rgb(255 255 255 / 0.9);
+  --glass-hover: rgb(20 40 90 / 0.06);
+  --glass-selected: rgb(20 94 193 / 0.1);
+  /* The denser glass as it looks on the backdrop, opaque: for what stays in place while content scrolls under it. */
+  --glass-solid: #f4f7fc;
+  /* The glass as it looks on the backdrop, opaque, for browsers that draw in software, where a blur is painted by the
+     processor on every frame: the editor's panes, and the prism panes of the account screens. */
+  --glass-flat: #eff3fc;
+  --pane-flat: #e3e9ff;
+
+  /* State marks: dots, bar segments, 3 px cell edges and icons of 16 px and more, at least 3:1 on the glass. */
+  --state-missing: #ea52a8;
+  --state-progress: #2397bc;
+  --state-outdated: #8e6a05;
+  --state-problem: #992328;
+  --state-done: #40a252;
+  /* State text: words and small icons in the state's color, at least 4.5:1 on the solid glass. */
+  --state-missing-text: #b8246f;
+  --state-progress-text: #17708f;
+  --state-outdated-text: #7a5a00;
+  --state-problem-text: #992328;
+  --state-done-text: #1d7a3a;
+  /* State washes: the tint of a cell or row; the text on it stays the foreground. Done has a wash for completeness
+     only: done is the quietest state and never tints an area. */
+  --state-missing-wash: color-mix(in oklab, var(--state-missing) 10%, var(--glass-solid));
+  --state-progress-wash: color-mix(in oklab, var(--state-progress) 10%, var(--glass-solid));
+  --state-outdated-wash: color-mix(in oklab, var(--state-outdated) 10%, var(--glass-solid));
+  --state-problem-wash: color-mix(in oklab, var(--state-problem) 10%, var(--glass-solid));
+  --state-done-wash: color-mix(in oklab, var(--state-done) 10%, var(--glass-solid));
+  --state-readonly-wash: color-mix(in oklab, var(--state-readonly) 10%, var(--glass-solid));
+
+  /* The identity of a content area, in the order of module ids; only ever the fill and icon of the module's tile. A
+     fifth module and beyond take the neutral ink. */
+  --identity-1: #4a4da9;
+  --identity-2: #ad5cde;
+  --identity-3: #8f4914;
+  --identity-4: #009180;
+  /* Parison's own identity, the blue of its mark: only in Parison's own pictures and beside its mark, never a module's. */
+  --identity-shell: #2f74e6;
+}
+
+.dark {
+  /* Neutral by night, the same cool cast; color lives in the data and one accent. */
+  --background: #0a0c10;
+  --foreground: #e9ebef;
+  --card: #111418;
+  --card-foreground: #e9ebef;
+  --primary: #2a71d6;
+  --primary-foreground: #ffffff;
+  --secondary: #191c21;
+  --secondary-foreground: #e9ebef;
+  --muted: #191c21;
+  --text-secondary: #c3c8d0;
+  --muted-foreground: #989faa;
+  --accent: #1d2127;
+  --accent-foreground: #e9ebef;
+  --destructive: #ff8a80;
+  /* By night the red is light, so the text on it is dark: 8.6:1. */
+  --destructive-foreground: #0a0c10;
+  --border: #23272c;
+  --input: #2f343b;
+  --field-edge: #626a77;
+  --ring: #82b4f6;
+  --accent-text: #82b4f6;
+  --live: #4fb286;
+  --warning: var(--state-outdated);
+
+  --rail: #07080c;
+  --rail-foreground: #edf0f6;
+  --rail-muted: #8d96a8;
+  --rail-raised: #151821;
+
+  --pane-fill: rgb(22 25 48 / 0.46);
+  /* The denser fill of a prism pane on a small screen, where the light can pass right behind it. */
+  --pane-fill-dense: rgb(22 25 48 / 0.7);
+  --pane-edge: rgb(157 189 252 / 0.18);
+  --pane-tile: rgb(88 101 199 / 0.3);
+
+  --glass-fill: rgb(17 20 38 / 0.58);
+  /* Dense enough that the backdrop's light does not read as a glow behind the work text. */
+  --glass-fill-strong: rgb(12 14 27 / 0.9);
+  --glass-edge: rgb(157 189 252 / 0.16);
+  --glass-shine: rgb(214 228 255 / 0.12);
+  --glass-hover: rgb(200 215 255 / 0.07);
+  --glass-selected: rgb(88 140 230 / 0.22);
+  --glass-solid: #0c0e1a;
+  --glass-flat: #0f111f;
+  --pane-flat: #1b2049;
+
+  --state-missing: #c64396;
+  --state-progress: #27a8d2;
+  --state-outdated: #d58206;
+  --state-problem: #bf391a;
+  --state-done: #5eaa67;
+  --state-missing-text: #f07fc0;
+  --state-progress-text: #5cc3e6;
+  --state-outdated-text: #f0a640;
+  --state-problem-text: #ff7a5c;
+  --state-done-text: #7cc785;
+  /* By night the washes are a little stronger, so the tint still reads on the dark glass. */
+  --state-missing-wash: color-mix(in oklab, var(--state-missing) 16%, var(--glass-solid));
+  --state-progress-wash: color-mix(in oklab, var(--state-progress) 16%, var(--glass-solid));
+  --state-outdated-wash: color-mix(in oklab, var(--state-outdated) 16%, var(--glass-solid));
+  --state-problem-wash: color-mix(in oklab, var(--state-problem) 16%, var(--glass-solid));
+  --state-done-wash: color-mix(in oklab, var(--state-done) 16%, var(--glass-solid));
+  --state-readonly-wash: color-mix(in oklab, var(--state-readonly) 16%, var(--glass-solid));
+
+  --identity-1: #5167b6;
+  --identity-2: #ca64e9;
+  --identity-3: #ae6734;
+  --identity-4: #22b19d;
+  --identity-shell: #5c96f0;
+}
+
+/* What both themes share: the states that borrow another state's color, and the type scale. */
+:root {
+  /* Unsaved is work in progress, so it takes the progress hue (with its own icon, a filled dot). Offline needs
+     attention: the changes are safe in this browser but not yet on the server. Read only asks nothing of anyone and
+     is neutral. */
+  --state-unsaved: var(--state-progress);
+  --state-unsaved-text: var(--state-progress-text);
+  --state-unsaved-wash: var(--state-progress-wash);
+  --state-offline: var(--state-outdated);
+  --state-offline-text: var(--state-outdated-text);
+  --state-offline-wash: var(--state-outdated-wash);
+  --state-readonly: var(--muted-foreground);
+  --state-readonly-text: var(--muted-foreground);
+
+  /* The type scale: six steps on a ratio of about 1.15, nothing under 12 px, and two larger ones for reading pages. Each size carries its line height and
+     weight; the kit maps them to the `text-caption` … `text-count` utilities. */
+  /* Keys, timestamps, kbd chips, column meta and initials: 12 px on 16 px, medium. */
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
+  --text-caption--font-weight: 500;
+  /* Interface text, tree rows, grid cells and buttons: 13 px on 18 px. */
+  --text-ui: 0.8125rem;
+  --text-ui--line-height: 1.125rem;
+  --text-ui--font-weight: 400;
+  /* Section headings and queue names: 15 px on 20 px, semibold. */
+  --text-heading: 0.9375rem;
+  --text-heading--line-height: 1.25rem;
+  --text-heading--font-weight: 600;
+  /* The work text in focus: the source and the translation, 15 px on 24 px (26 px for Japanese, below). */
+  --text-reading: 0.9375rem;
+  --text-reading--line-height: 1.5rem;
+  --text-reading--font-weight: 400;
+  /* Page and empty-state titles: 17 px on 24 px, semibold. */
+  --text-title: 1.0625rem;
+  --text-title--line-height: 1.5rem;
+  --text-title--font-weight: 600;
+  /* The big counts of open work and of the all-done state: 22 px on 26 px, bold, with tabular figures (`figures`). */
+  --text-count: 1.375rem;
+  --text-count--line-height: 1.625rem;
+  --text-count--font-weight: 700;
+  /* Reading pages only, such as the changelog: the title of a section of a story, 19 px on 26 px, semibold. */
+  --text-feature: 1.1875rem;
+  --text-feature--line-height: 1.625rem;
+  --text-feature--font-weight: 600;
+  --text-feature--letter-spacing: -0.005em;
+  /* Reading pages only: the headline of a release, 28 px on 34 px, semibold, a little tighter. */
+  --text-display: 1.75rem;
+  --text-display--line-height: 2.125rem;
+  --text-display--font-weight: 600;
+  --text-display--letter-spacing: -0.015em;
+}
+
+/* Japanese reading text needs more room between lines for its full-height characters. */
+:lang(ja) {
+  --text-reading--line-height: 1.625rem;
+}
+
+/* The glass as it looks on the backdrop turns into the plain card for users who ask for an opaque interface. After
+   both themes, so it wins over either. */
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  :root,
+  .dark {
+    --glass-solid: var(--card);
+  }
+}

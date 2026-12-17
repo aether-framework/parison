@@ -1,0 +1,472 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.11.1" orientation="orthogonal" renderorder="right-down" width="22" height="15" tilewidth="16" tileheight="16" infinite="0" backgroundcolor="#000000" nextlayerid="15" nextobjectid="46">
+ <properties>
+  <property name="env.daylight.sun_hi" type="float" value="0.35"/>
+  <property name="env.daylight.sun_lo" type="float" value="-0.3"/>
+  <property name="env.dusk.center" type="float" value="0.05"/>
+  <property name="env.dusk.lift" value="0.025,0.008,0.0"/>
+  <property name="env.dusk.overcast_damp" type="float" value="0.6"/>
+  <property name="env.dusk.strength" type="float" value="0.55"/>
+  <property name="env.dusk.tint" value="1.10,0.90,0.74"/>
+  <property name="env.dusk.width" type="float" value="0.5"/>
+  <property name="env.grade.fall.add" value="0.012,0.004,-0.006"/>
+  <property name="env.grade.fall.mul" value="1.05,0.99,0.90"/>
+  <property name="env.grade.fall.saturation" type="float" value="0.96"/>
+  <property name="env.grade.spring.add" value="0.006,0.008,0.002"/>
+  <property name="env.grade.spring.mul" value="1.00,1.02,0.99"/>
+  <property name="env.grade.spring.saturation" type="float" value="1.03"/>
+  <property name="env.grade.summer.add" value="0.0,0.0,0.0"/>
+  <property name="env.grade.summer.mul" value="1.02,1.00,0.97"/>
+  <property name="env.grade.summer.saturation" type="float" value="1.02"/>
+  <property name="env.grade.winter.add" value="0.008,0.012,0.022"/>
+  <property name="env.grade.winter.mul" value="0.96,0.99,1.04"/>
+  <property name="env.grade.winter.saturation" type="float" value="0.84"/>
+  <property name="env.light.day_factor" type="float" value="0.85"/>
+  <property name="env.light.gain" type="float" value="1.35"/>
+  <property name="env.light.glow" type="float" value="0.1"/>
+  <property name="env.light.strength" type="float" value="1.0"/>
+  <property name="env.night.lift" value="0.010,0.014,0.035"/>
+  <property name="env.night.saturation" type="float" value="0.45"/>
+  <property name="env.night.tint" value="0.30,0.36,0.60"/>
+  <property name="env.season.blend_rate" type="float" value="5.0"/>
+  <property name="env.tod.names" value="morning,noon,evening,night"/>
+  <property name="env.tod.stops" value="0.27,0.5,0.77,1.0"/>
+  <property name="indoor" type="bool" value="true"/>
+  <property name="name" value="inn"/>
+  <property name="shadows.night_off_dark" type="float" value="0.86"/>
+  <property name="shadows.night_on_dark" type="float" value="0.9"/>
+  <property name="shadows.overcast_off" type="float" value="0.3"/>
+  <property name="shadows.overcast_on" type="float" value="0.4"/>
+  <property name="smoke.alpha" type="float" value="0.35"/>
+  <property name="smoke.alpha_smoke" type="float" value="0.3"/>
+  <property name="smoke.color" type="color" value="#ffced0d4"/>
+  <property name="smoke.color_end" type="color" value="#ffe4e6ea"/>
+  <property name="smoke.drag" type="float" value="0.18"/>
+  <property name="smoke.fade_in" type="float" value="0.12"/>
+  <property name="smoke.fade_pow" type="float" value="1.4"/>
+  <property name="smoke.jitter" type="float" value="2.0"/>
+  <property name="smoke.life" type="float" value="2.6"/>
+  <property name="smoke.life_smoke" type="float" value="0.6"/>
+  <property name="smoke.life_var" type="float" value="1.8"/>
+  <property name="smoke.max_particles" type="int" value="900"/>
+  <property name="smoke.rise" type="float" value="8.0"/>
+  <property name="smoke.rise_var" type="float" value="5.0"/>
+  <property name="smoke.size_from" type="float" value="1.3"/>
+  <property name="smoke.size_to" type="float" value="5.9"/>
+  <property name="smoke.vx_var" type="float" value="2.0"/>
+  <property name="smoke.wind_ramp" type="float" value="2.5"/>
+  <property name="smoke.wobble" type="float" value="1.6"/>
+  <property name="smoke.wobble_freq" type="float" value="1.4"/>
+  <property name="weather.kinds" value="rain,snow,leaves"/>
+  <property name="weather.leaves.alpha" type="float" value="1.0"/>
+  <property name="weather.leaves.colors" value="#bd5c1e,#e89a35,#c0392b,#c59c22,#9e4620,#eccf4a"/>
+  <property name="weather.leaves.drift" type="float" value="10.0"/>
+  <property name="weather.leaves.drift_scaled" type="bool" value="false"/>
+  <property name="weather.leaves.fall" type="float" value="30.0"/>
+  <property name="weather.leaves.flip" type="float" value="1.7"/>
+  <property name="weather.leaves.overcast" type="float" value="0.0"/>
+  <property name="weather.leaves.particles" type="int" value="46"/>
+  <property name="weather.leaves.shape" value="leaf"/>
+  <property name="weather.leaves.speed_min" type="float" value="0.6"/>
+  <property name="weather.leaves.speed_var" type="float" value="0.8"/>
+  <property name="weather.leaves.sway" type="float" value="28.0"/>
+  <property name="weather.leaves.sway_freq" type="float" value="2.2"/>
+  <property name="weather.leaves.sway_freq_scaled" type="bool" value="true"/>
+  <property name="weather.overcast.ease" type="float" value="1.4"/>
+  <property name="weather.overcast.lift" value="0.012,0.016,0.024"/>
+  <property name="weather.overcast.mix" type="float" value="0.85"/>
+  <property name="weather.overcast.saturation" type="float" value="0.62"/>
+  <property name="weather.overcast.tint" value="0.82,0.85,0.90"/>
+  <property name="weather.rain.alpha" type="float" value="0.55"/>
+  <property name="weather.rain.colors" value="#b4c8eb"/>
+  <property name="weather.rain.drift" type="float" value="-90.0"/>
+  <property name="weather.rain.drift_scaled" type="bool" value="true"/>
+  <property name="weather.rain.fall" type="float" value="420.0"/>
+  <property name="weather.rain.length" type="int" value="5"/>
+  <property name="weather.rain.overcast" type="float" value="1.0"/>
+  <property name="weather.rain.particles" type="int" value="260"/>
+  <property name="weather.rain.shape" value="streak"/>
+  <property name="weather.rain.slant" type="float" value="0.21"/>
+  <property name="weather.rain.speed_min" type="float" value="0.6"/>
+  <property name="weather.rain.speed_var" type="float" value="0.8"/>
+  <property name="weather.rain.sway" type="float" value="0.0"/>
+  <property name="weather.rain.sway_freq" type="float" value="0.0"/>
+  <property name="weather.rain.sway_freq_scaled" type="bool" value="false"/>
+  <property name="weather.snow.alpha" type="float" value="0.9"/>
+  <property name="weather.snow.big_share" type="float" value="0.3"/>
+  <property name="weather.snow.colors" value="#fafcff"/>
+  <property name="weather.snow.drift" type="float" value="0.0"/>
+  <property name="weather.snow.drift_scaled" type="bool" value="false"/>
+  <property name="weather.snow.fall" type="float" value="24.0"/>
+  <property name="weather.snow.overcast" type="float" value="0.65"/>
+  <property name="weather.snow.particles" type="int" value="180"/>
+  <property name="weather.snow.shape" value="flake"/>
+  <property name="weather.snow.speed_min" type="float" value="0.6"/>
+  <property name="weather.snow.speed_var" type="float" value="0.8"/>
+  <property name="weather.snow.sway" type="float" value="10.0"/>
+  <property name="weather.snow.sway_freq" type="float" value="1.3"/>
+  <property name="weather.snow.sway_freq_scaled" type="bool" value="false"/>
+  <property name="weather.wind.base" type="float" value="5.0"/>
+  <property name="weather.wind.gust" type="float" value="2.5"/>
+  <property name="weather.wind.period" type="float" value="3.1"/>
+ </properties>
+ <tileset firstgid="1" source="../floors_walls.tsx"/>
+ <tileset firstgid="529" source="../furniture.tsx"/>
+ <tileset firstgid="2065" source="../decorations.tsx"/>
+ <tileset firstgid="2577" source="../candles_lit.tsx"/>
+ <tileset firstgid="2641" source="../inn_extra.tsx"/>
+ <layer id="1" name="Floor" width="22" height="15">
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,0,
+0,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,0,
+0,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,0,
+0,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,0,
+0,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,0,
+0,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,0,
+0,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,0,
+0,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,0,
+0,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,0,
+0,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,0,
+0,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,427,0
+</data>
+ </layer>
+ <layer id="2" name="Walls" width="22" height="15">
+  <data encoding="csv">
+343,344,344,344,344,344,344,344,344,344,344,344,344,344,344,344,344,344,344,344,344,345,
+367,94,95,95,95,95,95,95,95,95,95,95,95,95,95,95,95,95,95,95,96,369,
+367,118,119,119,119,119,119,119,119,119,119,119,119,119,119,119,119,119,119,119,120,369,
+367,142,143,143,143,143,143,143,143,143,143,143,143,143,143,143,143,143,143,143,144,369,
+367,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,369,
+367,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,369,
+367,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,369,
+367,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,369,
+367,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,369,
+367,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,369,
+367,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,369,
+367,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,369,
+367,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,369,
+367,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,369,
+391,392,392,392,392,392,392,392,392,298,0,0,295,392,392,392,392,392,392,392,392,393
+</data>
+ </layer>
+ <layer id="3" name="Decor" width="22" height="15">
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,2241,2242,348,349,0,0,0,0,0,0,0,348,349,0,0,
+0,0,0,0,0,0,0,2257,2258,372,373,2101,0,0,0,0,0,0,372,373,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,2344,2345,2346,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,2360,2361,2362,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,2376,2377,2378,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2436,2437,2437,2437,2438,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2452,2453,2453,2453,2454,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2452,2453,2453,2453,2454,0,0,
+0,0,0,0,0,0,0,0,0,0,2641,2642,0,0,0,2468,2469,2469,2469,2470,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</data>
+ </layer>
+ <layer id="4" name="Furniture" width="22" height="15">
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,1830,1831,1832,1821,1822,1823,549,0,0,0,0,1004,1005,1006,1063,1064,1100,0,0,0,0,
+0,1862,1863,1864,1853,1854,1855,581,550,0,0,0,1036,1037,1038,1095,1096,1132,0,0,0,0,
+0,1894,1895,1896,1885,1886,1887,613,582,0,0,0,1068,1069,1070,1127,1128,1164,0,0,2175,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,897,898,898,898,898,898,899,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,993,996,997,996,997,996,995,0,0,1022,1023,1024,0,0,0,0,0,0,0,0,0,
+0,0,700,700,0,0,700,0,0,0,1054,1055,1056,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,824,1086,1087,1088,826,0,0,1025,1026,1027,0,0,0,
+0,0,0,545,546,547,0,0,0,0,0,0,0,0,0,0,1057,1058,1059,0,0,0,
+0,0,0,577,578,579,0,0,0,0,0,0,0,0,0,824,1089,1090,1091,826,0,0,
+0,2176,824,609,610,611,826,0,0,0,0,0,2082,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</data>
+ </layer>
+ <objectgroup id="5" name="YSort" draworder="topdown">
+  <properties>
+   <property name="ysort" type="bool" value="true"/>
+  </properties>
+  <object id="1" name="candle_bar" gid="2581" x="80" y="127" width="16" height="16"/>
+  <object id="2" name="candelabra_table_2" gid="2589" x="272" y="188" width="16" height="16"/>
+  <object id="3" name="candle_table_3" gid="2581" x="64" y="204" width="16" height="16"/>
+  <object id="4" name="plate_table_1" gid="2094" x="172" y="158" width="16" height="16"/>
+  <object id="5" name="mug_table_1" gid="2182" x="186" y="164" width="16" height="16"/>
+  <object id="6" name="mug_bar" gid="2182" x="38" y="127" width="16" height="16"/>
+  <object id="7" name="mug_table_3" gid="2182" x="78" y="209" width="16" height="16"/>
+ </objectgroup>
+ <layer id="6" name="Furniture Above" width="22" height="15">
+  <properties>
+   <property name="aboveplayer" type="bool" value="true"/>
+  </properties>
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2159,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,792,0,0,0,794,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,792,0,0,0,794,0,0,
+0,2160,792,0,0,0,794,0,0,0,0,0,2066,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</data>
+ </layer>
+ <objectgroup id="7" name="Collision" opacity="0.5">
+  <object id="21" name="wall_back" type="collision" x="0" y="0" width="352" height="64"/>
+  <object id="22" name="wall_left" type="collision" x="0" y="64" width="16" height="176"/>
+  <object id="23" name="wall_right" type="collision" x="336" y="64" width="16" height="176"/>
+  <object id="24" name="wall_bottom_w" type="collision" x="16" y="234" width="144" height="6"/>
+  <object id="25" name="wall_bottom_e" type="collision" x="192" y="234" width="144" height="6"/>
+  <object id="26" name="bar_shelves" type="collision" x="16" y="64" width="128" height="13"/>
+  <object id="27" name="counter" type="collision" x="16" y="115" width="112" height="29"/>
+  <object id="28" name="stool" type="collision" x="34" y="150" width="12" height="8"/>
+  <object id="29" name="stool" type="collision" x="50" y="150" width="12" height="8"/>
+  <object id="30" name="stool" type="collision" x="98" y="150" width="12" height="8"/>
+  <object id="31" name="fireplace" type="collision" x="196" y="64" width="40" height="9"/>
+  <object id="32" name="piano" type="collision" x="240" y="64" width="32" height="16"/>
+  <object id="33" name="clock" type="collision" x="274" y="64" width="12" height="14"/>
+  <object id="34" name="broom" type="collision" x="196" y="216" width="8" height="8"/>
+  <object id="35" name="table_1" type="collision" x="160" y="137" width="48" height="39"/>
+  <object id="36" name="chair" type="collision" x="146" y="162" width="12" height="12"/>
+  <object id="37" name="chair" type="collision" x="210" y="162" width="12" height="12"/>
+  <object id="38" name="table_2" type="collision" x="256" y="169" width="48" height="39"/>
+  <object id="39" name="chair" type="collision" x="242" y="194" width="12" height="12"/>
+  <object id="40" name="chair" type="collision" x="306" y="194" width="12" height="12"/>
+  <object id="41" name="table_3" type="collision" x="48" y="185" width="48" height="39"/>
+  <object id="42" name="chair" type="collision" x="34" y="210" width="12" height="12"/>
+  <object id="43" name="chair" type="collision" x="98" y="210" width="12" height="12"/>
+  <object id="44" name="plant" type="collision" x="323" y="70" width="10" height="8"/>
+  <object id="45" name="plant" type="collision" x="19" y="214" width="10" height="8"/>
+ </objectgroup>
+ <objectgroup id="8" name="POI">
+  <object id="16" name="exit_inn" type="exit" x="160" y="224" width="32" height="16">
+   <properties>
+    <property name="target" value="Map - Sonnenbach.tmx:door_inn"/>
+   </properties>
+  </object>
+ </objectgroup>
+ <objectgroup id="9" name="NPC Spots">
+  <properties>
+   <property name="npc_spots" type="bool" value="true"/>
+  </properties>
+  <object id="8" name="entrance" type="npc_spot" x="168" y="220">
+   <properties>
+    <property name="face" value="up"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="9" name="bar_behind" type="npc_spot" x="72" y="108">
+   <properties>
+    <property name="face" value="down"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="10" name="bar_front" type="npc_spot" x="72" y="156">
+   <properties>
+    <property name="face" value="up"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="11" name="table_1" type="npc_spot" x="152" y="188">
+   <properties>
+    <property name="face" value="up"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="12" name="table_2" type="npc_spot" x="312" y="220">
+   <properties>
+    <property name="face" value="up"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="13" name="table_3" type="npc_spot" x="120" y="220">
+   <properties>
+    <property name="face" value="left"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="14" name="fireplace" type="npc_spot" x="216" y="92">
+   <properties>
+    <property name="face" value="up"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="15" name="window" type="npc_spot" x="296" y="92">
+   <properties>
+    <property name="face" value="up"/>
+   </properties>
+   <point/>
+  </object>
+ </objectgroup>
+ <objectgroup id="14" name="Cutscene Triggers">
+  <properties>
+   <property name="cutscene_triggers" type="bool" value="true"/>
+  </properties>
+ </objectgroup>
+ <objectgroup id="10" name="Lights">
+  <properties>
+   <property name="lights" type="bool" value="true"/>
+  </properties>
+  <object id="17" name="fire_inn_fireplace" type="fire" x="220" y="58">
+   <properties>
+    <property name="color" type="color" value="#ffffa050"/>
+    <property name="flicker" type="float" value="1.0"/>
+    <property name="flicker_wave" value="0.08 9.1 1; 0.05 23.7 3; 0.04 3.3 1"/>
+    <property name="glow_from_dark" type="float" value="-1.0"/>
+    <property name="glow_full_dark" type="float" value="0.0"/>
+    <property name="gradient" value="0 0.95; 0.3 0.5; 1 0"/>
+    <property name="intensity" type="float" value="1.0"/>
+    <property name="radius" type="float" value="96.0"/>
+    <property name="radius_flicker" type="float" value="0.05"/>
+    <property name="seed" type="float" value="1.7"/>
+    <property name="source" value="fireplace"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="18" name="lamp_inn_1" type="lamp" x="88" y="118">
+   <properties>
+    <property name="color" type="color" value="#ffffc070"/>
+    <property name="flicker" type="float" value="1.0"/>
+    <property name="flicker_wave" value="0.06 7.3 1; 0.04 17.9 2.3; 0.03 2.9 1"/>
+    <property name="gradient" value="0 0.9; 0.35 0.45 #ffb060; 1 0 #ff9040"/>
+    <property name="intensity" type="float" value="0.9"/>
+    <property name="off_tod" type="float" value="1.0"/>
+    <property name="on_dark" type="float" value="0.0"/>
+    <property name="radius" type="float" value="44.0"/>
+    <property name="seed" type="float" value="0.40"/>
+    <property name="sprite" type="object" value="1"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="19" name="lamp_inn_2" type="lamp" x="280" y="179">
+   <properties>
+    <property name="color" type="color" value="#ffffc070"/>
+    <property name="flicker" type="float" value="1.0"/>
+    <property name="flicker_wave" value="0.06 7.3 1; 0.04 17.9 2.3; 0.03 2.9 1"/>
+    <property name="gradient" value="0 0.9; 0.35 0.45 #ffb060; 1 0 #ff9040"/>
+    <property name="intensity" type="float" value="0.9"/>
+    <property name="off_tod" type="float" value="1.0"/>
+    <property name="on_dark" type="float" value="0.0"/>
+    <property name="radius" type="float" value="48.0"/>
+    <property name="seed" type="float" value="2.20"/>
+    <property name="sprite" type="object" value="2"/>
+   </properties>
+   <point/>
+  </object>
+  <object id="20" name="lamp_inn_3" type="lamp" x="72" y="195">
+   <properties>
+    <property name="color" type="color" value="#ffffc070"/>
+    <property name="flicker" type="float" value="1.0"/>
+    <property name="flicker_wave" value="0.06 7.3 1; 0.04 17.9 2.3; 0.03 2.9 1"/>
+    <property name="gradient" value="0 0.9; 0.35 0.45 #ffb060; 1 0 #ff9040"/>
+    <property name="intensity" type="float" value="0.9"/>
+    <property name="off_tod" type="float" value="1.0"/>
+    <property name="on_dark" type="float" value="0.0"/>
+    <property name="radius" type="float" value="44.0"/>
+    <property name="seed" type="float" value="3.90"/>
+    <property name="sprite" type="object" value="3"/>
+   </properties>
+   <point/>
+  </object>
+ </objectgroup>
+ <layer id="11" name="Lanterns Turned On" width="22" height="15" visible="0">
+  <properties>
+   <property name="show_from_dark" type="float" value="0.5"/>
+   <property name="show_until_tod" type="float" value="0.28"/>
+  </properties>
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</data>
+ </layer>
+ <objectgroup id="12" name="YSort Lanterns On" visible="0" draworder="topdown">
+  <properties>
+   <property name="ysort" type="bool" value="true"/>
+   <property name="show_from_dark" type="float" value="0.5"/>
+   <property name="show_until_tod" type="float" value="0.28"/>
+  </properties>
+ </objectgroup>
+ <objectgroup id="13" name="Ambient" visible="0">
+  <properties>
+   <property name="ambient" type="bool" value="true"/>
+   <property name="ambient.active_from_tod" type="float" value="0.222371"/>
+   <property name="ambient.active_to_tod" type="float" value="0.777629"/>
+   <property name="ambient.view_margin" type="float" value="200.0"/>
+   <property name="ambient.butterfly.tileset" value="../butterflies.tsx"/>
+   <property name="ambient.butterfly.variants" type="int" value="15"/>
+   <property name="ambient.butterfly.stride" type="int" value="3"/>
+   <property name="ambient.butterfly.fly_tile" type="int" value="0"/>
+   <property name="ambient.butterfly.rest_tile" type="int" value="2"/>
+   <property name="ambient.butterfly.fly_anchor" value="8,8"/>
+   <property name="ambient.butterfly.rest_anchor" value="7,11"/>
+   <property name="ambient.butterfly.max" type="int" value="0"/>
+   <property name="ambient.butterfly.base" type="float" value="1.0"/>
+   <property name="ambient.butterfly.per_zone.spring" type="float" value="2.5"/>
+   <property name="ambient.butterfly.per_zone.summer" type="float" value="2.0"/>
+   <property name="ambient.butterfly.per_zone.fall" type="float" value="0.5"/>
+   <property name="ambient.butterfly.per_zone.winter" type="float" value="2.0"/>
+   <property name="ambient.butterfly.spawn_rate" type="float" value="0.8"/>
+   <property name="ambient.butterfly.speed" type="float" value="22.0"/>
+   <property name="ambient.butterfly.wobble" type="float" value="14.0"/>
+   <property name="ambient.butterfly.wobble_freq" type="float" value="7.0"/>
+   <property name="ambient.butterfly.bob" type="float" value="6.0"/>
+   <property name="ambient.butterfly.bob_freq" type="float" value="11.0"/>
+   <property name="ambient.butterfly.land_chance" type="float" value="0.55"/>
+   <property name="ambient.butterfly.spot_margin" type="float" value="32.0"/>
+   <property name="ambient.butterfly.rest_min" type="float" value="2.0"/>
+   <property name="ambient.butterfly.rest_var" type="float" value="5.0"/>
+   <property name="ambient.butterfly.takeoff" type="float" value="4.0"/>
+   <property name="ambient.butterfly.sleep_rate" type="float" value="0.6"/>
+   <property name="ambient.bird.tileset" value="../birds.tsx"/>
+   <property name="ambient.bird.species" type="int" value="6"/>
+   <property name="ambient.bird.stride" type="int" value="8"/>
+   <property name="ambient.bird.sit_tile" type="int" value="0"/>
+   <property name="ambient.bird.fly_tile" type="int" value="4"/>
+   <property name="ambient.bird.anchor" value="7,12"/>
+   <property name="ambient.bird.max" type="int" value="0"/>
+   <property name="ambient.bird.interval_min" type="float" value="2.5"/>
+   <property name="ambient.bird.interval_var" type="float" value="6.0"/>
+   <property name="ambient.bird.perch_margin" type="float" value="16.0"/>
+   <property name="ambient.bird.enter_margin" type="float" value="24.0"/>
+   <property name="ambient.bird.enter_height" type="float" value="40.0"/>
+   <property name="ambient.bird.enter_height_var" type="float" value="80.0"/>
+   <property name="ambient.bird.fly_in" type="float" value="2.2"/>
+   <property name="ambient.bird.arc" type="float" value="18.0"/>
+   <property name="ambient.bird.sit_min" type="float" value="3.0"/>
+   <property name="ambient.bird.sit_var" type="float" value="6.0"/>
+   <property name="ambient.bird.leave" type="float" value="2.0"/>
+   <property name="ambient.bird.leave_margin" type="float" value="40.0"/>
+   <property name="ambient.bird.leave_rise" type="float" value="60.0"/>
+   <property name="ambient.bird.leave_rise_var" type="float" value="60.0"/>
+   <property name="ambient.bird.sleep_min" type="float" value="0.3"/>
+   <property name="ambient.bird.sleep_var" type="float" value="0.5"/>
+  </properties>
+ </objectgroup>
+</map>

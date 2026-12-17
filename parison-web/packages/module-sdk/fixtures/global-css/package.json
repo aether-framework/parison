@@ -1,0 +1,8 @@
+{
+  "name": "parison-fixture-global-css",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A module UI whose stylesheet styles the whole page; the build must fail.",
+  "license": "Apache-2.0",
+  "type": "module"
+}

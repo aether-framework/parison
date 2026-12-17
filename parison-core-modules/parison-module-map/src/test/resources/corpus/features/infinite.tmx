@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.10.2" orientation="orthogonal" renderorder="right-down" width="30" height="20" tilewidth="16" tileheight="16" infinite="1" nextlayerid="3" nextobjectid="1">
+ <editorsettings>
+  <chunksize width="4" height="4"/>
+  <export target="out.tmx" format="tmx"/>
+ </editorsettings>
+ <tileset firstgid="1" source="../starely/ground.tsx"/>
+ <layer id="1" name="Csv" width="8" height="8">
+  <data encoding="csv">
+   <chunk x="-4" y="-4" width="4" height="4">
+1,0,0,0,
+0,2,0,0,
+0,0,0,0,
+0,0,0,0
+</chunk>
+   <chunk x="0" y="0" width="4" height="4">
+3,3,3,3,
+3,3,3,3,
+3,3,3,3,
+3,3,3,3
+</chunk>
+  </data>
+ </layer>
+ <layer id="2" name="Base64" width="4" height="4" offsetx="2" offsety="2">
+  <data encoding="base64">
+   <chunk x="4" y="0" width="4" height="4">
+   AwAAAAMAAAADAAAAAwAAAAMAAAADAAAAAwAAAAMAAAADAAAAAwAAAAMAAAADAAAAAwAAAAMAAAADAAAAAwAAAA==
+  </chunk>
+  </data>
+ </layer>
+</map>

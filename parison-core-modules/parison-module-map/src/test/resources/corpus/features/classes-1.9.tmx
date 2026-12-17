@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.9" tiledversion="1.9.2" class="Overworld" orientation="orthogonal" renderorder="right-down" width="2" height="1" tilewidth="16" tileheight="16" infinite="0" nextlayerid="3" nextobjectid="2">
+ <tileset firstgid="1" name="inline" tilewidth="16" tileheight="16" tilecount="1" columns="1">
+  <image source="../starely/one.png" width="16" height="16"/>
+  <tile id="0" class="Grass"/>
+ </tileset>
+ <layer id="1" name="Tiles" class="Ground" width="2" height="1">
+  <data encoding="csv">
+1,1
+</data>
+ </layer>
+ <objectgroup id="2" name="Objects">
+  <object id="1" name="hero" class="Player" x="8" y="8"/>
+ </objectgroup>
+</map>

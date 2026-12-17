@@ -1,0 +1,245 @@
+{
+  "key": "festival_opening",
+  "map": {
+    "document": "0193b0a0-0000-7000-8000-000000000100"
+  },
+  "trigger": {
+    "kind": "enter",
+    "place": {
+      "at": "place",
+      "location": {
+        "map": {
+          "document": "0193b0a0-0000-7000-8000-000000000100"
+        },
+        "object": "0193b0a0-0000-7000-8000-000000000108"
+      }
+    },
+    "when": {
+      "all": [
+        {
+          "term": "core.world/period-day",
+          "subject": "here",
+          "params": {
+            "from": 14,
+            "to": 14
+          }
+        },
+        {
+          "term": "core.world/time",
+          "subject": "here",
+          "params": {
+            "from": 1080,
+            "to": 1440
+          }
+        }
+      ]
+    },
+    "once": true
+  },
+  "cast": [
+    {
+      "id": "player",
+      "who": {
+        "player": true
+      },
+      "from": {
+        "wherever": true
+      }
+    },
+    {
+      "id": "mira",
+      "who": {
+        "character": {
+          "document": "0193b0a0-0000-7000-8000-000000000103"
+        }
+      },
+      "from": {
+        "schedule": true
+      },
+      "after": "back"
+    },
+    {
+      "id": "mayor",
+      "who": {
+        "character": {
+          "document": "0193b0a0-0000-7000-8000-000000000104"
+        }
+      },
+      "from": {
+        "at": "cell",
+        "map": {
+          "document": "0193b0a0-0000-7000-8000-000000000100"
+        },
+        "x": 61,
+        "y": 40
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "0193b0a0-0000-7000-8000-000000000a01",
+      "holds": false,
+      "step": {
+        "$payload": "core.cutscene:sound-start",
+        "version": 1,
+        "data": {
+          "channel": "music",
+          "file": {
+            "asset": "0193b0a0-0000-7000-8000-000000000107"
+          },
+          "loops": true,
+          "fade": 800
+        }
+      }
+    },
+    {
+      "id": "0193b0a0-0000-7000-8000-000000000a02",
+      "length": 3000,
+      "step": {
+        "$payload": "core.cutscene:camera",
+        "version": 1,
+        "data": {
+          "to": {
+            "at": "cell",
+            "map": {
+              "document": "0193b0a0-0000-7000-8000-000000000100"
+            },
+            "x": 61,
+            "y": 40
+          }
+        }
+      }
+    },
+    {
+      "id": "0193b0a0-0000-7000-8000-000000000a03",
+      "start": {
+        "with": "0193b0a0-0000-7000-8000-000000000a02",
+        "delay": 600
+      },
+      "step": {
+        "$payload": "core.cutscene:walk",
+        "version": 1,
+        "data": {
+          "who": "mira",
+          "to": {
+            "at": "near",
+            "who": "player",
+            "direction": [
+              1,
+              0
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "0193b0a0-0000-7000-8000-000000000a04",
+      "step": {
+        "$payload": "core.cutscene:line",
+        "version": 1,
+        "data": {
+          "speaker": "mayor",
+          "expression": {
+            "cast": {
+              "document": "0193b0a0-0000-7000-8000-00000000010d"
+            },
+            "expression": "0193b0a0-0000-7000-8000-0000000000e1"
+          }
+        }
+      }
+    },
+    {
+      "id": "0193b0a0-0000-7000-8000-000000000a05",
+      "step": {
+        "$payload": "core.cutscene:choice",
+        "version": 1,
+        "data": {
+          "answers": [
+            {
+              "id": "0193b0a0-0000-7000-8000-000000000a51"
+            },
+            {
+              "id": "0193b0a0-0000-7000-8000-000000000a52"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "0193b0a0-0000-7000-8000-000000000a06",
+      "in": {
+        "step": "0193b0a0-0000-7000-8000-000000000a05",
+        "outcome": "0193b0a0-0000-7000-8000-000000000a51"
+      },
+      "step": {
+        "$payload": "core.cutscene:change",
+        "version": 1,
+        "data": {
+          "effects": [
+            {
+              "set": "flag",
+              "flag": {
+                "world": {
+                  "document": "0193b0a0-0000-7000-8000-000000000102"
+                },
+                "flag": "0193b0a0-0000-7000-8000-00000000010a"
+              },
+              "value": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "0193b0a0-0000-7000-8000-000000000a07",
+      "in": {
+        "step": "0193b0a0-0000-7000-8000-000000000a05",
+        "outcome": "0193b0a0-0000-7000-8000-000000000a51"
+      },
+      "step": {
+        "$payload": "core.cutscene:line",
+        "version": 1,
+        "data": {
+          "speaker": "mira"
+        }
+      }
+    },
+    {
+      "id": "0193b0a0-0000-7000-8000-000000000a08",
+      "in": {
+        "step": "0193b0a0-0000-7000-8000-000000000a05",
+        "outcome": "0193b0a0-0000-7000-8000-000000000a52"
+      },
+      "step": {
+        "$payload": "core.cutscene:line",
+        "version": 1,
+        "data": {
+          "speaker": "mira"
+        }
+      }
+    },
+    {
+      "id": "0193b0a0-0000-7000-8000-000000000a09",
+      "holds": false,
+      "step": {
+        "$payload": "acme.fireworks:rockets",
+        "version": 2,
+        "data": {
+          "rockets": 12
+        }
+      }
+    },
+    {
+      "id": "0193b0a0-0000-7000-8000-000000000a0a",
+      "step": {
+        "$payload": "core.cutscene:sound-fade",
+        "version": 1,
+        "data": {
+          "channel": "music",
+          "to": 0,
+          "over": 2000
+        }
+      }
+    }
+  ]
+}

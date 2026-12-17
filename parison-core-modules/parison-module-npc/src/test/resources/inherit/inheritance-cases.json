@@ -1,0 +1,881 @@
+{
+  "$comment": "Shared cases of inheritance resolution; the Java and TypeScript tests both run every case.",
+  "cases": [
+    {
+      "name": "a character without an archetype has its own values",
+      "documents": {
+        "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0": {
+          "key": "mira",
+          "formerKeys": [],
+          "values": {
+            "role": "guard",
+            "walkSpeed": 1.5
+          },
+          "aspects": [],
+          "fields": {}
+        }
+      },
+      "characters": [
+        "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0"
+      ],
+      "subject": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0",
+      "expect": {
+        "values": {
+          "role": "guard",
+          "walkSpeed": 1.5
+        },
+        "valueFrom": {
+          "role": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0",
+          "walkSpeed": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0"
+        },
+        "aspects": [],
+        "aspectFrom": {},
+        "fields": {},
+        "fieldFrom": {},
+        "chain": [],
+        "broken": null,
+        "misfits": []
+      }
+    },
+    {
+      "name": "an empty value is inherited, an own value overrides",
+      "documents": {
+        "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea1": {
+          "key": "trader",
+          "formerKeys": [],
+          "values": {
+            "role": "merchant",
+            "walkSpeed": 2.0
+          },
+          "aspects": [],
+          "fields": {}
+        },
+        "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0": {
+          "key": "mira",
+          "formerKeys": [],
+          "inherits": {
+            "archetype": {
+              "document": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea1"
+            }
+          },
+          "values": {
+            "walkSpeed": 1.0
+          },
+          "aspects": [],
+          "fields": {}
+        }
+      },
+      "characters": [
+        "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0"
+      ],
+      "subject": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0",
+      "expect": {
+        "values": {
+          "role": "merchant",
+          "walkSpeed": 1.0
+        },
+        "valueFrom": {
+          "role": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea1",
+          "walkSpeed": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0"
+        },
+        "aspects": [],
+        "aspectFrom": {},
+        "fields": {},
+        "fieldFrom": {},
+        "chain": [
+          "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea1"
+        ],
+        "broken": null,
+        "misfits": []
+      }
+    },
+    {
+      "name": "each value comes from the nearest archetype of the chain that has it",
+      "documents": {
+        "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea2": {
+          "key": "person",
+          "formerKeys": [],
+          "values": {
+            "role": "smith",
+            "portraits": {
+              "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ee1": {
+                "asset": "3f2a1b4c-5d6e-4f70-8a9b-0c1d2e3f4a5b"
+              }
+            }
+          },
+          "aspects": [],
+          "fields": {
+            "health": 5
+          }
+        },
+        "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea1": {
+          "key": "trader",
+          "formerKeys": [],
+          "inherits": {
+            "archetype": {
+              "document": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea2"
+            }
+          },
+          "values": {
+            "role": "merchant"
+          },
+          "aspects": [],
+          "fields": {}
+        },
+        "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0": {
+          "key": "mira",
+          "formerKeys": [],
+          "inherits": {
+            "archetype": {
+              "document": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea1"
+            }
+          },
+          "values": {},
+          "aspects": [],
+          "fields": {
+            "mood": "x"
+          }
+        }
+      },
+      "characters": [
+        "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0"
+      ],
+      "subject": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0",
+      "expect": {
+        "values": {
+          "role": "merchant",
+          "portraits": {
+            "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ee1": {
+              "asset": "3f2a1b4c-5d6e-4f70-8a9b-0c1d2e3f4a5b"
+            }
+          }
+        },
+        "valueFrom": {
+          "role": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea1",
+          "portraits": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea2"
+        },
+        "aspects": [],
+        "aspectFrom": {},
+        "fields": {
+          "health": 5,
+          "mood": "x"
+        },
+        "fieldFrom": {
+          "health": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea2",
+          "mood": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0"
+        },
+        "chain": [
+          "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea1",
+          "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea2"
+        ],
+        "broken": null,
+        "misfits": []
+      }
+    },
+    {
+      "name": "an own list replaces the inherited list whole",
+      "documents": {
+        "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea1": {
+          "key": "trader",
+          "formerKeys": [],
+          "values": {
+            "homes": [
+              {
+                "id": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8eb1",
+                "when": {
+                  "all": []
+                },
+                "at": {
+                  "map": {
+                    "document": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8e02"
+                  },
+                  "object": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8e19"
+                }
+              },
+              {
+                "id": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8eb2",
+                "when": {
+                  "all": []
+                },
+                "at": {
+                  "map": {
+                    "document": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8e02"
+                  },
+                  "object": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8e19"
+                }
+              }
+            ]
+          },
+          "aspects": [],
+          "fields": {}
+        },
+        "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0": {
+          "key": "mira",
+          "formerKeys": [],
+          "inherits": {
+            "archetype": {
+              "document": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea1"
+            }
+          },
+          "values": {
+            "homes": [
+              {
+                "id": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8eb3",
+                "when": {
+                  "all": []
+                },
+                "at": {
+                  "map": {
+                    "document": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8e02"
+                  },
+                  "object": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8e19"
+                }
+              }
+            ]
+          },
+          "aspects": [],
+          "fields": {}
+        }
+      },
+      "characters": [
+        "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0"
+      ],
+      "subject": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0",
+      "expect": {
+        "values": {
+          "homes": [
+            {
+              "id": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8eb3",
+              "when": {
+                "all": []
+              },
+              "at": {
+                "map": {
+                  "document": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8e02"
+                },
+                "object": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8e19"
+              }
+            }
+          ]
+        },
+        "valueFrom": {
+          "homes": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0"
+        },
+        "aspects": [],
+        "aspectFrom": {},
+        "fields": {},
+        "fieldFrom": {},
+        "chain": [
+          "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea1"
+        ],
+        "broken": null,
+        "misfits": []
+      }
+    },
+    {
+      "name": "an own empty list means none, not inherited",
+      "documents": {
+        "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea1": {
+          "key": "trader",
+          "formerKeys": [],
+          "values": {
+            "homes": [
+              {
+                "id": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8eb1",
+                "when": {
+                  "all": []
+                },
+                "at": {
+                  "map": {
+                    "document": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8e02"
+                  },
+                  "object": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8e19"
+                }
+              }
+            ]
+          },
+          "aspects": [],
+          "fields": {}
+        },
+        "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0": {
+          "key": "mira",
+          "formerKeys": [],
+          "inherits": {
+            "archetype": {
+              "document": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea1"
+            }
+          },
+          "values": {
+            "homes": []
+          },
+          "aspects": [],
+          "fields": {}
+        }
+      },
+      "characters": [
+        "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0"
+      ],
+      "subject": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0",
+      "expect": {
+        "values": {
+          "homes": []
+        },
+        "valueFrom": {
+          "homes": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0"
+        },
+        "aspects": [],
+        "aspectFrom": {},
+        "fields": {},
+        "fieldFrom": {},
+        "chain": [
+          "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea1"
+        ],
+        "broken": null,
+        "misfits": []
+      }
+    },
+    {
+      "name": "aspects are inherited per type",
+      "documents": {
+        "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea1": {
+          "key": "trader",
+          "formerKeys": [],
+          "values": {},
+          "aspects": [
+            {
+              "$payload": "acme.quests:giver",
+              "version": 2,
+              "data": {
+                "quest": "q1"
+              }
+            },
+            {
+              "$payload": "acme.shop:stock",
+              "version": 1,
+              "data": {
+                "items": 3
+              }
+            }
+          ],
+          "fields": {}
+        },
+        "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0": {
+          "key": "mira",
+          "formerKeys": [],
+          "inherits": {
+            "archetype": {
+              "document": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea1"
+            }
+          },
+          "values": {},
+          "aspects": [
+            {
+              "$payload": "acme.quests:giver",
+              "version": 2,
+              "data": {
+                "quest": "q9"
+              }
+            }
+          ],
+          "fields": {}
+        }
+      },
+      "characters": [
+        "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0"
+      ],
+      "subject": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0",
+      "expect": {
+        "values": {},
+        "valueFrom": {},
+        "aspects": [
+          {
+            "$payload": "acme.quests:giver",
+            "version": 2,
+            "data": {
+              "quest": "q9"
+            }
+          },
+          {
+            "$payload": "acme.shop:stock",
+            "version": 1,
+            "data": {
+              "items": 3
+            }
+          }
+        ],
+        "aspectFrom": {
+          "acme.quests:giver": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0",
+          "acme.shop:stock": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea1"
+        },
+        "fields": {},
+        "fieldFrom": {},
+        "chain": [
+          "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea1"
+        ],
+        "broken": null,
+        "misfits": []
+      }
+    },
+    {
+      "name": "team fields are inherited per field",
+      "documents": {
+        "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea1": {
+          "key": "trader",
+          "formerKeys": [],
+          "values": {},
+          "aspects": [],
+          "fields": {
+            "health": 10,
+            "mood": "calm"
+          }
+        },
+        "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0": {
+          "key": "mira",
+          "formerKeys": [],
+          "inherits": {
+            "archetype": {
+              "document": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea1"
+            }
+          },
+          "values": {},
+          "aspects": [],
+          "fields": {
+            "health": 3
+          }
+        }
+      },
+      "characters": [
+        "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0"
+      ],
+      "subject": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0",
+      "expect": {
+        "values": {},
+        "valueFrom": {},
+        "aspects": [],
+        "aspectFrom": {},
+        "fields": {
+          "health": 3,
+          "mood": "calm"
+        },
+        "fieldFrom": {
+          "health": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0",
+          "mood": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea1"
+        },
+        "chain": [
+          "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea1"
+        ],
+        "broken": null,
+        "misfits": []
+      }
+    },
+    {
+      "name": "a missing archetype breaks the inheritance but keeps the own values",
+      "documents": {
+        "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0": {
+          "key": "mira",
+          "formerKeys": [],
+          "inherits": {
+            "archetype": {
+              "document": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea9"
+            }
+          },
+          "values": {
+            "role": "guard"
+          },
+          "aspects": [],
+          "fields": {}
+        }
+      },
+      "characters": [
+        "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0"
+      ],
+      "subject": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0",
+      "expect": {
+        "values": {
+          "role": "guard"
+        },
+        "valueFrom": {
+          "role": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0"
+        },
+        "aspects": [],
+        "aspectFrom": {},
+        "fields": {},
+        "fieldFrom": {},
+        "chain": [],
+        "broken": {
+          "kind": "missing",
+          "archetype": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea9"
+        },
+        "misfits": []
+      }
+    },
+    {
+      "name": "a missing archetype in the middle keeps what came before it",
+      "documents": {
+        "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea1": {
+          "key": "trader",
+          "formerKeys": [],
+          "inherits": {
+            "archetype": {
+              "document": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea9"
+            }
+          },
+          "values": {
+            "role": "merchant"
+          },
+          "aspects": [],
+          "fields": {}
+        },
+        "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0": {
+          "key": "mira",
+          "formerKeys": [],
+          "inherits": {
+            "archetype": {
+              "document": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea1"
+            }
+          },
+          "values": {},
+          "aspects": [],
+          "fields": {}
+        }
+      },
+      "characters": [
+        "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0"
+      ],
+      "subject": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0",
+      "expect": {
+        "values": {
+          "role": "merchant"
+        },
+        "valueFrom": {
+          "role": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea1"
+        },
+        "aspects": [],
+        "aspectFrom": {},
+        "fields": {},
+        "fieldFrom": {},
+        "chain": [
+          "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea1"
+        ],
+        "broken": {
+          "kind": "missing",
+          "archetype": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea9"
+        },
+        "misfits": []
+      }
+    },
+    {
+      "name": "a character named as an archetype is missing",
+      "documents": {
+        "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0": {
+          "key": "mira",
+          "formerKeys": [],
+          "inherits": {
+            "archetype": {
+              "document": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0"
+            }
+          },
+          "values": {
+            "role": "guard"
+          },
+          "aspects": [],
+          "fields": {}
+        }
+      },
+      "characters": [
+        "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0"
+      ],
+      "subject": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0",
+      "expect": {
+        "values": {
+          "role": "guard"
+        },
+        "valueFrom": {
+          "role": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0"
+        },
+        "aspects": [],
+        "aspectFrom": {},
+        "fields": {},
+        "fieldFrom": {},
+        "chain": [],
+        "broken": {
+          "kind": "missing",
+          "archetype": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0"
+        },
+        "misfits": []
+      }
+    },
+    {
+      "name": "a cycle through the archetype itself is broken, and each value is taken once",
+      "documents": {
+        "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea1": {
+          "key": "trader",
+          "formerKeys": [],
+          "inherits": {
+            "archetype": {
+              "document": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea2"
+            }
+          },
+          "values": {
+            "walkSpeed": 1.0
+          },
+          "aspects": [],
+          "fields": {}
+        },
+        "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea2": {
+          "key": "person",
+          "formerKeys": [],
+          "inherits": {
+            "archetype": {
+              "document": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea1"
+            }
+          },
+          "values": {
+            "role": "smith",
+            "walkSpeed": 3.0
+          },
+          "aspects": [],
+          "fields": {}
+        }
+      },
+      "characters": [],
+      "subject": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea1",
+      "expect": {
+        "values": {
+          "role": "smith",
+          "walkSpeed": 1.0
+        },
+        "valueFrom": {
+          "role": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea2",
+          "walkSpeed": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea1"
+        },
+        "aspects": [],
+        "aspectFrom": {},
+        "fields": {},
+        "fieldFrom": {},
+        "chain": [
+          "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea2"
+        ],
+        "broken": {
+          "kind": "cycle",
+          "archetype": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea1"
+        },
+        "misfits": []
+      }
+    },
+    {
+      "name": "a cycle further up the chain is broken where it repeats",
+      "documents": {
+        "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea1": {
+          "key": "trader",
+          "formerKeys": [],
+          "inherits": {
+            "archetype": {
+              "document": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea2"
+            }
+          },
+          "values": {},
+          "aspects": [],
+          "fields": {}
+        },
+        "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea2": {
+          "key": "person",
+          "formerKeys": [],
+          "inherits": {
+            "archetype": {
+              "document": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea1"
+            }
+          },
+          "values": {
+            "portraits": {
+              "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ee1": {
+                "asset": "3f2a1b4c-5d6e-4f70-8a9b-0c1d2e3f4a5b"
+              }
+            }
+          },
+          "aspects": [],
+          "fields": {}
+        },
+        "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0": {
+          "key": "mira",
+          "formerKeys": [],
+          "inherits": {
+            "archetype": {
+              "document": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea1"
+            }
+          },
+          "values": {},
+          "aspects": [],
+          "fields": {}
+        }
+      },
+      "characters": [
+        "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0"
+      ],
+      "subject": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0",
+      "expect": {
+        "values": {
+          "portraits": {
+            "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ee1": {
+              "asset": "3f2a1b4c-5d6e-4f70-8a9b-0c1d2e3f4a5b"
+            }
+          }
+        },
+        "valueFrom": {
+          "portraits": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea2"
+        },
+        "aspects": [],
+        "aspectFrom": {},
+        "fields": {},
+        "fieldFrom": {},
+        "chain": [
+          "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea1",
+          "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea2"
+        ],
+        "broken": {
+          "kind": "cycle",
+          "archetype": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea1"
+        },
+        "misfits": []
+      }
+    },
+    {
+      "name": "an archetype that inherits from itself is a cycle",
+      "documents": {
+        "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea1": {
+          "key": "trader",
+          "formerKeys": [],
+          "inherits": {
+            "archetype": {
+              "document": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea1"
+            }
+          },
+          "values": {
+            "role": "merchant"
+          },
+          "aspects": [],
+          "fields": {}
+        }
+      },
+      "characters": [],
+      "subject": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea1",
+      "expect": {
+        "values": {
+          "role": "merchant"
+        },
+        "valueFrom": {
+          "role": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea1"
+        },
+        "aspects": [],
+        "aspectFrom": {},
+        "fields": {},
+        "fieldFrom": {},
+        "chain": [],
+        "broken": {
+          "kind": "cycle",
+          "archetype": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea1"
+        },
+        "misfits": []
+      }
+    },
+    {
+      "name": "own values that no longer fit the cast are flagged, inherited ones are not",
+      "documents": {
+        "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea1": {
+          "key": "trader",
+          "formerKeys": [],
+          "values": {
+            "role": "ghost"
+          },
+          "aspects": [],
+          "fields": {}
+        },
+        "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0": {
+          "key": "mira",
+          "formerKeys": [],
+          "inherits": {
+            "archetype": {
+              "document": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea1"
+            }
+          },
+          "values": {
+            "role": "guard",
+            "portraits": {
+              "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ee1": {
+                "asset": "3f2a1b4c-5d6e-4f70-8a9b-0c1d2e3f4a5b"
+              },
+              "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ee2": {
+                "asset": "3f2a1b4c-5d6e-4f70-8a9b-0c1d2e3f4a5b"
+              }
+            }
+          },
+          "aspects": [],
+          "fields": {
+            "health": 1,
+            "old": 2
+          }
+        }
+      },
+      "characters": [
+        "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0"
+      ],
+      "subject": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0",
+      "cast": {
+        "roles": [
+          "merchant"
+        ],
+        "expressions": [
+          "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ee1"
+        ],
+        "fields": [
+          "health"
+        ]
+      },
+      "expect": {
+        "values": {
+          "role": "guard",
+          "portraits": {
+            "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ee1": {
+              "asset": "3f2a1b4c-5d6e-4f70-8a9b-0c1d2e3f4a5b"
+            },
+            "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ee2": {
+              "asset": "3f2a1b4c-5d6e-4f70-8a9b-0c1d2e3f4a5b"
+            }
+          }
+        },
+        "valueFrom": {
+          "role": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0",
+          "portraits": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0"
+        },
+        "aspects": [],
+        "aspectFrom": {},
+        "fields": {
+          "health": 1,
+          "old": 2
+        },
+        "fieldFrom": {
+          "health": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0",
+          "old": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ec0"
+        },
+        "chain": [
+          "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ea1"
+        ],
+        "broken": null,
+        "misfits": [
+          {
+            "kind": "role",
+            "path": "/values/role"
+          },
+          {
+            "kind": "portrait",
+            "path": "/values/portraits/019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8ee2"
+          },
+          {
+            "kind": "field",
+            "path": "/fields/old"
+          }
+        ]
+      }
+    }
+  ]
+}

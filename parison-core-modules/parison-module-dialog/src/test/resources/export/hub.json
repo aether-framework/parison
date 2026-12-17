@@ -1,0 +1,131 @@
+{
+  "format" : "parison.dialog",
+  "formatVersion" : 1,
+  "dataVersion" : 1,
+  "name" : "At the inn",
+  "aside" : [ ],
+  "dialog" : {
+    "key" : "hub",
+    "cast" : [ {
+      "id" : "speaker",
+      "who" : {
+        "extra" : "Innkeeper"
+      }
+    }, {
+      "id" : "player",
+      "who" : {
+        "player" : true
+      }
+    } ],
+    "nodes" : [ {
+      "id" : "greet",
+      "kind" : "line",
+      "line" : {
+        "speaker" : "speaker"
+      },
+      "text" : {
+        "de" : "Was kann ich für dich tun?",
+        "en" : "What can I do for you, friend?",
+        "ja" : "何にしましょう？"
+      }
+    }, {
+      "id" : "topics",
+      "kind" : "choice",
+      "choice" : {
+        "answers" : [ {
+          "id" : "room",
+          "text" : {
+            "de" : "Hast du ein Zimmer frei?",
+            "en" : "Do you have a room?",
+            "ja" : "部屋は空いてる？"
+          }
+        }, {
+          "id" : "rumor",
+          "once" : true,
+          "text" : {
+            "de" : "Gibt es Neuigkeiten?",
+            "en" : "Heard any news?",
+            "ja" : "何か噂は？"
+          }
+        }, {
+          "id" : "bye",
+          "text" : {
+            "de" : "Gute Nacht.",
+            "en" : "Good night.",
+            "ja" : "おやすみ。"
+          }
+        } ]
+      }
+    }, {
+      "id" : "room_line",
+      "kind" : "line",
+      "in" : {
+        "node" : "topics",
+        "outcome" : "room"
+      },
+      "line" : {
+        "speaker" : "speaker"
+      },
+      "text" : {
+        "de" : "Eins noch, unterm Dach. Pass auf deinen Kopf auf.",
+        "en" : "One left, under the roof. Mind your head.",
+        "ja" : "屋根裏に一部屋だけ。頭上に気をつけて。"
+      }
+    }, {
+      "id" : "room_back",
+      "kind" : "jump",
+      "in" : {
+        "node" : "topics",
+        "outcome" : "room"
+      },
+      "target" : "topics"
+    }, {
+      "id" : "rumor_line",
+      "kind" : "line",
+      "in" : {
+        "node" : "topics",
+        "outcome" : "rumor"
+      },
+      "line" : {
+        "speaker" : "speaker"
+      },
+      "text" : {
+        "de" : "Man sagt, der alte Brunnen singt nachts.",
+        "en" : "They say the old well sings at night.",
+        "ja" : "古い井戸が夜に歌うって話だよ。"
+      }
+    }, {
+      "id" : "rumor_back",
+      "kind" : "jump",
+      "in" : {
+        "node" : "topics",
+        "outcome" : "rumor"
+      },
+      "target" : "topics"
+    }, {
+      "id" : "bye_line",
+      "kind" : "line",
+      "in" : {
+        "node" : "topics",
+        "outcome" : "bye"
+      },
+      "line" : {
+        "speaker" : "speaker"
+      },
+      "text" : {
+        "de" : "Schlaf gut.",
+        "en" : "Sleep well.",
+        "ja" : "ゆっくりお休み。"
+      }
+    }, {
+      "id" : "over",
+      "kind" : "end",
+      "in" : {
+        "node" : "topics",
+        "outcome" : "bye"
+      }
+    } ]
+  },
+  "languages" : [ "de", "en", "ja" ],
+  "untold" : [ ]
+}

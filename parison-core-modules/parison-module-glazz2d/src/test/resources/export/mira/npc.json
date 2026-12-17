@@ -1,0 +1,18 @@
+{
+  "format" : 1,
+  "id" : "mira",
+  "name" : "npc.mira.name",
+  "description" : "npc.mira.description",
+  "role" : "baker",
+  "appearance" : {
+    "sheet" : "npc.png"
+  },
+  "relations" : [ {
+    "with" : "jorin",
+    "kind" : "family",
+    "relation" : "sister"
+  } ],
+  "walk_speed" : 60.0,
+  "run_speed" : 120.0,
+  "foot" : [ 10, 4 ]
+}

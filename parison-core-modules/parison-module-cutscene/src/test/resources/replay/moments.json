@@ -1,0 +1,962 @@
+{
+  "before" : {
+    "free" : {
+      "map" : "village",
+      "people" : {
+        "mira" : {
+          "where" : "here",
+          "map" : "village",
+          "at" : {
+            "x" : 24.0,
+            "y" : 24.0
+          },
+          "look" : "cape"
+        },
+        "jon" : {
+          "where" : "here",
+          "map" : "village",
+          "at" : {
+            "x" : 24.0,
+            "y" : 40.0
+          }
+        },
+        "bo" : {
+          "where" : "here"
+        },
+        "guest" : {
+          "where" : "away"
+        }
+      },
+      "facts" : {
+        "flag:0198d0c0-0000-7000-8000-000000000001" : {
+          "integer" : 0
+        },
+        "flag:0198d0c0-0000-7000-8000-000000000002" : {
+          "integer" : 0
+        },
+        "variable:0198d0c0-0000-7000-8000-000000000004" : {
+          "integer" : 0
+        }
+      },
+      "camera" : {
+        "zoom" : 1.0
+      },
+      "sounds" : { },
+      "variant" : { },
+      "unsure" : [ ]
+    },
+    "look" : {
+      "map" : "village",
+      "people" : {
+        "mira" : {
+          "where" : "here",
+          "map" : "village",
+          "at" : {
+            "x" : 24.0,
+            "y" : 56.0
+          },
+          "look" : "cape"
+        },
+        "jon" : {
+          "where" : "here",
+          "map" : "village",
+          "at" : {
+            "x" : 24.0,
+            "y" : 40.0
+          }
+        },
+        "bo" : {
+          "where" : "here"
+        },
+        "guest" : {
+          "where" : "away"
+        }
+      },
+      "facts" : {
+        "flag:0198d0c0-0000-7000-8000-000000000001" : {
+          "integer" : 0
+        },
+        "flag:0198d0c0-0000-7000-8000-000000000002" : {
+          "integer" : 0
+        },
+        "variable:0198d0c0-0000-7000-8000-000000000004" : {
+          "integer" : 0
+        }
+      },
+      "camera" : {
+        "zoom" : 1.0
+      },
+      "sounds" : { },
+      "variant" : { },
+      "unsure" : [ ]
+    },
+    "pay" : {
+      "map" : "village",
+      "people" : {
+        "mira" : {
+          "where" : "here",
+          "map" : "village",
+          "at" : {
+            "x" : 24.0,
+            "y" : 56.0
+          },
+          "look" : "cape"
+        },
+        "jon" : {
+          "where" : "here",
+          "map" : "village",
+          "at" : {
+            "x" : 24.0,
+            "y" : 40.0
+          }
+        },
+        "bo" : {
+          "where" : "here"
+        },
+        "guest" : {
+          "where" : "away"
+        }
+      },
+      "facts" : {
+        "flag:0198d0c0-0000-7000-8000-000000000001" : {
+          "integer" : 0
+        },
+        "flag:0198d0c0-0000-7000-8000-000000000002" : {
+          "integer" : 0
+        },
+        "variable:0198d0c0-0000-7000-8000-000000000004" : {
+          "integer" : 0
+        }
+      },
+      "camera" : {
+        "at" : {
+          "x" : 24.0,
+          "y" : 72.0
+        },
+        "zoom" : 2.0
+      },
+      "sounds" : { },
+      "variant" : { },
+      "unsure" : [ ]
+    },
+    "ring" : {
+      "map" : "village",
+      "people" : {
+        "mira" : {
+          "where" : "here",
+          "map" : "village",
+          "at" : {
+            "x" : 24.0,
+            "y" : 56.0
+          },
+          "look" : "cape"
+        },
+        "jon" : {
+          "where" : "here",
+          "map" : "village",
+          "at" : {
+            "x" : 24.0,
+            "y" : 40.0
+          }
+        },
+        "bo" : {
+          "where" : "here"
+        },
+        "guest" : {
+          "where" : "away"
+        }
+      },
+      "facts" : {
+        "flag:0198d0c0-0000-7000-8000-000000000001" : {
+          "integer" : 0
+        },
+        "flag:0198d0c0-0000-7000-8000-000000000002" : {
+          "integer" : 0
+        },
+        "variable:0198d0c0-0000-7000-8000-000000000004" : {
+          "integer" : -3
+        },
+        "fact:core.items:held carrot #" : {
+          "integer" : 4
+        }
+      },
+      "camera" : {
+        "at" : {
+          "x" : 24.0,
+          "y" : 72.0
+        },
+        "zoom" : 2.0
+      },
+      "sounds" : { },
+      "variant" : { },
+      "unsure" : [ ]
+    },
+    "music" : {
+      "map" : "village",
+      "people" : {
+        "mira" : {
+          "where" : "here",
+          "map" : "village",
+          "at" : {
+            "x" : 24.0,
+            "y" : 56.0
+          },
+          "look" : "cape"
+        },
+        "jon" : {
+          "where" : "here",
+          "map" : "village",
+          "at" : {
+            "x" : 24.0,
+            "y" : 40.0
+          }
+        },
+        "bo" : {
+          "where" : "here"
+        },
+        "guest" : {
+          "where" : "away"
+        }
+      },
+      "facts" : {
+        "flag:0198d0c0-0000-7000-8000-000000000001" : {
+          "integer" : 0
+        },
+        "flag:0198d0c0-0000-7000-8000-000000000002" : {
+          "integer" : 0
+        },
+        "variable:0198d0c0-0000-7000-8000-000000000004" : {
+          "integer" : -3
+        },
+        "fact:core.items:held carrot #" : {
+          "integer" : 4
+        }
+      },
+      "camera" : {
+        "at" : {
+          "x" : 24.0,
+          "y" : 72.0
+        },
+        "zoom" : 2.0
+      },
+      "sounds" : { },
+      "variant" : { },
+      "unsure" : [ ]
+    },
+    "then" : {
+      "map" : "village",
+      "people" : {
+        "mira" : {
+          "where" : "here",
+          "map" : "village",
+          "at" : {
+            "x" : 24.0,
+            "y" : 56.0
+          },
+          "look" : "cape"
+        },
+        "jon" : {
+          "where" : "here",
+          "map" : "village",
+          "at" : {
+            "x" : 24.0,
+            "y" : 40.0
+          }
+        },
+        "bo" : {
+          "where" : "here"
+        },
+        "guest" : {
+          "where" : "away"
+        }
+      },
+      "facts" : {
+        "flag:0198d0c0-0000-7000-8000-000000000001" : {
+          "integer" : 0
+        },
+        "flag:0198d0c0-0000-7000-8000-000000000002" : {
+          "integer" : 0
+        },
+        "variable:0198d0c0-0000-7000-8000-000000000004" : {
+          "integer" : -3
+        },
+        "fact:core.items:held carrot #" : {
+          "integer" : 4
+        }
+      },
+      "camera" : {
+        "at" : {
+          "x" : 24.0,
+          "y" : 72.0
+        },
+        "zoom" : 2.0
+      },
+      "sounds" : {
+        "music" : {
+          "file" : "00000000-0000-0001-0000-000000000001",
+          "volume" : 1.0,
+          "known" : true
+        }
+      },
+      "variant" : { },
+      "unsure" : [ ]
+    },
+    "stroll" : {
+      "map" : "village",
+      "people" : {
+        "mira" : {
+          "where" : "here",
+          "map" : "village",
+          "at" : {
+            "x" : 24.0,
+            "y" : 56.0
+          },
+          "look" : "cape"
+        },
+        "jon" : {
+          "where" : "here",
+          "map" : "village",
+          "at" : {
+            "x" : 136.0,
+            "y" : 136.0
+          },
+          "look" : "young"
+        },
+        "bo" : {
+          "where" : "here"
+        },
+        "guest" : {
+          "where" : "away"
+        }
+      },
+      "facts" : {
+        "flag:0198d0c0-0000-7000-8000-000000000001" : {
+          "integer" : 0
+        },
+        "flag:0198d0c0-0000-7000-8000-000000000002" : {
+          "integer" : 0
+        },
+        "variable:0198d0c0-0000-7000-8000-000000000004" : {
+          "integer" : -3
+        },
+        "fact:core.items:held carrot #" : {
+          "integer" : 4
+        }
+      },
+      "camera" : {
+        "at" : {
+          "x" : 24.0,
+          "y" : 72.0
+        },
+        "zoom" : 2.0
+      },
+      "sounds" : {
+        "music" : {
+          "file" : "00000000-0000-0001-0000-000000000001",
+          "volume" : 1.0,
+          "known" : true
+        }
+      },
+      "variant" : {
+        "season" : "winter"
+      },
+      "unsure" : [ ]
+    },
+    "ask" : {
+      "map" : "village",
+      "people" : {
+        "mira" : {
+          "where" : "here",
+          "map" : "village",
+          "at" : {
+            "x" : 24.0,
+            "y" : 56.0
+          },
+          "look" : "cape"
+        },
+        "jon" : {
+          "where" : "here",
+          "map" : "village",
+          "at" : {
+            "x" : 24.0,
+            "y" : 40.0
+          }
+        },
+        "bo" : {
+          "where" : "here"
+        },
+        "guest" : {
+          "where" : "away"
+        }
+      },
+      "facts" : {
+        "flag:0198d0c0-0000-7000-8000-000000000001" : {
+          "integer" : 0
+        },
+        "flag:0198d0c0-0000-7000-8000-000000000002" : {
+          "integer" : 0
+        },
+        "variable:0198d0c0-0000-7000-8000-000000000004" : {
+          "integer" : -3
+        },
+        "fact:core.items:held carrot #" : {
+          "integer" : 4
+        }
+      },
+      "camera" : {
+        "at" : {
+          "x" : 24.0,
+          "y" : 72.0
+        },
+        "zoom" : 2.0
+      },
+      "sounds" : {
+        "music" : {
+          "file" : "00000000-0000-0001-0000-000000000001",
+          "volume" : 1.0,
+          "known" : true
+        }
+      },
+      "variant" : { },
+      "unsure" : [ ]
+    },
+    "stays" : {
+      "map" : "village",
+      "people" : {
+        "mira" : {
+          "where" : "here",
+          "map" : "village",
+          "at" : {
+            "x" : 24.0,
+            "y" : 56.0
+          },
+          "look" : "cape"
+        },
+        "jon" : {
+          "where" : "here",
+          "map" : "village",
+          "at" : {
+            "x" : 24.0,
+            "y" : 40.0
+          }
+        },
+        "bo" : {
+          "where" : "here"
+        },
+        "guest" : {
+          "where" : "away"
+        }
+      },
+      "facts" : {
+        "flag:0198d0c0-0000-7000-8000-000000000001" : {
+          "integer" : 0
+        },
+        "flag:0198d0c0-0000-7000-8000-000000000002" : {
+          "integer" : 0
+        },
+        "variable:0198d0c0-0000-7000-8000-000000000004" : {
+          "integer" : -3
+        },
+        "fact:core.items:held carrot #" : {
+          "integer" : 4
+        }
+      },
+      "camera" : {
+        "at" : {
+          "x" : 24.0,
+          "y" : 72.0
+        },
+        "zoom" : 2.0
+      },
+      "sounds" : {
+        "music" : {
+          "file" : "00000000-0000-0001-0000-000000000001",
+          "volume" : 1.0,
+          "known" : true
+        }
+      },
+      "variant" : { },
+      "unsure" : [ ]
+    },
+    "goes" : {
+      "map" : "village",
+      "people" : {
+        "mira" : {
+          "where" : "here",
+          "map" : "village",
+          "at" : {
+            "x" : 24.0,
+            "y" : 56.0
+          },
+          "look" : "cape"
+        },
+        "jon" : {
+          "where" : "here",
+          "map" : "village",
+          "at" : {
+            "x" : 24.0,
+            "y" : 40.0
+          }
+        },
+        "bo" : {
+          "where" : "here"
+        },
+        "guest" : {
+          "where" : "away"
+        }
+      },
+      "facts" : {
+        "flag:0198d0c0-0000-7000-8000-000000000001" : {
+          "integer" : 0
+        },
+        "flag:0198d0c0-0000-7000-8000-000000000002" : {
+          "integer" : 0
+        },
+        "variable:0198d0c0-0000-7000-8000-000000000004" : {
+          "integer" : -3
+        },
+        "fact:core.items:held carrot #" : {
+          "integer" : 4
+        }
+      },
+      "camera" : {
+        "at" : {
+          "x" : 24.0,
+          "y" : 72.0
+        },
+        "zoom" : 2.0
+      },
+      "sounds" : {
+        "music" : {
+          "file" : "00000000-0000-0001-0000-000000000001",
+          "volume" : 1.0,
+          "known" : true
+        }
+      },
+      "variant" : { },
+      "unsure" : [ ]
+    },
+    "line" : {
+      "map" : "village",
+      "people" : {
+        "mira" : {
+          "where" : "here",
+          "map" : "village",
+          "at" : {
+            "x" : 24.0,
+            "y" : 56.0
+          },
+          "look" : "cape"
+        },
+        "jon" : {
+          "where" : "here",
+          "map" : "village",
+          "at" : {
+            "x" : 24.0,
+            "y" : 40.0
+          }
+        },
+        "bo" : {
+          "where" : "here"
+        },
+        "guest" : {
+          "where" : "away"
+        }
+      },
+      "facts" : {
+        "flag:0198d0c0-0000-7000-8000-000000000001" : {
+          "integer" : 0
+        },
+        "flag:0198d0c0-0000-7000-8000-000000000002" : {
+          "integer" : 0
+        },
+        "variable:0198d0c0-0000-7000-8000-000000000004" : {
+          "integer" : -3
+        },
+        "fact:core.items:held carrot #" : {
+          "integer" : 4
+        }
+      },
+      "camera" : {
+        "at" : {
+          "x" : 24.0,
+          "y" : 72.0
+        },
+        "zoom" : 2.0
+      },
+      "sounds" : {
+        "music" : {
+          "file" : "00000000-0000-0001-0000-000000000001",
+          "volume" : 1.0,
+          "known" : true
+        }
+      },
+      "variant" : { },
+      "unsure" : [ ]
+    },
+    "hidden" : {
+      "map" : "village",
+      "people" : {
+        "mira" : {
+          "where" : "here",
+          "map" : "village",
+          "at" : {
+            "x" : 24.0,
+            "y" : 56.0
+          },
+          "look" : "cape"
+        },
+        "jon" : {
+          "where" : "here",
+          "map" : "village",
+          "at" : {
+            "x" : 24.0,
+            "y" : 40.0
+          }
+        },
+        "bo" : {
+          "where" : "here"
+        },
+        "guest" : {
+          "where" : "away"
+        }
+      },
+      "facts" : {
+        "flag:0198d0c0-0000-7000-8000-000000000001" : {
+          "integer" : 0
+        },
+        "flag:0198d0c0-0000-7000-8000-000000000002" : {
+          "integer" : 0
+        },
+        "variable:0198d0c0-0000-7000-8000-000000000004" : {
+          "integer" : -3
+        },
+        "fact:core.items:held carrot #" : {
+          "integer" : 4
+        }
+      },
+      "camera" : {
+        "at" : {
+          "x" : 24.0,
+          "y" : 72.0
+        },
+        "zoom" : 2.0
+      },
+      "sounds" : {
+        "music" : {
+          "file" : "00000000-0000-0001-0000-000000000001",
+          "volume" : 1.0,
+          "known" : true
+        }
+      },
+      "variant" : { },
+      "unsure" : [ ]
+    },
+    "never" : {
+      "map" : "village",
+      "people" : {
+        "mira" : {
+          "where" : "here",
+          "map" : "village",
+          "at" : {
+            "x" : 24.0,
+            "y" : 56.0
+          },
+          "look" : "cape"
+        },
+        "jon" : {
+          "where" : "here",
+          "map" : "village",
+          "at" : {
+            "x" : 24.0,
+            "y" : 40.0
+          }
+        },
+        "bo" : {
+          "where" : "here"
+        },
+        "guest" : {
+          "where" : "away"
+        }
+      },
+      "facts" : {
+        "flag:0198d0c0-0000-7000-8000-000000000001" : {
+          "integer" : 0
+        },
+        "flag:0198d0c0-0000-7000-8000-000000000002" : {
+          "integer" : 0
+        },
+        "variable:0198d0c0-0000-7000-8000-000000000004" : {
+          "integer" : -3
+        },
+        "fact:core.items:held carrot #" : {
+          "integer" : 4
+        }
+      },
+      "camera" : {
+        "at" : {
+          "x" : 24.0,
+          "y" : 72.0
+        },
+        "zoom" : 2.0
+      },
+      "sounds" : {
+        "music" : {
+          "file" : "00000000-0000-0001-0000-000000000001",
+          "volume" : 1.0,
+          "known" : true
+        }
+      },
+      "variant" : { },
+      "unsure" : [ ]
+    },
+    "dance" : {
+      "map" : "village",
+      "people" : {
+        "mira" : {
+          "where" : "here",
+          "map" : "village",
+          "at" : {
+            "x" : 24.0,
+            "y" : 56.0
+          },
+          "look" : "cape"
+        },
+        "jon" : {
+          "where" : "here",
+          "map" : "village",
+          "at" : {
+            "x" : 24.0,
+            "y" : 40.0
+          }
+        },
+        "bo" : {
+          "where" : "here"
+        },
+        "guest" : {
+          "where" : "away"
+        }
+      },
+      "facts" : {
+        "flag:0198d0c0-0000-7000-8000-000000000001" : {
+          "integer" : 0
+        },
+        "flag:0198d0c0-0000-7000-8000-000000000002" : {
+          "integer" : 0
+        },
+        "variable:0198d0c0-0000-7000-8000-000000000004" : {
+          "integer" : -3
+        },
+        "fact:core.items:held carrot #" : {
+          "integer" : 4
+        }
+      },
+      "camera" : {
+        "at" : {
+          "x" : 24.0,
+          "y" : 72.0
+        },
+        "zoom" : 2.0
+      },
+      "sounds" : {
+        "music" : {
+          "file" : "00000000-0000-0001-0000-000000000001",
+          "volume" : 1.0,
+          "known" : true
+        }
+      },
+      "variant" : { },
+      "unsure" : [ ]
+    },
+    "if" : {
+      "map" : "village",
+      "people" : {
+        "mira" : {
+          "where" : "unknown",
+          "look" : "cape"
+        },
+        "jon" : {
+          "where" : "unknown"
+        },
+        "bo" : {
+          "where" : "unknown"
+        },
+        "guest" : {
+          "where" : "unknown"
+        }
+      },
+      "facts" : { },
+      "camera" : {
+        "at" : {
+          "x" : 24.0,
+          "y" : 72.0
+        },
+        "zoom" : 2.0
+      },
+      "sounds" : {
+        "music" : {
+          "file" : "00000000-0000-0001-0000-000000000001",
+          "volume" : 1.0,
+          "known" : false
+        }
+      },
+      "variant" : { },
+      "unsure" : [ "map", "camera", "sounds", "variant" ]
+    },
+    "walk" : {
+      "map" : "village",
+      "people" : {
+        "mira" : {
+          "where" : "unknown",
+          "look" : "cape"
+        },
+        "jon" : {
+          "where" : "unknown"
+        },
+        "bo" : {
+          "where" : "unknown"
+        },
+        "guest" : {
+          "where" : "unknown"
+        }
+      },
+      "facts" : { },
+      "camera" : {
+        "at" : {
+          "x" : 24.0,
+          "y" : 72.0
+        },
+        "zoom" : 2.0
+      },
+      "sounds" : {
+        "music" : {
+          "file" : "00000000-0000-0001-0000-000000000001",
+          "volume" : 1.0,
+          "known" : false
+        }
+      },
+      "variant" : { },
+      "unsure" : [ "map", "camera", "sounds", "variant" ]
+    },
+    "end" : {
+      "map" : "village",
+      "people" : {
+        "mira" : {
+          "where" : "here",
+          "map" : "village",
+          "at" : {
+            "x" : 24.0,
+            "y" : 24.0
+          },
+          "look" : "cape"
+        },
+        "jon" : {
+          "where" : "unknown"
+        },
+        "bo" : {
+          "where" : "unknown"
+        },
+        "guest" : {
+          "where" : "unknown"
+        }
+      },
+      "facts" : { },
+      "camera" : {
+        "at" : {
+          "x" : 24.0,
+          "y" : 72.0
+        },
+        "zoom" : 2.0
+      },
+      "sounds" : {
+        "music" : {
+          "file" : "00000000-0000-0001-0000-000000000001",
+          "volume" : 1.0,
+          "known" : false
+        }
+      },
+      "variant" : { },
+      "unsure" : [ "map", "camera", "sounds", "variant" ]
+    },
+    "behind" : {
+      "map" : "village",
+      "people" : {
+        "mira" : {
+          "where" : "here",
+          "map" : "village",
+          "at" : {
+            "x" : 24.0,
+            "y" : 24.0
+          },
+          "look" : "cape"
+        },
+        "jon" : {
+          "where" : "unknown"
+        },
+        "bo" : {
+          "where" : "unknown"
+        },
+        "guest" : {
+          "where" : "unknown"
+        }
+      },
+      "facts" : { },
+      "camera" : {
+        "at" : {
+          "x" : 24.0,
+          "y" : 72.0
+        },
+        "zoom" : 2.0
+      },
+      "sounds" : {
+        "music" : {
+          "file" : "00000000-0000-0001-0000-000000000001",
+          "volume" : 1.0,
+          "known" : false
+        }
+      },
+      "variant" : { },
+      "unsure" : [ "map", "camera", "sounds", "variant" ]
+    }
+  },
+  "after" : {
+    "map" : "village",
+    "people" : {
+      "mira" : {
+        "where" : "here",
+        "map" : "village",
+        "at" : {
+          "x" : 24.0,
+          "y" : 24.0
+        },
+        "look" : "cape"
+      },
+      "jon" : {
+        "where" : "unknown"
+      },
+      "bo" : {
+        "where" : "unknown"
+      },
+      "guest" : {
+        "where" : "unknown"
+      }
+    },
+    "facts" : { },
+    "camera" : {
+      "at" : {
+        "x" : 24.0,
+        "y" : 72.0
+      },
+      "zoom" : 2.0
+    },
+    "sounds" : {
+      "music" : {
+        "file" : "00000000-0000-0001-0000-000000000001",
+        "volume" : 1.0,
+        "known" : false
+      }
+    },
+    "variant" : { },
+    "unsure" : [ "map", "camera", "sounds", "variant" ]
+  }
+}

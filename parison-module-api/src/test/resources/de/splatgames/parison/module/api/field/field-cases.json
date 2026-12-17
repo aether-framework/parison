@@ -1,0 +1,113 @@
+{
+  "about": "Field schemas in their JSON form, shared by the Java and the TypeScript tests: a schema with every field type as the tests read it (explicit defaults and whole numbers written as decimals included), the same schema exactly as the Java codec writes it (written), values checked against it with the violations expected as path and code in any order, and schemas both sides refuse to read. Values never change: a value that does not fit is reported, never converted.",
+  "schema": {
+    "fields": [
+      { "id": "name", "label": { "text": "Name", "translations": { "de": "Name", "ja": "名前" } }, "type": { "kind": "text" }, "mandatory": true, "readOnly": false, "placeholder": { "text": "Bram" }, "pattern": "[A-Za-z ]+", "maxLength": 12, "includedInExport": true },
+      { "id": "bio", "label": { "text": "Biography", "translations": {} }, "type": { "kind": "multiline", "options": [] } },
+      { "id": "level", "label": { "text": "Level" }, "type": { "kind": "int" }, "unit": "lv", "defaultValue": 1, "min": 1.0, "max": 99 },
+      { "id": "speed", "label": { "text": "Speed" }, "type": { "kind": "float" }, "min": 0, "max": 2.5 },
+      { "id": "hp", "label": { "text": "Health" }, "type": { "kind": "int" }, "preset": "stat" },
+      { "id": "luck", "label": { "text": "Luck" }, "type": { "kind": "int" }, "preset": "missing" },
+      { "id": "hostile", "label": { "text": "Hostile" }, "type": { "kind": "bool" }, "readOnly": true, "defaultValue": false },
+      { "id": "tint", "label": { "text": "Tint" }, "type": { "kind": "color" } },
+      { "id": "mood", "label": { "text": "Mood" }, "type": { "kind": "choice", "options": ["calm", "angry", "sad"] }, "defaultValue": "calm" },
+      { "id": "traits", "label": { "text": "Traits" }, "type": { "kind": "flags", "options": ["brave", "shy", "loud"] }, "maxLength": 2 },
+      { "id": "tags", "label": { "text": "Tags" }, "type": { "kind": "list", "item": { "kind": "text" } }, "maxLength": 3 },
+      { "id": "stats", "label": { "text": "Stats" }, "type": { "kind": "list", "item": { "kind": "group", "fields": [
+        { "id": "hp", "label": { "text": "Health" }, "type": { "kind": "int" }, "preset": "stat" },
+        { "id": "mp", "label": { "text": "Mana" }, "type": { "kind": "int" } }
+      ] } } },
+      { "id": "home", "label": { "text": "Home" }, "type": { "kind": "group", "fields": [
+        { "id": "x", "label": { "text": "X" }, "type": { "kind": "float" } },
+        { "id": "y", "label": { "text": "Y" }, "type": { "kind": "float" } }
+      ] } },
+      { "id": "portrait", "label": { "text": "Portrait" }, "type": { "kind": "file" }, "includedInExport": false },
+      { "id": "friend", "label": { "text": "Friend" }, "type": { "kind": "reference", "documentTypes": ["core.npc/character", "core.npc/archetype"] } },
+      { "id": "when", "label": { "text": "When" }, "type": { "kind": "custom", "custom": "core.world/condition" } }
+    ],
+    "presets": [
+      { "id": "stat", "label": { "text": "Stat" }, "type": { "kind": "int" }, "mandatory": true, "min": 0, "max": 999, "unit": "points" }
+    ]
+  },
+  "written": {
+    "fields": [
+      { "id": "name", "label": { "text": "Name", "translations": { "de": "Name", "ja": "名前" } }, "type": { "kind": "text" }, "mandatory": true, "placeholder": { "text": "Bram" }, "pattern": "[A-Za-z ]+", "maxLength": 12 },
+      { "id": "bio", "label": { "text": "Biography" }, "type": { "kind": "multiline" } },
+      { "id": "level", "label": { "text": "Level" }, "type": { "kind": "int" }, "unit": "lv", "defaultValue": 1, "min": 1, "max": 99 },
+      { "id": "speed", "label": { "text": "Speed" }, "type": { "kind": "float" }, "min": 0, "max": 2.5 },
+      { "id": "hp", "label": { "text": "Health" }, "type": { "kind": "int" }, "preset": "stat" },
+      { "id": "luck", "label": { "text": "Luck" }, "type": { "kind": "int" }, "preset": "missing" },
+      { "id": "hostile", "label": { "text": "Hostile" }, "type": { "kind": "bool" }, "readOnly": true, "defaultValue": false },
+      { "id": "tint", "label": { "text": "Tint" }, "type": { "kind": "color" } },
+      { "id": "mood", "label": { "text": "Mood" }, "type": { "kind": "choice", "options": ["calm", "angry", "sad"] }, "defaultValue": "calm" },
+      { "id": "traits", "label": { "text": "Traits" }, "type": { "kind": "flags", "options": ["brave", "shy", "loud"] }, "maxLength": 2 },
+      { "id": "tags", "label": { "text": "Tags" }, "type": { "kind": "list", "item": { "kind": "text" } }, "maxLength": 3 },
+      { "id": "stats", "label": { "text": "Stats" }, "type": { "kind": "list", "item": { "kind": "group", "fields": [
+        { "id": "hp", "label": { "text": "Health" }, "type": { "kind": "int" }, "preset": "stat" },
+        { "id": "mp", "label": { "text": "Mana" }, "type": { "kind": "int" } }
+      ] } } },
+      { "id": "home", "label": { "text": "Home" }, "type": { "kind": "group", "fields": [
+        { "id": "x", "label": { "text": "X" }, "type": { "kind": "float" } },
+        { "id": "y", "label": { "text": "Y" }, "type": { "kind": "float" } }
+      ] } },
+      { "id": "portrait", "label": { "text": "Portrait" }, "type": { "kind": "file" }, "includedInExport": false },
+      { "id": "friend", "label": { "text": "Friend" }, "type": { "kind": "reference", "documentTypes": ["core.npc/character", "core.npc/archetype"] } },
+      { "id": "when", "label": { "text": "When" }, "type": { "kind": "custom", "custom": "core.world/condition" } }
+    ],
+    "presets": [
+      { "id": "stat", "label": { "text": "Stat" }, "type": { "kind": "int" }, "mandatory": true, "unit": "points", "min": 0, "max": 999 }
+    ]
+  },
+  "checks": [
+    { "about": "every value fits", "values": { "name": "Bram", "bio": "line\nline", "level": 5, "speed": 1.5, "hp": 10, "luck": -3, "hostile": true, "tint": "#a0c4ff", "mood": "calm", "traits": ["brave", "loud"], "tags": ["a", ""], "stats": [{ "hp": 1, "mp": 2 }, { "hp": 0 }], "home": { "x": 1, "y": 2.5 }, "portrait": { "asset": "a1" }, "friend": { "document": "d1" }, "when": { "all": [] } }, "violations": [] },
+    { "about": "mandatory fields, also through a preset", "values": {}, "violations": [{ "path": "name", "code": "required" }, { "path": "hp", "code": "required" }] },
+    { "about": "null counts as missing", "values": { "name": null, "hp": 3, "bio": null, "when": null }, "violations": [{ "path": "name", "code": "required" }] },
+    { "about": "nothing is coerced", "values": { "name": "Bram", "hp": "12", "level": "5", "speed": "1.5", "hostile": "true", "mood": "Calm", "bio": 3, "tint": 16711680 }, "violations": [{ "path": "hp", "code": "type" }, { "path": "level", "code": "type" }, { "path": "speed", "code": "type" }, { "path": "hostile", "code": "type" }, { "path": "mood", "code": "option" }, { "path": "bio", "code": "type" }, { "path": "tint", "code": "type" }] },
+    { "about": "whole numbers stay whole and within what a browser holds exactly", "values": { "name": "Bram", "hp": 5.5, "level": 9007199254740992, "luck": true }, "violations": [{ "path": "hp", "code": "type" }, { "path": "level", "code": "type" }, { "path": "luck", "code": "type" }] },
+    { "about": "pattern", "values": { "name": "Bram 2", "hp": 1 }, "violations": [{ "path": "name", "code": "pattern" }] },
+    { "about": "maximum length", "values": { "name": "A very long name", "hp": 1 }, "violations": [{ "path": "name", "code": "max-length" }] },
+    { "about": "one line, and a line break breaks the pattern too", "values": { "name": "Br\nam", "hp": 1 }, "violations": [{ "path": "name", "code": "one-line" }, { "path": "name", "code": "pattern" }] },
+    { "about": "blank text of a mandatory field, the pattern skips empty text", "values": { "name": "", "hp": 1 }, "violations": [{ "path": "name", "code": "required" }] },
+    { "about": "white space of every kind counts as blank", "values": { "name": "\u00a0\u2003", "hp": 1, "tags": ["\u00a0"] }, "violations": [{ "path": "name", "code": "required" }, { "path": "name", "code": "pattern" }] },
+    { "about": "bounds, also from a preset", "values": { "name": "Bram", "level": 0, "speed": 2.6, "hp": 1000 }, "violations": [{ "path": "level", "code": "min" }, { "path": "speed", "code": "max" }, { "path": "hp", "code": "max" }] },
+    { "about": "bounds below", "values": { "name": "Bram", "level": 100, "speed": -0.5, "hp": -1 }, "violations": [{ "path": "level", "code": "max" }, { "path": "speed", "code": "min" }, { "path": "hp", "code": "min" }] },
+    { "about": "flags", "values": { "name": "Bram", "hp": 1, "traits": ["brave", "brave", "calm"] }, "violations": [{ "path": "traits[1]", "code": "repeated" }, { "path": "traits[2]", "code": "option" }, { "path": "traits", "code": "max-items" }] },
+    { "about": "flags that are no list", "values": { "name": "Bram", "hp": 1, "traits": "brave" }, "violations": [{ "path": "traits", "code": "type" }] },
+    { "about": "list items", "values": { "name": "Bram", "hp": 1, "tags": ["a", null, 3, "b"] }, "violations": [{ "path": "tags[1]", "code": "empty-item" }, { "path": "tags[2]", "code": "type" }, { "path": "tags", "code": "max-items" }] },
+    { "about": "groups inside a list, with the preset applied to the nested field", "values": { "name": "Bram", "hp": 1, "stats": [{ "mp": 1 }, { "hp": -1, "xp": 2 }, 5] }, "violations": [{ "path": "stats[0].hp", "code": "required" }, { "path": "stats[1].hp", "code": "min" }, { "path": "stats[1].xp", "code": "unknown-field" }, { "path": "stats[2]", "code": "type" }] },
+    { "about": "a group", "values": { "name": "Bram", "hp": 1, "home": { "x": "1", "y": null } }, "violations": [{ "path": "home.x", "code": "type" }] },
+    { "about": "a group that is no object", "values": { "name": "Bram", "hp": 1, "home": [] }, "violations": [{ "path": "home", "code": "type" }] },
+    { "about": "files and references", "values": { "name": "Bram", "hp": 1, "portrait": { "asset": 5 }, "friend": { "document": " " } }, "violations": [{ "path": "portrait", "code": "type" }, { "path": "friend", "code": "type" }] },
+    { "about": "a document of non-breaking spaces is no document", "values": { "name": "Bram", "hp": 1, "friend": { "document": "\u00a0\u2007" } }, "violations": [{ "path": "friend", "code": "type" }] },
+    { "about": "field ids that are also names of object properties are fields like any other", "values": { "name": "Bram", "hp": 1, "constructor": 1, "__proto__": 2 }, "violations": [{ "path": "constructor", "code": "unknown-field" }, { "path": "__proto__", "code": "unknown-field" }] },
+    { "about": "a reference written as text", "values": { "name": "Bram", "hp": 1, "friend": "d1", "portrait": "a1" }, "violations": [{ "path": "friend", "code": "type" }, { "path": "portrait", "code": "type" }] },
+    { "about": "a custom type no module checks takes any value", "values": { "name": "Bram", "hp": 1, "when": 0 }, "violations": [] },
+    { "about": "colors", "values": { "name": "Bram", "hp": 1, "tint": "#ABCDEF12" }, "violations": [] },
+    { "about": "colors that are not", "values": { "name": "Bram", "hp": 1, "tint": "#abc" }, "violations": [{ "path": "tint", "code": "type" }] },
+    { "about": "keys the schema lacks", "values": { "name": "Bram", "hp": 1, "extra": 1, "7": true }, "violations": [{ "path": "extra", "code": "unknown-field" }, { "path": "7", "code": "unknown-field" }] },
+    { "about": "values that are no object", "values": [], "violations": [{ "path": "", "code": "type" }] }
+  ],
+  "refused": [
+    { "about": "two fields with one id", "schema": { "fields": [{ "id": "a", "label": { "text": "A" }, "type": { "kind": "text" } }, { "id": "a", "label": { "text": "A" }, "type": { "kind": "int" } }] } },
+    { "about": "two nested fields with one id", "schema": { "fields": [{ "id": "g", "label": { "text": "G" }, "type": { "kind": "group", "fields": [{ "id": "a", "label": { "text": "A" }, "type": { "kind": "text" } }, { "id": "a", "label": { "text": "A" }, "type": { "kind": "text" } }] } }] } },
+    { "about": "an id with capitals", "schema": { "fields": [{ "id": "Name", "label": { "text": "Name" }, "type": { "kind": "text" } }] } },
+    { "about": "a choice without options", "schema": { "fields": [{ "id": "a", "label": { "text": "A" }, "type": { "kind": "choice", "options": [] } }] } },
+    { "about": "a repeated option", "schema": { "fields": [{ "id": "a", "label": { "text": "A" }, "type": { "kind": "choice", "options": ["x", "x"] } }] } },
+    { "about": "text with options", "schema": { "fields": [{ "id": "a", "label": { "text": "A" }, "type": { "kind": "text", "options": ["x"] } }] } },
+    { "about": "a list without an item type", "schema": { "fields": [{ "id": "a", "label": { "text": "A" }, "type": { "kind": "list" } }] } },
+    { "about": "a reference without document types", "schema": { "fields": [{ "id": "a", "label": { "text": "A" }, "type": { "kind": "reference" } }] } },
+    { "about": "a custom type without a module", "schema": { "fields": [{ "id": "a", "label": { "text": "A" }, "type": { "kind": "custom", "custom": "condition" } }] } },
+    { "about": "a kind nobody knows", "schema": { "fields": [{ "id": "a", "label": { "text": "A" }, "type": { "kind": "vector" } }] } },
+    { "about": "a least value above the greatest", "schema": { "fields": [{ "id": "a", "label": { "text": "A" }, "type": { "kind": "int" }, "min": 5, "max": 1 }] } },
+    { "about": "a bound written as text", "schema": { "fields": [{ "id": "a", "label": { "text": "A" }, "type": { "kind": "int" }, "min": "1" }] } },
+    { "about": "a maximum length below one", "schema": { "fields": [{ "id": "a", "label": { "text": "A" }, "type": { "kind": "text" }, "maxLength": 0 }] } },
+    { "about": "a pattern that does not compile", "schema": { "fields": [{ "id": "a", "label": { "text": "A" }, "type": { "kind": "text" }, "pattern": "[a-" }] } },
+    { "about": "a missing label", "schema": { "fields": [{ "id": "a", "type": { "kind": "text" } }] } },
+    { "about": "a blank label", "schema": { "fields": [{ "id": "a", "label": { "text": " " }, "type": { "kind": "text" } }] } },
+    { "about": "a flag written as text", "schema": { "fields": [{ "id": "a", "label": { "text": "A" }, "type": { "kind": "text" }, "mandatory": "true" }] } },
+    { "about": "a preset that names a preset", "schema": { "fields": [], "presets": [{ "id": "p", "label": { "text": "P" }, "type": { "kind": "int" }, "preset": "q" }] } },
+    { "about": "two presets with one id", "schema": { "fields": [], "presets": [{ "id": "p", "label": { "text": "P" }, "type": { "kind": "int" } }, { "id": "p", "label": { "text": "P" }, "type": { "kind": "text" } }] } },
+    { "about": "fields that are no list", "schema": { "fields": {} } },
+    { "about": "no fields at all", "schema": {} }
+  ]
+}

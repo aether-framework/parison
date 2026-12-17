@@ -1,0 +1,40 @@
+{
+  "key": "good_morning",
+  "trigger": {
+    "kind": "talk",
+    "who": "mira"
+  },
+  "cast": [
+    {
+      "id": "mira",
+      "who": {
+        "character": {
+          "document": "0193b0a0-0000-7000-8000-000000000103"
+        }
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "0193b0a0-0000-7000-8000-000000000a01",
+      "note": "Say it softly.",
+      "step": {
+        "$payload": "core.cutscene:line",
+        "version": 1,
+        "data": {
+          "speaker": "mira"
+        }
+      }
+    },
+    {
+      "id": "0193b0a0-0000-7000-8000-000000000a02",
+      "step": {
+        "$payload": "core.cutscene:wait",
+        "version": 1,
+        "data": {
+          "millis": 500
+        }
+      }
+    }
+  ]
+}

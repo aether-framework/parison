@@ -1,0 +1,105 @@
+{
+  "about": "A point in nothing at all, and one that only stands in a slot",
+  "story": {
+    "id": "story",
+    "name": "Story",
+    "content": {
+      "logline": "",
+      "setting": "",
+      "ending": "",
+      "shape": "",
+      "answers": {},
+      "threads": [],
+      "slots": [
+        {
+          "id": "s1",
+          "shapeSlot": "hook",
+          "answer": "",
+          "state": "open"
+        }
+      ]
+    }
+  },
+  "points": [
+    {
+      "id": "p1",
+      "name": "New point",
+      "content": {
+        "title": "",
+        "summary": "",
+        "slotId": "",
+        "rank": "V",
+        "threads": [],
+        "people": [],
+        "flags": [],
+        "state": "idea",
+        "notes": [],
+        "serves": []
+      }
+    },
+    {
+      "id": "p2",
+      "name": "Arrival",
+      "content": {
+        "title": "Arrival",
+        "summary": "",
+        "slotId": "s1",
+        "rank": "V",
+        "threads": [],
+        "people": [],
+        "flags": [],
+        "state": "idea",
+        "notes": [],
+        "serves": []
+      }
+    }
+  ],
+  "arcs": [],
+  "surroundings": {
+    "characters": {},
+    "flags": {}
+  },
+  "expected": {
+    "points": [
+      "p2",
+      "p1"
+    ],
+    "notPlaced": [
+      "p1"
+    ],
+    "slots": [
+      {
+        "id": "s1",
+        "progress": "open",
+        "points": [
+          "p2"
+        ]
+      }
+    ],
+    "threads": [],
+    "people": [],
+    "flags": [],
+    "counts": {
+      "points": 2,
+      "ideas": 2,
+      "drafted": 0,
+      "agreed": 0,
+      "planned": 0,
+      "slots": 1,
+      "filledSlots": 0,
+      "laterSlots": 0,
+      "openSlots": 1,
+      "threads": 0,
+      "people": 0,
+      "arcs": 0
+    },
+    "findings": [
+      {
+        "code": "point-loose",
+        "document": "p1",
+        "path": "",
+        "text": "\"New point\" is in no thread and no part of the story yet."
+      }
+    ]
+  }
+}

@@ -1,0 +1,262 @@
+{
+  "frameWidth": 16,
+  "frameHeight": 32,
+  "columns": 4,
+  "foot": {
+    "x": 8,
+    "y": 30,
+    "width": 6,
+    "height": 2
+  },
+  "directions": [
+    {
+      "key": "down",
+      "name": "Down"
+    },
+    {
+      "key": "left",
+      "name": "Left"
+    },
+    {
+      "key": "right",
+      "name": "Right"
+    },
+    {
+      "key": "up",
+      "name": "Up"
+    }
+  ],
+  "animations": [
+    {
+      "key": "idle",
+      "name": "Idle",
+      "first": 0,
+      "frames": 2,
+      "durations": [
+        500,
+        500
+      ],
+      "directions": [
+        "down",
+        "left",
+        "right",
+        "up"
+      ],
+      "loop": true
+    },
+    {
+      "key": "walk",
+      "name": "Walk",
+      "first": 8,
+      "frames": 3,
+      "durations": [
+        100,
+        100,
+        100
+      ],
+      "directions": [
+        "down",
+        "up"
+      ],
+      "loop": true
+    }
+  ],
+  "bodyTypes": [
+    {
+      "key": "slim",
+      "name": "Slim",
+      "drawOrder": []
+    },
+    {
+      "key": "broad",
+      "name": "Broad",
+      "drawOrder": [
+        "hair",
+        "base"
+      ]
+    }
+  ],
+  "slots": [
+    {
+      "key": "base",
+      "name": "Body",
+      "required": true
+    },
+    {
+      "key": "feet",
+      "name": "Feet",
+      "required": false
+    },
+    {
+      "key": "hair",
+      "name": "Hair",
+      "required": false
+    },
+    {
+      "key": "hat",
+      "name": "Hat",
+      "required": false
+    }
+  ],
+  "parts": [
+    {
+      "id": "01900000-0000-7000-8000-000000000001",
+      "slot": "base",
+      "name": "Body",
+      "sheet": {
+        "asset": "a0000000-0000-4000-8000-000000000001"
+      },
+      "bodyTypes": [],
+      "palettes": [
+        "skin"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "credits": "Example Artist"
+    },
+    {
+      "id": "01900000-0000-7000-8000-000000000002",
+      "slot": "base",
+      "name": "Broad body",
+      "sheet": {
+        "asset": "a0000000-0000-4000-8000-000000000002"
+      },
+      "bodyTypes": [
+        "broad"
+      ],
+      "palettes": [
+        "skin"
+      ]
+    },
+    {
+      "id": "01900000-0000-7000-8000-000000000003",
+      "slot": "feet",
+      "name": "Boots",
+      "sheet": {
+        "asset": "a0000000-0000-4000-8000-000000000003"
+      },
+      "bodyTypes": [],
+      "palettes": []
+    },
+    {
+      "id": "01900000-0000-7000-8000-000000000004",
+      "slot": "hair",
+      "name": "Long hair",
+      "sheet": {
+        "asset": "a0000000-0000-4000-8000-000000000004"
+      },
+      "bodyTypes": [],
+      "palettes": [
+        "hair"
+      ]
+    },
+    {
+      "id": "01900000-0000-7000-8000-000000000005",
+      "slot": "hair",
+      "name": "Short hair",
+      "sheet": {
+        "asset": "a0000000-0000-4000-8000-000000000005"
+      },
+      "bodyTypes": [],
+      "palettes": [
+        "hair"
+      ]
+    },
+    {
+      "id": "01900000-0000-7000-8000-000000000006",
+      "slot": "hat",
+      "name": "Straw hat",
+      "sheet": {
+        "asset": "a0000000-0000-4000-8000-000000000006"
+      },
+      "bodyTypes": [],
+      "palettes": []
+    },
+    {
+      "id": "01900000-0000-7000-8000-000000000007",
+      "slot": "hat",
+      "name": "Hood",
+      "sheet": {
+        "asset": "a0000000-0000-4000-8000-000000000007"
+      },
+      "bodyTypes": [],
+      "palettes": []
+    }
+  ],
+  "rules": [
+    {
+      "id": "01900000-0000-7000-8000-00000000000a",
+      "name": "A straw hat shortens long hair",
+      "slot": "hat",
+      "parts": [
+        "01900000-0000-7000-8000-000000000006"
+      ],
+      "hides": [],
+      "swaps": {
+        "01900000-0000-7000-8000-000000000004": "01900000-0000-7000-8000-000000000005"
+      }
+    },
+    {
+      "id": "01900000-0000-7000-8000-00000000000b",
+      "name": "A hood hides the hair",
+      "slot": "hat",
+      "parts": [
+        "01900000-0000-7000-8000-000000000007"
+      ],
+      "hides": [
+        "hair"
+      ],
+      "swaps": {}
+    }
+  ],
+  "palettes": [
+    {
+      "key": "skin",
+      "name": "Skin",
+      "source": [
+        "#f0c090",
+        "#c08060"
+      ],
+      "ramps": [
+        {
+          "key": "dark",
+          "name": "Dark",
+          "colors": [
+            "#8a5a3a",
+            "#5a3a20"
+          ]
+        },
+        {
+          "key": "pale",
+          "name": "Pale",
+          "colors": [
+            "#fff0e0",
+            "#e0c0a0"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "hair",
+      "name": "Hair",
+      "source": [
+        "#806040"
+      ],
+      "ramps": [
+        {
+          "key": "red",
+          "name": "Red",
+          "colors": [
+            "#c03020"
+          ]
+        },
+        {
+          "key": "black",
+          "name": "Black",
+          "colors": [
+            "#101010"
+          ]
+        }
+      ]
+    }
+  ]
+}

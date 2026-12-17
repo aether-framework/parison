@@ -1,0 +1,15 @@
+.idea/
+target/
+node_modules/
+.project
+.classpath
+.settings/
+.factorypath
+.vscode/
+.cifuzz-corpus/
+/data/
+/modules/
+temp/
+parison-web/public/__mock/
+*.iml
+*.tsbuildinfo

@@ -1,0 +1,8 @@
+{
+  "comment": "Development dependencies that emit code into the browser bundle. They are listed without their own dependencies, which stay in the build.",
+  "packages": [
+    { "name": "tailwindcss", "reason": "Its preflight and utility styles are generated into the shipped CSS." },
+    { "name": "tw-animate-css", "reason": "Its animation styles are generated into the shipped CSS." },
+    { "name": "vite", "reason": "Vite injects its module preload helper into the shipped scripts." }
+  ]
+}

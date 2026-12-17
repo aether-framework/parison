@@ -1,0 +1,31 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "name": "Parison module UI",
+  "readme": "none",
+  "tsconfig": "tsconfig.typedoc.json",
+  "entryPointStrategy": "resolve",
+  "entryPoints": [
+    "packages/module-sdk/src/index.ts",
+    "packages/module-sdk/src/host/index.ts",
+    "packages/module-sdk/src/testing/index.ts",
+    "packages/module-sdk/src/vite/index.ts",
+    "packages/ui/src/index.ts"
+  ],
+  "out": "target/typedoc",
+  "excludeInternal": true,
+  "excludePrivate": true,
+  "treatWarningsAsErrors": true,
+  "categoryOrder": [
+    "Define",
+    "Context",
+    "Document",
+    "Contributions",
+    "Assets",
+    "Collaboration",
+    "Work",
+    "Shell",
+    "Grid",
+    "History",
+    "*"
+  ]
+}

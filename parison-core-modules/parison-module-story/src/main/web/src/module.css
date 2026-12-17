@@ -1,0 +1,41 @@
+/*
+ * Copyright (c) 2026 Splatgames.de Software and Contributors
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+/*
+ * The styles of the Story module's UI: Tailwind's utilities for the classes the module uses, scoped to the
+ * module's elements by the build.
+ */
+
+@import "tailwindcss";
+
+/* The colors of the threads: each at least 3:1 against the ground it stands on, by day and by night. */
+.story-thread-coral { background-color: oklch(0.6 0.17 35); }
+.story-thread-sky { background-color: oklch(0.58 0.13 235); }
+.story-thread-ochre { background-color: oklch(0.6 0.12 85); }
+.story-thread-violet { background-color: oklch(0.55 0.19 300); }
+.story-thread-teal { background-color: oklch(0.57 0.1 195); }
+.story-thread-rose { background-color: oklch(0.57 0.2 5); }
+.story-thread-indigo { background-color: oklch(0.48 0.17 270); }
+.story-thread-stone { background-color: oklch(0.52 0.02 260); }
+
+.dark .story-thread-coral { background-color: oklch(0.74 0.15 35); }
+.dark .story-thread-sky { background-color: oklch(0.76 0.11 235); }
+.dark .story-thread-ochre { background-color: oklch(0.8 0.13 88); }
+.dark .story-thread-violet { background-color: oklch(0.74 0.15 300); }
+.dark .story-thread-teal { background-color: oklch(0.76 0.1 195); }
+.dark .story-thread-rose { background-color: oklch(0.72 0.17 5); }
+.dark .story-thread-indigo { background-color: oklch(0.7 0.14 272); }
+.dark .story-thread-stone { background-color: oklch(0.7 0.02 260); }

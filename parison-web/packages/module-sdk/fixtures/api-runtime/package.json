@@ -1,0 +1,8 @@
+{
+  "name": "parison-fixture-api-runtime",
+  "version": "0.3.0",
+  "private": true,
+  "description": "A module that imports another module's package at run time, which the build must refuse.",
+  "license": "Apache-2.0",
+  "type": "module"
+}

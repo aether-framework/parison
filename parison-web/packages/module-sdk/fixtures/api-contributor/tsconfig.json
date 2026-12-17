@@ -1,0 +1,7 @@
+{
+  "extends": "@parison/module-sdk/tsconfig.module.json",
+  "compilerOptions": {
+    "types": ["vite/client", "@parison-api/fixture.host"]
+  },
+  "include": ["src"]
+}

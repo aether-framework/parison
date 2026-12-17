@@ -1,0 +1,499 @@
+{
+  "head" : {
+    "version" : "1.10",
+    "tiledVersion" : "1.12.0",
+    "className" : "Dungeon",
+    "orientation" : "isometric",
+    "renderOrder" : "right-down",
+    "compressionLevel" : -1,
+    "width" : 4,
+    "height" : 4,
+    "tileWidth" : 32,
+    "tileHeight" : 16,
+    "hexSideLength" : 0,
+    "parallaxOriginX" : 0.0,
+    "parallaxOriginY" : 0.0,
+    "infinite" : false,
+    "nextLayerId" : 7,
+    "nextObjectId" : 12,
+    "properties" : [ {
+      "name" : "spawn",
+      "type" : "class",
+      "propertyType" : "Spawn",
+      "members" : [ {
+        "name" : "count",
+        "type" : "int",
+        "value" : "3"
+      }, {
+        "name" : "where",
+        "type" : "class",
+        "propertyType" : "Point",
+        "members" : [ {
+          "name" : "x",
+          "type" : "float",
+          "value" : "1.5"
+        } ]
+      } ]
+    }, {
+      "name" : "direction",
+      "type" : "int",
+      "propertyType" : "Direction",
+      "value" : "2"
+    }, {
+      "name" : "mood",
+      "propertyType" : "Mood",
+      "value" : "calm"
+    }, {
+      "name" : "music",
+      "type" : "file",
+      "value" : "../starely/ground.tsx",
+      "document" : {
+        "document" : "019a0000-0000-7000-8000-000000000010"
+      }
+    }, {
+      "name" : "loot",
+      "type" : "list",
+      "items" : [ {
+        "name" : "",
+        "type" : "int",
+        "value" : "1"
+      }, {
+        "name" : "",
+        "value" : "two"
+      }, {
+        "name" : "",
+        "type" : "list",
+        "items" : [ {
+          "name" : "",
+          "type" : "bool",
+          "value" : "true"
+        } ]
+      } ]
+    }, {
+      "name" : "tint",
+      "type" : "color",
+      "value" : "#80ff0000"
+    }, {
+      "name" : "note",
+      "value" : "first line\nsecond line"
+    }, {
+      "name" : "boss",
+      "type" : "object",
+      "value" : "3"
+    } ],
+    "tilesets" : [ {
+      "firstGid" : 1,
+      "source" : "",
+      "embedded" : {
+        "name" : "dungeon",
+        "className" : "Walls",
+        "tileWidth" : 32,
+        "tileHeight" : 16,
+        "spacing" : 1,
+        "margin" : 2,
+        "tileCount" : 4,
+        "columns" : 2,
+        "objectAlignment" : "bottom",
+        "image" : {
+          "source" : "../starely/dungeon.png",
+          "file" : {
+            "asset" : "019a0000-0000-7000-8000-000000000020"
+          },
+          "trans" : "ff00ff",
+          "width" : 67,
+          "height" : 35,
+          "variants" : [ ]
+        },
+        "tileOffset" : {
+          "x" : 0,
+          "y" : 8
+        },
+        "grid" : {
+          "orientation" : "isometric",
+          "width" : 32,
+          "height" : 16
+        },
+        "properties" : [ {
+          "name" : "biome",
+          "value" : "cave"
+        } ],
+        "wangSets" : [ {
+          "name" : "Ground",
+          "className" : "Terrain",
+          "type" : "corner",
+          "tile" : 0,
+          "properties" : [ {
+            "name" : "layer",
+            "value" : "ground"
+          } ],
+          "colors" : [ {
+            "name" : "Grass",
+            "className" : "Soft",
+            "color" : "#ff00ff00",
+            "tile" : 0,
+            "probability" : 1.0,
+            "properties" : [ {
+              "name" : "speed",
+              "type" : "float",
+              "value" : "1"
+            } ]
+          }, {
+            "name" : "Stone",
+            "className" : "",
+            "color" : "#ff808080",
+            "tile" : 1,
+            "probability" : 0.5,
+            "properties" : [ ]
+          } ],
+          "tiles" : [ {
+            "tileId" : 0,
+            "wangId" : "0,1,0,1,0,1,0,1"
+          }, {
+            "tileId" : 1,
+            "wangId" : "0,2,0,2,0,2,0,2"
+          } ],
+          "form" : {
+            "order" : [ ],
+            "texts" : [ ],
+            "attributes" : [ ],
+            "elements" : [ ],
+            "spaces" : [ ],
+            "propertiesAt" : 0
+          }
+        } ],
+        "transformations" : {
+          "hflip" : true,
+          "vflip" : false,
+          "rotate" : true,
+          "preferUntransformed" : true
+        },
+        "tiles" : [ {
+          "id" : 0,
+          "type" : "floor",
+          "probability" : 0.5,
+          "properties" : [ {
+            "name" : "walkable",
+            "type" : "bool",
+            "value" : "true"
+          } ],
+          "collision" : {
+            "layer" : {
+              "id" : "01a230f9-7628-7b35-a476-1cb5e55b57fd",
+              "tmxId" : 2,
+              "kind" : "OBJECTS",
+              "name" : "",
+              "className" : "",
+              "width" : 0,
+              "height" : 0,
+              "visible" : true,
+              "locked" : false,
+              "opacity" : 1.0,
+              "offsetX" : 0.0,
+              "offsetY" : 0.0,
+              "parallaxX" : 1.0,
+              "parallaxY" : 1.0,
+              "properties" : [ ],
+              "drawOrder" : "index",
+              "repeatX" : false,
+              "repeatY" : false,
+              "layers" : [ ]
+            },
+            "objects" : [ {
+              "x" : 0.0,
+              "y" : 4.0,
+              "tmxId" : 1,
+              "order" : "00000",
+              "shape" : "polyline",
+              "points" : [ 0.0, 0.0, 16.0, 8.0, 32.0, 0.0 ]
+            } ]
+          },
+          "animation" : [ {
+            "tileId" : 0,
+            "duration" : 100
+          }, {
+            "tileId" : 1,
+            "duration" : 150
+          } ]
+        } ],
+        "file" : {
+          "newline" : "\n",
+          "byteOrderMark" : false,
+          "finalNewline" : true,
+          "indent" : 1
+        }
+      },
+      "tileCount" : 4
+    } ],
+    "layers" : [ {
+      "id" : "01a230f9-762e-7f66-9f12-7a22be431515",
+      "tmxId" : 1,
+      "kind" : "GROUP",
+      "name" : "Ground",
+      "className" : "Area",
+      "width" : 0,
+      "height" : 0,
+      "visible" : true,
+      "locked" : true,
+      "opacity" : 0.8,
+      "tintColor" : "#ffc0c0c0",
+      "offsetX" : 4.0,
+      "offsetY" : -2.5,
+      "parallaxX" : 0.5,
+      "parallaxY" : 0.75,
+      "properties" : [ ],
+      "repeatX" : false,
+      "repeatY" : false,
+      "layers" : [ {
+        "id" : "01a230f9-762e-7ce6-828f-103adfdcaa3a",
+        "tmxId" : 2,
+        "kind" : "TILES",
+        "name" : "Floor",
+        "className" : "",
+        "width" : 4,
+        "height" : 4,
+        "visible" : true,
+        "locked" : false,
+        "opacity" : 1.0,
+        "offsetX" : 0.0,
+        "offsetY" : 0.0,
+        "parallaxX" : 1.0,
+        "parallaxY" : 1.0,
+        "mode" : "multiply",
+        "properties" : [ ],
+        "data" : {
+          "encoding" : "base64",
+          "compression" : "zlib",
+          "chunks" : [ ],
+          "kept" : [ ]
+        },
+        "repeatX" : false,
+        "repeatY" : false,
+        "layers" : [ ]
+      }, {
+        "id" : "01a230f9-762e-7b6b-bfb3-e202e0c078eb",
+        "tmxId" : 3,
+        "kind" : "IMAGE",
+        "name" : "Sky",
+        "className" : "",
+        "width" : 0,
+        "height" : 0,
+        "visible" : true,
+        "locked" : false,
+        "opacity" : 1.0,
+        "offsetX" : -16.0,
+        "offsetY" : 0.0,
+        "parallaxX" : 1.0,
+        "parallaxY" : 1.0,
+        "properties" : [ ],
+        "image" : {
+          "source" : "../starely/sky.png",
+          "file" : {
+            "asset" : "019a0000-0000-7000-8000-000000000021"
+          },
+          "width" : 256,
+          "height" : 128,
+          "variants" : [ ]
+        },
+        "repeatX" : true,
+        "repeatY" : true,
+        "layers" : [ ]
+      } ],
+      "form" : {
+        "order" : [ "id", "name", "class", "offsetx", "offsety", "opacity", "tintcolor", "parallaxx", "parallaxy", "locked" ],
+        "texts" : [ ],
+        "attributes" : [ ],
+        "elements" : [ ],
+        "spaces" : [ ]
+      }
+    }, {
+      "id" : "01a230f9-7634-7d96-9f86-a4d9553803da",
+      "tmxId" : 4,
+      "kind" : "OBJECTS",
+      "name" : "Things",
+      "className" : "Markers",
+      "width" : 0,
+      "height" : 0,
+      "visible" : true,
+      "locked" : false,
+      "opacity" : 1.0,
+      "offsetX" : 0.0,
+      "offsetY" : 0.0,
+      "parallaxX" : 1.0,
+      "parallaxY" : 1.0,
+      "properties" : [ {
+        "name" : "kind",
+        "value" : "markers"
+      } ],
+      "color" : "#ff0000ff",
+      "drawOrder" : "index",
+      "repeatX" : false,
+      "repeatY" : false,
+      "layers" : [ ]
+    }, {
+      "id" : "01a230f9-7635-7ab8-ae54-1e8747c14ae8",
+      "tmxId" : 5,
+      "kind" : "OBJECTS",
+      "name" : "Empty",
+      "className" : "",
+      "width" : 0,
+      "height" : 0,
+      "visible" : true,
+      "locked" : false,
+      "opacity" : 1.0,
+      "offsetX" : 0.0,
+      "offsetY" : 0.0,
+      "parallaxX" : 1.0,
+      "parallaxY" : 1.0,
+      "properties" : [ ],
+      "repeatX" : false,
+      "repeatY" : false,
+      "layers" : [ ]
+    } ],
+    "variants" : [ ],
+    "form" : {
+      "order" : [ "version", "tiledversion", "class", "orientation", "renderorder", "width", "height", "tilewidth", "tileheight", "infinite", "nextlayerid", "nextobjectid", "tool" ],
+      "texts" : [ ],
+      "attributes" : [ {
+        "name" : "tool",
+        "value" : "acme-editor"
+      } ],
+      "elements" : [ {
+        "index" : 0,
+        "xml" : "<!-- written by hand for Parison's tests -->"
+      }, {
+        "index" : 6,
+        "xml" : "<custom version=\"2\">\n  <setting name=\"grid\">on</setting>\n </custom>"
+      } ],
+      "spaces" : [ ],
+      "propertiesAt" : 1
+    },
+    "file" : {
+      "newline" : "\n",
+      "byteOrderMark" : false,
+      "finalNewline" : true,
+      "indent" : 1
+    }
+  },
+  "parts" : {
+    "objects/01a230f9-7634-7d96-9f86-a4d9553803da/0,0" : {
+      "01a230f9-7634-7203-8430-110d199cbaad" : {
+        "x" : 10.0,
+        "y" : 20.0,
+        "tmxId" : 1,
+        "order" : "00000",
+        "name" : "door",
+        "type" : "Door",
+        "width" : 16.0,
+        "height" : 8.0,
+        "rotation" : 45.0
+      },
+      "01a230f9-7634-7678-b460-a1aab691de99" : {
+        "x" : 64.0,
+        "y" : 32.0,
+        "tmxId" : 3,
+        "order" : "00002",
+        "name" : "boss",
+        "shape" : "point"
+      },
+      "01a230f9-7634-7a3e-ba0a-441bbb93fae4" : {
+        "x" : 0.0,
+        "y" : 0.0,
+        "tmxId" : 4,
+        "order" : "00003",
+        "shape" : "polygon",
+        "points" : [ 0.0, 0.0, 32.0, 0.0, 32.0, 32.0 ]
+      },
+      "01a230f9-7634-7eef-9ab0-921f663229c6" : {
+        "x" : 40.0,
+        "y" : 40.0,
+        "tmxId" : 2,
+        "order" : "00001",
+        "shape" : "ellipse",
+        "width" : 20.0,
+        "height" : 10.0
+      },
+      "01a230f9-7635-71a4-8842-a2a7f043509d" : {
+        "x" : 1.0,
+        "y" : 2.0,
+        "tmxId" : 10,
+        "order" : "00009",
+        "name" : "secret",
+        "form" : {
+          "order" : [ "id", "name", "x", "y", "custom" ],
+          "texts" : [ ],
+          "attributes" : [ {
+            "name" : "custom",
+            "value" : "kept"
+          } ],
+          "elements" : [ {
+            "index" : 0,
+            "xml" : "<unknown note=\"kept\"/>"
+          } ],
+          "spaces" : [ ]
+        }
+      },
+      "01a230f9-7635-7524-8c97-9b497c7e3958" : {
+        "x" : 100.0,
+        "y" : 100.0,
+        "tmxId" : 8,
+        "order" : "00007",
+        "width" : 32.0,
+        "height" : 16.0,
+        "gid" : 3221225474,
+        "visible" : false
+      },
+      "01a230f9-7635-7660-a2d6-f130b9084f6c" : {
+        "x" : 120.0,
+        "y" : 100.0,
+        "tmxId" : 9,
+        "order" : "00008",
+        "template" : "../starely/chest.tx"
+      },
+      "01a230f9-7635-7a77-a5c2-eca115abe8fa" : {
+        "x" : 10.0,
+        "y" : 10.0,
+        "tmxId" : 7,
+        "order" : "00006",
+        "shape" : "capsule",
+        "width" : 30.0,
+        "height" : 12.0,
+        "opacity" : 0.5
+      },
+      "01a230f9-7635-7c89-ab59-36d0e8e614ce" : {
+        "x" : 80.0,
+        "y" : 80.0,
+        "tmxId" : 6,
+        "order" : "00005",
+        "name" : "sign",
+        "shape" : "text",
+        "width" : 96.0,
+        "height" : 40.0,
+        "text" : {
+          "text" : "Hello & welcome\nto the cave",
+          "fontFamily" : "Serif",
+          "pixelSize" : 12,
+          "wrap" : true,
+          "color" : "#ff102030",
+          "bold" : true,
+          "italic" : true,
+          "underline" : true,
+          "strikeout" : true,
+          "kerning" : false,
+          "hAlign" : "center",
+          "vAlign" : "bottom"
+        }
+      },
+      "01a230f9-7635-7cbd-b8b9-1a3410738dee" : {
+        "x" : 0.5,
+        "y" : 1.0E-5,
+        "tmxId" : 5,
+        "order" : "00004",
+        "shape" : "polyline",
+        "points" : [ 0.0, 0.0, -8.25, 4.125 ]
+      }
+    },
+    "tiles/01a230f9-762e-7ce6-828f-103adfdcaa3a/0,0" : {
+      "cells" : "eJztzrsKACAMQ9H08eF+ugoOXRzVwXsg0KGQmCQfiZHUfV7ueNBfO337dU6uDbPbpPZgAgAAAADgAx0R0wCf"
+    }
+  }
+}

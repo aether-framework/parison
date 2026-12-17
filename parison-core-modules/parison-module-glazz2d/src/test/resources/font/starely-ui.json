@@ -1,0 +1,171 @@
+{
+ "format": 1,
+ "about": "Starely dialog and cutscene UI. All sizes in game pixels; the game view is pack.json view.",
+ "dialog": {
+  "image": "dialog.png",
+  "slice": 8,
+  "margin": 6,
+  "height": 64,
+  "padding": [
+   12,
+   10
+  ],
+  "text_color": "#3b2416",
+  "text_shadow": [
+   "#d9c49b",
+   1,
+   1
+  ],
+  "line_height": 13,
+  "chars_per_second": 40
+ },
+ "font": {
+  "file": "font.fnt",
+  "about": "pixel font (tools/font30.py), white glyphs tinted with the text colours"
+ },
+ "name": {
+  "image": "name.png",
+  "slice": 5,
+  "padding": [
+   6,
+   3
+  ],
+  "text_color": "#f4e4c1",
+  "text_shadow": [
+   "#3b2416",
+   1,
+   1
+  ],
+  "offset": [
+   10,
+   -11
+  ]
+ },
+ "choice": {
+  "image": "choice.png",
+  "text_color": "#3b2416",
+  "selected_color": "#b0402a"
+ },
+ "next": {
+  "image": "next.png",
+  "frame_w": 8,
+  "frame_h": 6,
+  "ms": 400
+ },
+ "emotes": {
+  "image": "emotes.png",
+  "frame_w": 16,
+  "frame_h": 16,
+  "frames": 2,
+  "ms": 250,
+  "duration_ms": 1200,
+  "offset": [
+   0,
+   -36
+  ],
+  "rows": [
+   "exclaim",
+   "question",
+   "heart",
+   "music",
+   "sweat",
+   "angry",
+   "idea",
+   "sleep",
+   "dots",
+   "happy"
+  ]
+ },
+ "letterbox": {
+  "height": 22,
+  "color": "#000000",
+  "ms": 400
+ },
+ "text": {
+  "placeholders": {
+   "player": {
+    "about": "name of the player",
+    "example": {
+     "en": "Alex",
+     "de": "Alex",
+     "ja": "アレックス"
+    }
+   },
+   "farm": {
+    "about": "name of the player's farm",
+    "example": {
+     "en": "Sunny Acres",
+     "de": "Sonnenhof",
+     "ja": "ひだまり農場"
+    }
+   },
+   "count": {
+    "about": "a number (quest log)",
+    "example": {
+     "en": "3"
+    }
+   },
+   "item": {
+    "about": "an item name (quest log)",
+    "example": {
+     "en": "Strawberry",
+     "de": "Erdbeere",
+     "ja": "イチゴ"
+    }
+   },
+   "npc": {
+    "about": "an NPC name (quest log)",
+    "example": {
+     "en": "Mira",
+     "de": "Mira",
+     "ja": "ミラ"
+    }
+   },
+   "place": {
+    "about": "a place name (quest log)",
+    "example": {
+     "en": "the market",
+     "de": "dem Markt",
+     "ja": "市場"
+    }
+   },
+   "flag": {
+    "about": "the text of a story step (quest log)",
+    "example": {
+     "en": "Find the old key",
+     "de": "Finde den alten Schlüssel",
+     "ja": "古い鍵を見つける"
+    }
+   },
+   "cutscene": {
+    "about": "a cutscene title (quest log)",
+    "example": {
+     "en": "Arrival",
+     "de": "Ankunft",
+     "ja": "到着"
+    }
+   }
+  },
+  "colors": {
+   "red": "#b0402a",
+   "blue": "#2f5fa8",
+   "green": "#3d7a32",
+   "gold": "#a8740f",
+   "purple": "#7a3f9a",
+   "gray": "#7a6a58"
+  },
+  "effects": {
+   "wave": {
+    "amplitude": 1.5,
+    "period_ms": 1000,
+    "phase_per_char": 0.6,
+    "about": "letters bob up and down"
+   },
+   "shake": {
+    "amplitude": 1,
+    "step_ms": 60,
+    "about": "letters jitter (fear, anger)"
+   }
+  }
+ }
+}

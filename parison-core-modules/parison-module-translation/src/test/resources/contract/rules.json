@@ -1,0 +1,1111 @@
+{
+  "keys": [
+    {
+      "value": "menu.start",
+      "valid": true
+    },
+    {
+      "value": "a",
+      "valid": true
+    },
+    {
+      "value": "menu",
+      "valid": true
+    },
+    {
+      "value": "dialog/intro:line_1-a",
+      "valid": true
+    },
+    {
+      "value": "UPPER.lower.0123456789",
+      "valid": true
+    },
+    {
+      "value": "...",
+      "valid": true
+    },
+    {
+      "value": "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk.end",
+      "valid": true
+    },
+    {
+      "value": "",
+      "valid": false
+    },
+    {
+      "value": "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk.end",
+      "valid": false
+    },
+    {
+      "value": "menu start",
+      "valid": false
+    },
+    {
+      "value": " menu",
+      "valid": false
+    },
+    {
+      "value": "menu.start\n",
+      "valid": false
+    },
+    {
+      "value": "menü",
+      "valid": false
+    },
+    {
+      "value": "a*b",
+      "valid": false
+    },
+    {
+      "value": "a\\b",
+      "valid": false
+    },
+    {
+      "value": "ключ",
+      "valid": false
+    },
+    {
+      "value": "🎮",
+      "valid": false
+    }
+  ],
+  "locales": [
+    {
+      "value": "en",
+      "valid": true
+    },
+    {
+      "value": "de",
+      "valid": true
+    },
+    {
+      "value": "ja",
+      "valid": true
+    },
+    {
+      "value": "yue",
+      "valid": true
+    },
+    {
+      "value": "pt-BR",
+      "valid": true
+    },
+    {
+      "value": "zh-Hant-TW",
+      "valid": true
+    },
+    {
+      "value": "es-419",
+      "valid": true
+    },
+    {
+      "value": "sr-Latn-RS",
+      "valid": true
+    },
+    {
+      "value": "de-CH-1996",
+      "valid": true
+    },
+    {
+      "value": "en-abcdefgh",
+      "valid": true
+    },
+    {
+      "value": "",
+      "valid": false
+    },
+    {
+      "value": "EN",
+      "valid": false
+    },
+    {
+      "value": "e",
+      "valid": false
+    },
+    {
+      "value": "engl",
+      "valid": false
+    },
+    {
+      "value": "en_US",
+      "valid": false
+    },
+    {
+      "value": "en-",
+      "valid": false
+    },
+    {
+      "value": "-en",
+      "valid": false
+    },
+    {
+      "value": "en--US",
+      "valid": false
+    },
+    {
+      "value": "en-a",
+      "valid": false
+    },
+    {
+      "value": "en-abcdefghi",
+      "valid": false
+    },
+    {
+      "value": "pt-BR ",
+      "valid": false
+    },
+    {
+      "value": "日本",
+      "valid": false
+    },
+    {
+      "value": "еn",
+      "valid": false
+    }
+  ],
+  "tables": [
+    {
+      "rule": "malformed",
+      "case": "sourceLocale is a number",
+      "content": {
+        "sourceLocale": 5,
+        "locales": [
+          "en"
+        ],
+        "entries": []
+      }
+    },
+    {
+      "rule": "malformed",
+      "case": "locales is not a list",
+      "content": {
+        "sourceLocale": "en",
+        "locales": "en",
+        "entries": []
+      }
+    },
+    {
+      "rule": "malformed",
+      "case": "a key is a number",
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en"
+        ],
+        "entries": [
+          {
+            "id": "019a0000-0000-7000-8000-000000000001",
+            "key": 7,
+            "texts": {}
+          }
+        ]
+      }
+    },
+    {
+      "rule": "invalidTextObject",
+      "case": "a text is a number",
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en"
+        ],
+        "entries": [
+          {
+            "id": "019a0000-0000-7000-8000-000000000001",
+            "key": "menu.start",
+            "texts": {
+              "en": 1
+            }
+          }
+        ]
+      }
+    },
+    {
+      "rule": "malformed",
+      "case": "a note is null",
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en"
+        ],
+        "entries": [
+          {
+            "id": "019a0000-0000-7000-8000-000000000001",
+            "key": "menu.start",
+            "texts": {},
+            "note": null
+          }
+        ]
+      }
+    },
+    {
+      "rule": "noLocales",
+      "case": "no locale at all",
+      "implies": [
+        "unknownSourceLocale"
+      ],
+      "content": {
+        "sourceLocale": "en",
+        "locales": [],
+        "entries": []
+      }
+    },
+    {
+      "rule": "invalidLocale",
+      "case": "an underscore in a locale",
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en",
+          "en_US"
+        ],
+        "entries": []
+      }
+    },
+    {
+      "rule": "invalidLocale",
+      "case": "an upper-case language",
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en",
+          "DE"
+        ],
+        "entries": []
+      }
+    },
+    {
+      "rule": "duplicateLocale",
+      "case": "a locale twice",
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en",
+          "de",
+          "de"
+        ],
+        "entries": []
+      }
+    },
+    {
+      "rule": "duplicateLocale",
+      "case": "locales that differ only in case",
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en",
+          "pt-BR",
+          "pt-br"
+        ],
+        "entries": []
+      }
+    },
+    {
+      "rule": "unknownSourceLocale",
+      "case": "the source locale is not listed",
+      "content": {
+        "sourceLocale": "fr",
+        "locales": [
+          "en",
+          "de"
+        ],
+        "entries": []
+      }
+    },
+    {
+      "rule": "invalidId",
+      "case": "an id that is no UUID",
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en"
+        ],
+        "entries": [
+          {
+            "id": "menu-start",
+            "key": "menu.start",
+            "texts": {}
+          }
+        ]
+      }
+    },
+    {
+      "rule": "invalidId",
+      "case": "an id in upper case",
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en"
+        ],
+        "entries": [
+          {
+            "id": "019A0000-0000-7000-8000-000000000001",
+            "key": "menu.start",
+            "texts": {}
+          }
+        ]
+      }
+    },
+    {
+      "rule": "invalidId",
+      "case": "a version 4 UUID",
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en"
+        ],
+        "entries": [
+          {
+            "id": "019a0000-0000-4000-8000-000000000001",
+            "key": "menu.start",
+            "texts": {}
+          }
+        ]
+      }
+    },
+    {
+      "rule": "duplicateId",
+      "case": "two entries with one id",
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en"
+        ],
+        "entries": [
+          {
+            "id": "019a0000-0000-7000-8000-000000000001",
+            "key": "menu.start",
+            "texts": {}
+          },
+          {
+            "id": "019a0000-0000-7000-8000-000000000001",
+            "key": "menu.quit",
+            "texts": {}
+          }
+        ]
+      }
+    },
+    {
+      "rule": "invalidKey",
+      "case": "a space in a key",
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en"
+        ],
+        "entries": [
+          {
+            "id": "019a0000-0000-7000-8000-000000000001",
+            "key": "menu start",
+            "texts": {}
+          }
+        ]
+      }
+    },
+    {
+      "rule": "invalidKey",
+      "case": "an empty key",
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en"
+        ],
+        "entries": [
+          {
+            "id": "019a0000-0000-7000-8000-000000000001",
+            "key": "",
+            "texts": {}
+          }
+        ]
+      }
+    },
+    {
+      "rule": "invalidKey",
+      "case": "a key of 201 characters",
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en"
+        ],
+        "entries": [
+          {
+            "id": "019a0000-0000-7000-8000-000000000001",
+            "key": "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk.end",
+            "texts": {}
+          }
+        ]
+      }
+    },
+    {
+      "rule": "duplicateKey",
+      "case": "two entries with one key",
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en"
+        ],
+        "entries": [
+          {
+            "id": "019a0000-0000-7000-8000-000000000001",
+            "key": "menu.start",
+            "texts": {}
+          },
+          {
+            "id": "019a0000-0000-7000-8000-000000000002",
+            "key": "menu.start",
+            "texts": {}
+          }
+        ]
+      }
+    },
+    {
+      "rule": "unknownTextLocale",
+      "case": "a text in a locale the table does not have",
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en"
+        ],
+        "entries": [
+          {
+            "id": "019a0000-0000-7000-8000-000000000001",
+            "key": "menu.start",
+            "texts": {
+              "en": {
+                "text": "Start"
+              },
+              "fr": {
+                "text": "Démarrer"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "rule": "malformed",
+      "case": "review is a string",
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en",
+          "de"
+        ],
+        "entries": [
+          {
+            "id": "019a0000-0000-7000-8000-000000000001",
+            "key": "menu.start",
+            "texts": {
+              "en": {
+                "text": "Start"
+              }
+            }
+          }
+        ],
+        "review": "yes"
+      }
+    },
+    {
+      "rule": "malformed",
+      "case": "a speaker is a number",
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en",
+          "de"
+        ],
+        "entries": [
+          {
+            "id": "019a0000-0000-7000-8000-000000000001",
+            "key": "menu.start",
+            "texts": {
+              "en": {
+                "text": "Start"
+              }
+            },
+            "speaker": 3
+          }
+        ]
+      }
+    },
+    {
+      "rule": "malformed",
+      "case": "maxLength is a string",
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en",
+          "de"
+        ],
+        "entries": [
+          {
+            "id": "019a0000-0000-7000-8000-000000000001",
+            "key": "menu.start",
+            "texts": {
+              "en": {
+                "text": "Start"
+              }
+            },
+            "maxLength": "12"
+          }
+        ]
+      }
+    },
+    {
+      "rule": "malformed",
+      "case": "earlierSources is a list",
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en",
+          "de"
+        ],
+        "entries": [
+          {
+            "id": "019a0000-0000-7000-8000-000000000001",
+            "key": "menu.start",
+            "texts": {
+              "en": {
+                "text": "Start"
+              }
+            },
+            "earlierSources": [
+              "Start"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "rule": "malformed",
+      "case": "an earlier source is a number",
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en",
+          "de"
+        ],
+        "entries": [
+          {
+            "id": "019a0000-0000-7000-8000-000000000001",
+            "key": "menu.start",
+            "texts": {
+              "en": {
+                "text": "Start"
+              }
+            },
+            "earlierSources": {
+              "e4bb9f1ece9af926": 5
+            }
+          }
+        ]
+      }
+    },
+    {
+      "rule": "invalidTextObject",
+      "case": "a text is a string, as in version 1",
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en",
+          "de"
+        ],
+        "entries": [
+          {
+            "id": "019a0000-0000-7000-8000-000000000001",
+            "key": "menu.start",
+            "texts": {
+              "en": "Start"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "rule": "invalidTextObject",
+      "case": "a text object without text",
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en",
+          "de"
+        ],
+        "entries": [
+          {
+            "id": "019a0000-0000-7000-8000-000000000001",
+            "key": "menu.start",
+            "texts": {
+              "en": {
+                "basis": "e4bb9f1ece9af926"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "rule": "invalidTextObject",
+      "case": "a text is null",
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en",
+          "de"
+        ],
+        "entries": [
+          {
+            "id": "019a0000-0000-7000-8000-000000000001",
+            "key": "menu.start",
+            "texts": {
+              "en": {
+                "text": null
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "rule": "invalidTextObject",
+      "case": "draft is a string",
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en",
+          "de"
+        ],
+        "entries": [
+          {
+            "id": "019a0000-0000-7000-8000-000000000001",
+            "key": "menu.start",
+            "texts": {
+              "en": {
+                "text": "Start"
+              },
+              "de": {
+                "text": "Los",
+                "draft": "true"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "rule": "invalidTextObject",
+      "case": "dismissed holds a number",
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en",
+          "de"
+        ],
+        "entries": [
+          {
+            "id": "019a0000-0000-7000-8000-000000000001",
+            "key": "menu.start",
+            "texts": {
+              "en": {
+                "text": "Start"
+              },
+              "de": {
+                "text": "Los",
+                "dismissed": [
+                  1
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "rule": "invalidTextObject",
+      "case": "dismissed is a string",
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en",
+          "de"
+        ],
+        "entries": [
+          {
+            "id": "019a0000-0000-7000-8000-000000000001",
+            "key": "menu.start",
+            "texts": {
+              "en": {
+                "text": "Start"
+              },
+              "de": {
+                "text": "Los",
+                "dismissed": "tags"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "rule": "invalidTextObject",
+      "case": "a basis is a number",
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en",
+          "de"
+        ],
+        "entries": [
+          {
+            "id": "019a0000-0000-7000-8000-000000000001",
+            "key": "menu.start",
+            "texts": {
+              "en": {
+                "text": "Start"
+              },
+              "de": {
+                "text": "Los",
+                "basis": 12
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "rule": "invalidTextObject",
+      "case": "a reason is a number",
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en",
+          "de"
+        ],
+        "entries": [
+          {
+            "id": "019a0000-0000-7000-8000-000000000001",
+            "key": "menu.start",
+            "texts": {
+              "en": {
+                "text": "Start"
+              },
+              "de": {
+                "text": "Los",
+                "returned": 1
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "rule": "invalidHash",
+      "case": "a basis in upper case",
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en",
+          "de"
+        ],
+        "entries": [
+          {
+            "id": "019a0000-0000-7000-8000-000000000001",
+            "key": "menu.start",
+            "texts": {
+              "en": {
+                "text": "Start"
+              },
+              "de": {
+                "text": "Los",
+                "basis": "E4BB9F1ECE9AF926"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "rule": "invalidHash",
+      "case": "an approval of 15 characters",
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en",
+          "de"
+        ],
+        "entries": [
+          {
+            "id": "019a0000-0000-7000-8000-000000000001",
+            "key": "menu.start",
+            "texts": {
+              "en": {
+                "text": "Start"
+              },
+              "de": {
+                "text": "Los",
+                "approved": "e4bb9f1ece9af92"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "rule": "invalidHash",
+      "case": "an earlier source under a key that is no hash",
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en",
+          "de"
+        ],
+        "entries": [
+          {
+            "id": "019a0000-0000-7000-8000-000000000001",
+            "key": "menu.start",
+            "texts": {
+              "en": {
+                "text": "Start"
+              }
+            },
+            "earlierSources": {
+              "Start": "Start"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "rule": "basisOnSource",
+      "case": "the source text has a basis",
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en",
+          "de"
+        ],
+        "entries": [
+          {
+            "id": "019a0000-0000-7000-8000-000000000001",
+            "key": "menu.start",
+            "texts": {
+              "en": {
+                "text": "Start",
+                "basis": "e4bb9f1ece9af926"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "rule": "invalidMaxLength",
+      "case": "a maximum length of 0",
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en",
+          "de"
+        ],
+        "entries": [
+          {
+            "id": "019a0000-0000-7000-8000-000000000001",
+            "key": "menu.start",
+            "texts": {
+              "en": {
+                "text": "Start"
+              }
+            },
+            "maxLength": 0
+          }
+        ]
+      }
+    },
+    {
+      "rule": "invalidMaxLength",
+      "case": "a maximum length of 10001",
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en",
+          "de"
+        ],
+        "entries": [
+          {
+            "id": "019a0000-0000-7000-8000-000000000001",
+            "key": "menu.start",
+            "texts": {
+              "en": {
+                "text": "Start"
+              }
+            },
+            "maxLength": 10001
+          }
+        ]
+      }
+    },
+    {
+      "rule": "invalidMaxLength",
+      "case": "a fractional maximum length",
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en",
+          "de"
+        ],
+        "entries": [
+          {
+            "id": "019a0000-0000-7000-8000-000000000001",
+            "key": "menu.start",
+            "texts": {
+              "en": {
+                "text": "Start"
+              }
+            },
+            "maxLength": 2.5
+          }
+        ]
+      }
+    },
+    {
+      "rule": "invalidSpeaker",
+      "case": "a speaker of 101 characters",
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en",
+          "de"
+        ],
+        "entries": [
+          {
+            "id": "019a0000-0000-7000-8000-000000000001",
+            "key": "menu.start",
+            "texts": {
+              "en": {
+                "text": "Start"
+              }
+            },
+            "speaker": "sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss"
+          }
+        ]
+      }
+    },
+    {
+      "rule": "invalidSpeaker",
+      "case": "a speaker with a line break",
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en",
+          "de"
+        ],
+        "entries": [
+          {
+            "id": "019a0000-0000-7000-8000-000000000001",
+            "key": "menu.start",
+            "texts": {
+              "en": {
+                "text": "Start"
+              }
+            },
+            "speaker": "Mira\nand Jon"
+          }
+        ]
+      }
+    },
+    {
+      "rule": "invalidSpeaker",
+      "case": "a speaker with a DEL control character",
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en",
+          "de"
+        ],
+        "entries": [
+          {
+            "id": "019a0000-0000-7000-8000-000000000001",
+            "key": "menu.start",
+            "texts": {
+              "en": {
+                "text": "Start"
+              }
+            },
+            "speaker": "Mira"
+          }
+        ]
+      }
+    }
+  ],
+  "speakers": [
+    {
+      "value": "Mira",
+      "valid": true
+    },
+    {
+      "value": "ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+      "valid": true
+    },
+    {
+      "value": "𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷𠮷",
+      "valid": true
+    },
+    {
+      "value": "Narrator 🎙",
+      "valid": true
+    },
+    {
+      "value": "Mira (whispering)",
+      "valid": true
+    },
+    {
+      "value": "",
+      "valid": false
+    },
+    {
+      "value": "sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+      "valid": false
+    },
+    {
+      "value": "Mira\tJon",
+      "valid": false
+    },
+    {
+      "value": "Mira",
+      "valid": false
+    },
+    {
+      "value": "Mira Jon",
+      "valid": true
+    }
+  ],
+  "hashes": [
+    {
+      "value": "e4bb9f1ece9af926",
+      "valid": true
+    },
+    {
+      "value": "0000000000000000",
+      "valid": true
+    },
+    {
+      "value": "E4BB9F1ECE9AF926",
+      "valid": false
+    },
+    {
+      "value": "e4bb9f1ece9af92",
+      "valid": false
+    },
+    {
+      "value": "e4bb9f1ece9af9260",
+      "valid": false
+    },
+    {
+      "value": "e4bb9f1ece9af92g",
+      "valid": false
+    },
+    {
+      "value": "",
+      "valid": false
+    }
+  ]
+}

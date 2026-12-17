@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+  <g data-layer="wash">
+    <rect x="8" y="8" width="144" height="84" rx="8" fill="#000" opacity="0.16"/>
+  </g>
+  <g data-layer="ink">
+    <rect x="25.5" y="16.5" width="11.0" height="11.0" rx="2" fill="#000" opacity="0.1"/>
+    <rect x="39.5" y="16.5" width="11.0" height="11.0" rx="2" fill="#000" opacity="0.1"/>
+    <rect x="53.5" y="16.5" width="11.0" height="11.0" rx="2" fill="#000" opacity="0.1"/>
+    <rect x="67.5" y="16.5" width="11.0" height="11.0" rx="2" fill="#000" opacity="0.1"/>
+    <rect x="81.5" y="16.5" width="11.0" height="11.0" rx="2" fill="#000" opacity="0.1"/>
+    <rect x="95.5" y="16.5" width="11.0" height="11.0" rx="2" fill="#000" opacity="0.1"/>
+    <rect x="109.5" y="16.5" width="11.0" height="11.0" rx="2" fill="#000" opacity="0.1"/>
+    <rect x="123.5" y="16.5" width="11.0" height="11.0" rx="2" fill="#000" opacity="0.1"/>
+    <rect x="25.5" y="30.5" width="11.0" height="11.0" rx="2" fill="#000" opacity="0.1"/>
+    <rect x="39.5" y="30.5" width="11.0" height="11.0" rx="2" fill="#000" opacity="0.1"/>
+    <rect x="53.5" y="30.5" width="11.0" height="11.0" rx="2" fill="#000" opacity="0.1"/>
+    <rect x="67.5" y="30.5" width="11.0" height="11.0" rx="2" fill="#000" opacity="0.1"/>
+    <rect x="81.5" y="30.5" width="11.0" height="11.0" rx="2" fill="#000" opacity="0.1"/>
+    <rect x="25.5" y="44.5" width="11.0" height="11.0" rx="2" fill="#000" opacity="0.1"/>
+    <rect x="39.5" y="44.5" width="11.0" height="11.0" rx="2" fill="#000" opacity="0.1"/>
+    <rect x="109.5" y="44.5" width="11.0" height="11.0" rx="2" fill="#000" opacity="0.1"/>
+    <rect x="123.5" y="44.5" width="11.0" height="11.0" rx="2" fill="#000" opacity="0.1"/>
+    <rect x="67.5" y="58.5" width="11.0" height="11.0" rx="2" fill="#000" opacity="0.1"/>
+    <rect x="81.5" y="58.5" width="11.0" height="11.0" rx="2" fill="#000" opacity="0.1"/>
+    <rect x="95.5" y="58.5" width="11.0" height="11.0" rx="2" fill="#000" opacity="0.1"/>
+    <rect x="109.5" y="58.5" width="11.0" height="11.0" rx="2" fill="#000" opacity="0.1"/>
+    <rect x="123.5" y="58.5" width="11.0" height="11.0" rx="2" fill="#000" opacity="0.1"/>
+    <rect x="25.5" y="72.5" width="11.0" height="11.0" rx="2" fill="#000" opacity="0.1"/>
+    <rect x="39.5" y="72.5" width="11.0" height="11.0" rx="2" fill="#000" opacity="0.1"/>
+    <rect x="53.5" y="72.5" width="11.0" height="11.0" rx="2" fill="#000" opacity="0.1"/>
+    <rect x="67.5" y="72.5" width="11.0" height="11.0" rx="2" fill="#000" opacity="0.1"/>
+    <rect x="81.5" y="72.5" width="11.0" height="11.0" rx="2" fill="#000" opacity="0.1"/>
+    <rect x="95.5" y="72.5" width="11.0" height="11.0" rx="2" fill="#000" opacity="0.1"/>
+    <rect x="109.5" y="72.5" width="11.0" height="11.0" rx="2" fill="#000" opacity="0.1"/>
+    <rect x="123.5" y="72.5" width="11.0" height="11.0" rx="2" fill="#000" opacity="0.1"/>
+  </g>
+  <g data-layer="ink" data-scene="way">
+    <rect x="26.25" y="59.25" width="9.5" height="9.5" rx="2" fill="none" stroke="#000" stroke-width="1.5" stroke-dasharray="2.5 2" opacity="0.5"/>
+    <rect x="40.25" y="59.25" width="9.5" height="9.5" rx="2" fill="none" stroke="#000" stroke-width="1.5" stroke-dasharray="2.5 2" opacity="0.5"/>
+    <rect x="54.25" y="59.25" width="9.5" height="9.5" rx="2" fill="none" stroke="#000" stroke-width="1.5" stroke-dasharray="2.5 2" opacity="0.5"/>
+    <rect x="54.25" y="45.25" width="9.5" height="9.5" rx="2" fill="none" stroke="#000" stroke-width="1.5" stroke-dasharray="2.5 2" opacity="0.5"/>
+    <rect x="68.25" y="45.25" width="9.5" height="9.5" rx="2" fill="none" stroke="#000" stroke-width="1.5" stroke-dasharray="2.5 2" opacity="0.5"/>
+    <rect x="82.25" y="45.25" width="9.5" height="9.5" rx="2" fill="none" stroke="#000" stroke-width="1.5" stroke-dasharray="2.5 2" opacity="0.5"/>
+    <rect x="96.25" y="45.25" width="9.5" height="9.5" rx="2" fill="none" stroke="#000" stroke-width="1.5" stroke-dasharray="2.5 2" opacity="0.5"/>
+    <rect x="96.25" y="31.25" width="9.5" height="9.5" rx="2" fill="none" stroke="#000" stroke-width="1.5" stroke-dasharray="2.5 2" opacity="0.5"/>
+    <rect x="110.25" y="31.25" width="9.5" height="9.5" rx="2" fill="none" stroke="#000" stroke-width="1.5" stroke-dasharray="2.5 2" opacity="0.5"/>
+    <rect x="124.25" y="31.25" width="9.5" height="9.5" rx="2" fill="none" stroke="#000" stroke-width="1.5" stroke-dasharray="2.5 2" opacity="0.5"/>
+  </g>
+  <g data-layer="accent" data-scene="path">
+    <rect x="25.5" y="58.5" width="11.0" height="11.0" rx="2" fill="#000"/>
+    <rect x="39.5" y="58.5" width="11.0" height="11.0" rx="2" fill="#000"/>
+    <rect x="53.5" y="58.5" width="11.0" height="11.0" rx="2" fill="#000"/>
+    <rect x="53.5" y="44.5" width="11.0" height="11.0" rx="2" fill="#000"/>
+    <rect x="67.5" y="44.5" width="11.0" height="11.0" rx="2" fill="#000"/>
+    <rect x="81.5" y="44.5" width="11.0" height="11.0" rx="2" fill="#000"/>
+    <rect x="95.5" y="44.5" width="11.0" height="11.0" rx="2" fill="#000"/>
+    <rect x="95.5" y="30.5" width="11.0" height="11.0" rx="2" fill="#000"/>
+    <rect x="109.5" y="30.5" width="11.0" height="11.0" rx="2" fill="#000"/>
+    <rect x="123.5" y="30.5" width="11.0" height="11.0" rx="2" fill="#000"/>
+  </g>
+</svg>

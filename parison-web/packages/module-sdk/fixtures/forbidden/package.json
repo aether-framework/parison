@@ -1,0 +1,8 @@
+{
+  "name": "parison-fixture-forbidden",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A module UI that imports the SDK's test kit, which the preset must refuse to bundle.",
+  "license": "Apache-2.0",
+  "type": "module"
+}

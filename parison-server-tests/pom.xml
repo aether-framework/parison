@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~ Copyright (c) 2026 Splatgames.de Software and Contributors
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~     http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>de.splatgames.parison</groupId>
+        <artifactId>parison-parent</artifactId>
+        <version>0.1.0</version>
+    </parent>
+    <artifactId>parison-server-tests</artifactId>
+    <packaging>pom</packaging>
+    <name>Parison Server Tests</name>
+    <description>
+        Runs the server's tests: all of them on H2 (h2), and those that lean on SQL on PostgreSQL as well
+        (postgresql). The tests are written and compiled in parison-server; they run here because they load the
+        Translation, Map, World and Characters module jars, so the server builds without waiting for those modules, and the two runs go
+        side by side once the jars are built.
+    </description>
+
+    <modules>
+        <module>h2</module>
+        <module>postgresql</module>
+    </modules>
+
+    <properties>
+        <!-- The server module, whose compiled classes and tests both runs use as they are, as directories. -->
+        <parison.server.directory>${project.basedir}/../../parison-server</parison.server.directory>
+        <!--
+            The number of test JVMs of the H2 run; the PostgreSQL run has parison.test.postgres.forks. The two runs go
+            side by side, and five and three JVMs finish them together: the H2 run has about half again the work.
+        -->
+        <parison.test.forks>5</parison.test.forks>
+        <!--
+            The SQL-heavy test classes: the PostgreSQL run runs them, and the H2 run leaves them to it unless
+            -Dparison.test.h2.full=true asks for every class on H2 as well, or PostgreSQL cannot run on this machine
+            (then the H2 run runs them, so nothing goes untested). Code that reads or writes the database is tested in
+            a package of this selection, or the selection grows to include it.
+        -->
+        <parison.test.sql.tests>de/splatgames/parison/server/content/asset/**/*Test,de/splatgames/parison/server/content/blob/**/*Test,de/splatgames/parison/server/content/reference/**/*Test,de/splatgames/parison/server/content/history/**/*Test,de/splatgames/parison/server/content/document/**/*Test,de/splatgames/parison/server/content/live/**/*Test,de/splatgames/parison/server/content/folder/**/*Test,de/splatgames/parison/server/workspace/activity/**/*Test,de/splatgames/parison/server/identity/secondfactor/**/*Test,de/splatgames/parison/server/content/comment/**/*Test,de/splatgames/parison/server/identity/agent/**/*Test,de/splatgames/parison/server/workspace/project/permission/**/*Test,de/splatgames/parison/server/content/suggestion/**/*Test,de/splatgames/parison/server/platform/legal/agreement/**/*Test,de/splatgames/parison/server/platform/legal/document/**/*Test,**/DocumentPreferenceApiTest,**/Postgres*Test,**/TestPostgresTest,**/ProjectPeopleApiTest,**/EntryToolsTest</parison.test.sql.tests>
+        <!-- The PostgreSQL run's selection; -Dparison.test.postgres.tests=**/*Test runs every class there as well. -->
+        <parison.test.postgres.tests>${parison.test.sql.tests}</parison.test.postgres.tests>
+        <!-- -Dparison.test.postgres.skip=true switches the PostgreSQL run off; the H2 run then runs every class. -->
+        <parison.test.postgres.skip>false</parison.test.postgres.skip>
+        <!-- -Dparison.test.h2.full=true runs every class on H2, the SQL-heavy ones as well as on PostgreSQL. -->
+        <parison.test.h2.full>false</parison.test.h2.full>
+        <!--
+            The Spring contexts a test JVM keeps open for its next classes. One is a whole server with its threads,
+            connections and module class loaders, about 35 MB of heap; nearly every class has a configuration of its
+            own, so more of them fill the heap and are never used again. Spring would keep 32.
+        -->
+        <parison.test.contexts>4</parison.test.contexts>
+    </properties>
+
+    <dependencies>
+        <!-- For its dependencies: the server's classes themselves come from its classes directory (see below). -->
+        <dependency>
+            <groupId>de.splatgames.parison</groupId>
+            <artifactId>parison-server</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!--
+            The Translation, Map, World, Characters, Dialogs and Cutscenes modules as real module jars for the tests.
+            They are copied next to the tests and kept off the test class path (see surefire below), so the tests
+            load them the way a server does.
+        -->
+        <dependency>
+            <groupId>de.splatgames.parison</groupId>
+            <artifactId>parison-module-translation</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>de.splatgames.parison</groupId>
+            <artifactId>parison-module-map</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>de.splatgames.parison</groupId>
+            <artifactId>parison-module-world</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>de.splatgames.parison</groupId>
+            <artifactId>parison-module-npc</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>de.splatgames.parison</groupId>
+            <artifactId>parison-module-dialog</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>de.splatgames.parison</groupId>
+            <artifactId>parison-module-cutscene</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>de.splatgames.parison</groupId>
+            <artifactId>parison-module-story</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!--
+            The Glazz2D module, for the tests of what it adds to the other modules. It is copied to a directory of its
+            own, so only the tests that ask for it load it.
+        -->
+        <dependency>
+            <groupId>de.splatgames.parison</groupId>
+            <artifactId>parison-module-glazz2d</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-dependency-plugin</artifactId>
+                    <executions>
+                        <execution>
+                            <id>copy-test-modules</id>
+                            <phase>process-test-resources</phase>
+                            <goals>
+                                <goal>copy</goal>
+                            </goals>
+                            <configuration>
+                                <artifactItems>
+                                    <artifactItem>
+                                        <groupId>de.splatgames.parison</groupId>
+                                        <artifactId>parison-module-translation</artifactId>
+                                        <version>${project.version}</version>
+                                    </artifactItem>
+                                    <artifactItem>
+                                        <groupId>de.splatgames.parison</groupId>
+                                        <artifactId>parison-module-map</artifactId>
+                                        <version>${project.version}</version>
+                                    </artifactItem>
+                                    <artifactItem>
+                                        <groupId>de.splatgames.parison</groupId>
+                                        <artifactId>parison-module-world</artifactId>
+                                        <version>${project.version}</version>
+                                    </artifactItem>
+                                    <artifactItem>
+                                        <groupId>de.splatgames.parison</groupId>
+                                        <artifactId>parison-module-npc</artifactId>
+                                        <version>${project.version}</version>
+                                    </artifactItem>
+                                    <artifactItem>
+                                        <groupId>de.splatgames.parison</groupId>
+                                        <artifactId>parison-module-dialog</artifactId>
+                                        <version>${project.version}</version>
+                                    </artifactItem>
+                                    <artifactItem>
+                                        <groupId>de.splatgames.parison</groupId>
+                                        <artifactId>parison-module-cutscene</artifactId>
+                                        <version>${project.version}</version>
+                                    </artifactItem>
+                                    <artifactItem>
+                                        <groupId>de.splatgames.parison</groupId>
+                                        <artifactId>parison-module-story</artifactId>
+                                        <version>${project.version}</version>
+                                    </artifactItem>
+                                    <artifactItem>
+                                        <groupId>de.splatgames.parison</groupId>
+                                        <artifactId>parison-module-glazz2d</artifactId>
+                                        <version>${project.version}</version>
+                                        <outputDirectory>${project.build.directory}/test-engine-modules</outputDirectory>
+                                    </artifactItem>
+                                </artifactItems>
+                                <outputDirectory>${project.build.directory}/test-modules</outputDirectory>
+                                <stripVersion>true</stripVersion>
+                            </configuration>
+                        </execution>
+                    </executions>
+                </plugin>
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-surefire-plugin</artifactId>
+                    <!--
+                        The tests run from the server's classes and test classes directories, exactly as they were
+                        compiled there: some fixtures build module jars from the test classes directory. The server's
+                        jar stays off the class path, so no class or resource is on it twice.
+
+                        Most test classes start a server of their own with its own database, and a server start takes
+                        a second or more; several test JVMs run them side by side. Each JVM keeps its own Spring
+                        context cache and its in-memory databases, so the classes stay as isolated as in one JVM. A
+                        test that writes a shared file under target names it after its JVM's number,
+                        parison.test.fork. The placeholder is escaped with a second dollar sign: Maven would otherwise
+                        resolve the unknown property to an empty value before Surefire sees it, and every JVM would
+                        share the same files.
+
+                        The test JVMs compile with the client compiler only: a test JVM lives for a minute and spends
+                        it starting servers, which the optimizing compiler does not speed up but competes with for the
+                        CPU.
+                    -->
+                    <configuration>
+                        <classesDirectory>${parison.server.directory}/target/classes</classesDirectory>
+                        <testClassesDirectory>${parison.server.directory}/target/test-classes</testClassesDirectory>
+                        <argLine>${argLine} -XX:TieredStopAtLevel=1</argLine>
+                        <forkCount>${parison.test.forks}</forkCount>
+                        <reuseForks>true</reuseForks>
+                        <classpathDependencyExcludes>
+                            <classpathDependencyExclude>de.splatgames.parison:parison-server</classpathDependencyExclude>
+                            <classpathDependencyExclude>de.splatgames.parison:parison-module-translation</classpathDependencyExclude>
+                            <classpathDependencyExclude>de.splatgames.parison:parison-module-map</classpathDependencyExclude>
+                            <classpathDependencyExclude>de.splatgames.parison:parison-module-world</classpathDependencyExclude>
+                            <classpathDependencyExclude>de.splatgames.parison:parison-module-npc</classpathDependencyExclude>
+                            <classpathDependencyExclude>de.splatgames.parison:parison-module-dialog</classpathDependencyExclude>
+                            <classpathDependencyExclude>de.splatgames.parison:parison-module-cutscene</classpathDependencyExclude>
+                            <classpathDependencyExclude>de.splatgames.parison:parison-module-story</classpathDependencyExclude>
+                            <classpathDependencyExclude>de.splatgames.parison:parison-module-glazz2d</classpathDependencyExclude>
+                        </classpathDependencyExcludes>
+                        <!--
+                            Finds the conditions that skip the PostgreSQL run where PostgreSQL cannot run and that
+                            leave the SQL-heavy classes of the H2 run to it.
+                        -->
+                        <properties>
+                            <configurationParameters>junit.jupiter.extensions.autodetection.enabled=true</configurationParameters>
+                        </properties>
+                        <systemPropertyVariables>
+                            <parison.test.modules>${project.build.directory}/test-modules</parison.test.modules>
+                            <parison.test.engine.modules>${project.build.directory}/test-engine-modules</parison.test.engine.modules>
+                            <parison.test.fork>$${surefire.forkNumber}</parison.test.fork>
+                            <parison.seeds>${parison.seeds}</parison.seeds>
+                            <spring.test.context.cache.maxSize>${parison.test.contexts}</spring.test.context.cache.maxSize>
+                        </systemPropertyVariables>
+                    </configuration>
+                    <executions>
+                        <execution>
+                            <id>server-tests</id>
+                            <phase>test</phase>
+                            <goals>
+                                <goal>test</goal>
+                            </goals>
+                        </execution>
+                    </executions>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
+</project>

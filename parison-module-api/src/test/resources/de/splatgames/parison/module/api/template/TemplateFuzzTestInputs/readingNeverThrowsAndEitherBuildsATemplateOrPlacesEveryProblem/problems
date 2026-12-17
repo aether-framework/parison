@@ -1,0 +1,2 @@
+name: &a X
+folders: [*a, {name: "a/b"}, {name: harbor}, {name: Harbor}]

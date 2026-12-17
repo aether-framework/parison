@@ -1,0 +1,20 @@
+[
+  { "period": "spring", "day": "1", "stored": { "period": "spring", "day": 1 } },
+  { "period": "Spring", "day": " 7 ", "stored": { "period": "spring", "day": 7 } },
+  { "period": " Early  Spring ", "day": "28", "stored": { "period": "early-spring", "day": 28 } },
+  { "period": "Frühling", "day": "14", "stored": { "period": "fruehling", "day": 14 } },
+  { "period": "Été", "day": "3", "stored": { "period": "ete", "day": 3 } },
+  { "period": "Month_12", "day": "9999", "stored": { "period": "month-12", "day": 9999 } },
+  { "period": "abcdefghijklmnopqrstuvwxyzabcdef", "day": "2", "stored": { "period": "abcdefghijklmnopqrstuvwxyzabcdef", "day": 2 } },
+  { "period": "abcdefghijklmnopqrstuvwxyzabcdefg", "day": "2" },
+  { "period": "", "day": "1" },
+  { "period": "   ", "day": "1" },
+  { "period": "春", "day": "1" },
+  { "period": "1st", "day": "1" },
+  { "period": "spring!", "day": "1" },
+  { "period": "spring", "day": "0" },
+  { "period": "spring", "day": "-1" },
+  { "period": "spring", "day": "1.5" },
+  { "period": "spring", "day": "10000" },
+  { "period": "spring", "day": "99999999999" }
+]

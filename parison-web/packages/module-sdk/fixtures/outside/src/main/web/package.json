@@ -1,0 +1,26 @@
+{
+  "name": "acme-notes-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The editor of a module outside the Parison repository, built from the published packages.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite"
+  },
+  "dependencies": {
+    "@parison/module-sdk": "0.1.0",
+    "@parison/ui": "0.1.0"
+  },
+  "devDependencies": {
+    "@radix-ui/react-use-callback-ref": "1.1.5",
+    "@tailwindcss/vite": "4.3.5",
+    "@vitejs/plugin-react": "6.3.0",
+    "lucide-react": "1.78.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwindcss": "4.3.5",
+    "vite": "8.3.8"
+  }
+}

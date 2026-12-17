@@ -1,0 +1,306 @@
+[
+  {
+    "name": "an empty scene",
+    "accepted": true,
+    "scene": {
+      "steps": []
+    }
+  },
+  {
+    "name": "a choice whose answers have good ids",
+    "accepted": true,
+    "scene": {
+      "steps": [
+        {
+          "id": "a",
+          "step": {
+            "$payload": "core.cutscene:choice",
+            "version": 1,
+            "data": {
+              "answers": [
+                {
+                  "id": "yes"
+                },
+                {
+                  "id": "no-2"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "a choice whose answer has no id",
+    "accepted": true,
+    "scene": {
+      "steps": [
+        {
+          "id": "a",
+          "step": {
+            "$payload": "core.cutscene:choice",
+            "version": 1,
+            "data": {
+              "answers": [
+                {
+                  "text": "x"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "a choice whose answer has an id that is no text",
+    "accepted": true,
+    "scene": {
+      "steps": [
+        {
+          "id": "a",
+          "step": {
+            "$payload": "core.cutscene:choice",
+            "version": 1,
+            "data": {
+              "answers": [
+                {
+                  "id": 7
+                },
+                {
+                  "id": null
+                },
+                {
+                  "id": [
+                    "a"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "a choice whose answer is no object",
+    "accepted": true,
+    "scene": {
+      "steps": [
+        {
+          "id": "a",
+          "step": {
+            "$payload": "core.cutscene:choice",
+            "version": 1,
+            "data": {
+              "answers": [
+                "yes",
+                3
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "a choice whose answers are no list",
+    "accepted": true,
+    "scene": {
+      "steps": [
+        {
+          "id": "a",
+          "step": {
+            "$payload": "core.cutscene:choice",
+            "version": 1,
+            "data": {
+              "answers": "many"
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "a choice whose answer id has a bad form",
+    "accepted": false,
+    "scene": {
+      "steps": [
+        {
+          "id": "a",
+          "step": {
+            "$payload": "core.cutscene:choice",
+            "version": 1,
+            "data": {
+              "answers": [
+                {
+                  "id": "yes"
+                },
+                {
+                  "id": "Bad Id"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "a choice whose answer id is empty",
+    "accepted": false,
+    "scene": {
+      "steps": [
+        {
+          "id": "a",
+          "step": {
+            "$payload": "core.cutscene:choice",
+            "version": 1,
+            "data": {
+              "answers": [
+                {
+                  "id": ""
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "a choice whose answer id is 37 characters long",
+    "accepted": false,
+    "scene": {
+      "steps": [
+        {
+          "id": "a",
+          "step": {
+            "$payload": "core.cutscene:choice",
+            "version": 1,
+            "data": {
+              "answers": [
+                {
+                  "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "a choice whose answer id is 36 characters long",
+    "accepted": true,
+    "scene": {
+      "steps": [
+        {
+          "id": "a",
+          "step": {
+            "$payload": "core.cutscene:choice",
+            "version": 1,
+            "data": {
+              "answers": [
+                {
+                  "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "another version of a choice with a bad answer id",
+    "accepted": true,
+    "scene": {
+      "steps": [
+        {
+          "id": "a",
+          "step": {
+            "$payload": "core.cutscene:choice",
+            "version": 2,
+            "data": {
+              "answers": [
+                {
+                  "id": "Bad Id"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "a step of another kind with answers that have bad ids",
+    "accepted": true,
+    "scene": {
+      "steps": [
+        {
+          "id": "a",
+          "step": {
+            "$payload": "mod:other",
+            "version": 1,
+            "data": {
+              "answers": [
+                {
+                  "id": "Bad Id"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "a step with a bad id",
+    "accepted": false,
+    "scene": {
+      "steps": [
+        {
+          "id": "Bad Id"
+        }
+      ]
+    }
+  },
+  {
+    "name": "a step with a stable id",
+    "accepted": true,
+    "scene": {
+      "steps": [
+        {
+          "id": "0193b0a0-0000-7000-8000-000000000a01"
+        }
+      ]
+    }
+  },
+  {
+    "name": "a cast member with a bad id",
+    "accepted": false,
+    "scene": {
+      "steps": [],
+      "cast": [
+        {
+          "id": "Mira"
+        }
+      ]
+    }
+  },
+  {
+    "name": "a cast member with a good id",
+    "accepted": true,
+    "scene": {
+      "steps": [],
+      "cast": [
+        {
+          "id": "mira"
+        }
+      ]
+    }
+  }
+]

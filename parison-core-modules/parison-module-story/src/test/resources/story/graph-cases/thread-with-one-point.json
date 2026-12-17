@@ -1,0 +1,150 @@
+{
+  "about": "Two threads with a single point, one of them without a name",
+  "story": {
+    "id": "story",
+    "name": "Story",
+    "content": {
+      "logline": "",
+      "setting": "",
+      "ending": "",
+      "shape": "",
+      "answers": {},
+      "threads": [
+        {
+          "id": "main",
+          "name": "The way home",
+          "color": "",
+          "question": ""
+        },
+        {
+          "id": "rival",
+          "name": "The rival",
+          "color": "",
+          "question": ""
+        },
+        {
+          "id": "third",
+          "name": "",
+          "color": "",
+          "question": ""
+        }
+      ],
+      "slots": []
+    }
+  },
+  "points": [
+    {
+      "id": "p1",
+      "name": "Departure",
+      "content": {
+        "title": "Departure",
+        "summary": "",
+        "slotId": "",
+        "rank": "1",
+        "threads": [
+          {
+            "id": "main"
+          },
+          {
+            "id": "rival"
+          }
+        ],
+        "people": [],
+        "flags": [],
+        "state": "idea",
+        "notes": [],
+        "serves": []
+      }
+    },
+    {
+      "id": "p2",
+      "name": "Return",
+      "content": {
+        "title": "Return",
+        "summary": "",
+        "slotId": "",
+        "rank": "2",
+        "threads": [
+          {
+            "id": "main"
+          },
+          {
+            "id": "third"
+          }
+        ],
+        "people": [],
+        "flags": [],
+        "state": "idea",
+        "notes": [],
+        "serves": []
+      }
+    }
+  ],
+  "arcs": [],
+  "surroundings": {
+    "characters": {},
+    "flags": {}
+  },
+  "expected": {
+    "points": [
+      "p1",
+      "p2"
+    ],
+    "notPlaced": [
+      "p1",
+      "p2"
+    ],
+    "slots": [],
+    "threads": [
+      {
+        "id": "main",
+        "points": [
+          "p1",
+          "p2"
+        ]
+      },
+      {
+        "id": "rival",
+        "points": [
+          "p1"
+        ]
+      },
+      {
+        "id": "third",
+        "points": [
+          "p2"
+        ]
+      }
+    ],
+    "people": [],
+    "flags": [],
+    "counts": {
+      "points": 2,
+      "ideas": 2,
+      "drafted": 0,
+      "agreed": 0,
+      "planned": 0,
+      "slots": 0,
+      "filledSlots": 0,
+      "laterSlots": 0,
+      "openSlots": 0,
+      "threads": 3,
+      "people": 0,
+      "arcs": 0
+    },
+    "findings": [
+      {
+        "code": "thread-one-point",
+        "document": "story",
+        "path": "/threads/{rival}",
+        "text": "The thread \"The rival\" has only one point so far: \"Departure\"."
+      },
+      {
+        "code": "thread-one-point",
+        "document": "story",
+        "path": "/threads/{third}",
+        "text": "The thread \"#3\" has only one point so far: \"Return\"."
+      }
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+    "automappingRulesFile": "",
+    "commands": [
+    ],
+    "compatibilityVersion": 1100,
+    "extensionsPath": "extensions",
+    "folders": [
+        "."
+    ],
+    "properties": [
+    ],
+    "propertyTypes": [
+        {
+            "color": "#ffa0a0a4",
+            "drawFill": true,
+            "id": 1,
+            "members": [
+                {
+                    "name": "count",
+                    "type": "int",
+                    "value": 0
+                },
+                {
+                    "name": "where",
+                    "propertyType": "Point",
+                    "type": "class",
+                    "value": {
+                    }
+                }
+            ],
+            "name": "Spawn",
+            "type": "class",
+            "useAs": [
+                "property",
+                "object"
+            ]
+        },
+        {
+            "color": "#ff000000",
+            "drawFill": false,
+            "id": 2,
+            "members": [
+                {
+                    "name": "x",
+                    "type": "float",
+                    "value": 0.5
+                }
+            ],
+            "name": "Point",
+            "type": "class",
+            "useAs": [
+                "property"
+            ]
+        },
+        {
+            "id": 3,
+            "name": "Direction",
+            "storageType": "int",
+            "type": "enum",
+            "values": [
+                "North",
+                "East",
+                "South",
+                "West"
+            ],
+            "valuesAsFlags": false
+        },
+        {
+            "id": 4,
+            "name": "Mood",
+            "storageType": "string",
+            "type": "enum",
+            "values": [
+                "calm",
+                "angry"
+            ],
+            "valuesAsFlags": true
+        }
+    ]
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.11.1" orientation="orthogonal" renderorder="right-down" width="2" height="1" tilewidth="16" tileheight="16" infinite="0" nextlayerid="3" nextobjectid="5">
+ <tileset firstgid="1" source="../starely/ground.tsx"/>
+ <layer id="1" name="Tagged" class="Ground" width="2" height="1" locked="0" tool="acme">
+  <data encoding="csv">
+1,2
+</data>
+ </layer>
+ <objectgroup id="2" name="Ambient" opacity="0.50">
+  <object id="1" name="perch" type="bird_perch" x="5286.7984" y="166.7984"/>
+  <object id="2" name="zone" type="bird_zone" x="772.1747" y="94.0" width="12.25" height="0.30"/>
+  <object id="3" name="spot" x="100.123456" y="1000000"/>
+  <object id="4" name="hidden" x="1" y="2" visible="1"/>
+ </objectgroup>
+</map>

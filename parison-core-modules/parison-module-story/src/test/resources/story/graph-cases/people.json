@@ -1,0 +1,244 @@
+{
+  "about": "People with and without an arc, one twice in a point, one in no point, and an arc without a character",
+  "story": {
+    "id": "story",
+    "name": "Story",
+    "content": {
+      "logline": "",
+      "setting": "",
+      "ending": "",
+      "shape": "",
+      "answers": {},
+      "threads": [
+        {
+          "id": "main",
+          "name": "Main",
+          "color": "",
+          "question": ""
+        }
+      ],
+      "slots": []
+    }
+  },
+  "points": [
+    {
+      "id": "p1",
+      "name": "Village",
+      "content": {
+        "title": "Village",
+        "summary": "",
+        "slotId": "",
+        "rank": "1",
+        "threads": [
+          {
+            "id": "main"
+          }
+        ],
+        "people": [
+          {
+            "id": "c1",
+            "character": {
+              "character": {
+                "document": "oskar"
+              }
+            }
+          },
+          {
+            "id": "c2",
+            "character": {
+              "character": {
+                "document": "mira"
+              }
+            }
+          },
+          {
+            "id": "c3",
+            "character": {
+              "character": {
+                "document": "oskar"
+              }
+            }
+          }
+        ],
+        "flags": [],
+        "state": "idea",
+        "notes": [],
+        "serves": []
+      }
+    },
+    {
+      "id": "p2",
+      "name": "Gate",
+      "content": {
+        "title": "Gate",
+        "summary": "",
+        "slotId": "",
+        "rank": "2",
+        "threads": [
+          {
+            "id": "main"
+          }
+        ],
+        "people": [
+          {
+            "id": "c1",
+            "character": {
+              "character": {
+                "document": "mira"
+              }
+            }
+          },
+          {
+            "id": "c2",
+            "character": {
+              "character": {
+                "document": "oskar"
+              }
+            }
+          }
+        ],
+        "flags": [],
+        "state": "idea",
+        "notes": [],
+        "serves": []
+      }
+    }
+  ],
+  "arcs": [
+    {
+      "id": "a3",
+      "name": "a3",
+      "content": {
+        "role": "other",
+        "want": "",
+        "lack": "",
+        "flaw": "",
+        "matters": "",
+        "voice": "",
+        "change": ""
+      }
+    },
+    {
+      "id": "a2",
+      "name": "a2",
+      "content": {
+        "character": {
+          "character": {
+            "document": "tessa"
+          }
+        },
+        "role": "other",
+        "want": "",
+        "lack": "",
+        "flaw": "",
+        "matters": "",
+        "voice": "",
+        "change": ""
+      }
+    },
+    {
+      "id": "a1",
+      "name": "a1",
+      "content": {
+        "character": {
+          "character": {
+            "document": "mira"
+          }
+        },
+        "role": "lead",
+        "want": "",
+        "lack": "",
+        "flaw": "",
+        "matters": "",
+        "voice": "",
+        "change": ""
+      }
+    }
+  ],
+  "surroundings": {
+    "characters": {
+      "mira": "Mira",
+      "oskar": "Oskar",
+      "tessa": "Tessa"
+    },
+    "flags": {}
+  },
+  "expected": {
+    "points": [
+      "p1",
+      "p2"
+    ],
+    "notPlaced": [
+      "p1",
+      "p2"
+    ],
+    "slots": [],
+    "threads": [
+      {
+        "id": "main",
+        "points": [
+          "p1",
+          "p2"
+        ]
+      }
+    ],
+    "people": [
+      {
+        "id": "oskar",
+        "name": "Oskar",
+        "presence": "found",
+        "points": [
+          "p1",
+          "p2"
+        ],
+        "arc": null
+      },
+      {
+        "id": "mira",
+        "name": "Mira",
+        "presence": "found",
+        "points": [
+          "p1",
+          "p2"
+        ],
+        "arc": "a1"
+      },
+      {
+        "id": "tessa",
+        "name": "Tessa",
+        "presence": "found",
+        "points": [],
+        "arc": "a2"
+      }
+    ],
+    "flags": [],
+    "counts": {
+      "points": 2,
+      "ideas": 2,
+      "drafted": 0,
+      "agreed": 0,
+      "planned": 0,
+      "slots": 0,
+      "filledSlots": 0,
+      "laterSlots": 0,
+      "openSlots": 0,
+      "threads": 1,
+      "people": 3,
+      "arcs": 3
+    },
+    "findings": [
+      {
+        "code": "person-without-arc",
+        "document": "p1",
+        "path": "/people/{c1}",
+        "text": "Oskar is in \"Village\" and has no arc yet. Not everyone needs one."
+      },
+      {
+        "code": "person-in-no-point",
+        "document": "a2",
+        "path": "/character",
+        "text": "Tessa has an arc and is in no point yet."
+      }
+    ]
+  }
+}

@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~ Copyright (c) 2026 Splatgames.de Software and Contributors
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~     http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>de.splatgames.parison</groupId>
+        <artifactId>parison-core-modules</artifactId>
+        <version>0.1.0</version>
+    </parent>
+    <artifactId>parison-module-dialog</artifactId>
+    <name>Parison Dialogs</name>
+    <description>
+        The Dialogs module (core.dialog): the conversations of a game, with choices, conditions and what the game
+        remembers. Its texts live in Translation, its speakers are characters. It uses only the module API.
+    </description>
+
+    <properties>
+        <parison.automatic.module.name>de.splatgames.parison.dialog</parison.automatic.module.name>
+        <!-- The npm executable on the PATH, as for the shell; Node.js 22.18 or newer must be installed. -->
+        <npm.executable>npm</npm.executable>
+        <!--
+            What the build runs of the UI: verify (every check and the build, the default), or build (the Vite build
+            only, for the jar) when the checks ran elsewhere; parison.web.dialog.skip=true runs nothing. The script
+            that runs only what a change touches sets them; -Dparison.web.skip=true skips every web build.
+        -->
+        <parison.web.dialog.script>verify</parison.web.dialog.script>
+        <parison.web.dialog.skip>${parison.web.skip}</parison.web.dialog.skip>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>de.splatgames.parison</groupId>
+            <artifactId>parison-module-api</artifactId>
+        </dependency>
+        <!--
+            The module's API for other modules. Provided, because the jar carries its classes itself (unpacked below),
+            so nothing that depends on the module sees the API twice.
+        -->
+        <dependency>
+            <groupId>de.splatgames.parison</groupId>
+            <artifactId>parison-module-dialog-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.jetbrains</groupId>
+            <artifactId>annotations</artifactId>
+        </dependency>
+        <!-- Provided: each of these modules' jars carries its API, and the server refuses a jar that bundles it. -->
+        <dependency>
+            <groupId>de.splatgames.parison</groupId>
+            <artifactId>parison-module-translation-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>de.splatgames.parison</groupId>
+            <artifactId>parison-module-map-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>de.splatgames.parison</groupId>
+            <artifactId>parison-module-world-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>de.splatgames.parison</groupId>
+            <artifactId>parison-module-npc-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
+        <!--
+            Orders the reactor only: the shell's build installs the npm workspace and builds the packages the UI is
+            built against. Nothing of it is on the class path at run time or in the jar.
+        -->
+        <dependency>
+            <groupId>de.splatgames.parison</groupId>
+            <artifactId>parison-web</artifactId>
+            <scope>provided</scope>
+            <optional>true</optional>
+        </dependency>
+        <!--
+            The modules a dialog builds on, for the tests. They also order the reactor: the UI is built against their
+            types-only packages (@parison-api/core.npc, core.translation and core.world), which their own web builds
+            write first.
+        -->
+        <dependency>
+            <groupId>de.splatgames.parison</groupId>
+            <artifactId>parison-module-translation</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>de.splatgames.parison</groupId>
+            <artifactId>parison-module-map</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>de.splatgames.parison</groupId>
+            <artifactId>parison-module-world</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>de.splatgames.parison</groupId>
+            <artifactId>parison-module-npc</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.assertj</groupId>
+            <artifactId>assertj-core</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- The seeded tests read the share of seeds to run from parison.seeds. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <systemPropertyVariables>
+                        <parison.seeds>${parison.seeds}</parison.seeds>
+                    </systemPropertyVariables>
+                </configuration>
+            </plugin>
+            <!--
+                The web build, and the manifest generated from the module's own declaration after compiling.
+
+                The UI: license headers, ESLint with the TSDoc rules, the type check, the pure and the component tests,
+                and the Vite build with the module preset, which writes the bundle into
+                target/classes/META-INF/parison/ui and its descriptor into target/parison-ui/bundle.json. It runs from
+                the repository root, where the shell's build has installed the npm workspace, and fails with a hint
+                when the web packages have not been built (mvn -pl parison-core-modules/parison-module-dialog without
+                -am).
+
+                The manifest: META-INF/parison/module.json, with the UI section from the descriptor. Without the
+                descriptor, after a build with -Dparison.web.skip, it has no UI.
+            -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>npm-verify</id>
+                        <phase>generate-resources</phase>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                        <configuration>
+                            <executable>${npm.executable}</executable>
+                            <skip>${parison.web.dialog.skip}</skip>
+                            <environmentVariables>
+                                <PARISON_SEEDS>${parison.seeds}</PARISON_SEEDS>
+                            </environmentVariables>
+                            <workingDirectory>${project.basedir}/../..</workingDirectory>
+                            <arguments>
+                                <argument>run</argument>
+                                <argument>${parison.web.dialog.script}</argument>
+                                <argument>--workspace</argument>
+                                <argument>@parison/dialog-web</argument>
+                            </arguments>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>module-manifest</id>
+                        <phase>process-classes</phase>
+                        <goals>
+                            <goal>java</goal>
+                        </goals>
+                        <configuration>
+                            <mainClass>de.splatgames.parison.module.api.manifest.ModuleManifestWriter</mainClass>
+                            <!-- Compile, not runtime: the module class needs its provided API to load. -->
+                            <classpathScope>compile</classpathScope>
+                            <arguments>
+                                <argument>de.splatgames.parison.dialog.DialogModule</argument>
+                                <argument>${project.build.outputDirectory}</argument>
+                                <argument>${project.build.directory}/parison-ui/bundle.json</argument>
+                            </arguments>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <!--
+                Packs the module's API into the jar: the server loads the API from the module that declares its
+                extension points, and refuses a jar of another module that bundles it. The API's jar is complete only
+                once it is packaged, so this runs right before the module's own jar is built.
+            -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>pack-api</id>
+                        <phase>prepare-package</phase>
+                        <goals>
+                            <goal>unpack</goal>
+                        </goals>
+                        <configuration>
+                            <artifactItems>
+                                <artifactItem>
+                                    <groupId>de.splatgames.parison</groupId>
+                                    <artifactId>parison-module-dialog-api</artifactId>
+                                    <version>${project.version}</version>
+                                    <includes>de/splatgames/parison/dialog/api/**</includes>
+                                </artifactItem>
+                            </artifactItems>
+                            <outputDirectory>${project.build.outputDirectory}</outputDirectory>
+                            <overWriteSnapshots>true</overWriteSnapshots>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <!-- A module uses the module API only: no Spring, no servlets, no mocks. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-enforcer-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>enforce-module-rules</id>
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+                        <configuration>
+                            <rules>
+                                <bannedDependencies>
+                                    <message>Modules use the module API only (CONVENTIONS.md, rule 1.5).</message>
+                                    <searchTransitive>true</searchTransitive>
+                                    <excludes>
+                                        <exclude>org.springframework</exclude>
+                                        <exclude>org.springframework.boot</exclude>
+                                        <exclude>jakarta.servlet</exclude>
+                                        <exclude>org.mockito</exclude>
+                                    </excludes>
+                                </bannedDependencies>
+                            </rules>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

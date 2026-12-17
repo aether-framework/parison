@@ -1,0 +1,66 @@
+{
+  "maps" : [ {
+    "fileName" : "isometric.tmx",
+    "map" : {
+      "document" : "019a0000-0000-7000-8000-000000000011"
+    },
+    "x" : -256.0,
+    "y" : 128.5,
+    "unknown" : [ ]
+  } ],
+  "patterns" : [ {
+    "kind" : "object",
+    "text" : "",
+    "members" : [ {
+      "name" : "mapHeight",
+      "value" : {
+        "kind" : "number",
+        "text" : "320",
+        "members" : [ ],
+        "items" : [ ]
+      }
+    }, {
+      "name" : "mapWidth",
+      "value" : {
+        "kind" : "number",
+        "text" : "480",
+        "members" : [ ],
+        "items" : [ ]
+      }
+    }, {
+      "name" : "multiplierX",
+      "value" : {
+        "kind" : "number",
+        "text" : "480",
+        "members" : [ ],
+        "items" : [ ]
+      }
+    }, {
+      "name" : "multiplierY",
+      "value" : {
+        "kind" : "number",
+        "text" : "320",
+        "members" : [ ],
+        "items" : [ ]
+      }
+    }, {
+      "name" : "regexp",
+      "value" : {
+        "kind" : "string",
+        "text" : "ow-p(\\d+)-(\\d+)\\.tmx",
+        "members" : [ ],
+        "items" : [ ]
+      }
+    } ],
+    "items" : [ ]
+  } ],
+  "onlyShowAdjacentMaps" : true,
+  "type" : "world",
+  "unknown" : [ ],
+  "file" : {
+    "newline" : "\n",
+    "byteOrderMark" : false,
+    "finalNewline" : true,
+    "indent" : 4
+  }
+}

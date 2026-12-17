@@ -1,0 +1,8 @@
+{
+  "name": "parison-fixture-scope-leak",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A module UI whose utilities also exist in the shell's stylesheet, to test that scoping keeps them apart.",
+  "license": "Apache-2.0",
+  "type": "module"
+}

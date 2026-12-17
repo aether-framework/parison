@@ -1,0 +1,67 @@
+{
+  "comment": "Third-party assets Parison ships: fonts in the shell and data files in the server. Every directory below a root must be listed; Parison's own artwork, shader and illustrations are not third-party and appear in its fixed notices. A data file that carries its license in a comment block names the block with 'licenseComment'. Every media or data file below a 'searched' directory must belong to a listed asset or lie in an 'own' place, which holds Parison's own work; '*' stands for any one directory.",
+  "roots": [
+    "parison-web/src/assets/fonts"
+  ],
+  "searched": [
+    "parison-web/public",
+    "parison-web/src",
+    "parison-web/packages/*/src",
+    "parison-server/src/main",
+    "parison-module-api/src/main",
+    "parison-core-modules/*/src/main"
+  ],
+  "own": [
+    "parison-web/public/favicon.svg",
+    "parison-web/src/assets/account-background.webp",
+    "parison-web/src/assets/account-background-portrait.webp",
+    "parison-web/src/assets/brand",
+    "parison-server/src/main/resources/META-INF/parison/illustrations",
+    "parison-server/src/main/resources/META-INF/parison/screenshots",
+    "parison-core-modules/*/src/main/resources/META-INF/parison/clips",
+    "parison-core-modules/*/src/main/resources/META-INF/parison/illustrations",
+    "parison-core-modules/*/src/main/resources/META-INF/parison/screenshots"
+  ],
+  "assets": [
+    {
+      "id": "recursive",
+      "kind": "font",
+      "name": "Recursive",
+      "directory": "parison-web/src/assets/fonts/recursive",
+      "license": "OFL-1.1",
+      "licenseFile": "LICENSE",
+      "url": "https://github.com/arrowtype/recursive",
+      "copyright": [
+        "Copyright 2019 The Recursive Project Authors (github.com/arrowtype/recursive)"
+      ]
+    },
+    {
+      "id": "ibm-plex-sans-jp",
+      "kind": "font",
+      "name": "IBM Plex Sans JP",
+      "directory": "parison-web/src/assets/fonts/ibm-plex-sans-jp",
+      "license": "OFL-1.1",
+      "licenseFile": "LICENSE",
+      "url": "https://github.com/IBM/plex",
+      "copyright": [
+        "Copyright 2018 IBM Corp. All rights reserved."
+      ]
+    },
+    {
+      "id": "seclists-common-passwords",
+      "kind": "data",
+      "name": "SecLists common passwords",
+      "directory": "parison-server/src/main/resources/de/splatgames/parison/server/identity/account/service",
+      "license": "MIT",
+      "licenseFile": "common-passwords.txt",
+      "licenseComment": {
+        "prefix": "# ",
+        "start": "MIT License"
+      },
+      "url": "https://github.com/danielmiessler/SecLists",
+      "copyright": [
+        "Copyright (c) 2018 Daniel Miessler"
+      ]
+    }
+  ]
+}

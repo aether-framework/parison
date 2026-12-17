@@ -1,0 +1,8 @@
+{
+  "name": "parison-fixture-dev-runtime",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A module UI that imports React's development JSX runtime, which the production shell does not provide.",
+  "license": "Apache-2.0",
+  "type": "module"
+}

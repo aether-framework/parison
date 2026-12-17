@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~ Copyright (c) 2026 Splatgames.de Software and Contributors
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~     http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <!--
+        Bill of materials for module authors. It deliberately has no parent: importing it must not pull in the build
+        configuration of the Parison reactor. It pins the Parison artifacts a module compiles against and the shared
+        libraries the host provides at run time, so a module never bundles a second copy of them.
+    -->
+    <groupId>de.splatgames.parison</groupId>
+    <artifactId>parison-bom</artifactId>
+    <version>0.1.0</version>
+    <packaging>pom</packaging>
+    <name>Parison BOM</name>
+    <description>Versions of the Parison artifacts and of the libraries the Parison host shares with modules.</description>
+    <url>https://software.splatgames.de/products/parison/</url>
+    <inceptionYear>2026</inceptionYear>
+    <organization>
+        <name>Splatgames.de Software</name>
+        <url>https://software.splatgames.de</url>
+    </organization>
+    <licenses>
+        <license>
+            <name>Apache License, Version 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+    <developers>
+        <developer>
+            <name>Erik Pförtner</name>
+            <id>SPLG-10000</id>
+            <email>splatcrafter@splatgames.de</email>
+            <organization>splatgames.software</organization>
+            <organizationUrl>https://software.splatgames.de</organizationUrl>
+        </developer>
+    </developers>
+    <scm>
+        <connection>scm:git:https://github.com/aether-framework/parison.git</connection>
+        <developerConnection>scm:git:git@github.com:aether-framework/parison.git</developerConnection>
+        <url>https://github.com/aether-framework/parison</url>
+    </scm>
+    <issueManagement>
+        <system>GitHub Issues</system>
+        <url>https://github.com/aether-framework/parison/issues</url>
+    </issueManagement>
+
+    <properties>
+        <aether-datafixers.version>1.0.0-rc.1</aether-datafixers.version>
+        <jetbrains-annotations.version>26.1.0</jetbrains-annotations.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>de.splatgames.parison</groupId>
+                <artifactId>parison-module-api</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <!--
+                The API of the Translation module, for modules that contribute to it. Provided: Translation's jar
+                carries these classes, and the server refuses a module jar that bundles them.
+            -->
+            <dependency>
+                <groupId>de.splatgames.parison</groupId>
+                <artifactId>parison-module-translation-api</artifactId>
+                <version>${project.version}</version>
+                <scope>provided</scope>
+            </dependency>
+            <!--
+                The API of the Map module, for modules that read maps or contribute to them. Provided: the Map
+                module's jar carries these classes, and the server refuses a module jar that bundles them.
+            -->
+            <dependency>
+                <groupId>de.splatgames.parison</groupId>
+                <artifactId>parison-module-map-api</artifactId>
+                <version>${project.version}</version>
+                <scope>provided</scope>
+            </dependency>
+            <!--
+                The API of the World module, for modules that read flags, variables and the calendar or contribute
+                condition terms. Provided: the World module's jar carries these classes, and the server refuses a
+                module jar that bundles them.
+            -->
+            <dependency>
+                <groupId>de.splatgames.parison</groupId>
+                <artifactId>parison-module-world-api</artifactId>
+                <version>${project.version}</version>
+                <scope>provided</scope>
+            </dependency>
+            <!--
+                The API of the Characters module, for modules that read characters, add aspects to them or export
+                them. Provided: the Characters module's jar carries these classes, and the server refuses a module
+                jar that bundles them.
+            -->
+            <dependency>
+                <groupId>de.splatgames.parison</groupId>
+                <artifactId>parison-module-npc-api</artifactId>
+                <version>${project.version}</version>
+                <scope>provided</scope>
+            </dependency>
+            <!--
+                The words for lines, choices and who takes part, for modules that store or play them. Provided: the
+                server has these classes from the module that carries them, and a second copy would not fit them.
+            -->
+            <dependency>
+                <groupId>de.splatgames.parison</groupId>
+                <artifactId>parison-module-dialog-api</artifactId>
+                <version>${project.version}</version>
+                <scope>provided</scope>
+            </dependency>
+            <!--
+                The API of the Cutscene module, for modules that add kinds of steps or export scenes. Provided: the
+                Cutscene module's jar carries these classes, and the server refuses a module jar that bundles them.
+            -->
+            <dependency>
+                <groupId>de.splatgames.parison</groupId>
+                <artifactId>parison-module-cutscene-api</artifactId>
+                <version>${project.version}</version>
+                <scope>provided</scope>
+            </dependency>
+            <dependency>
+                <groupId>de.splatgames.parison</groupId>
+                <artifactId>parison-module-story-api</artifactId>
+                <version>${project.version}</version>
+                <scope>provided</scope>
+            </dependency>
+            <dependency>
+                <groupId>de.splatgames.aether.datafixers</groupId>
+                <artifactId>aether-datafixers-bom</artifactId>
+                <version>${aether-datafixers.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <dependency>
+                <groupId>org.jetbrains</groupId>
+                <artifactId>annotations</artifactId>
+                <version>${jetbrains-annotations.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <!--
+        The release of the BOM. Having no parent, it carries its own signing and publication setup; the versions and
+        the configuration are kept equal to the release profile of parison-parent, which publishes the BOM in the same
+        deployment as the other Parison artifacts.
+    -->
+    <profiles>
+        <profile>
+            <id>release</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-gpg-plugin</artifactId>
+                        <version>3.2.8</version>
+                        <executions>
+                            <execution>
+                                <id>sign-artifacts</id>
+                                <phase>verify</phase>
+                                <goals>
+                                    <goal>sign</goal>
+                                </goals>
+                                <configuration>
+                                    <gpgArguments>
+                                        <arg>--pinentry-mode</arg>
+                                        <arg>loopback</arg>
+                                    </gpgArguments>
+                                </configuration>
+                            </execution>
+                        </executions>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.sonatype.central</groupId>
+                        <artifactId>central-publishing-maven-plugin</artifactId>
+                        <version>0.12.0</version>
+                        <extensions>true</extensions>
+                        <configuration>
+                            <publishingServerId>central</publishingServerId>
+                            <autoPublish>false</autoPublish>
+                            <waitUntil>validated</waitUntil>
+                            <deploymentName>Parison ${project.version}</deploymentName>
+                            <checksums>required</checksums>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+</project>

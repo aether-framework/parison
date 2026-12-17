@@ -1,0 +1,107 @@
+{
+  "sourceLocale": "en",
+  "locales": [
+    "en",
+    "de",
+    "ja",
+    "pt-BR",
+    "zh-Hant-TW"
+  ],
+  "entries": [
+    {
+      "id": "019a0000-0000-7000-8000-000000000001",
+      "key": "menu.start",
+      "texts": {
+        "en": {
+          "text": "Start"
+        },
+        "de": {
+          "text": "Los, „jetzt“",
+          "basis": "e4bb9f1ece9af926",
+          "approved": "724c66fe896a9679",
+          "dismissed": [
+            "punctuation",
+            "futureCheck"
+          ]
+        },
+        "ja": {
+          "text": "スタート",
+          "basis": "e4bb9f1ece9af926",
+          "draft": true,
+          "returned": "Write it as on the logo, in katakana"
+        },
+        "pt-BR": {
+          "text": "Começar",
+          "basis": "e4bb9f1ece9af926",
+          "approved": "ffd178ad7071d515",
+          "origin": {
+            "tool": "memory",
+            "score": 0.82
+          }
+        },
+        "zh-Hant-TW": {
+          "text": "開始",
+          "basis": "09b538d1d0faee75"
+        }
+      },
+      "note": "Main menu button 🎮",
+      "speaker": "Narrator 🎙",
+      "maxLength": 12,
+      "earlierSources": {
+        "09b538d1d0faee75": "Begin"
+      },
+      "context": {
+        "screen": "title",
+        "limits": [
+          12,
+          2.5,
+          null
+        ],
+        "empty": {}
+      },
+      "legacyFlag": true
+    },
+    {
+      "id": "019a0000-0000-7000-8000-000000000002",
+      "key": "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk.end",
+      "texts": {
+        "en": {
+          "text": "Play 🎮 𝄞 𠮷"
+        },
+        "ja": {
+          "text": "𠮷野家"
+        }
+      }
+    },
+    {
+      "id": "019a0000-0000-7000-8000-000000000003",
+      "key": "dialog/intro:line_1-a",
+      "texts": {},
+      "note": "Line one\nline\ttwo, \"quoted\" \\ and </script>"
+    },
+    {
+      "id": "019a0000-0000-7000-8000-000000000004",
+      "key": "hud.blank",
+      "texts": {
+        "en": {
+          "text": " "
+        },
+        "de": {
+          "text": " "
+        },
+        "zh-Hant-TW": {
+          "text": " \u0007"
+        }
+      }
+    }
+  ],
+  "review": true,
+  "glossary": [
+    {
+      "term": "Mira",
+      "locked": true
+    },
+    "Glazz"
+  ],
+  "style": "formal"
+}

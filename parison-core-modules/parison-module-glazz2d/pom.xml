@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~ Copyright (c) 2026 Splatgames.de Software and Contributors
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~     http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>de.splatgames.parison</groupId>
+        <artifactId>parison-core-modules</artifactId>
+        <version>0.1.0</version>
+    </parent>
+    <artifactId>parison-module-glazz2d</artifactId>
+    <name>Parison Glazz2D</name>
+    <description>
+        The Glazz2D module (core.glazz2d): the engine's layer roles, pixel collision, per-tile collision masks, the
+        world export of 64-tile chunks with collision bitfields, and the checks of a map's property contract. It
+        extends the Map module through the Map module's API only.
+    </description>
+
+    <properties>
+        <parison.automatic.module.name>de.splatgames.parison.glazz2d</parison.automatic.module.name>
+        <!-- The npm executable on the PATH, as for the shell; Node.js 22.18 or newer must be installed. -->
+        <npm.executable>npm</npm.executable>
+        <!--
+            What the build runs of the UI: verify (every check and the build, the default), or build (the Vite build
+            only, for the jar) when the checks ran elsewhere; parison.web.glazz2d.skip=true runs nothing. The script
+            that runs only what a change touches sets them; -Dparison.web.skip=true skips every web build.
+        -->
+        <parison.web.glazz2d.script>verify</parison.web.glazz2d.script>
+        <parison.web.glazz2d.skip>${parison.web.skip}</parison.web.glazz2d.skip>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>de.splatgames.parison</groupId>
+            <artifactId>parison-module-api</artifactId>
+        </dependency>
+        <!-- Provided: the Map module's jar carries its API, and the server refuses a jar that bundles it. -->
+        <dependency>
+            <groupId>de.splatgames.parison</groupId>
+            <artifactId>parison-module-map-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <!--
+            Provided, and optional at run time: the World and Characters modules' jars carry their APIs. Glazz2D uses
+            them only in its integrations, which run when those modules are loaded.
+        -->
+        <dependency>
+            <groupId>de.splatgames.parison</groupId>
+            <artifactId>parison-module-world-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>de.splatgames.parison</groupId>
+            <artifactId>parison-module-npc-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <!-- Provided, and optional at run time: the Cutscenes module's jar carries its API. Glazz2D uses it only in
+             its integration, which runs when that module is loaded. -->
+        <dependency>
+            <groupId>de.splatgames.parison</groupId>
+            <artifactId>parison-module-cutscene-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.jetbrains</groupId>
+            <artifactId>annotations</artifactId>
+        </dependency>
+
+        <!--
+            Orders the reactor only: the shell's build installs the npm workspace and builds the packages the UI is
+            built against. Nothing of it is on the class path at run time or in the jar.
+        -->
+        <dependency>
+            <groupId>de.splatgames.parison</groupId>
+            <artifactId>parison-web</artifactId>
+            <scope>provided</scope>
+            <optional>true</optional>
+        </dependency>
+
+        <!-- The Map module itself, to read Tiled files and answer the Maps service in tests. -->
+        <dependency>
+            <groupId>de.splatgames.parison</groupId>
+            <artifactId>parison-module-map</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!-- The World and Characters modules, to evaluate conditions and resolve characters in tests. -->
+        <dependency>
+            <groupId>de.splatgames.parison</groupId>
+            <artifactId>parison-module-world</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>de.splatgames.parison</groupId>
+            <artifactId>parison-module-npc</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!-- The Cutscenes module itself, to run its export of a scene in tests. -->
+        <dependency>
+            <groupId>de.splatgames.parison</groupId>
+            <artifactId>parison-module-cutscene</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!-- The Translation module's API: string references in a character's values, and the strings service the
+             dialog box check reads a character's texts from. The Translation module provides it at run time. -->
+        <dependency>
+            <groupId>de.splatgames.parison</groupId>
+            <artifactId>parison-module-translation-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.assertj</groupId>
+            <artifactId>assertj-core</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.code-intelligence</groupId>
+            <artifactId>jazzer-junit</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!--
+                The web build, and the manifest generated from the module's own declaration after compiling.
+
+                The UI: license headers, ESLint with the TSDoc rules, the type check, the tests and the Vite build with
+                the module preset, which writes the bundle into target/classes/META-INF/parison/ui and its descriptor
+                into target/parison-ui/bundle.json. The UI is built against the Map module's types-only package, which
+                the Map module's own web build writes first; the test dependency on the Map module orders the reactor.
+            -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>npm-verify</id>
+                        <phase>generate-resources</phase>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                        <configuration>
+                            <executable>${npm.executable}</executable>
+                            <skip>${parison.web.glazz2d.skip}</skip>
+                            <environmentVariables>
+                                <PARISON_SEEDS>${parison.seeds}</PARISON_SEEDS>
+                            </environmentVariables>
+                            <workingDirectory>${project.basedir}/../..</workingDirectory>
+                            <arguments>
+                                <argument>run</argument>
+                                <argument>${parison.web.glazz2d.script}</argument>
+                                <argument>--workspace</argument>
+                                <argument>@parison/glazz2d-web</argument>
+                            </arguments>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>module-manifest</id>
+                        <phase>process-classes</phase>
+                        <goals>
+                            <goal>java</goal>
+                        </goals>
+                        <configuration>
+                            <mainClass>de.splatgames.parison.module.api.manifest.ModuleManifestWriter</mainClass>
+                            <!-- Compile, not runtime: the module class needs its provided API to load. -->
+                            <classpathScope>compile</classpathScope>
+                            <arguments>
+                                <argument>de.splatgames.parison.glazz2d.Glazz2dModule</argument>
+                                <argument>${project.build.outputDirectory}</argument>
+                                <argument>${project.build.directory}/parison-ui/bundle.json</argument>
+                            </arguments>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <!-- A module uses the module API only: no Spring, no servlets, no mocks. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-enforcer-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>enforce-module-rules</id>
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+                        <configuration>
+                            <rules>
+                                <bannedDependencies>
+                                    <message>Modules use the module API only (CONVENTIONS.md, rule 1.5).</message>
+                                    <searchTransitive>true</searchTransitive>
+                                    <excludes>
+                                        <exclude>org.springframework</exclude>
+                                        <exclude>org.springframework.boot</exclude>
+                                        <exclude>jakarta.servlet</exclude>
+                                        <exclude>org.mockito</exclude>
+                                    </excludes>
+                                </bannedDependencies>
+                            </rules>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>

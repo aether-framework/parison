@@ -1,0 +1,120 @@
+name: Build
+
+on:
+  push:
+    branches: [ main, develop, 'release/**', 'hotfix/**' ]
+  pull_request:
+  # The long run below, once a week on develop.
+  schedule:
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+
+# A second push to the same branch cancels the first: CI feedback on stale commits is noise.
+concurrency:
+  group: build-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  # Batch mode, no transfer chatter, and full stack traces when a module breaks.
+  MAVEN_ARGS: -B -ntp -e
+
+jobs:
+
+  # ---------------------------------------------------------------------------------------------
+  # The gate: `mvn clean verify`, the same command every contributor runs before a pull request.
+  #
+  # A pull request runs it on Linux. A push to a long-lived branch runs it on Windows as well:
+  # people run Parison servers and build modules on Windows, and the build touches the file system
+  # everywhere (stored files, archives, imported folders, the npm workspace). On Windows the
+  # PostgreSQL run cannot start its servers; the build says so and runs those tests on H2, so no
+  # test goes unrun there either.
+  # ---------------------------------------------------------------------------------------------
+  build:
+    name: Build (JDK 25, ${{ matrix.os }})
+    if: github.event_name != 'schedule'
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ github.event_name == 'pull_request' && fromJSON('["ubuntu-latest"]') || fromJSON('["ubuntu-latest", "windows-latest"]') }}
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      # The browser application, the module UIs and the packages for module authors are built by
+      # Maven through npm; the build downloads no Node.js of its own.
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+
+      # `verify` runs the whole chain: the enforcer, Checkstyle, Error Prone with Aether Style
+      # Guard and every warning an error, javac doclint over every visibility, the JavaDoc tool,
+      # every test (the server's on H2 and on PostgreSQL), and for the web side the license-header
+      # check, ESLint with the TSDoc rules, the type check, the tests and the Vite build.
+      - name: Build and verify
+        run: mvn ${{ env.MAVEN_ARGS }} clean verify
+
+      - name: Upload test reports
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports-${{ matrix.os }}
+          path: '**/target/surefire-reports/**'
+          retention-days: 7
+
+  # ---------------------------------------------------------------------------------------------
+  # The long run: every seed of every seeded (chaos and property) suite, and every server test on
+  # H2 as well as the SQL-heavy ones on PostgreSQL.
+  #
+  # Too slow for every pull request. It runs once a week on develop, on every push where a release
+  # is about to happen (main, release and hotfix branches), and on demand.
+  # ---------------------------------------------------------------------------------------------
+  long-run:
+    name: Long run (every seed)
+    if: >-
+      github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'push' && (github.ref == 'refs/heads/main' ||
+        startsWith(github.ref, 'refs/heads/release/') || startsWith(github.ref, 'refs/heads/hotfix/')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    steps:
+      # A scheduled run starts on the default branch, develop.
+      - uses: actions/checkout@v5
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Build and verify with every seed
+        run: mvn ${{ env.MAVEN_ARGS }} clean verify -Dparison.seeds=all -Dparison.test.h2.full=true
+
+      - name: Upload test reports
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports-long-run
+          path: '**/target/surefire-reports/**'
+          retention-days: 7

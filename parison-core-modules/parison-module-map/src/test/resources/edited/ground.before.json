@@ -1,0 +1,27 @@
+{
+  "version" : "1.10",
+  "tiledVersion" : "1.11.1",
+  "name" : "ground",
+  "className" : "",
+  "tileWidth" : 16,
+  "tileHeight" : 16,
+  "spacing" : 0,
+  "margin" : 0,
+  "tileCount" : 256,
+  "columns" : 16,
+  "image" : {
+    "source" : "../map-assets/ground.png",
+    "width" : 256,
+    "height" : 256,
+    "variants" : [ ]
+  },
+  "properties" : [ ],
+  "wangSets" : [ ],
+  "tiles" : [ ],
+  "file" : {
+    "newline" : "\r\n",
+    "byteOrderMark" : false,
+    "finalNewline" : true,
+    "indent" : 1
+  }
+}

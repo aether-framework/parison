@@ -1,0 +1,60 @@
+{
+  "format" : "parison.dialog",
+  "formatVersion" : 1,
+  "dataVersion" : 1,
+  "name" : "Greeting at the gate",
+  "aside" : [ ],
+  "dialog" : {
+    "key" : "greeting",
+    "cast" : [ {
+      "id" : "speaker",
+      "who" : {
+        "extra" : "Gate guard"
+      }
+    }, {
+      "id" : "player",
+      "who" : {
+        "player" : true
+      }
+    } ],
+    "nodes" : [ {
+      "id" : "hello",
+      "kind" : "line",
+      "line" : {
+        "speaker" : "speaker"
+      },
+      "text" : {
+        "de" : "Halt! Wer kommt da zu dieser Stunde?",
+        "en" : "Halt! Who goes there at this hour?",
+        "ja" : "止まれ！こんな時間に誰だ？"
+      }
+    }, {
+      "id" : "traveler",
+      "kind" : "line",
+      "line" : {
+        "speaker" : "player"
+      },
+      "text" : {
+        "de" : "Nur jemand auf der Durchreise, der ein warmes Bett sucht.",
+        "en" : "Just a traveler looking for a warm bed.",
+        "ja" : "暖かい寝床を探している旅の者です。"
+      }
+    }, {
+      "id" : "welcome",
+      "kind" : "line",
+      "line" : {
+        "speaker" : "speaker"
+      },
+      "text" : {
+        "de" : "Dann willkommen in Harrowford. Das Gasthaus liegt oben am Hügel.",
+        "en" : "Then welcome to Harrowford. The inn is up the hill.",
+        "ja" : "ならハロウフォードへようこそ。宿は丘の上だ。"
+      }
+    }, {
+      "id" : "over",
+      "kind" : "end"
+    } ]
+  },
+  "languages" : [ "de", "en", "ja" ],
+  "untold" : [ ]
+}

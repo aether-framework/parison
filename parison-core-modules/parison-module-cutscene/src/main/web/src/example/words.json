@@ -1,0 +1,72 @@
+{
+  "scene": {
+    "en": "Example: evening at the pier",
+    "de": "Beispiel: Abend am Anleger",
+    "ja": "サンプル：桟橋の夕暮れ"
+  },
+  "map": {
+    "en": "Example: pier",
+    "de": "Beispiel: Anleger",
+    "ja": "サンプル：桟橋"
+  },
+  "people": [
+    {
+      "id": "mira",
+      "name": {
+        "en": "Example: Mira",
+        "de": "Beispiel: Mira",
+        "ja": "サンプル：ミラ"
+      }
+    },
+    {
+      "id": "tom",
+      "name": {
+        "en": "Example: Tom",
+        "de": "Beispiel: Tom",
+        "ja": "サンプル：トム"
+      }
+    }
+  ],
+  "steps": [
+    {
+      "id": "mira-asks",
+      "type": "line",
+      "who": "mira",
+      "says": {
+        "en": "Did you see the lights out on the water?",
+        "de": "Hast du die Lichter draußen auf dem Wasser gesehen?",
+        "ja": "沖の灯りを見た？"
+      }
+    },
+    {
+      "id": "tom-answers",
+      "type": "line",
+      "who": "tom",
+      "says": {
+        "en": "Every night since the storm.",
+        "de": "Jede Nacht seit dem Sturm.",
+        "ja": "嵐のあと、毎晩だよ。"
+      }
+    },
+    {
+      "id": "both-think",
+      "type": "wait",
+      "millis": 1200,
+      "says": {
+        "en": "For a moment nobody says anything.",
+        "de": "Einen Moment sagt niemand etwas.",
+        "ja": "しばらく誰も何も言わない。"
+      }
+    },
+    {
+      "id": "mira-decides",
+      "type": "line",
+      "who": "mira",
+      "says": {
+        "en": "Then we row out at dawn.",
+        "de": "Dann rudern wir im Morgengrauen hinaus.",
+        "ja": "じゃあ、夜明けに漕ぎ出そう。"
+      }
+    }
+  ]
+}

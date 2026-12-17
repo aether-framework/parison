@@ -1,0 +1,8 @@
+{
+  "name": "parison-fixture-good",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A module UI the preset builds: hooks, a hook library, a lazy view, icons, the UI kit and Tailwind.",
+  "license": "Apache-2.0",
+  "type": "module"
+}

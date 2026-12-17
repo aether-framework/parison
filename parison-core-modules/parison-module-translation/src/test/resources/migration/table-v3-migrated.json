@@ -1,0 +1,37 @@
+{
+  "sourceLocale": "en",
+  "locales": ["en", "de", "ja"],
+  "review": true,
+  "entries": [
+    {
+      "id": "019a0000-0000-7000-8000-000000000001",
+      "key": "dialogue.mira.greeting",
+      "texts": {"en": {"text": "Hello!"}, "de": {"text": "Hallo!", "basis": "0123456789abcdef"}},
+      "speaker": "Mira",
+      "v3.speakerRef": "char-mira",
+      "maxLength": 40
+    },
+    {
+      "id": "019a0000-0000-7000-8000-000000000002",
+      "key": "dialogue.bram.shout",
+      "v3.speakerRef": "taken by hand",
+      "texts": {"en": {"text": "Fire!"}},
+      "speaker": "Bram der Schmied",
+      "v3.v3.speakerRef": {"speaker": {"document": "char-bram"}}
+    },
+    {
+      "id": "019a0000-0000-7000-8000-000000000003",
+      "key": "dialogue.narrator",
+      "texts": {"en": {"text": "Night falls."}, "ja": {"text": "夜が来る。", "basis": "0123456789abcdef"}},
+      "note": "spoken over the title",
+      "speaker": "語り手 \"the narrator\""
+    },
+    {
+      "id": "019a0000-0000-7000-8000-000000000004",
+      "key": "menu.start",
+      "texts": {"en": {"text": "Start"}},
+      "owner": {"document": "d1", "slot": "name", "module": "core.npc"}
+    }
+  ],
+  "speakerRef": "a table field of the same name is left alone"
+}

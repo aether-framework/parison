@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" orientation="orthogonal" width="1" height="1" tilewidth="16" tileheight="16" infinite="1" nextlayerid="9" nextobjectid="9">
+ <layer id="1" name="a" width="4" height="1">
+  <data encoding="csv">
+   <chunk x="16777214" y="0" width="4" height="1">
+0,0,0,0
+</chunk>
+  </data>
+ </layer>
+</map>

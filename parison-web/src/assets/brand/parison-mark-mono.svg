@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="28 23 272 272" role="img" aria-label="Parison">
+  <defs>
+                    <clipPath id="pFree"><rect x="123" y="85" width="78" height="78" rx="15"/></clipPath>
+  </defs>
+  <!-- Four tiles of a map: three set, one still free. -->
+  <rect x="40" y="85" width="78" height="78" rx="15" fill="currentColor" fill-opacity="0.75"/>
+  <rect x="123" y="85" width="78" height="78" rx="15" fill="currentColor" fill-opacity="0.2"/>
+  <rect x="40" y="168" width="78" height="78" rx="15" fill="currentColor" fill-opacity="0.75"/>
+  <!-- The tile the pencil has just painted. -->
+  <rect x="123" y="168" width="78" height="78" rx="15" fill="currentColor"/>
+  <!-- The pencil: body, cap and tip, its tip resting in the painted tile. -->
+  <g transform="rotate(45 215 150)">
+    <rect x="192" y="60" width="46" height="110" rx="10" fill="currentColor" fill-opacity="0.55"/>
+    <rect x="192" y="60" width="46" height="30" rx="10" fill="currentColor"/>
+    <path d="M192 168 L238 168 L215 210 Z" fill="currentColor"/>
+  </g>
+  <!-- Where the pencil passes over the free tile, the overlap darkens into a facet. -->
+  <g clip-path="url(#pFree)">
+    <rect x="192" y="60" width="46" height="110" rx="10" fill="currentColor" fill-opacity="0.3" transform="rotate(45 215 150)"/>
+  </g>
+</svg>

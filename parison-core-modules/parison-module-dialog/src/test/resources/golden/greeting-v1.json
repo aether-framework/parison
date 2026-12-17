@@ -1,0 +1,46 @@
+{
+  "key": "mira_greeting",
+  "note": "Said the first time the player meets Mira.",
+  "cast": [
+    {
+      "id": "mira",
+      "who": {
+        "character": {
+          "document": "0193b0a0-0000-7000-8000-000000000002"
+        }
+      }
+    },
+    {
+      "id": "player",
+      "who": {
+        "player": true
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "hello",
+      "kind": "line",
+      "line": {
+        "speaker": "mira",
+        "expression": {
+          "cast": {
+            "document": "0193b0a0-0000-7000-8000-000000000003"
+          },
+          "expression": "0193b0a0-0000-7000-8000-0000000000e1"
+        }
+      }
+    },
+    {
+      "id": "thanks",
+      "kind": "line",
+      "line": {
+        "speaker": "player"
+      }
+    },
+    {
+      "id": "over",
+      "kind": "end"
+    }
+  ]
+}

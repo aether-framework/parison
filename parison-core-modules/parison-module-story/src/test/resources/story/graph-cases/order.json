@@ -1,0 +1,232 @@
+{
+  "about": "Points follow their slot, then their rank, then their id; points without a slot come last",
+  "story": {
+    "id": "story",
+    "name": "Story",
+    "content": {
+      "logline": "",
+      "setting": "",
+      "ending": "",
+      "shape": "",
+      "answers": {},
+      "threads": [
+        {
+          "id": "main",
+          "name": "Main",
+          "color": "",
+          "question": ""
+        }
+      ],
+      "slots": [
+        {
+          "id": "s1",
+          "shapeSlot": "hook",
+          "answer": "",
+          "state": "open"
+        },
+        {
+          "id": "s2",
+          "shapeSlot": "climax",
+          "answer": "",
+          "state": "open"
+        }
+      ]
+    }
+  },
+  "points": [
+    {
+      "id": "p5",
+      "name": "Loose end",
+      "content": {
+        "title": "Loose end",
+        "summary": "",
+        "slotId": "",
+        "rank": "1",
+        "threads": [
+          {
+            "id": "main"
+          }
+        ],
+        "people": [],
+        "flags": [],
+        "state": "idea",
+        "notes": [],
+        "serves": []
+      }
+    },
+    {
+      "id": "p4",
+      "name": "Finale",
+      "content": {
+        "title": "Finale",
+        "summary": "",
+        "slotId": "s2",
+        "rank": "V",
+        "threads": [
+          {
+            "id": "main"
+          }
+        ],
+        "people": [],
+        "flags": [],
+        "state": "idea",
+        "notes": [],
+        "serves": []
+      }
+    },
+    {
+      "id": "p3",
+      "name": "Same rank b",
+      "content": {
+        "title": "Same rank b",
+        "summary": "",
+        "slotId": "s1",
+        "rank": "k",
+        "threads": [
+          {
+            "id": "main"
+          }
+        ],
+        "people": [],
+        "flags": [],
+        "state": "idea",
+        "notes": [],
+        "serves": []
+      }
+    },
+    {
+      "id": "p2",
+      "name": "Same rank a",
+      "content": {
+        "title": "Same rank a",
+        "summary": "",
+        "slotId": "s1",
+        "rank": "k",
+        "threads": [
+          {
+            "id": "main"
+          }
+        ],
+        "people": [],
+        "flags": [],
+        "state": "idea",
+        "notes": [],
+        "serves": []
+      }
+    },
+    {
+      "id": "p1",
+      "name": "Opening",
+      "content": {
+        "title": "Opening",
+        "summary": "",
+        "slotId": "s1",
+        "rank": "V",
+        "threads": [
+          {
+            "id": "main"
+          }
+        ],
+        "people": [],
+        "flags": [],
+        "state": "agreed",
+        "notes": [],
+        "serves": [
+          {
+            "id": "s1",
+            "target": {
+              "document": "cutscene-1"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "p0",
+      "name": "Upper case first",
+      "content": {
+        "title": "Upper case first",
+        "summary": "",
+        "slotId": "s1",
+        "rank": "Z",
+        "threads": [
+          {
+            "id": "main"
+          }
+        ],
+        "people": [],
+        "flags": [],
+        "state": "drafted",
+        "notes": [],
+        "serves": []
+      }
+    }
+  ],
+  "arcs": [],
+  "surroundings": {
+    "characters": {},
+    "flags": {}
+  },
+  "expected": {
+    "points": [
+      "p1",
+      "p0",
+      "p2",
+      "p3",
+      "p4",
+      "p5"
+    ],
+    "notPlaced": [
+      "p5"
+    ],
+    "slots": [
+      {
+        "id": "s1",
+        "progress": "open",
+        "points": [
+          "p1",
+          "p0",
+          "p2",
+          "p3"
+        ]
+      },
+      {
+        "id": "s2",
+        "progress": "open",
+        "points": [
+          "p4"
+        ]
+      }
+    ],
+    "threads": [
+      {
+        "id": "main",
+        "points": [
+          "p1",
+          "p0",
+          "p2",
+          "p3",
+          "p4",
+          "p5"
+        ]
+      }
+    ],
+    "people": [],
+    "flags": [],
+    "counts": {
+      "points": 6,
+      "ideas": 4,
+      "drafted": 1,
+      "agreed": 1,
+      "planned": 1,
+      "slots": 2,
+      "filledSlots": 0,
+      "laterSlots": 0,
+      "openSlots": 2,
+      "threads": 1,
+      "people": 0,
+      "arcs": 0
+    },
+    "findings": []
+  }
+}

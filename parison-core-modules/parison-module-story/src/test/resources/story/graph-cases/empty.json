@@ -1,0 +1,33 @@
+{
+  "about": "No story document, no points, no arcs",
+  "story": null,
+  "points": [],
+  "arcs": [],
+  "surroundings": {
+    "characters": {},
+    "flags": {}
+  },
+  "expected": {
+    "points": [],
+    "notPlaced": [],
+    "slots": [],
+    "threads": [],
+    "people": [],
+    "flags": [],
+    "counts": {
+      "points": 0,
+      "ideas": 0,
+      "drafted": 0,
+      "agreed": 0,
+      "planned": 0,
+      "slots": 0,
+      "filledSlots": 0,
+      "laterSlots": 0,
+      "openSlots": 0,
+      "threads": 0,
+      "people": 0,
+      "arcs": 0
+    },
+    "findings": []
+  }
+}

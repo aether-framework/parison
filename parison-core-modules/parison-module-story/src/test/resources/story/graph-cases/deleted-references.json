@@ -1,0 +1,254 @@
+{
+  "about": "A slot, a thread, characters and a flag the points and an arc still name are gone",
+  "story": {
+    "id": "story",
+    "name": "Story",
+    "content": {
+      "logline": "",
+      "setting": "",
+      "ending": "",
+      "shape": "",
+      "answers": {},
+      "threads": [
+        {
+          "id": "main",
+          "name": "Main",
+          "color": "",
+          "question": ""
+        }
+      ],
+      "slots": [
+        {
+          "id": "s1",
+          "shapeSlot": "hook",
+          "answer": "",
+          "state": "open"
+        }
+      ]
+    }
+  },
+  "points": [
+    {
+      "id": "p1",
+      "name": "Village",
+      "content": {
+        "title": "Village",
+        "summary": "",
+        "slotId": "s9",
+        "rank": "1",
+        "threads": [
+          {
+            "id": "main"
+          },
+          {
+            "id": "t9"
+          }
+        ],
+        "people": [
+          {
+            "id": "c1",
+            "character": {
+              "character": {
+                "document": "gone"
+              }
+            }
+          }
+        ],
+        "flags": [
+          {
+            "id": "f1",
+            "flag": {
+              "world": {
+                "document": "world"
+              },
+              "flag": "019b0000-0000-7000-8000-000000000001"
+            },
+            "meaning": "needs"
+          },
+          {
+            "id": "f2",
+            "flag": {
+              "world": {
+                "document": "world"
+              },
+              "flag": "019b0000-0000-7000-8000-000000000001"
+            },
+            "meaning": "sets"
+          }
+        ],
+        "state": "idea",
+        "notes": [],
+        "serves": []
+      }
+    },
+    {
+      "id": "p2",
+      "name": "Gate",
+      "content": {
+        "title": "Gate",
+        "summary": "",
+        "slotId": "s1",
+        "rank": "2",
+        "threads": [
+          {
+            "id": "main"
+          }
+        ],
+        "people": [],
+        "flags": [],
+        "state": "idea",
+        "notes": [],
+        "serves": []
+      }
+    },
+    {
+      "id": "p3",
+      "name": "Cave",
+      "content": {
+        "title": "Cave",
+        "summary": "",
+        "slotId": "",
+        "rank": "3",
+        "threads": [
+          {
+            "id": "t8"
+          }
+        ],
+        "people": [],
+        "flags": [],
+        "state": "idea",
+        "notes": [],
+        "serves": []
+      }
+    }
+  ],
+  "arcs": [
+    {
+      "id": "a1",
+      "name": "Arc of Mira",
+      "content": {
+        "character": {
+          "character": {
+            "document": "gone"
+          }
+        },
+        "role": "other",
+        "want": "",
+        "lack": "",
+        "flaw": "",
+        "matters": "",
+        "voice": "",
+        "change": ""
+      }
+    }
+  ],
+  "surroundings": {
+    "characters": {},
+    "flags": {}
+  },
+  "expected": {
+    "points": [
+      "p2",
+      "p1",
+      "p3"
+    ],
+    "notPlaced": [
+      "p1",
+      "p3"
+    ],
+    "slots": [
+      {
+        "id": "s1",
+        "progress": "open",
+        "points": [
+          "p2"
+        ]
+      }
+    ],
+    "threads": [
+      {
+        "id": "main",
+        "points": [
+          "p2",
+          "p1"
+        ]
+      }
+    ],
+    "people": [
+      {
+        "id": "gone",
+        "name": "",
+        "presence": "gone",
+        "points": [
+          "p1"
+        ],
+        "arc": "a1"
+      }
+    ],
+    "flags": [
+      {
+        "id": "world#019b0000-0000-7000-8000-000000000001",
+        "key": "",
+        "presence": "gone",
+        "setBy": [
+          "p1"
+        ],
+        "neededBy": [
+          "p1"
+        ]
+      }
+    ],
+    "counts": {
+      "points": 3,
+      "ideas": 3,
+      "drafted": 0,
+      "agreed": 0,
+      "planned": 0,
+      "slots": 1,
+      "filledSlots": 0,
+      "laterSlots": 0,
+      "openSlots": 1,
+      "threads": 1,
+      "people": 1,
+      "arcs": 1
+    },
+    "findings": [
+      {
+        "code": "flag-gone",
+        "document": "p1",
+        "path": "/flags/{f1}",
+        "text": "A flag of \"Village\" is no longer there, or you may not see it."
+      },
+      {
+        "code": "slot-gone",
+        "document": "p1",
+        "path": "/slotId",
+        "text": "\"Village\" was in a part that has been removed from the story."
+      },
+      {
+        "code": "thread-gone",
+        "document": "p1",
+        "path": "/threads/{t9}",
+        "text": "\"Village\" was in a thread that has been removed from the story."
+      },
+      {
+        "code": "person-gone",
+        "document": "p1",
+        "path": "/people/{c1}",
+        "text": "A character of \"Village\" is no longer there, or you may not see them."
+      },
+      {
+        "code": "thread-gone",
+        "document": "p3",
+        "path": "/threads/{t8}",
+        "text": "\"Cave\" was in a thread that has been removed from the story."
+      },
+      {
+        "code": "arc-person-gone",
+        "document": "a1",
+        "path": "/character",
+        "text": "The character of the arc \"Arc of Mira\" is no longer there, or you may not see them."
+      }
+    ]
+  }
+}

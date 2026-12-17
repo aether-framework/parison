@@ -1,0 +1,146 @@
+# The shape of the character export view, version 1.0. Never edit: a later minor gets a golden of its own.
+enum de.splatgames.parison.npc.api.schedule.Facing EAST
+enum de.splatgames.parison.npc.api.schedule.Facing NORTH
+enum de.splatgames.parison.npc.api.schedule.Facing SOUTH
+enum de.splatgames.parison.npc.api.schedule.Facing WEST
+enum de.splatgames.parison.npc.api.schedule.NoPlanOutcome ABSENT
+enum de.splatgames.parison.npc.api.schedule.NoPlanOutcome STAY_HOME
+enum de.splatgames.parison.npc.api.schedule.day.NoPlanReason NO_PLAN
+enum de.splatgames.parison.npc.api.schedule.day.NoPlanReason NO_PLAN_SET
+enum de.splatgames.parison.npc.api.schedule.day.NoPlanReason REUSE_CYCLE
+enum de.splatgames.parison.npc.api.schedule.day.NoPlanReason REUSE_MISSING
+enum de.splatgames.parison.npc.api.social.GiftPreference$Reaction DISLIKE
+enum de.splatgames.parison.npc.api.social.GiftPreference$Reaction HATE
+enum de.splatgames.parison.npc.api.social.GiftPreference$Reaction LIKE
+enum de.splatgames.parison.npc.api.social.GiftPreference$Reaction LOVE
+enum de.splatgames.parison.npc.api.social.GiftPreference$Reaction NEUTRAL
+enum de.splatgames.parison.translation.api.StringStatus DONE
+enum de.splatgames.parison.translation.api.StringStatus DRAFT
+enum de.splatgames.parison.translation.api.StringStatus MISSING
+enum de.splatgames.parison.translation.api.StringStatus OUTDATED
+enum de.splatgames.parison.translation.api.StringStatus PROBLEM
+enum de.splatgames.parison.translation.api.StringStatus REVIEW
+record de.splatgames.parison.map.api.LocationRef map: de.splatgames.parison.module.api.reference.DocumentRef
+record de.splatgames.parison.map.api.LocationRef object: java.lang.String
+record de.splatgames.parison.module.api.ModuleId value: java.lang.String
+record de.splatgames.parison.module.api.payload.ContributedPayload data: tools.jackson.databind.JsonNode
+record de.splatgames.parison.module.api.payload.ContributedPayload type: de.splatgames.parison.module.api.payload.PayloadType
+record de.splatgames.parison.module.api.payload.ContributedPayload version: de.splatgames.aether.datafixers.api.DataVersion
+record de.splatgames.parison.module.api.payload.PayloadType module: de.splatgames.parison.module.api.ModuleId
+record de.splatgames.parison.module.api.payload.PayloadType name: java.lang.String
+record de.splatgames.parison.module.api.reference.AssetRef asset: java.util.UUID
+record de.splatgames.parison.module.api.reference.AssetRef revision: java.lang.Integer
+record de.splatgames.parison.module.api.reference.DocumentRef id: java.lang.String
+record de.splatgames.parison.npc.api.appearance.Appearance look: de.splatgames.parison.npc.api.appearance.Look
+record de.splatgames.parison.npc.api.appearance.Appearance variants: java.util.List<de.splatgames.parison.npc.api.appearance.Variant>
+record de.splatgames.parison.npc.api.appearance.Look$Layered bodyType: java.lang.String
+record de.splatgames.parison.npc.api.appearance.Look$Layered locked: boolean
+record de.splatgames.parison.npc.api.appearance.Look$Layered parts: java.util.Map<java.lang.String, de.splatgames.parison.npc.api.appearance.PartChoice>
+record de.splatgames.parison.npc.api.appearance.Look$Layered recolors: java.util.Map<java.lang.String, java.lang.String>
+record de.splatgames.parison.npc.api.appearance.Look$Layered rig: de.splatgames.parison.npc.api.reference.RigRef
+record de.splatgames.parison.npc.api.appearance.Look$Sheet recolors: java.util.Map<java.lang.String, java.lang.String>
+record de.splatgames.parison.npc.api.appearance.Look$Sheet rig: de.splatgames.parison.npc.api.reference.RigRef
+record de.splatgames.parison.npc.api.appearance.Look$Sheet sheet: de.splatgames.parison.module.api.reference.AssetRef
+record de.splatgames.parison.npc.api.appearance.PartChoice part: de.splatgames.parison.npc.api.reference.PartRef
+record de.splatgames.parison.npc.api.appearance.Variant id: java.lang.String
+record de.splatgames.parison.npc.api.appearance.Variant look: de.splatgames.parison.npc.api.appearance.Look
+record de.splatgames.parison.npc.api.appearance.Variant name: java.lang.String
+record de.splatgames.parison.npc.api.appearance.Variant precedence: int
+record de.splatgames.parison.npc.api.appearance.Variant weight: int
+record de.splatgames.parison.npc.api.appearance.Variant when: de.splatgames.parison.world.api.condition.Condition
+record de.splatgames.parison.npc.api.character.Home at: de.splatgames.parison.map.api.LocationRef
+record de.splatgames.parison.npc.api.character.Home id: java.lang.String
+record de.splatgames.parison.npc.api.character.Home when: de.splatgames.parison.world.api.condition.Condition
+record de.splatgames.parison.npc.api.export.ExportedCharacter appearance: java.util.Optional<de.splatgames.parison.npc.api.appearance.Appearance>
+record de.splatgames.parison.npc.api.export.ExportedCharacter archetype: java.util.Optional<de.splatgames.parison.npc.api.export.ExportedRef>
+record de.splatgames.parison.npc.api.export.ExportedCharacter aspects: java.util.List<de.splatgames.parison.module.api.payload.ContributedPayload>
+record de.splatgames.parison.npc.api.export.ExportedCharacter credits: java.util.List<de.splatgames.parison.npc.api.export.ExportedCredit>
+record de.splatgames.parison.npc.api.export.ExportedCharacter description: java.util.Optional<de.splatgames.parison.npc.api.export.ExportedText>
+record de.splatgames.parison.npc.api.export.ExportedCharacter documentName: java.lang.String
+record de.splatgames.parison.npc.api.export.ExportedCharacter fields: java.util.Map<java.lang.String, tools.jackson.databind.JsonNode>
+record de.splatgames.parison.npc.api.export.ExportedCharacter formerKeys: java.util.List<java.lang.String>
+record de.splatgames.parison.npc.api.export.ExportedCharacter homes: java.util.List<de.splatgames.parison.npc.api.character.Home>
+record de.splatgames.parison.npc.api.export.ExportedCharacter id: java.lang.String
+record de.splatgames.parison.npc.api.export.ExportedCharacter key: java.lang.String
+record de.splatgames.parison.npc.api.export.ExportedCharacter name: java.util.Optional<de.splatgames.parison.npc.api.export.ExportedText>
+record de.splatgames.parison.npc.api.export.ExportedCharacter portraits: java.util.List<de.splatgames.parison.npc.api.export.ExportedPortrait>
+record de.splatgames.parison.npc.api.export.ExportedCharacter relations: java.util.List<de.splatgames.parison.npc.api.export.ExportedRelation>
+record de.splatgames.parison.npc.api.export.ExportedCharacter role: java.util.Optional<java.lang.String>
+record de.splatgames.parison.npc.api.export.ExportedCharacter roleName: java.util.Optional<java.lang.String>
+record de.splatgames.parison.npc.api.export.ExportedCharacter schedule: java.util.List<de.splatgames.parison.npc.api.export.ExportedPlanSet>
+record de.splatgames.parison.npc.api.export.ExportedCharacter sheet: de.splatgames.parison.npc.api.export.ExportedSheet
+record de.splatgames.parison.npc.api.export.ExportedCharacter social: java.util.Optional<de.splatgames.parison.npc.api.social.Social>
+record de.splatgames.parison.npc.api.export.ExportedCharacter walkSpeed: java.util.Optional<java.lang.Double>
+record de.splatgames.parison.npc.api.export.ExportedCredit credits: java.util.Optional<java.lang.String>
+record de.splatgames.parison.npc.api.export.ExportedCredit license: java.util.Optional<java.lang.String>
+record de.splatgames.parison.npc.api.export.ExportedCredit name: java.lang.String
+record de.splatgames.parison.npc.api.export.ExportedCredit part: java.lang.String
+record de.splatgames.parison.npc.api.export.ExportedCredit rig: de.splatgames.parison.npc.api.export.ExportedRef
+record de.splatgames.parison.npc.api.export.ExportedPlan broken: java.util.Optional<de.splatgames.parison.npc.api.schedule.day.NoPlanReason>
+record de.splatgames.parison.npc.api.export.ExportedPlan id: java.lang.String
+record de.splatgames.parison.npc.api.export.ExportedPlan name: java.lang.String
+record de.splatgames.parison.npc.api.export.ExportedPlan reused: java.util.List<de.splatgames.parison.npc.api.reference.PlanRef>
+record de.splatgames.parison.npc.api.export.ExportedPlan stops: java.util.List<de.splatgames.parison.npc.api.export.ExportedStop>
+record de.splatgames.parison.npc.api.export.ExportedPlan when: de.splatgames.parison.world.api.condition.Condition
+record de.splatgames.parison.npc.api.export.ExportedPlanSet id: java.lang.String
+record de.splatgames.parison.npc.api.export.ExportedPlanSet name: java.lang.String
+record de.splatgames.parison.npc.api.export.ExportedPlanSet onNoPlan: de.splatgames.parison.npc.api.schedule.NoPlanOutcome
+record de.splatgames.parison.npc.api.export.ExportedPlanSet plans: java.util.List<de.splatgames.parison.npc.api.export.ExportedPlan>
+record de.splatgames.parison.npc.api.export.ExportedPlanSet when: de.splatgames.parison.world.api.condition.Condition
+record de.splatgames.parison.npc.api.export.ExportedPortrait expression: de.splatgames.parison.npc.api.export.ExportedRef
+record de.splatgames.parison.npc.api.export.ExportedPortrait image: de.splatgames.parison.module.api.reference.AssetRef
+record de.splatgames.parison.npc.api.export.ExportedRef id: java.lang.String
+record de.splatgames.parison.npc.api.export.ExportedRef key: java.util.Optional<java.lang.String>
+record de.splatgames.parison.npc.api.export.ExportedRef name: java.util.Optional<java.lang.String>
+record de.splatgames.parison.npc.api.export.ExportedRelation kind: java.lang.String
+record de.splatgames.parison.npc.api.export.ExportedRelation kindName: java.util.Optional<java.lang.String>
+record de.splatgames.parison.npc.api.export.ExportedRelation note: java.lang.String
+record de.splatgames.parison.npc.api.export.ExportedRelation other: de.splatgames.parison.npc.api.export.ExportedRef
+record de.splatgames.parison.npc.api.export.ExportedRelation relation: java.lang.String
+record de.splatgames.parison.npc.api.export.ExportedRelation stated: boolean
+record de.splatgames.parison.npc.api.export.ExportedStop activity: java.util.Optional<de.splatgames.parison.npc.api.export.ExportedRef>
+record de.splatgames.parison.npc.api.export.ExportedStop at: de.splatgames.parison.map.api.LocationRef
+record de.splatgames.parison.npc.api.export.ExportedStop facing: java.util.Optional<de.splatgames.parison.npc.api.schedule.Facing>
+record de.splatgames.parison.npc.api.export.ExportedStop id: java.lang.String
+record de.splatgames.parison.npc.api.export.ExportedStop time: de.splatgames.parison.npc.api.schedule.StopTime
+record de.splatgames.parison.npc.api.export.ExportedText entry: java.lang.String
+record de.splatgames.parison.npc.api.export.ExportedText key: java.util.Optional<java.lang.String>
+record de.splatgames.parison.npc.api.export.ExportedText sourceLocale: java.util.Optional<java.lang.String>
+record de.splatgames.parison.npc.api.export.ExportedText status: java.util.Map<java.lang.String, de.splatgames.parison.translation.api.StringStatus>
+record de.splatgames.parison.npc.api.export.ExportedText table: java.lang.String
+record de.splatgames.parison.npc.api.export.ExportedText texts: java.util.Map<java.lang.String, java.lang.String>
+record de.splatgames.parison.npc.api.reference.PartRef part: java.lang.String
+record de.splatgames.parison.npc.api.reference.PartRef rig: de.splatgames.parison.module.api.reference.DocumentRef
+record de.splatgames.parison.npc.api.reference.PlanRef character: de.splatgames.parison.module.api.reference.DocumentRef
+record de.splatgames.parison.npc.api.reference.PlanRef plan: java.lang.String
+record de.splatgames.parison.npc.api.reference.RigRef rig: de.splatgames.parison.module.api.reference.DocumentRef
+record de.splatgames.parison.npc.api.schedule.StopTime$ArriveBy minute: int
+record de.splatgames.parison.npc.api.schedule.StopTime$LeaveAt minute: int
+record de.splatgames.parison.npc.api.social.Birthday day: int
+record de.splatgames.parison.npc.api.social.Birthday period: java.lang.String
+record de.splatgames.parison.npc.api.social.GiftPreference id: java.lang.String
+record de.splatgames.parison.npc.api.social.GiftPreference item: java.lang.String
+record de.splatgames.parison.npc.api.social.GiftPreference reaction: de.splatgames.parison.npc.api.social.GiftPreference$Reaction
+record de.splatgames.parison.npc.api.social.Social birthday: java.util.Optional<de.splatgames.parison.npc.api.social.Birthday>
+record de.splatgames.parison.npc.api.social.Social gifts: java.util.List<de.splatgames.parison.npc.api.social.GiftPreference>
+record de.splatgames.parison.npc.api.social.Social romanceable: boolean
+record de.splatgames.parison.world.api.condition.Condition$All conditions: java.util.List<de.splatgames.parison.world.api.condition.Condition>
+record de.splatgames.parison.world.api.condition.Condition$Any conditions: java.util.List<de.splatgames.parison.world.api.condition.Condition>
+record de.splatgames.parison.world.api.condition.Condition$Not condition: de.splatgames.parison.world.api.condition.Condition
+record de.splatgames.parison.world.api.condition.Condition$Term params: java.util.Map<java.lang.String, tools.jackson.databind.JsonNode>
+record de.splatgames.parison.world.api.condition.Condition$Term subject: de.splatgames.parison.world.api.condition.Subject
+record de.splatgames.parison.world.api.condition.Condition$Term term: java.lang.String
+record de.splatgames.parison.world.api.condition.Subject$Named character: de.splatgames.parison.module.api.reference.DocumentRef
+sealed de.splatgames.parison.npc.api.appearance.Look de.splatgames.parison.npc.api.appearance.Look$Layered
+sealed de.splatgames.parison.npc.api.appearance.Look de.splatgames.parison.npc.api.appearance.Look$Sheet
+sealed de.splatgames.parison.npc.api.schedule.StopTime de.splatgames.parison.npc.api.schedule.StopTime$ArriveBy
+sealed de.splatgames.parison.npc.api.schedule.StopTime de.splatgames.parison.npc.api.schedule.StopTime$LeaveAt
+sealed de.splatgames.parison.world.api.condition.Condition de.splatgames.parison.world.api.condition.Condition$All
+sealed de.splatgames.parison.world.api.condition.Condition de.splatgames.parison.world.api.condition.Condition$Any
+sealed de.splatgames.parison.world.api.condition.Condition de.splatgames.parison.world.api.condition.Condition$Not
+sealed de.splatgames.parison.world.api.condition.Condition de.splatgames.parison.world.api.condition.Condition$Term
+sealed de.splatgames.parison.world.api.condition.Subject de.splatgames.parison.world.api.condition.Subject$Here
+sealed de.splatgames.parison.world.api.condition.Subject de.splatgames.parison.world.api.condition.Subject$Named
+sealed de.splatgames.parison.world.api.condition.Subject de.splatgames.parison.world.api.condition.Subject$Player
+sealed de.splatgames.parison.world.api.condition.Subject de.splatgames.parison.world.api.condition.Subject$This
+view de.splatgames.parison.npc.api.export.ExportedCharacter

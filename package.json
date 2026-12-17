@@ -1,0 +1,23 @@
+{
+  "name": "parison-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The npm workspace of Parison: the shell, the packages for module authors, and the web sources of the modules in this repository.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "workspaces": [
+    "parison-web",
+    "parison-web/packages/*",
+    "parison-core-modules/parison-module-translation/src/main/web",
+    "parison-core-modules/parison-module-map/src/main/web",
+    "parison-core-modules/parison-module-glazz2d/src/main/web",
+    "parison-core-modules/parison-module-world/src/main/web",
+    "parison-core-modules/parison-module-npc/src/main/web",
+    "parison-core-modules/parison-module-cutscene/src/main/web",
+    "parison-core-modules/parison-module-story/src/main/web",
+    "parison-core-modules/parison-module-dialog/src/main/web"
+  ]
+}

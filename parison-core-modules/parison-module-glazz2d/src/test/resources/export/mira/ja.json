@@ -1,0 +1,8 @@
+{
+  "format" : 1,
+  "locale" : "ja",
+  "strings" : {
+    "npc.mira.description" : "夜明けにパンを焼く。",
+    "npc.mira.name" : "ミラ"
+  }
+}

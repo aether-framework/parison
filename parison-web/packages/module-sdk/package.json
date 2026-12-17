@@ -1,0 +1,87 @@
+{
+  "name": "@parison/module-sdk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The SDK for Parison module editors: module definition, document access, strings, host context and the build preset.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "parison-source": "./src/index.ts",
+      "types": "./target/dist/index.d.ts",
+      "default": "./target/dist/index.js"
+    },
+    "./host": {
+      "parison-source": "./src/host/index.ts",
+      "types": "./target/dist/host/index.d.ts",
+      "default": "./target/dist/host/index.js"
+    },
+    "./testing": {
+      "parison-source": "./src/testing/index.ts",
+      "types": "./target/dist/testing/index.d.ts",
+      "default": "./target/dist/testing/index.js"
+    },
+    "./vite": {
+      "parison-source": "./src/vite/index.ts",
+      "types": "./target/dist/vite/index.d.ts",
+      "default": "./target/dist/vite/index.js"
+    },
+    "./tsconfig.module.json": "./tsconfig.module.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "target/dist",
+    "tsconfig.module.json"
+  ],
+  "scripts": {
+    "build": "node ../../scripts/clean-directory.mjs target/dist && tsc -p tsconfig.build.json"
+  },
+  "peerDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.9",
+    "@types/react": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "vite": "^8.3.8"
+  },
+  "peerDependenciesMeta": {
+    "@testing-library/dom": {
+      "optional": true
+    },
+    "@testing-library/react": {
+      "optional": true
+    },
+    "@testing-library/user-event": {
+      "optional": true
+    },
+    "typescript": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.9",
+    "@types/node": "26.6.6",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "happy-dom": "21.0.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3",
+    "vite": "8.3.8",
+    "vitest": "5.1.0"
+  }
+}

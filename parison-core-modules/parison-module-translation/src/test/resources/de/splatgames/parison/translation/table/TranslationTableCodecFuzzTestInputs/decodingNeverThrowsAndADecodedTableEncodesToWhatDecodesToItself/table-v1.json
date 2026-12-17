@@ -1,0 +1,86 @@
+{
+  "sourceLocale": "en",
+  "locales": [
+    "en",
+    "de",
+    "ja",
+    "pt-BR"
+  ],
+  "entries": [
+    {
+      "id": "019a0000-0000-7000-8000-000000000001",
+      "key": "menu.start",
+      "texts": {
+        "en": "Start",
+        "de": "Starten",
+        "ja": "スタート"
+      },
+      "note": "Main menu button 🎮",
+      "approved": true,
+      "context": {
+        "screen": "title",
+        "limits": [
+          12,
+          2.5,
+          null
+        ]
+      }
+    },
+    {
+      "id": "019a0000-0000-7000-8000-000000000002",
+      "key": "dialog.fire",
+      "texts": {
+        "de": "Feuer!",
+        "en": "Fire!"
+      },
+      "speaker": "Mira",
+      "maxLength": 12,
+      "earlierSources": {
+        "e4bb9f1ece9af926": "Start"
+      }
+    },
+    {
+      "id": "019a0000-0000-7000-8000-000000000003",
+      "key": "dialog.greeting",
+      "texts": {
+        "en": "Hi",
+        "ja": "やあ"
+      },
+      "speaker": "",
+      "v1.speaker": "taken",
+      "maxLength": "long"
+    },
+    {
+      "id": "019a0000-0000-7000-8000-000000000004",
+      "key": "no.source",
+      "texts": {
+        "de": "Nur Deutsch"
+      }
+    },
+    {
+      "id": "019a0000-0000-7000-8000-000000000005",
+      "key": "hud.blank",
+      "texts": {
+        "en": " ",
+        "de": " ",
+        "pt-BR": ""
+      }
+    },
+    {
+      "id": "019a0000-0000-7000-8000-000000000006",
+      "key": "empty",
+      "texts": {}
+    },
+    {
+      "id": "019a0000-0000-7000-8000-000000000007",
+      "key": "no.texts"
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Mira",
+      "locked": true
+    }
+  ],
+  "review": "yes"
+}

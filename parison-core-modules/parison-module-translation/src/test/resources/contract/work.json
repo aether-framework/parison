@@ -1,0 +1,206 @@
+{
+  "queues": [
+    {
+      "id": "to-translate",
+      "state": "MISSING",
+      "activities": [
+        "translate"
+      ]
+    },
+    {
+      "id": "outdated",
+      "state": "ATTENTION",
+      "activities": [
+        "translate"
+      ]
+    },
+    {
+      "id": "needs-review",
+      "state": "IN_PROGRESS",
+      "activities": [
+        "review"
+      ]
+    },
+    {
+      "id": "problems",
+      "state": "PROBLEM",
+      "activities": [
+        "translate",
+        "review"
+      ]
+    },
+    {
+      "id": "to-write",
+      "state": "MISSING",
+      "activities": [
+        "write-source"
+      ]
+    },
+    {
+      "id": "made-outdated",
+      "state": "ATTENTION",
+      "activities": [
+        "write-source"
+      ]
+    },
+    {
+      "id": "without-note",
+      "state": "MISSING",
+      "activities": [
+        "write-source"
+      ],
+      "exclusive": true
+    },
+    {
+      "id": "source-problems",
+      "state": "PROBLEM",
+      "activities": [
+        "write-source"
+      ]
+    }
+  ],
+  "activities": [
+    {
+      "id": "translate",
+      "areas": [
+        "table"
+      ],
+      "perLanguage": true,
+      "inSourceLanguage": false,
+      "illustration": "translate",
+      "demo": "translate"
+    },
+    {
+      "id": "review",
+      "areas": [
+        "table"
+      ],
+      "perLanguage": true,
+      "inSourceLanguage": false,
+      "illustration": "review",
+      "demo": "review"
+    },
+    {
+      "id": "write-source",
+      "areas": [
+        "table"
+      ],
+      "perLanguage": false,
+      "inSourceLanguage": true,
+      "illustration": "write-source",
+      "demo": "write-source"
+    }
+  ],
+  "illustrations": [
+    "translate",
+    "review",
+    "write-source",
+    "translation"
+  ],
+  "work": [
+    {
+      "queue": "to-translate",
+      "scope": {
+        "kind": "LANGUAGE",
+        "id": "de"
+      },
+      "count": 2
+    },
+    {
+      "queue": "problems",
+      "scope": {
+        "kind": "LANGUAGE",
+        "id": "de"
+      },
+      "count": 1
+    },
+    {
+      "queue": "to-translate",
+      "scope": {
+        "kind": "LANGUAGE",
+        "id": "ja"
+      },
+      "count": 3
+    },
+    {
+      "queue": "needs-review",
+      "scope": {
+        "kind": "LANGUAGE",
+        "id": "ja"
+      },
+      "count": 1
+    },
+    {
+      "queue": "to-translate",
+      "scope": {
+        "kind": "LANGUAGE",
+        "id": "pt-BR"
+      },
+      "count": 3
+    },
+    {
+      "queue": "needs-review",
+      "scope": {
+        "kind": "LANGUAGE",
+        "id": "pt-BR"
+      },
+      "count": 1
+    },
+    {
+      "queue": "to-translate",
+      "scope": {
+        "kind": "LANGUAGE",
+        "id": "zh-Hant-TW"
+      },
+      "count": 2
+    },
+    {
+      "queue": "outdated",
+      "scope": {
+        "kind": "LANGUAGE",
+        "id": "zh-Hant-TW"
+      },
+      "count": 1
+    },
+    {
+      "queue": "problems",
+      "scope": {
+        "kind": "LANGUAGE",
+        "id": "zh-Hant-TW"
+      },
+      "count": 1
+    },
+    {
+      "queue": "to-write",
+      "scope": {
+        "kind": "LANGUAGE",
+        "id": "en"
+      },
+      "count": 1
+    },
+    {
+      "queue": "made-outdated",
+      "scope": {
+        "kind": "LANGUAGE",
+        "id": "en"
+      },
+      "count": 1
+    },
+    {
+      "queue": "without-note",
+      "scope": {
+        "kind": "LANGUAGE",
+        "id": "en"
+      },
+      "count": 2
+    },
+    {
+      "queue": "source-problems",
+      "scope": {
+        "kind": "LANGUAGE",
+        "id": "en"
+      },
+      "count": 1
+    }
+  ]
+}

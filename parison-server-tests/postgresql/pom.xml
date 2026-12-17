@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~ Copyright (c) 2026 Splatgames.de Software and Contributors
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~     http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>de.splatgames.parison</groupId>
+        <artifactId>parison-server-tests</artifactId>
+        <version>0.1.0</version>
+    </parent>
+    <artifactId>parison-server-tests-postgresql</artifactId>
+    <packaging>pom</packaging>
+    <name>Parison Server Tests on PostgreSQL</name>
+    <description>
+        Runs the server's tests that lean on SQL on a real PostgreSQL 18, which the tests start themselves.
+    </description>
+
+    <properties>
+        <!--
+            The tests parison.test.postgres.tests names run on PostgreSQL, by default the SQL-heavy classes of
+            parison.test.sql.tests (see the parent). The run needs binaries for this platform (Linux or macOS on amd64
+            or arm64), tar, xz and /bin/sh, and a build that does not run as root. Where one is missing, its tests are
+            skipped, each with the reason, and the build says so in a line "PostgreSQL tests skipped: ..."; the H2 run
+            always runs, and then runs those classes itself. -Dparison.test.postgres.tests=**/*Test runs all tests on
+            PostgreSQL as well, and -Dparison.test.postgres.skip=true skips this run with that reason. -Dtest=... runs
+            the same selection in both runs, and -DskipTests and -Dmaven.test.skip=true skip both.
+        -->
+        <parison.test.postgres.version>18.7.0</parison.test.postgres.version>
+        <!-- Set by the platform profiles below; without a match there are no binaries to unpack. -->
+        <parison.test.postgres.platform>none</parison.test.postgres.platform>
+        <parison.test.postgres.no-binaries>true</parison.test.postgres.no-binaries>
+        <!-- The SHA-256 of the platform's .txz archive, pinned by the platform profiles and checked before it runs. -->
+        <parison.test.postgres.sha256/>
+        <!-- The number of test JVMs of this run, each with its own server; -Dparison.test.postgres.forks=1 for one. -->
+        <parison.test.postgres.forks>3</parison.test.postgres.forks>
+    </properties>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <executions>
+                    <!--
+                        The PostgreSQL binaries of this machine's platform: a jar with one .txz archive, which the
+                        tests unpack below target/postgres. It is no dependency of the project and on no class path.
+                    -->
+                    <execution>
+                        <id>unpack-postgresql</id>
+                        <phase>process-test-resources</phase>
+                        <goals>
+                            <goal>unpack</goal>
+                        </goals>
+                        <configuration>
+                            <skip>${parison.test.postgres.no-binaries}</skip>
+                            <artifactItems>
+                                <artifactItem>
+                                    <groupId>io.zonky.test.postgres</groupId>
+                                    <artifactId>embedded-postgres-binaries-${parison.test.postgres.platform}</artifactId>
+                                    <version>${parison.test.postgres.version}</version>
+                                    <includes>*.txz</includes>
+                                </artifactItem>
+                            </artifactItems>
+                            <outputDirectory>${project.build.directory}/postgres-archive</outputDirectory>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <!--
+                Every test JVM starts its own server below target/postgres on a random loopback port, and every test
+                context gets a database copied from a migrated template; nothing is installed and nothing is written
+                outside target/. The tests run in this module's directory, so what they write below target never
+                meets what the H2 run writes at the same time.
+            -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <test>${parison.test.postgres.tests}</test>
+                    <forkCount>${parison.test.postgres.forks}</forkCount>
+                    <classpathDependencyExcludes combine.children="append">
+                        <classpathDependencyExclude>io.zonky.test.postgres:embedded-postgres-binaries-${parison.test.postgres.platform}</classpathDependencyExclude>
+                    </classpathDependencyExcludes>
+                    <systemPropertyVariables>
+                        <parison.test.database>postgresql</parison.test.database>
+                        <parison.test.postgres.root>${project.build.directory}/postgres</parison.test.postgres.root>
+                        <parison.test.postgres.version>${parison.test.postgres.version}</parison.test.postgres.version>
+                        <parison.test.postgres.archive>${project.build.directory}/postgres-archive</parison.test.postgres.archive>
+                        <parison.test.postgres.sha256>${parison.test.postgres.sha256}</parison.test.postgres.sha256>
+                        <parison.test.postgres.skip>${parison.test.postgres.skip}</parison.test.postgres.skip>
+                    </systemPropertyVariables>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <profiles>
+        <!-- The PostgreSQL binaries for this machine, chosen by operating system and processor. -->
+        <profile>
+            <id>postgresql-linux-amd64</id>
+            <activation>
+                <os>
+                    <name>Linux</name>
+                    <arch>amd64</arch>
+                </os>
+            </activation>
+            <properties>
+                <parison.test.postgres.platform>linux-amd64</parison.test.postgres.platform>
+                <parison.test.postgres.no-binaries>false</parison.test.postgres.no-binaries>
+                <parison.test.postgres.sha256>f726be3192195cda94f4c226fba26f7504ac3e93ad13b18e5599ce522732ffb8</parison.test.postgres.sha256>
+            </properties>
+            <dependencies>
+                <!-- Declared for dependency audits; kept off the class path and only unpacked. -->
+                <dependency>
+                    <groupId>io.zonky.test.postgres</groupId>
+                    <artifactId>embedded-postgres-binaries-linux-amd64</artifactId>
+                    <version>${parison.test.postgres.version}</version>
+                    <scope>test</scope>
+                </dependency>
+            </dependencies>
+        </profile>
+        <profile>
+            <id>postgresql-linux-arm64</id>
+            <activation>
+                <os>
+                    <name>Linux</name>
+                    <arch>aarch64</arch>
+                </os>
+            </activation>
+            <properties>
+                <parison.test.postgres.platform>linux-arm64v8</parison.test.postgres.platform>
+                <parison.test.postgres.no-binaries>false</parison.test.postgres.no-binaries>
+                <parison.test.postgres.sha256>ff304e4ecfc4c6189726cc817bdccc2a3c005c91b64ac82b22cf7f9491ef5f49</parison.test.postgres.sha256>
+            </properties>
+            <dependencies>
+                <!-- Declared for dependency audits; kept off the class path and only unpacked. -->
+                <dependency>
+                    <groupId>io.zonky.test.postgres</groupId>
+                    <artifactId>embedded-postgres-binaries-linux-arm64v8</artifactId>
+                    <version>${parison.test.postgres.version}</version>
+                    <scope>test</scope>
+                </dependency>
+            </dependencies>
+        </profile>
+        <profile>
+            <id>postgresql-mac-amd64</id>
+            <activation>
+                <os>
+                    <family>mac</family>
+                    <arch>x86_64</arch>
+                </os>
+            </activation>
+            <properties>
+                <parison.test.postgres.platform>darwin-amd64</parison.test.postgres.platform>
+                <parison.test.postgres.no-binaries>false</parison.test.postgres.no-binaries>
+                <parison.test.postgres.sha256>099e159be2077e597b6eabcf6373367fc9cea6adf7ac965a006c04b844dc6299</parison.test.postgres.sha256>
+            </properties>
+            <dependencies>
+                <!-- Declared for dependency audits; kept off the class path and only unpacked. -->
+                <dependency>
+                    <groupId>io.zonky.test.postgres</groupId>
+                    <artifactId>embedded-postgres-binaries-darwin-amd64</artifactId>
+                    <version>${parison.test.postgres.version}</version>
+                    <scope>test</scope>
+                </dependency>
+            </dependencies>
+        </profile>
+        <profile>
+            <id>postgresql-mac-arm64</id>
+            <activation>
+                <os>
+                    <family>mac</family>
+                    <arch>aarch64</arch>
+                </os>
+            </activation>
+            <properties>
+                <parison.test.postgres.platform>darwin-arm64v8</parison.test.postgres.platform>
+                <parison.test.postgres.no-binaries>false</parison.test.postgres.no-binaries>
+                <parison.test.postgres.sha256>099e159be2077e597b6eabcf6373367fc9cea6adf7ac965a006c04b844dc6299</parison.test.postgres.sha256>
+            </properties>
+            <dependencies>
+                <!-- Declared for dependency audits; kept off the class path and only unpacked. -->
+                <dependency>
+                    <groupId>io.zonky.test.postgres</groupId>
+                    <artifactId>embedded-postgres-binaries-darwin-arm64v8</artifactId>
+                    <version>${parison.test.postgres.version}</version>
+                    <scope>test</scope>
+                </dependency>
+            </dependencies>
+        </profile>
+        <!-- -Dtest selects the tests of the PostgreSQL run too, so a single-test run stays a single test. -->
+        <profile>
+            <id>postgresql-follows-test</id>
+            <activation>
+                <property>
+                    <name>test</name>
+                </property>
+            </activation>
+            <properties>
+                <parison.test.postgres.tests>${test}</parison.test.postgres.tests>
+            </properties>
+        </profile>
+        <!-- Where the PostgreSQL run is switched off or no test runs, the binaries are not fetched either. -->
+        <profile>
+            <id>postgresql-switched-off</id>
+            <activation>
+                <property>
+                    <name>parison.test.postgres.skip</name>
+                    <value>true</value>
+                </property>
+            </activation>
+            <properties>
+                <parison.test.postgres.no-binaries>true</parison.test.postgres.no-binaries>
+            </properties>
+        </profile>
+        <profile>
+            <id>postgresql-skip-tests</id>
+            <activation>
+                <property>
+                    <name>skipTests</name>
+                    <value>true</value>
+                </property>
+            </activation>
+            <properties>
+                <parison.test.postgres.no-binaries>true</parison.test.postgres.no-binaries>
+            </properties>
+        </profile>
+        <profile>
+            <id>postgresql-maven-test-skip</id>
+            <activation>
+                <property>
+                    <name>maven.test.skip</name>
+                    <value>true</value>
+                </property>
+            </activation>
+            <properties>
+                <parison.test.postgres.no-binaries>true</parison.test.postgres.no-binaries>
+            </properties>
+        </profile>
+    </profiles>
+</project>

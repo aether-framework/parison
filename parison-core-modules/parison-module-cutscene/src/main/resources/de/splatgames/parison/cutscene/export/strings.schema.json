@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:parison:schema:cutscene-strings:1",
+  "title": "Parison scene words, open format, version 1",
+  "description": "A file strings/<language>.json beside scene.json: the words of one language by text key. A key with no words in that language is left out; scene.json lists it under problems as text-missing when no language has words for it.",
+  "type": "object",
+  "propertyNames": {"type": "string", "minLength": 1},
+  "additionalProperties": {"type": "string", "minLength": 1}
+}

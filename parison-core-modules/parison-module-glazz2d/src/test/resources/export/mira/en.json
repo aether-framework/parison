@@ -1,0 +1,8 @@
+{
+  "format" : 1,
+  "locale" : "en",
+  "strings" : {
+    "npc.mira.description" : "Bakes bread at dawn.",
+    "npc.mira.name" : "Mira"
+  }
+}

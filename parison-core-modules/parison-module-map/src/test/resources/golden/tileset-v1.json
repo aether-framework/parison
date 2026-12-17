@@ -1,0 +1,70 @@
+{
+  "version" : "1.10",
+  "tiledVersion" : "1.10.2",
+  "name" : "props",
+  "className" : "Props",
+  "tileWidth" : 64,
+  "tileHeight" : 48,
+  "spacing" : 0,
+  "margin" : 0,
+  "tileCount" : 2,
+  "columns" : 0,
+  "objectAlignment" : "bottomleft",
+  "tileRenderSize" : "grid",
+  "fillMode" : "preserve-aspect-fit",
+  "backgroundColor" : "#ff101010",
+  "grid" : {
+    "orientation" : "orthogonal",
+    "width" : 1,
+    "height" : 1
+  },
+  "properties" : [ ],
+  "wangSets" : [ ],
+  "tiles" : [ {
+    "id" : 0,
+    "type" : "Barrel",
+    "probability" : 0.25,
+    "rect" : {
+      "x" : 0,
+      "y" : 0,
+      "width" : 32,
+      "height" : 48
+    },
+    "properties" : [ ],
+    "image" : {
+      "source" : "../starely/barrels.png",
+      "file" : {
+        "asset" : "019a0000-0000-7000-8000-000000000022"
+      },
+      "width" : 64,
+      "height" : 48,
+      "variants" : [ ]
+    },
+    "animation" : [ ]
+  }, {
+    "id" : 3,
+    "type" : "",
+    "probability" : 1.0,
+    "properties" : [ {
+      "name" : "weight",
+      "type" : "float",
+      "value" : "2.50"
+    } ],
+    "image" : {
+      "source" : "../starely/missing.png",
+      "file" : {
+        "asset" : "b9646549-fcab-3710-838c-f6244588b7ea"
+      },
+      "width" : 16,
+      "height" : 16,
+      "variants" : [ ]
+    },
+    "animation" : [ ]
+  } ],
+  "file" : {
+    "newline" : "\n",
+    "byteOrderMark" : false,
+    "finalNewline" : true,
+    "indent" : 1
+  }
+}

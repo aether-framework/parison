@@ -1,0 +1,4350 @@
+{
+ "map": [
+  {
+   "name": "env.tod.stops",
+   "type": "string",
+   "value": "0.27,0.5,0.77,1.0"
+  },
+  {
+   "name": "env.tod.names",
+   "type": "string",
+   "value": "morning,noon,evening,night"
+  },
+  {
+   "name": "env.daylight.sun_lo",
+   "type": "float",
+   "value": "-0.3"
+  },
+  {
+   "name": "env.daylight.sun_hi",
+   "type": "float",
+   "value": "0.35"
+  },
+  {
+   "name": "env.night.tint",
+   "type": "vec3",
+   "value": "0.30,0.36,0.60"
+  },
+  {
+   "name": "env.night.lift",
+   "type": "vec3",
+   "value": "0.010,0.014,0.035"
+  },
+  {
+   "name": "env.night.saturation",
+   "type": "float",
+   "value": "0.45"
+  },
+  {
+   "name": "env.dusk.tint",
+   "type": "vec3",
+   "value": "1.10,0.90,0.74"
+  },
+  {
+   "name": "env.dusk.lift",
+   "type": "vec3",
+   "value": "0.025,0.008,0.0"
+  },
+  {
+   "name": "env.dusk.strength",
+   "type": "float",
+   "value": "0.55"
+  },
+  {
+   "name": "env.dusk.width",
+   "type": "float",
+   "value": "0.5"
+  },
+  {
+   "name": "env.dusk.center",
+   "type": "float",
+   "value": "0.05"
+  },
+  {
+   "name": "env.dusk.overcast_damp",
+   "type": "float",
+   "value": "0.6"
+  },
+  {
+   "name": "env.light.strength",
+   "type": "float",
+   "value": "1.0"
+  },
+  {
+   "name": "env.light.gain",
+   "type": "float",
+   "value": "1.35"
+  },
+  {
+   "name": "env.light.glow",
+   "type": "float",
+   "value": "0.1"
+  },
+  {
+   "name": "env.light.day_factor",
+   "type": "float",
+   "value": "0.85"
+  },
+  {
+   "name": "env.season.blend_rate",
+   "type": "float",
+   "value": "5.0"
+  },
+  {
+   "name": "env.grade.spring.saturation",
+   "type": "float",
+   "value": "1.03"
+  },
+  {
+   "name": "env.grade.spring.mul",
+   "type": "vec3",
+   "value": "1.00,1.02,0.99"
+  },
+  {
+   "name": "env.grade.spring.add",
+   "type": "vec3",
+   "value": "0.006,0.008,0.002"
+  },
+  {
+   "name": "env.grade.summer.saturation",
+   "type": "float",
+   "value": "1.02"
+  },
+  {
+   "name": "env.grade.summer.mul",
+   "type": "vec3",
+   "value": "1.02,1.00,0.97"
+  },
+  {
+   "name": "env.grade.summer.add",
+   "type": "vec3",
+   "value": "0.0,0.0,0.0"
+  },
+  {
+   "name": "env.grade.fall.saturation",
+   "type": "float",
+   "value": "0.96"
+  },
+  {
+   "name": "env.grade.fall.mul",
+   "type": "vec3",
+   "value": "1.05,0.99,0.90"
+  },
+  {
+   "name": "env.grade.fall.add",
+   "type": "vec3",
+   "value": "0.012,0.004,-0.006"
+  },
+  {
+   "name": "env.grade.winter.saturation",
+   "type": "float",
+   "value": "0.84"
+  },
+  {
+   "name": "env.grade.winter.mul",
+   "type": "vec3",
+   "value": "0.96,0.99,1.04"
+  },
+  {
+   "name": "env.grade.winter.add",
+   "type": "vec3",
+   "value": "0.008,0.012,0.022"
+  },
+  {
+   "name": "weather.kinds",
+   "type": "string",
+   "value": "rain,snow,leaves"
+  },
+  {
+   "name": "weather.overcast.ease",
+   "type": "float",
+   "value": "1.4"
+  },
+  {
+   "name": "weather.overcast.saturation",
+   "type": "float",
+   "value": "0.62"
+  },
+  {
+   "name": "weather.overcast.mix",
+   "type": "float",
+   "value": "0.85"
+  },
+  {
+   "name": "weather.overcast.tint",
+   "type": "vec3",
+   "value": "0.82,0.85,0.90"
+  },
+  {
+   "name": "weather.overcast.lift",
+   "type": "vec3",
+   "value": "0.012,0.016,0.024"
+  },
+  {
+   "name": "weather.wind.base",
+   "type": "float",
+   "value": "5.0"
+  },
+  {
+   "name": "weather.wind.gust",
+   "type": "float",
+   "value": "2.5"
+  },
+  {
+   "name": "weather.wind.period",
+   "type": "float",
+   "value": "3.1"
+  },
+  {
+   "name": "weather.rain.overcast",
+   "type": "float",
+   "value": "1.0"
+  },
+  {
+   "name": "weather.rain.particles",
+   "type": "int",
+   "value": "260"
+  },
+  {
+   "name": "weather.rain.fall",
+   "type": "float",
+   "value": "420.0"
+  },
+  {
+   "name": "weather.rain.drift",
+   "type": "float",
+   "value": "-90.0"
+  },
+  {
+   "name": "weather.rain.drift_scaled",
+   "type": "bool",
+   "value": "true"
+  },
+  {
+   "name": "weather.rain.sway",
+   "type": "float",
+   "value": "0.0"
+  },
+  {
+   "name": "weather.rain.sway_freq",
+   "type": "float",
+   "value": "0.0"
+  },
+  {
+   "name": "weather.rain.sway_freq_scaled",
+   "type": "bool",
+   "value": "false"
+  },
+  {
+   "name": "weather.rain.speed_min",
+   "type": "float",
+   "value": "0.6"
+  },
+  {
+   "name": "weather.rain.speed_var",
+   "type": "float",
+   "value": "0.8"
+  },
+  {
+   "name": "weather.rain.shape",
+   "type": "string",
+   "value": "streak"
+  },
+  {
+   "name": "weather.rain.colors",
+   "type": "string",
+   "value": "#b4c8eb"
+  },
+  {
+   "name": "weather.rain.alpha",
+   "type": "float",
+   "value": "0.55"
+  },
+  {
+   "name": "weather.rain.length",
+   "type": "int",
+   "value": "5"
+  },
+  {
+   "name": "weather.rain.slant",
+   "type": "float",
+   "value": "0.21"
+  },
+  {
+   "name": "weather.snow.overcast",
+   "type": "float",
+   "value": "0.65"
+  },
+  {
+   "name": "weather.snow.particles",
+   "type": "int",
+   "value": "180"
+  },
+  {
+   "name": "weather.snow.fall",
+   "type": "float",
+   "value": "24.0"
+  },
+  {
+   "name": "weather.snow.drift",
+   "type": "float",
+   "value": "0.0"
+  },
+  {
+   "name": "weather.snow.drift_scaled",
+   "type": "bool",
+   "value": "false"
+  },
+  {
+   "name": "weather.snow.sway",
+   "type": "float",
+   "value": "10.0"
+  },
+  {
+   "name": "weather.snow.sway_freq",
+   "type": "float",
+   "value": "1.3"
+  },
+  {
+   "name": "weather.snow.sway_freq_scaled",
+   "type": "bool",
+   "value": "false"
+  },
+  {
+   "name": "weather.snow.speed_min",
+   "type": "float",
+   "value": "0.6"
+  },
+  {
+   "name": "weather.snow.speed_var",
+   "type": "float",
+   "value": "0.8"
+  },
+  {
+   "name": "weather.snow.shape",
+   "type": "string",
+   "value": "flake"
+  },
+  {
+   "name": "weather.snow.colors",
+   "type": "string",
+   "value": "#fafcff"
+  },
+  {
+   "name": "weather.snow.alpha",
+   "type": "float",
+   "value": "0.9"
+  },
+  {
+   "name": "weather.snow.big_share",
+   "type": "float",
+   "value": "0.3"
+  },
+  {
+   "name": "weather.leaves.overcast",
+   "type": "float",
+   "value": "0.0"
+  },
+  {
+   "name": "weather.leaves.particles",
+   "type": "int",
+   "value": "46"
+  },
+  {
+   "name": "weather.leaves.fall",
+   "type": "float",
+   "value": "30.0"
+  },
+  {
+   "name": "weather.leaves.drift",
+   "type": "float",
+   "value": "10.0"
+  },
+  {
+   "name": "weather.leaves.drift_scaled",
+   "type": "bool",
+   "value": "false"
+  },
+  {
+   "name": "weather.leaves.sway",
+   "type": "float",
+   "value": "28.0"
+  },
+  {
+   "name": "weather.leaves.sway_freq",
+   "type": "float",
+   "value": "2.2"
+  },
+  {
+   "name": "weather.leaves.sway_freq_scaled",
+   "type": "bool",
+   "value": "true"
+  },
+  {
+   "name": "weather.leaves.speed_min",
+   "type": "float",
+   "value": "0.6"
+  },
+  {
+   "name": "weather.leaves.speed_var",
+   "type": "float",
+   "value": "0.8"
+  },
+  {
+   "name": "weather.leaves.shape",
+   "type": "string",
+   "value": "leaf"
+  },
+  {
+   "name": "weather.leaves.colors",
+   "type": "string",
+   "value": "#bd5c1e,#e89a35,#c0392b,#c59c22,#9e4620,#eccf4a"
+  },
+  {
+   "name": "weather.leaves.alpha",
+   "type": "float",
+   "value": "1.0"
+  },
+  {
+   "name": "weather.leaves.flip",
+   "type": "float",
+   "value": "1.7"
+  },
+  {
+   "name": "shadows.overcast_on",
+   "type": "float",
+   "value": "0.4"
+  },
+  {
+   "name": "shadows.overcast_off",
+   "type": "float",
+   "value": "0.3"
+  },
+  {
+   "name": "shadows.night_on_dark",
+   "type": "float",
+   "value": "0.9"
+  },
+  {
+   "name": "shadows.night_off_dark",
+   "type": "float",
+   "value": "0.86"
+  },
+  {
+   "name": "smoke.max_particles",
+   "type": "int",
+   "value": "900"
+  },
+  {
+   "name": "smoke.jitter",
+   "type": "float",
+   "value": "2.0"
+  },
+  {
+   "name": "smoke.vx_var",
+   "type": "float",
+   "value": "2.0"
+  },
+  {
+   "name": "smoke.rise",
+   "type": "float",
+   "value": "8.0"
+  },
+  {
+   "name": "smoke.rise_var",
+   "type": "float",
+   "value": "5.0"
+  },
+  {
+   "name": "smoke.drag",
+   "type": "float",
+   "value": "0.18"
+  },
+  {
+   "name": "smoke.life",
+   "type": "float",
+   "value": "2.6"
+  },
+  {
+   "name": "smoke.life_var",
+   "type": "float",
+   "value": "1.8"
+  },
+  {
+   "name": "smoke.life_smoke",
+   "type": "float",
+   "value": "0.6"
+  },
+  {
+   "name": "smoke.alpha",
+   "type": "float",
+   "value": "0.35"
+  },
+  {
+   "name": "smoke.alpha_smoke",
+   "type": "float",
+   "value": "0.3"
+  },
+  {
+   "name": "smoke.size_from",
+   "type": "float",
+   "value": "1.3"
+  },
+  {
+   "name": "smoke.size_to",
+   "type": "float",
+   "value": "5.9"
+  },
+  {
+   "name": "smoke.fade_in",
+   "type": "float",
+   "value": "0.12"
+  },
+  {
+   "name": "smoke.fade_pow",
+   "type": "float",
+   "value": "1.4"
+  },
+  {
+   "name": "smoke.color",
+   "type": "color",
+   "value": "#ffced0d4"
+  },
+  {
+   "name": "smoke.color_end",
+   "type": "color",
+   "value": "#ffe4e6ea"
+  },
+  {
+   "name": "smoke.wobble",
+   "type": "float",
+   "value": "1.6"
+  },
+  {
+   "name": "smoke.wobble_freq",
+   "type": "float",
+   "value": "1.4"
+  },
+  {
+   "name": "smoke.wind_ramp",
+   "type": "float",
+   "value": "2.5"
+  },
+  {
+   "name": "steam.styles",
+   "type": "string",
+   "value": "vent,pool,mist,mud,crack,kiln"
+  },
+  {
+   "name": "steam.max_particles",
+   "type": "int",
+   "value": "900"
+  },
+  {
+   "name": "steam.max_alpha",
+   "type": "float",
+   "value": "0.3"
+  },
+  {
+   "name": "steam.fade_in",
+   "type": "float",
+   "value": "0.15"
+  },
+  {
+   "name": "steam.fade_pow",
+   "type": "float",
+   "value": "1.6"
+  },
+  {
+   "name": "steam.wind_ramp",
+   "type": "float",
+   "value": "1.6"
+  },
+  {
+   "name": "steam.season.spring",
+   "type": "float",
+   "value": "0.8"
+  },
+  {
+   "name": "steam.season.summer",
+   "type": "float",
+   "value": "0.8"
+  },
+  {
+   "name": "steam.season.fall",
+   "type": "float",
+   "value": "0.9"
+  },
+  {
+   "name": "steam.season.winter",
+   "type": "float",
+   "value": "1.8"
+  },
+  {
+   "name": "steam.night_alpha",
+   "type": "float",
+   "value": "2.2"
+  },
+  {
+   "name": "steam.dark_boost",
+   "type": "float",
+   "value": "0.35"
+  },
+  {
+   "name": "steam.weather",
+   "type": "string",
+   "value": "rain:1.6,snow:1.3"
+  },
+  {
+   "name": "steam.vent.rise",
+   "type": "float",
+   "value": "15.0"
+  },
+  {
+   "name": "steam.vent.rise_var",
+   "type": "float",
+   "value": "5.0"
+  },
+  {
+   "name": "steam.vent.drag",
+   "type": "float",
+   "value": "0.2"
+  },
+  {
+   "name": "steam.vent.spread",
+   "type": "float",
+   "value": "1.5"
+  },
+  {
+   "name": "steam.vent.vx_var",
+   "type": "float",
+   "value": "1.2"
+  },
+  {
+   "name": "steam.vent.life",
+   "type": "float",
+   "value": "3.0"
+  },
+  {
+   "name": "steam.vent.life_var",
+   "type": "float",
+   "value": "1.2"
+  },
+  {
+   "name": "steam.vent.size_from",
+   "type": "float",
+   "value": "2.5"
+  },
+  {
+   "name": "steam.vent.size_to",
+   "type": "float",
+   "value": "11.0"
+  },
+  {
+   "name": "steam.vent.alpha",
+   "type": "float",
+   "value": "0.72"
+  },
+  {
+   "name": "steam.vent.wobble",
+   "type": "float",
+   "value": "2.2"
+  },
+  {
+   "name": "steam.vent.wobble_freq",
+   "type": "float",
+   "value": "1.7"
+  },
+  {
+   "name": "steam.vent.pulse",
+   "type": "float",
+   "value": "0.0"
+  },
+  {
+   "name": "steam.vent.pulse_depth",
+   "type": "float",
+   "value": "0.0"
+  },
+  {
+   "name": "steam.vent.burst",
+   "type": "int",
+   "value": "0"
+  },
+  {
+   "name": "steam.vent.color",
+   "type": "color",
+   "value": "#ffd6dce1"
+  },
+  {
+   "name": "steam.vent.color_end",
+   "type": "color",
+   "value": "#fff0f3f5"
+  },
+  {
+   "name": "steam.pool.rise",
+   "type": "float",
+   "value": "5.0"
+  },
+  {
+   "name": "steam.pool.rise_var",
+   "type": "float",
+   "value": "3.0"
+  },
+  {
+   "name": "steam.pool.drag",
+   "type": "float",
+   "value": "0.22"
+  },
+  {
+   "name": "steam.pool.spread",
+   "type": "float",
+   "value": "0.0"
+  },
+  {
+   "name": "steam.pool.vx_var",
+   "type": "float",
+   "value": "4.0"
+  },
+  {
+   "name": "steam.pool.life",
+   "type": "float",
+   "value": "5.0"
+  },
+  {
+   "name": "steam.pool.life_var",
+   "type": "float",
+   "value": "2.4"
+  },
+  {
+   "name": "steam.pool.size_from",
+   "type": "float",
+   "value": "7.0"
+  },
+  {
+   "name": "steam.pool.size_to",
+   "type": "float",
+   "value": "26.0"
+  },
+  {
+   "name": "steam.pool.alpha",
+   "type": "float",
+   "value": "0.26"
+  },
+  {
+   "name": "steam.pool.wobble",
+   "type": "float",
+   "value": "3.2"
+  },
+  {
+   "name": "steam.pool.wobble_freq",
+   "type": "float",
+   "value": "0.8"
+  },
+  {
+   "name": "steam.pool.pulse",
+   "type": "float",
+   "value": "7.0"
+  },
+  {
+   "name": "steam.pool.pulse_depth",
+   "type": "float",
+   "value": "0.3"
+  },
+  {
+   "name": "steam.pool.burst",
+   "type": "int",
+   "value": "0"
+  },
+  {
+   "name": "steam.pool.color",
+   "type": "color",
+   "value": "#ffcfd6dc"
+  },
+  {
+   "name": "steam.pool.color_end",
+   "type": "color",
+   "value": "#ffeaeef1"
+  },
+  {
+   "name": "steam.mist.rise",
+   "type": "float",
+   "value": "1.0"
+  },
+  {
+   "name": "steam.mist.rise_var",
+   "type": "float",
+   "value": "1.0"
+  },
+  {
+   "name": "steam.mist.drag",
+   "type": "float",
+   "value": "0.7"
+  },
+  {
+   "name": "steam.mist.spread",
+   "type": "float",
+   "value": "0.0"
+  },
+  {
+   "name": "steam.mist.vx_var",
+   "type": "float",
+   "value": "3.0"
+  },
+  {
+   "name": "steam.mist.life",
+   "type": "float",
+   "value": "5.0"
+  },
+  {
+   "name": "steam.mist.life_var",
+   "type": "float",
+   "value": "2.0"
+  },
+  {
+   "name": "steam.mist.size_from",
+   "type": "float",
+   "value": "4.0"
+  },
+  {
+   "name": "steam.mist.size_to",
+   "type": "float",
+   "value": "13.0"
+  },
+  {
+   "name": "steam.mist.alpha",
+   "type": "float",
+   "value": "0.42"
+  },
+  {
+   "name": "steam.mist.wobble",
+   "type": "float",
+   "value": "4.0"
+  },
+  {
+   "name": "steam.mist.wobble_freq",
+   "type": "float",
+   "value": "0.5"
+  },
+  {
+   "name": "steam.mist.pulse",
+   "type": "float",
+   "value": "9.0"
+  },
+  {
+   "name": "steam.mist.pulse_depth",
+   "type": "float",
+   "value": "0.3"
+  },
+  {
+   "name": "steam.mist.burst",
+   "type": "int",
+   "value": "0"
+  },
+  {
+   "name": "steam.mist.color",
+   "type": "color",
+   "value": "#ffd2d9df"
+  },
+  {
+   "name": "steam.mist.color_end",
+   "type": "color",
+   "value": "#ffe9edf0"
+  },
+  {
+   "name": "steam.mud.rise",
+   "type": "float",
+   "value": "7.0"
+  },
+  {
+   "name": "steam.mud.rise_var",
+   "type": "float",
+   "value": "4.0"
+  },
+  {
+   "name": "steam.mud.drag",
+   "type": "float",
+   "value": "0.3"
+  },
+  {
+   "name": "steam.mud.spread",
+   "type": "float",
+   "value": "10.0"
+  },
+  {
+   "name": "steam.mud.vx_var",
+   "type": "float",
+   "value": "3.5"
+  },
+  {
+   "name": "steam.mud.life",
+   "type": "float",
+   "value": "3.2"
+  },
+  {
+   "name": "steam.mud.life_var",
+   "type": "float",
+   "value": "1.4"
+  },
+  {
+   "name": "steam.mud.size_from",
+   "type": "float",
+   "value": "6.0"
+  },
+  {
+   "name": "steam.mud.size_to",
+   "type": "float",
+   "value": "16.0"
+  },
+  {
+   "name": "steam.mud.alpha",
+   "type": "float",
+   "value": "0.38"
+  },
+  {
+   "name": "steam.mud.wobble",
+   "type": "float",
+   "value": "2.4"
+  },
+  {
+   "name": "steam.mud.wobble_freq",
+   "type": "float",
+   "value": "1.1"
+  },
+  {
+   "name": "steam.mud.pulse",
+   "type": "float",
+   "value": "3.5"
+  },
+  {
+   "name": "steam.mud.pulse_depth",
+   "type": "float",
+   "value": "1.0"
+  },
+  {
+   "name": "steam.mud.burst",
+   "type": "int",
+   "value": "12"
+  },
+  {
+   "name": "steam.mud.color",
+   "type": "color",
+   "value": "#ffcdcccf"
+  },
+  {
+   "name": "steam.mud.color_end",
+   "type": "color",
+   "value": "#ffe8e8ea"
+  },
+  {
+   "name": "steam.crack.rise",
+   "type": "float",
+   "value": "8.0"
+  },
+  {
+   "name": "steam.crack.rise_var",
+   "type": "float",
+   "value": "4.0"
+  },
+  {
+   "name": "steam.crack.drag",
+   "type": "float",
+   "value": "0.26"
+  },
+  {
+   "name": "steam.crack.spread",
+   "type": "float",
+   "value": "4.0"
+  },
+  {
+   "name": "steam.crack.vx_var",
+   "type": "float",
+   "value": "1.5"
+  },
+  {
+   "name": "steam.crack.life",
+   "type": "float",
+   "value": "2.8"
+  },
+  {
+   "name": "steam.crack.life_var",
+   "type": "float",
+   "value": "1.4"
+  },
+  {
+   "name": "steam.crack.size_from",
+   "type": "float",
+   "value": "1.5"
+  },
+  {
+   "name": "steam.crack.size_to",
+   "type": "float",
+   "value": "8.0"
+  },
+  {
+   "name": "steam.crack.alpha",
+   "type": "float",
+   "value": "0.6"
+  },
+  {
+   "name": "steam.crack.wobble",
+   "type": "float",
+   "value": "1.6"
+  },
+  {
+   "name": "steam.crack.wobble_freq",
+   "type": "float",
+   "value": "1.9"
+  },
+  {
+   "name": "steam.crack.pulse",
+   "type": "float",
+   "value": "0.0"
+  },
+  {
+   "name": "steam.crack.pulse_depth",
+   "type": "float",
+   "value": "0.0"
+  },
+  {
+   "name": "steam.crack.burst",
+   "type": "int",
+   "value": "0"
+  },
+  {
+   "name": "steam.crack.color",
+   "type": "color",
+   "value": "#ffd2d8de"
+  },
+  {
+   "name": "steam.crack.color_end",
+   "type": "color",
+   "value": "#ffedf1f3"
+  },
+  {
+   "name": "steam.kiln.rise",
+   "type": "float",
+   "value": "6.0"
+  },
+  {
+   "name": "steam.kiln.rise_var",
+   "type": "float",
+   "value": "3.0"
+  },
+  {
+   "name": "steam.kiln.drag",
+   "type": "float",
+   "value": "0.14"
+  },
+  {
+   "name": "steam.kiln.spread",
+   "type": "float",
+   "value": "10.0"
+  },
+  {
+   "name": "steam.kiln.vx_var",
+   "type": "float",
+   "value": "2.5"
+  },
+  {
+   "name": "steam.kiln.life",
+   "type": "float",
+   "value": "4.4"
+  },
+  {
+   "name": "steam.kiln.life_var",
+   "type": "float",
+   "value": "2.0"
+  },
+  {
+   "name": "steam.kiln.size_from",
+   "type": "float",
+   "value": "4.0"
+  },
+  {
+   "name": "steam.kiln.size_to",
+   "type": "float",
+   "value": "15.0"
+  },
+  {
+   "name": "steam.kiln.alpha",
+   "type": "float",
+   "value": "0.66"
+  },
+  {
+   "name": "steam.kiln.wobble",
+   "type": "float",
+   "value": "1.6"
+  },
+  {
+   "name": "steam.kiln.wobble_freq",
+   "type": "float",
+   "value": "1.0"
+  },
+  {
+   "name": "steam.kiln.pulse",
+   "type": "float",
+   "value": "0.0"
+  },
+  {
+   "name": "steam.kiln.pulse_depth",
+   "type": "float",
+   "value": "0.0"
+  },
+  {
+   "name": "steam.kiln.burst",
+   "type": "int",
+   "value": "0"
+  },
+  {
+   "name": "steam.kiln.color",
+   "type": "color",
+   "value": "#ffaeb0b3"
+  },
+  {
+   "name": "steam.kiln.color_end",
+   "type": "color",
+   "value": "#ffd6d7d9"
+  }
+ ],
+ "mapOptional": [
+  {
+   "name": "indoor",
+   "type": "bool"
+  },
+  {
+   "name": "name",
+   "type": "string"
+  },
+  {
+   "name": "panorama.north",
+   "type": "string"
+  },
+  {
+   "name": "panorama.north.reveal",
+   "type": "float"
+  },
+  {
+   "name": "panorama.north.near",
+   "type": "float"
+  },
+  {
+   "name": "panorama.north.ease",
+   "type": "float"
+  },
+  {
+   "name": "panorama.north.offset",
+   "type": "int"
+  },
+  {
+   "name": "panorama.east",
+   "type": "string"
+  },
+  {
+   "name": "panorama.east.reveal",
+   "type": "float"
+  },
+  {
+   "name": "panorama.east.near",
+   "type": "float"
+  },
+  {
+   "name": "panorama.east.ease",
+   "type": "float"
+  },
+  {
+   "name": "panorama.east.offset",
+   "type": "int"
+  },
+  {
+   "name": "panorama.south",
+   "type": "string"
+  },
+  {
+   "name": "panorama.south.reveal",
+   "type": "float"
+  },
+  {
+   "name": "panorama.south.near",
+   "type": "float"
+  },
+  {
+   "name": "panorama.south.ease",
+   "type": "float"
+  },
+  {
+   "name": "panorama.south.offset",
+   "type": "int"
+  },
+  {
+   "name": "panorama.west",
+   "type": "string"
+  },
+  {
+   "name": "panorama.west.reveal",
+   "type": "float"
+  },
+  {
+   "name": "panorama.west.near",
+   "type": "float"
+  },
+  {
+   "name": "panorama.west.ease",
+   "type": "float"
+  },
+  {
+   "name": "panorama.west.offset",
+   "type": "int"
+  }
+ ],
+ "groups": [
+  {
+   "layer": "YSort Lanterns On",
+   "name": "show_from_dark",
+   "type": "float",
+   "value": "0.5"
+  },
+  {
+   "layer": "Lanterns Turned On",
+   "name": "show_from_dark",
+   "type": "float",
+   "value": "0.5"
+  },
+  {
+   "layer": "YSort Lanterns On",
+   "name": "show_until_tod",
+   "type": "float",
+   "value": "0.28"
+  },
+  {
+   "layer": "Lanterns Turned On",
+   "name": "show_until_tod",
+   "type": "float",
+   "value": "0.28"
+  }
+ ],
+ "ambient": [
+  {
+   "name": "ambient.active_from_tod",
+   "type": "float",
+   "value": "0.222371"
+  },
+  {
+   "name": "ambient.active_to_tod",
+   "type": "float",
+   "value": "0.777629"
+  },
+  {
+   "name": "ambient.view_margin",
+   "type": "float",
+   "value": "200.0"
+  },
+  {
+   "name": "ambient.butterfly.tileset",
+   "type": "string",
+   "value": "butterflies.tsx"
+  },
+  {
+   "name": "ambient.butterfly.variants",
+   "type": "int",
+   "value": "15"
+  },
+  {
+   "name": "ambient.butterfly.stride",
+   "type": "int",
+   "value": "3"
+  },
+  {
+   "name": "ambient.butterfly.fly_tile",
+   "type": "int",
+   "value": "0"
+  },
+  {
+   "name": "ambient.butterfly.rest_tile",
+   "type": "int",
+   "value": "2"
+  },
+  {
+   "name": "ambient.butterfly.fly_anchor",
+   "type": "string",
+   "value": "8,8"
+  },
+  {
+   "name": "ambient.butterfly.rest_anchor",
+   "type": "string",
+   "value": "7,11"
+  },
+  {
+   "name": "ambient.butterfly.max",
+   "type": "int",
+   "value": "6"
+  },
+  {
+   "name": "ambient.butterfly.base",
+   "type": "float",
+   "value": "1.0"
+  },
+  {
+   "name": "ambient.butterfly.per_zone.spring",
+   "type": "float",
+   "value": "2.5"
+  },
+  {
+   "name": "ambient.butterfly.per_zone.summer",
+   "type": "float",
+   "value": "2.0"
+  },
+  {
+   "name": "ambient.butterfly.per_zone.fall",
+   "type": "float",
+   "value": "0.5"
+  },
+  {
+   "name": "ambient.butterfly.per_zone.winter",
+   "type": "float",
+   "value": "0.0"
+  },
+  {
+   "name": "ambient.butterfly.spawn_rate",
+   "type": "float",
+   "value": "0.8"
+  },
+  {
+   "name": "ambient.butterfly.speed",
+   "type": "float",
+   "value": "22.0"
+  },
+  {
+   "name": "ambient.butterfly.wobble",
+   "type": "float",
+   "value": "14.0"
+  },
+  {
+   "name": "ambient.butterfly.wobble_freq",
+   "type": "float",
+   "value": "7.0"
+  },
+  {
+   "name": "ambient.butterfly.bob",
+   "type": "float",
+   "value": "6.0"
+  },
+  {
+   "name": "ambient.butterfly.bob_freq",
+   "type": "float",
+   "value": "11.0"
+  },
+  {
+   "name": "ambient.butterfly.land_chance",
+   "type": "float",
+   "value": "0.55"
+  },
+  {
+   "name": "ambient.butterfly.spot_margin",
+   "type": "float",
+   "value": "32.0"
+  },
+  {
+   "name": "ambient.butterfly.rest_min",
+   "type": "float",
+   "value": "2.0"
+  },
+  {
+   "name": "ambient.butterfly.rest_var",
+   "type": "float",
+   "value": "5.0"
+  },
+  {
+   "name": "ambient.butterfly.takeoff",
+   "type": "float",
+   "value": "4.0"
+  },
+  {
+   "name": "ambient.butterfly.sleep_rate",
+   "type": "float",
+   "value": "0.6"
+  },
+  {
+   "name": "ambient.bird.tileset",
+   "type": "string",
+   "value": "birds.tsx"
+  },
+  {
+   "name": "ambient.bird.species",
+   "type": "int",
+   "value": "6"
+  },
+  {
+   "name": "ambient.bird.stride",
+   "type": "int",
+   "value": "8"
+  },
+  {
+   "name": "ambient.bird.sit_tile",
+   "type": "int",
+   "value": "0"
+  },
+  {
+   "name": "ambient.bird.fly_tile",
+   "type": "int",
+   "value": "4"
+  },
+  {
+   "name": "ambient.bird.anchor",
+   "type": "string",
+   "value": "7,12"
+  },
+  {
+   "name": "ambient.bird.max",
+   "type": "int",
+   "value": "3"
+  },
+  {
+   "name": "ambient.bird.interval_min",
+   "type": "float",
+   "value": "2.5"
+  },
+  {
+   "name": "ambient.bird.interval_var",
+   "type": "float",
+   "value": "6.0"
+  },
+  {
+   "name": "ambient.bird.perch_margin",
+   "type": "float",
+   "value": "16.0"
+  },
+  {
+   "name": "ambient.bird.enter_margin",
+   "type": "float",
+   "value": "24.0"
+  },
+  {
+   "name": "ambient.bird.enter_height",
+   "type": "float",
+   "value": "40.0"
+  },
+  {
+   "name": "ambient.bird.enter_height_var",
+   "type": "float",
+   "value": "80.0"
+  },
+  {
+   "name": "ambient.bird.fly_in",
+   "type": "float",
+   "value": "2.2"
+  },
+  {
+   "name": "ambient.bird.arc",
+   "type": "float",
+   "value": "18.0"
+  },
+  {
+   "name": "ambient.bird.sit_min",
+   "type": "float",
+   "value": "3.0"
+  },
+  {
+   "name": "ambient.bird.sit_var",
+   "type": "float",
+   "value": "6.0"
+  },
+  {
+   "name": "ambient.bird.leave",
+   "type": "float",
+   "value": "2.0"
+  },
+  {
+   "name": "ambient.bird.leave_margin",
+   "type": "float",
+   "value": "40.0"
+  },
+  {
+   "name": "ambient.bird.leave_rise",
+   "type": "float",
+   "value": "60.0"
+  },
+  {
+   "name": "ambient.bird.leave_rise_var",
+   "type": "float",
+   "value": "60.0"
+  },
+  {
+   "name": "ambient.bird.sleep_min",
+   "type": "float",
+   "value": "0.3"
+  },
+  {
+   "name": "ambient.bird.sleep_var",
+   "type": "float",
+   "value": "0.5"
+  },
+  {
+   "name": "ambient.gull.tileset",
+   "type": "string",
+   "value": "gulls.tsx"
+  },
+  {
+   "name": "ambient.gull.anchor",
+   "type": "string",
+   "value": "17,21"
+  },
+  {
+   "name": "ambient.gull.stand_tile",
+   "type": "int",
+   "value": "0"
+  },
+  {
+   "name": "ambient.gull.preen_tile",
+   "type": "int",
+   "value": "3"
+  },
+  {
+   "name": "ambient.gull.call_tile",
+   "type": "int",
+   "value": "5"
+  },
+  {
+   "name": "ambient.gull.walk_tile",
+   "type": "int",
+   "value": "8"
+  },
+  {
+   "name": "ambient.gull.rest_tile",
+   "type": "int",
+   "value": "12"
+  },
+  {
+   "name": "ambient.gull.land_tile",
+   "type": "int",
+   "value": "14"
+  },
+  {
+   "name": "ambient.gull.flap_tile",
+   "type": "int",
+   "value": "16"
+  },
+  {
+   "name": "ambient.gull.glide_tile",
+   "type": "int",
+   "value": "20"
+  },
+  {
+   "name": "ambient.gull.max",
+   "type": "int",
+   "value": "7"
+  },
+  {
+   "name": "ambient.gull.interval_min",
+   "type": "float",
+   "value": "1.5"
+  },
+  {
+   "name": "ambient.gull.interval_var",
+   "type": "float",
+   "value": "5.0"
+  },
+  {
+   "name": "ambient.gull.spot_margin",
+   "type": "float",
+   "value": "24.0"
+  },
+  {
+   "name": "ambient.gull.enter_margin",
+   "type": "float",
+   "value": "32.0"
+  },
+  {
+   "name": "ambient.gull.enter_height",
+   "type": "float",
+   "value": "50.0"
+  },
+  {
+   "name": "ambient.gull.enter_height_var",
+   "type": "float",
+   "value": "60.0"
+  },
+  {
+   "name": "ambient.gull.fly_speed",
+   "type": "float",
+   "value": "48.0"
+  },
+  {
+   "name": "ambient.gull.glide_share",
+   "type": "float",
+   "value": "0.55"
+  },
+  {
+   "name": "ambient.gull.glide_time",
+   "type": "float",
+   "value": "1.2"
+  },
+  {
+   "name": "ambient.gull.land_time",
+   "type": "float",
+   "value": "0.5"
+  },
+  {
+   "name": "ambient.gull.stay_min",
+   "type": "float",
+   "value": "14.0"
+  },
+  {
+   "name": "ambient.gull.stay_var",
+   "type": "float",
+   "value": "30.0"
+  },
+  {
+   "name": "ambient.gull.act_min",
+   "type": "float",
+   "value": "2.0"
+  },
+  {
+   "name": "ambient.gull.act_var",
+   "type": "float",
+   "value": "4.0"
+  },
+  {
+   "name": "ambient.gull.preen",
+   "type": "float",
+   "value": "0.22"
+  },
+  {
+   "name": "ambient.gull.call",
+   "type": "float",
+   "value": "0.12"
+  },
+  {
+   "name": "ambient.gull.walk",
+   "type": "float",
+   "value": "0.3"
+  },
+  {
+   "name": "ambient.gull.rest",
+   "type": "float",
+   "value": "0.16"
+  },
+  {
+   "name": "ambient.gull.stand",
+   "type": "float",
+   "value": "0.4"
+  },
+  {
+   "name": "ambient.gull.answer",
+   "type": "float",
+   "value": "0.45"
+  },
+  {
+   "name": "ambient.gull.answer_range",
+   "type": "float",
+   "value": "64.0"
+  },
+  {
+   "name": "ambient.gull.walk_speed",
+   "type": "float",
+   "value": "9.0"
+  },
+  {
+   "name": "ambient.gull.circle_chance",
+   "type": "float",
+   "value": "0.5"
+  },
+  {
+   "name": "ambient.gull.circle_radius",
+   "type": "float",
+   "value": "40.0"
+  },
+  {
+   "name": "ambient.gull.circle_height",
+   "type": "float",
+   "value": "44.0"
+  },
+  {
+   "name": "ambient.gull.circle_time",
+   "type": "float",
+   "value": "6.0"
+  },
+  {
+   "name": "ambient.gull.reland_chance",
+   "type": "float",
+   "value": "0.5"
+  },
+  {
+   "name": "ambient.gull.leave_margin",
+   "type": "float",
+   "value": "48.0"
+  },
+  {
+   "name": "ambient.gull.leave_rise",
+   "type": "float",
+   "value": "70.0"
+  },
+  {
+   "name": "ambient.critters",
+   "type": "string",
+   "value": "sheep,lamb,sheepdog,hare,ptarmigan,marmot,goat,goat_brown,lizard,adder,frog,heron,grebe,otter,bees,dragonfly,lark,kestrel"
+  },
+  {
+   "name": "ambient.critter.sheep.tileset",
+   "type": "string",
+   "value": "critters64.tsx"
+  },
+  {
+   "name": "ambient.critter.sheep.anchor",
+   "type": "string",
+   "value": "8,16"
+  },
+  {
+   "name": "ambient.critter.sheep.behavior",
+   "type": "string",
+   "value": "graze"
+  },
+  {
+   "name": "ambient.critter.sheep.faces",
+   "type": "string",
+   "value": "left"
+  },
+  {
+   "name": "ambient.critter.sheep.idle_tile",
+   "type": "int",
+   "value": "0"
+  },
+  {
+   "name": "ambient.critter.sheep.act_tile",
+   "type": "int",
+   "value": "4"
+  },
+  {
+   "name": "ambient.critter.sheep.move_tile",
+   "type": "int",
+   "value": "8"
+  },
+  {
+   "name": "ambient.critter.sheep.rest_tile",
+   "type": "int",
+   "value": "12"
+  },
+  {
+   "name": "ambient.critter.sheep.w_idle",
+   "type": "float",
+   "value": "0.25"
+  },
+  {
+   "name": "ambient.critter.sheep.w_act",
+   "type": "float",
+   "value": "0.45"
+  },
+  {
+   "name": "ambient.critter.sheep.w_move",
+   "type": "float",
+   "value": "0.18"
+  },
+  {
+   "name": "ambient.critter.sheep.w_rest",
+   "type": "float",
+   "value": "0.12"
+  },
+  {
+   "name": "ambient.critter.sheep.act_min",
+   "type": "float",
+   "value": "4.0"
+  },
+  {
+   "name": "ambient.critter.sheep.act_var",
+   "type": "float",
+   "value": "8.0"
+  },
+  {
+   "name": "ambient.critter.sheep.walk_speed",
+   "type": "float",
+   "value": "5.0"
+  },
+  {
+   "name": "ambient.critter.sheep.flee_range",
+   "type": "float",
+   "value": "0.0"
+  },
+  {
+   "name": "ambient.critter.sheep.run_speed",
+   "type": "float",
+   "value": "14.0"
+  },
+  {
+   "name": "ambient.critter.sheep.flee_dist",
+   "type": "float",
+   "value": "24.0"
+  },
+  {
+   "name": "ambient.critter.sheep.fly_tile",
+   "type": "int",
+   "value": "8"
+  },
+  {
+   "name": "ambient.critter.sheep.fly_speed",
+   "type": "float",
+   "value": "0.0"
+  },
+  {
+   "name": "ambient.critter.sheep.follow",
+   "type": "float",
+   "value": "0.0"
+  },
+  {
+   "name": "ambient.critter.sheep.circle",
+   "type": "float",
+   "value": "0.0"
+  },
+  {
+   "name": "ambient.critter.sheep.active_from_tod",
+   "type": "float",
+   "value": "0.222371"
+  },
+  {
+   "name": "ambient.critter.sheep.active_to_tod",
+   "type": "float",
+   "value": "0.777629"
+  },
+  {
+   "name": "ambient.critter.lamb.tileset",
+   "type": "string",
+   "value": "critters64.tsx"
+  },
+  {
+   "name": "ambient.critter.lamb.anchor",
+   "type": "string",
+   "value": "8,16"
+  },
+  {
+   "name": "ambient.critter.lamb.behavior",
+   "type": "string",
+   "value": "graze"
+  },
+  {
+   "name": "ambient.critter.lamb.faces",
+   "type": "string",
+   "value": "left"
+  },
+  {
+   "name": "ambient.critter.lamb.idle_tile",
+   "type": "int",
+   "value": "24"
+  },
+  {
+   "name": "ambient.critter.lamb.act_tile",
+   "type": "int",
+   "value": "28"
+  },
+  {
+   "name": "ambient.critter.lamb.move_tile",
+   "type": "int",
+   "value": "32"
+  },
+  {
+   "name": "ambient.critter.lamb.rest_tile",
+   "type": "int",
+   "value": "36"
+  },
+  {
+   "name": "ambient.critter.lamb.w_idle",
+   "type": "float",
+   "value": "0.3"
+  },
+  {
+   "name": "ambient.critter.lamb.w_act",
+   "type": "float",
+   "value": "0.15"
+  },
+  {
+   "name": "ambient.critter.lamb.w_move",
+   "type": "float",
+   "value": "0.35"
+  },
+  {
+   "name": "ambient.critter.lamb.w_rest",
+   "type": "float",
+   "value": "0.2"
+  },
+  {
+   "name": "ambient.critter.lamb.act_min",
+   "type": "float",
+   "value": "2.0"
+  },
+  {
+   "name": "ambient.critter.lamb.act_var",
+   "type": "float",
+   "value": "5.0"
+  },
+  {
+   "name": "ambient.critter.lamb.walk_speed",
+   "type": "float",
+   "value": "8.0"
+  },
+  {
+   "name": "ambient.critter.lamb.flee_range",
+   "type": "float",
+   "value": "0.0"
+  },
+  {
+   "name": "ambient.critter.lamb.run_speed",
+   "type": "float",
+   "value": "16.0"
+  },
+  {
+   "name": "ambient.critter.lamb.flee_dist",
+   "type": "float",
+   "value": "24.0"
+  },
+  {
+   "name": "ambient.critter.lamb.fly_tile",
+   "type": "int",
+   "value": "32"
+  },
+  {
+   "name": "ambient.critter.lamb.fly_speed",
+   "type": "float",
+   "value": "0.0"
+  },
+  {
+   "name": "ambient.critter.lamb.follow",
+   "type": "float",
+   "value": "1.0"
+  },
+  {
+   "name": "ambient.critter.lamb.circle",
+   "type": "float",
+   "value": "0.0"
+  },
+  {
+   "name": "ambient.critter.lamb.active_from_tod",
+   "type": "float",
+   "value": "0.222371"
+  },
+  {
+   "name": "ambient.critter.lamb.active_to_tod",
+   "type": "float",
+   "value": "0.777629"
+  },
+  {
+   "name": "ambient.critter.sheepdog.tileset",
+   "type": "string",
+   "value": "critters64.tsx"
+  },
+  {
+   "name": "ambient.critter.sheepdog.anchor",
+   "type": "string",
+   "value": "8,16"
+  },
+  {
+   "name": "ambient.critter.sheepdog.behavior",
+   "type": "string",
+   "value": "graze"
+  },
+  {
+   "name": "ambient.critter.sheepdog.faces",
+   "type": "string",
+   "value": "left"
+  },
+  {
+   "name": "ambient.critter.sheepdog.idle_tile",
+   "type": "int",
+   "value": "48"
+  },
+  {
+   "name": "ambient.critter.sheepdog.act_tile",
+   "type": "int",
+   "value": "52"
+  },
+  {
+   "name": "ambient.critter.sheepdog.move_tile",
+   "type": "int",
+   "value": "56"
+  },
+  {
+   "name": "ambient.critter.sheepdog.rest_tile",
+   "type": "int",
+   "value": "60"
+  },
+  {
+   "name": "ambient.critter.sheepdog.w_idle",
+   "type": "float",
+   "value": "0.25"
+  },
+  {
+   "name": "ambient.critter.sheepdog.w_act",
+   "type": "float",
+   "value": "0.15"
+  },
+  {
+   "name": "ambient.critter.sheepdog.w_move",
+   "type": "float",
+   "value": "0.45"
+  },
+  {
+   "name": "ambient.critter.sheepdog.w_rest",
+   "type": "float",
+   "value": "0.15"
+  },
+  {
+   "name": "ambient.critter.sheepdog.act_min",
+   "type": "float",
+   "value": "3.0"
+  },
+  {
+   "name": "ambient.critter.sheepdog.act_var",
+   "type": "float",
+   "value": "6.0"
+  },
+  {
+   "name": "ambient.critter.sheepdog.walk_speed",
+   "type": "float",
+   "value": "22.0"
+  },
+  {
+   "name": "ambient.critter.sheepdog.flee_range",
+   "type": "float",
+   "value": "0.0"
+  },
+  {
+   "name": "ambient.critter.sheepdog.run_speed",
+   "type": "float",
+   "value": "30.0"
+  },
+  {
+   "name": "ambient.critter.sheepdog.flee_dist",
+   "type": "float",
+   "value": "0.0"
+  },
+  {
+   "name": "ambient.critter.sheepdog.fly_tile",
+   "type": "int",
+   "value": "56"
+  },
+  {
+   "name": "ambient.critter.sheepdog.fly_speed",
+   "type": "float",
+   "value": "0.0"
+  },
+  {
+   "name": "ambient.critter.sheepdog.follow",
+   "type": "float",
+   "value": "0.0"
+  },
+  {
+   "name": "ambient.critter.sheepdog.circle",
+   "type": "float",
+   "value": "40.0"
+  },
+  {
+   "name": "ambient.critter.sheepdog.active_from_tod",
+   "type": "float",
+   "value": "0.222371"
+  },
+  {
+   "name": "ambient.critter.sheepdog.active_to_tod",
+   "type": "float",
+   "value": "0.777629"
+  },
+  {
+   "name": "ambient.critter.hare.tileset",
+   "type": "string",
+   "value": "critters64.tsx"
+  },
+  {
+   "name": "ambient.critter.hare.anchor",
+   "type": "string",
+   "value": "8,16"
+  },
+  {
+   "name": "ambient.critter.hare.behavior",
+   "type": "string",
+   "value": "hop"
+  },
+  {
+   "name": "ambient.critter.hare.faces",
+   "type": "string",
+   "value": "left"
+  },
+  {
+   "name": "ambient.critter.hare.idle_tile",
+   "type": "int",
+   "value": "72"
+  },
+  {
+   "name": "ambient.critter.hare.act_tile",
+   "type": "int",
+   "value": "76"
+  },
+  {
+   "name": "ambient.critter.hare.move_tile",
+   "type": "int",
+   "value": "80"
+  },
+  {
+   "name": "ambient.critter.hare.rest_tile",
+   "type": "int",
+   "value": "84"
+  },
+  {
+   "name": "ambient.critter.hare.w_idle",
+   "type": "float",
+   "value": "0.4"
+  },
+  {
+   "name": "ambient.critter.hare.w_act",
+   "type": "float",
+   "value": "0.15"
+  },
+  {
+   "name": "ambient.critter.hare.w_move",
+   "type": "float",
+   "value": "0.3"
+  },
+  {
+   "name": "ambient.critter.hare.w_rest",
+   "type": "float",
+   "value": "0.15"
+  },
+  {
+   "name": "ambient.critter.hare.act_min",
+   "type": "float",
+   "value": "2.0"
+  },
+  {
+   "name": "ambient.critter.hare.act_var",
+   "type": "float",
+   "value": "5.0"
+  },
+  {
+   "name": "ambient.critter.hare.walk_speed",
+   "type": "float",
+   "value": "18.0"
+  },
+  {
+   "name": "ambient.critter.hare.flee_range",
+   "type": "float",
+   "value": "56.0"
+  },
+  {
+   "name": "ambient.critter.hare.run_speed",
+   "type": "float",
+   "value": "70.0"
+  },
+  {
+   "name": "ambient.critter.hare.flee_dist",
+   "type": "float",
+   "value": "96.0"
+  },
+  {
+   "name": "ambient.critter.hare.hide_min",
+   "type": "float",
+   "value": "6.0"
+  },
+  {
+   "name": "ambient.critter.hare.hide_var",
+   "type": "float",
+   "value": "8.0"
+  },
+  {
+   "name": "ambient.critter.hare.hide_tile",
+   "type": "int",
+   "value": "92"
+  },
+  {
+   "name": "ambient.critter.hare.active_from_tod",
+   "type": "float",
+   "value": "0.222371"
+  },
+  {
+   "name": "ambient.critter.hare.active_to_tod",
+   "type": "float",
+   "value": "0.777629"
+  },
+  {
+   "name": "ambient.critter.ptarmigan.tileset",
+   "type": "string",
+   "value": "critters64.tsx"
+  },
+  {
+   "name": "ambient.critter.ptarmigan.anchor",
+   "type": "string",
+   "value": "8,16"
+  },
+  {
+   "name": "ambient.critter.ptarmigan.behavior",
+   "type": "string",
+   "value": "graze"
+  },
+  {
+   "name": "ambient.critter.ptarmigan.faces",
+   "type": "string",
+   "value": "left"
+  },
+  {
+   "name": "ambient.critter.ptarmigan.idle_tile",
+   "type": "int",
+   "value": "96"
+  },
+  {
+   "name": "ambient.critter.ptarmigan.act_tile",
+   "type": "int",
+   "value": "100"
+  },
+  {
+   "name": "ambient.critter.ptarmigan.move_tile",
+   "type": "int",
+   "value": "104"
+  },
+  {
+   "name": "ambient.critter.ptarmigan.rest_tile",
+   "type": "int",
+   "value": "108"
+  },
+  {
+   "name": "ambient.critter.ptarmigan.w_idle",
+   "type": "float",
+   "value": "0.3"
+  },
+  {
+   "name": "ambient.critter.ptarmigan.w_act",
+   "type": "float",
+   "value": "0.35"
+  },
+  {
+   "name": "ambient.critter.ptarmigan.w_move",
+   "type": "float",
+   "value": "0.25"
+  },
+  {
+   "name": "ambient.critter.ptarmigan.w_rest",
+   "type": "float",
+   "value": "0.1"
+  },
+  {
+   "name": "ambient.critter.ptarmigan.act_min",
+   "type": "float",
+   "value": "2.0"
+  },
+  {
+   "name": "ambient.critter.ptarmigan.act_var",
+   "type": "float",
+   "value": "4.0"
+  },
+  {
+   "name": "ambient.critter.ptarmigan.walk_speed",
+   "type": "float",
+   "value": "6.0"
+  },
+  {
+   "name": "ambient.critter.ptarmigan.flee_range",
+   "type": "float",
+   "value": "40.0"
+  },
+  {
+   "name": "ambient.critter.ptarmigan.run_speed",
+   "type": "float",
+   "value": "12.0"
+  },
+  {
+   "name": "ambient.critter.ptarmigan.flee_dist",
+   "type": "float",
+   "value": "72.0"
+  },
+  {
+   "name": "ambient.critter.ptarmigan.fly_tile",
+   "type": "int",
+   "value": "112"
+  },
+  {
+   "name": "ambient.critter.ptarmigan.fly_speed",
+   "type": "float",
+   "value": "55.0"
+  },
+  {
+   "name": "ambient.critter.ptarmigan.follow",
+   "type": "float",
+   "value": "0.0"
+  },
+  {
+   "name": "ambient.critter.ptarmigan.circle",
+   "type": "float",
+   "value": "0.0"
+  },
+  {
+   "name": "ambient.critter.ptarmigan.active_from_tod",
+   "type": "float",
+   "value": "0.222371"
+  },
+  {
+   "name": "ambient.critter.ptarmigan.active_to_tod",
+   "type": "float",
+   "value": "0.777629"
+  },
+  {
+   "name": "ambient.critter.marmot.tileset",
+   "type": "string",
+   "value": "critters64.tsx"
+  },
+  {
+   "name": "ambient.critter.marmot.anchor",
+   "type": "string",
+   "value": "8,16"
+  },
+  {
+   "name": "ambient.critter.marmot.behavior",
+   "type": "string",
+   "value": "bask"
+  },
+  {
+   "name": "ambient.critter.marmot.faces",
+   "type": "string",
+   "value": "left"
+  },
+  {
+   "name": "ambient.critter.marmot.idle_tile",
+   "type": "int",
+   "value": "120"
+  },
+  {
+   "name": "ambient.critter.marmot.act_tile",
+   "type": "int",
+   "value": "124"
+  },
+  {
+   "name": "ambient.critter.marmot.move_tile",
+   "type": "int",
+   "value": "128"
+  },
+  {
+   "name": "ambient.critter.marmot.rest_tile",
+   "type": "int",
+   "value": "132"
+  },
+  {
+   "name": "ambient.critter.marmot.w_idle",
+   "type": "float",
+   "value": "0.45"
+  },
+  {
+   "name": "ambient.critter.marmot.w_act",
+   "type": "float",
+   "value": "0.1"
+  },
+  {
+   "name": "ambient.critter.marmot.w_move",
+   "type": "float",
+   "value": "0.2"
+  },
+  {
+   "name": "ambient.critter.marmot.w_rest",
+   "type": "float",
+   "value": "0.25"
+  },
+  {
+   "name": "ambient.critter.marmot.act_min",
+   "type": "float",
+   "value": "3.0"
+  },
+  {
+   "name": "ambient.critter.marmot.act_var",
+   "type": "float",
+   "value": "6.0"
+  },
+  {
+   "name": "ambient.critter.marmot.walk_speed",
+   "type": "float",
+   "value": "14.0"
+  },
+  {
+   "name": "ambient.critter.marmot.flee_range",
+   "type": "float",
+   "value": "64.0"
+  },
+  {
+   "name": "ambient.critter.marmot.hide_tile",
+   "type": "int",
+   "value": "140"
+  },
+  {
+   "name": "ambient.critter.marmot.hide_min",
+   "type": "float",
+   "value": "10.0"
+  },
+  {
+   "name": "ambient.critter.marmot.hide_var",
+   "type": "float",
+   "value": "15.0"
+  },
+  {
+   "name": "ambient.critter.marmot.alarm_range",
+   "type": "float",
+   "value": "96.0"
+  },
+  {
+   "name": "ambient.critter.marmot.active_from_tod",
+   "type": "float",
+   "value": "0.222371"
+  },
+  {
+   "name": "ambient.critter.marmot.active_to_tod",
+   "type": "float",
+   "value": "0.777629"
+  },
+  {
+   "name": "ambient.critter.goat.tileset",
+   "type": "string",
+   "value": "critters69.tsx"
+  },
+  {
+   "name": "ambient.critter.goat.anchor",
+   "type": "string",
+   "value": "8,16"
+  },
+  {
+   "name": "ambient.critter.goat.behavior",
+   "type": "string",
+   "value": "graze"
+  },
+  {
+   "name": "ambient.critter.goat.faces",
+   "type": "string",
+   "value": "left"
+  },
+  {
+   "name": "ambient.critter.goat.idle_tile",
+   "type": "int",
+   "value": "0"
+  },
+  {
+   "name": "ambient.critter.goat.act_tile",
+   "type": "int",
+   "value": "4"
+  },
+  {
+   "name": "ambient.critter.goat.move_tile",
+   "type": "int",
+   "value": "8"
+  },
+  {
+   "name": "ambient.critter.goat.rest_tile",
+   "type": "int",
+   "value": "12"
+  },
+  {
+   "name": "ambient.critter.goat.w_idle",
+   "type": "float",
+   "value": "0.3"
+  },
+  {
+   "name": "ambient.critter.goat.w_act",
+   "type": "float",
+   "value": "0.4"
+  },
+  {
+   "name": "ambient.critter.goat.w_move",
+   "type": "float",
+   "value": "0.2"
+  },
+  {
+   "name": "ambient.critter.goat.w_rest",
+   "type": "float",
+   "value": "0.1"
+  },
+  {
+   "name": "ambient.critter.goat.act_min",
+   "type": "float",
+   "value": "3.0"
+  },
+  {
+   "name": "ambient.critter.goat.act_var",
+   "type": "float",
+   "value": "7.0"
+  },
+  {
+   "name": "ambient.critter.goat.walk_speed",
+   "type": "float",
+   "value": "7.0"
+  },
+  {
+   "name": "ambient.critter.goat.flee_range",
+   "type": "float",
+   "value": "48.0"
+  },
+  {
+   "name": "ambient.critter.goat.run_speed",
+   "type": "float",
+   "value": "26.0"
+  },
+  {
+   "name": "ambient.critter.goat.flee_dist",
+   "type": "float",
+   "value": "56.0"
+  },
+  {
+   "name": "ambient.critter.goat.fly_tile",
+   "type": "int",
+   "value": "8"
+  },
+  {
+   "name": "ambient.critter.goat.fly_speed",
+   "type": "float",
+   "value": "0.0"
+  },
+  {
+   "name": "ambient.critter.goat.follow",
+   "type": "float",
+   "value": "0.0"
+  },
+  {
+   "name": "ambient.critter.goat.circle",
+   "type": "float",
+   "value": "0.0"
+  },
+  {
+   "name": "ambient.critter.goat.active_from_tod",
+   "type": "float",
+   "value": "0.222371"
+  },
+  {
+   "name": "ambient.critter.goat.active_to_tod",
+   "type": "float",
+   "value": "0.777629"
+  },
+  {
+   "name": "ambient.critter.goat_brown.tileset",
+   "type": "string",
+   "value": "critters69.tsx"
+  },
+  {
+   "name": "ambient.critter.goat_brown.anchor",
+   "type": "string",
+   "value": "8,16"
+  },
+  {
+   "name": "ambient.critter.goat_brown.behavior",
+   "type": "string",
+   "value": "graze"
+  },
+  {
+   "name": "ambient.critter.goat_brown.faces",
+   "type": "string",
+   "value": "left"
+  },
+  {
+   "name": "ambient.critter.goat_brown.idle_tile",
+   "type": "int",
+   "value": "24"
+  },
+  {
+   "name": "ambient.critter.goat_brown.act_tile",
+   "type": "int",
+   "value": "28"
+  },
+  {
+   "name": "ambient.critter.goat_brown.move_tile",
+   "type": "int",
+   "value": "32"
+  },
+  {
+   "name": "ambient.critter.goat_brown.rest_tile",
+   "type": "int",
+   "value": "36"
+  },
+  {
+   "name": "ambient.critter.goat_brown.w_idle",
+   "type": "float",
+   "value": "0.3"
+  },
+  {
+   "name": "ambient.critter.goat_brown.w_act",
+   "type": "float",
+   "value": "0.4"
+  },
+  {
+   "name": "ambient.critter.goat_brown.w_move",
+   "type": "float",
+   "value": "0.2"
+  },
+  {
+   "name": "ambient.critter.goat_brown.w_rest",
+   "type": "float",
+   "value": "0.1"
+  },
+  {
+   "name": "ambient.critter.goat_brown.act_min",
+   "type": "float",
+   "value": "3.0"
+  },
+  {
+   "name": "ambient.critter.goat_brown.act_var",
+   "type": "float",
+   "value": "7.0"
+  },
+  {
+   "name": "ambient.critter.goat_brown.walk_speed",
+   "type": "float",
+   "value": "7.0"
+  },
+  {
+   "name": "ambient.critter.goat_brown.flee_range",
+   "type": "float",
+   "value": "48.0"
+  },
+  {
+   "name": "ambient.critter.goat_brown.run_speed",
+   "type": "float",
+   "value": "26.0"
+  },
+  {
+   "name": "ambient.critter.goat_brown.flee_dist",
+   "type": "float",
+   "value": "56.0"
+  },
+  {
+   "name": "ambient.critter.goat_brown.fly_tile",
+   "type": "int",
+   "value": "32"
+  },
+  {
+   "name": "ambient.critter.goat_brown.fly_speed",
+   "type": "float",
+   "value": "0.0"
+  },
+  {
+   "name": "ambient.critter.goat_brown.follow",
+   "type": "float",
+   "value": "0.0"
+  },
+  {
+   "name": "ambient.critter.goat_brown.circle",
+   "type": "float",
+   "value": "0.0"
+  },
+  {
+   "name": "ambient.critter.goat_brown.active_from_tod",
+   "type": "float",
+   "value": "0.222371"
+  },
+  {
+   "name": "ambient.critter.goat_brown.active_to_tod",
+   "type": "float",
+   "value": "0.777629"
+  },
+  {
+   "name": "ambient.critter.lizard.tileset",
+   "type": "string",
+   "value": "critters60.tsx"
+  },
+  {
+   "name": "ambient.critter.lizard.anchor",
+   "type": "string",
+   "value": "8,16"
+  },
+  {
+   "name": "ambient.critter.lizard.behavior",
+   "type": "string",
+   "value": "bask"
+  },
+  {
+   "name": "ambient.critter.lizard.faces",
+   "type": "string",
+   "value": "left"
+  },
+  {
+   "name": "ambient.critter.lizard.idle_tile",
+   "type": "int",
+   "value": "0"
+  },
+  {
+   "name": "ambient.critter.lizard.act_tile",
+   "type": "int",
+   "value": "0"
+  },
+  {
+   "name": "ambient.critter.lizard.move_tile",
+   "type": "int",
+   "value": "2"
+  },
+  {
+   "name": "ambient.critter.lizard.rest_tile",
+   "type": "int",
+   "value": "0"
+  },
+  {
+   "name": "ambient.critter.lizard.w_idle",
+   "type": "float",
+   "value": "0.6"
+  },
+  {
+   "name": "ambient.critter.lizard.w_act",
+   "type": "float",
+   "value": "0.1"
+  },
+  {
+   "name": "ambient.critter.lizard.w_move",
+   "type": "float",
+   "value": "0.15"
+  },
+  {
+   "name": "ambient.critter.lizard.w_rest",
+   "type": "float",
+   "value": "0.15"
+  },
+  {
+   "name": "ambient.critter.lizard.act_min",
+   "type": "float",
+   "value": "3.0"
+  },
+  {
+   "name": "ambient.critter.lizard.act_var",
+   "type": "float",
+   "value": "8.0"
+  },
+  {
+   "name": "ambient.critter.lizard.walk_speed",
+   "type": "float",
+   "value": "40.0"
+  },
+  {
+   "name": "ambient.critter.lizard.flee_range",
+   "type": "float",
+   "value": "40.0"
+  },
+  {
+   "name": "ambient.critter.lizard.hide_tile",
+   "type": "int",
+   "value": "2"
+  },
+  {
+   "name": "ambient.critter.lizard.hide_min",
+   "type": "float",
+   "value": "8.0"
+  },
+  {
+   "name": "ambient.critter.lizard.hide_var",
+   "type": "float",
+   "value": "12.0"
+  },
+  {
+   "name": "ambient.critter.lizard.alarm_range",
+   "type": "float",
+   "value": "0.0"
+  },
+  {
+   "name": "ambient.critter.lizard.active_from_tod",
+   "type": "float",
+   "value": "0.35"
+  },
+  {
+   "name": "ambient.critter.lizard.active_to_tod",
+   "type": "float",
+   "value": "0.7"
+  },
+  {
+   "name": "ambient.critter.adder.tileset",
+   "type": "string",
+   "value": "critters60.tsx"
+  },
+  {
+   "name": "ambient.critter.adder.anchor",
+   "type": "string",
+   "value": "8,16"
+  },
+  {
+   "name": "ambient.critter.adder.behavior",
+   "type": "string",
+   "value": "bask"
+  },
+  {
+   "name": "ambient.critter.adder.faces",
+   "type": "string",
+   "value": "left"
+  },
+  {
+   "name": "ambient.critter.adder.idle_tile",
+   "type": "int",
+   "value": "8"
+  },
+  {
+   "name": "ambient.critter.adder.act_tile",
+   "type": "int",
+   "value": "8"
+  },
+  {
+   "name": "ambient.critter.adder.move_tile",
+   "type": "int",
+   "value": "10"
+  },
+  {
+   "name": "ambient.critter.adder.rest_tile",
+   "type": "int",
+   "value": "8"
+  },
+  {
+   "name": "ambient.critter.adder.w_idle",
+   "type": "float",
+   "value": "0.7"
+  },
+  {
+   "name": "ambient.critter.adder.w_act",
+   "type": "float",
+   "value": "0.1"
+  },
+  {
+   "name": "ambient.critter.adder.w_move",
+   "type": "float",
+   "value": "0.1"
+  },
+  {
+   "name": "ambient.critter.adder.w_rest",
+   "type": "float",
+   "value": "0.1"
+  },
+  {
+   "name": "ambient.critter.adder.act_min",
+   "type": "float",
+   "value": "5.0"
+  },
+  {
+   "name": "ambient.critter.adder.act_var",
+   "type": "float",
+   "value": "10.0"
+  },
+  {
+   "name": "ambient.critter.adder.walk_speed",
+   "type": "float",
+   "value": "10.0"
+  },
+  {
+   "name": "ambient.critter.adder.flee_range",
+   "type": "float",
+   "value": "36.0"
+  },
+  {
+   "name": "ambient.critter.adder.hide_tile",
+   "type": "int",
+   "value": "10"
+  },
+  {
+   "name": "ambient.critter.adder.hide_min",
+   "type": "float",
+   "value": "20.0"
+  },
+  {
+   "name": "ambient.critter.adder.hide_var",
+   "type": "float",
+   "value": "30.0"
+  },
+  {
+   "name": "ambient.critter.adder.alarm_range",
+   "type": "float",
+   "value": "0.0"
+  },
+  {
+   "name": "ambient.critter.adder.active_from_tod",
+   "type": "float",
+   "value": "0.35"
+  },
+  {
+   "name": "ambient.critter.adder.active_to_tod",
+   "type": "float",
+   "value": "0.7"
+  },
+  {
+   "name": "ambient.critter.frog.tileset",
+   "type": "string",
+   "value": "critters64.tsx"
+  },
+  {
+   "name": "ambient.critter.frog.anchor",
+   "type": "string",
+   "value": "8,16"
+  },
+  {
+   "name": "ambient.critter.frog.behavior",
+   "type": "string",
+   "value": "bask"
+  },
+  {
+   "name": "ambient.critter.frog.faces",
+   "type": "string",
+   "value": "left"
+  },
+  {
+   "name": "ambient.critter.frog.idle_tile",
+   "type": "int",
+   "value": "144"
+  },
+  {
+   "name": "ambient.critter.frog.act_tile",
+   "type": "int",
+   "value": "148"
+  },
+  {
+   "name": "ambient.critter.frog.move_tile",
+   "type": "int",
+   "value": "152"
+  },
+  {
+   "name": "ambient.critter.frog.rest_tile",
+   "type": "int",
+   "value": "156"
+  },
+  {
+   "name": "ambient.critter.frog.w_idle",
+   "type": "float",
+   "value": "0.55"
+  },
+  {
+   "name": "ambient.critter.frog.w_act",
+   "type": "float",
+   "value": "0.15"
+  },
+  {
+   "name": "ambient.critter.frog.w_move",
+   "type": "float",
+   "value": "0.15"
+  },
+  {
+   "name": "ambient.critter.frog.w_rest",
+   "type": "float",
+   "value": "0.15"
+  },
+  {
+   "name": "ambient.critter.frog.act_min",
+   "type": "float",
+   "value": "3.0"
+  },
+  {
+   "name": "ambient.critter.frog.act_var",
+   "type": "float",
+   "value": "6.0"
+  },
+  {
+   "name": "ambient.critter.frog.walk_speed",
+   "type": "float",
+   "value": "24.0"
+  },
+  {
+   "name": "ambient.critter.frog.flee_range",
+   "type": "float",
+   "value": "32.0"
+  },
+  {
+   "name": "ambient.critter.frog.hide_tile",
+   "type": "int",
+   "value": "164"
+  },
+  {
+   "name": "ambient.critter.frog.hide_min",
+   "type": "float",
+   "value": "8.0"
+  },
+  {
+   "name": "ambient.critter.frog.hide_var",
+   "type": "float",
+   "value": "12.0"
+  },
+  {
+   "name": "ambient.critter.frog.alarm_range",
+   "type": "float",
+   "value": "0.0"
+  },
+  {
+   "name": "ambient.critter.frog.active_from_tod",
+   "type": "float",
+   "value": "0.222371"
+  },
+  {
+   "name": "ambient.critter.frog.active_to_tod",
+   "type": "float",
+   "value": "0.777629"
+  },
+  {
+   "name": "ambient.critter.heron.tileset",
+   "type": "string",
+   "value": "critters64.tsx"
+  },
+  {
+   "name": "ambient.critter.heron.anchor",
+   "type": "string",
+   "value": "8,16"
+  },
+  {
+   "name": "ambient.critter.heron.behavior",
+   "type": "string",
+   "value": "wade"
+  },
+  {
+   "name": "ambient.critter.heron.faces",
+   "type": "string",
+   "value": "right"
+  },
+  {
+   "name": "ambient.critter.heron.idle_tile",
+   "type": "int",
+   "value": "168"
+  },
+  {
+   "name": "ambient.critter.heron.act_tile",
+   "type": "int",
+   "value": "172"
+  },
+  {
+   "name": "ambient.critter.heron.move_tile",
+   "type": "int",
+   "value": "176"
+  },
+  {
+   "name": "ambient.critter.heron.rest_tile",
+   "type": "int",
+   "value": "180"
+  },
+  {
+   "name": "ambient.critter.heron.w_idle",
+   "type": "float",
+   "value": "0.45"
+  },
+  {
+   "name": "ambient.critter.heron.w_act",
+   "type": "float",
+   "value": "0.15"
+  },
+  {
+   "name": "ambient.critter.heron.w_move",
+   "type": "float",
+   "value": "0.25"
+  },
+  {
+   "name": "ambient.critter.heron.w_rest",
+   "type": "float",
+   "value": "0.15"
+  },
+  {
+   "name": "ambient.critter.heron.act_min",
+   "type": "float",
+   "value": "4.0"
+  },
+  {
+   "name": "ambient.critter.heron.act_var",
+   "type": "float",
+   "value": "8.0"
+  },
+  {
+   "name": "ambient.critter.heron.walk_speed",
+   "type": "float",
+   "value": "4.0"
+  },
+  {
+   "name": "ambient.critter.heron.flee_range",
+   "type": "float",
+   "value": "64.0"
+  },
+  {
+   "name": "ambient.critter.heron.fly_tile",
+   "type": "int",
+   "value": "184"
+  },
+  {
+   "name": "ambient.critter.heron.fly_speed",
+   "type": "float",
+   "value": "40.0"
+  },
+  {
+   "name": "ambient.critter.heron.active_from_tod",
+   "type": "float",
+   "value": "0.222371"
+  },
+  {
+   "name": "ambient.critter.heron.active_to_tod",
+   "type": "float",
+   "value": "0.777629"
+  },
+  {
+   "name": "ambient.critter.grebe.tileset",
+   "type": "string",
+   "value": "critters64.tsx"
+  },
+  {
+   "name": "ambient.critter.grebe.anchor",
+   "type": "string",
+   "value": "8,16"
+  },
+  {
+   "name": "ambient.critter.grebe.behavior",
+   "type": "string",
+   "value": "swim"
+  },
+  {
+   "name": "ambient.critter.grebe.faces",
+   "type": "string",
+   "value": "right"
+  },
+  {
+   "name": "ambient.critter.grebe.idle_tile",
+   "type": "int",
+   "value": "192"
+  },
+  {
+   "name": "ambient.critter.grebe.act_tile",
+   "type": "int",
+   "value": "196"
+  },
+  {
+   "name": "ambient.critter.grebe.move_tile",
+   "type": "int",
+   "value": "200"
+  },
+  {
+   "name": "ambient.critter.grebe.rest_tile",
+   "type": "int",
+   "value": "204"
+  },
+  {
+   "name": "ambient.critter.grebe.w_idle",
+   "type": "float",
+   "value": "0.3"
+  },
+  {
+   "name": "ambient.critter.grebe.w_act",
+   "type": "float",
+   "value": "0.2"
+  },
+  {
+   "name": "ambient.critter.grebe.w_move",
+   "type": "float",
+   "value": "0.4"
+  },
+  {
+   "name": "ambient.critter.grebe.w_rest",
+   "type": "float",
+   "value": "0.1"
+  },
+  {
+   "name": "ambient.critter.grebe.act_min",
+   "type": "float",
+   "value": "3.0"
+  },
+  {
+   "name": "ambient.critter.grebe.act_var",
+   "type": "float",
+   "value": "6.0"
+  },
+  {
+   "name": "ambient.critter.grebe.walk_speed",
+   "type": "float",
+   "value": "6.0"
+  },
+  {
+   "name": "ambient.critter.grebe.flee_range",
+   "type": "float",
+   "value": "44.0"
+  },
+  {
+   "name": "ambient.critter.grebe.hide_tile",
+   "type": "int",
+   "value": "212"
+  },
+  {
+   "name": "ambient.critter.grebe.dive_min",
+   "type": "float",
+   "value": "4.0"
+  },
+  {
+   "name": "ambient.critter.grebe.dive_var",
+   "type": "float",
+   "value": "6.0"
+  },
+  {
+   "name": "ambient.critter.grebe.frozen_seasons",
+   "type": "string",
+   "value": ""
+  },
+  {
+   "name": "ambient.critter.grebe.active_from_tod",
+   "type": "float",
+   "value": "0.222371"
+  },
+  {
+   "name": "ambient.critter.grebe.active_to_tod",
+   "type": "float",
+   "value": "0.777629"
+  },
+  {
+   "name": "ambient.critter.otter.tileset",
+   "type": "string",
+   "value": "critters64.tsx"
+  },
+  {
+   "name": "ambient.critter.otter.anchor",
+   "type": "string",
+   "value": "8,16"
+  },
+  {
+   "name": "ambient.critter.otter.behavior",
+   "type": "string",
+   "value": "swim"
+  },
+  {
+   "name": "ambient.critter.otter.faces",
+   "type": "string",
+   "value": "left"
+  },
+  {
+   "name": "ambient.critter.otter.idle_tile",
+   "type": "int",
+   "value": "216"
+  },
+  {
+   "name": "ambient.critter.otter.act_tile",
+   "type": "int",
+   "value": "220"
+  },
+  {
+   "name": "ambient.critter.otter.move_tile",
+   "type": "int",
+   "value": "224"
+  },
+  {
+   "name": "ambient.critter.otter.rest_tile",
+   "type": "int",
+   "value": "228"
+  },
+  {
+   "name": "ambient.critter.otter.w_idle",
+   "type": "float",
+   "value": "0.25"
+  },
+  {
+   "name": "ambient.critter.otter.w_act",
+   "type": "float",
+   "value": "0.2"
+  },
+  {
+   "name": "ambient.critter.otter.w_move",
+   "type": "float",
+   "value": "0.4"
+  },
+  {
+   "name": "ambient.critter.otter.w_rest",
+   "type": "float",
+   "value": "0.15"
+  },
+  {
+   "name": "ambient.critter.otter.act_min",
+   "type": "float",
+   "value": "3.0"
+  },
+  {
+   "name": "ambient.critter.otter.act_var",
+   "type": "float",
+   "value": "6.0"
+  },
+  {
+   "name": "ambient.critter.otter.walk_speed",
+   "type": "float",
+   "value": "12.0"
+  },
+  {
+   "name": "ambient.critter.otter.flee_range",
+   "type": "float",
+   "value": "0.0"
+  },
+  {
+   "name": "ambient.critter.otter.hide_tile",
+   "type": "int",
+   "value": "236"
+  },
+  {
+   "name": "ambient.critter.otter.dive_min",
+   "type": "float",
+   "value": "3.0"
+  },
+  {
+   "name": "ambient.critter.otter.dive_var",
+   "type": "float",
+   "value": "5.0"
+  },
+  {
+   "name": "ambient.critter.otter.frozen_seasons",
+   "type": "string",
+   "value": "winter"
+  },
+  {
+   "name": "ambient.critter.otter.active_from_tod",
+   "type": "float",
+   "value": "0.35"
+  },
+  {
+   "name": "ambient.critter.otter.active_to_tod",
+   "type": "float",
+   "value": "0.7"
+  },
+  {
+   "name": "ambient.critter.bees.tileset",
+   "type": "string",
+   "value": "critters60.tsx"
+  },
+  {
+   "name": "ambient.critter.bees.anchor",
+   "type": "string",
+   "value": "8,12"
+  },
+  {
+   "name": "ambient.critter.bees.behavior",
+   "type": "string",
+   "value": "swarm"
+  },
+  {
+   "name": "ambient.critter.bees.move_tile",
+   "type": "int",
+   "value": "16"
+  },
+  {
+   "name": "ambient.critter.bees.max",
+   "type": "int",
+   "value": "4"
+  },
+  {
+   "name": "ambient.critter.bees.fly_speed",
+   "type": "float",
+   "value": "26.0"
+  },
+  {
+   "name": "ambient.critter.bees.trip_chance",
+   "type": "float",
+   "value": "0.12"
+  },
+  {
+   "name": "ambient.critter.bees.forage_range",
+   "type": "float",
+   "value": "200.0"
+  },
+  {
+   "name": "ambient.critter.bees.trip_min",
+   "type": "float",
+   "value": "3.0"
+  },
+  {
+   "name": "ambient.critter.bees.trip_var",
+   "type": "float",
+   "value": "5.0"
+  },
+  {
+   "name": "ambient.critter.bees.active_from_tod",
+   "type": "float",
+   "value": "0.3"
+  },
+  {
+   "name": "ambient.critter.bees.active_to_tod",
+   "type": "float",
+   "value": "0.72"
+  },
+  {
+   "name": "ambient.critter.dragonfly.tileset",
+   "type": "string",
+   "value": "critters64.tsx"
+  },
+  {
+   "name": "ambient.critter.dragonfly.anchor",
+   "type": "string",
+   "value": "8,14"
+  },
+  {
+   "name": "ambient.critter.dragonfly.behavior",
+   "type": "string",
+   "value": "dart"
+  },
+  {
+   "name": "ambient.critter.dragonfly.faces",
+   "type": "string",
+   "value": "left"
+  },
+  {
+   "name": "ambient.critter.dragonfly.idle_tile",
+   "type": "int",
+   "value": "240"
+  },
+  {
+   "name": "ambient.critter.dragonfly.move_tile",
+   "type": "int",
+   "value": "248"
+  },
+  {
+   "name": "ambient.critter.dragonfly.max",
+   "type": "int",
+   "value": "2"
+  },
+  {
+   "name": "ambient.critter.dragonfly.interval_min",
+   "type": "float",
+   "value": "4.0"
+  },
+  {
+   "name": "ambient.critter.dragonfly.interval_var",
+   "type": "float",
+   "value": "8.0"
+  },
+  {
+   "name": "ambient.critter.dragonfly.fly_speed",
+   "type": "float",
+   "value": "70.0"
+  },
+  {
+   "name": "ambient.critter.dragonfly.hop_range",
+   "type": "float",
+   "value": "72.0"
+  },
+  {
+   "name": "ambient.critter.dragonfly.rest_min",
+   "type": "float",
+   "value": "1.5"
+  },
+  {
+   "name": "ambient.critter.dragonfly.rest_var",
+   "type": "float",
+   "value": "4.0"
+  },
+  {
+   "name": "ambient.critter.dragonfly.hops",
+   "type": "int",
+   "value": "5"
+  },
+  {
+   "name": "ambient.critter.dragonfly.active_from_tod",
+   "type": "float",
+   "value": "0.32"
+  },
+  {
+   "name": "ambient.critter.dragonfly.active_to_tod",
+   "type": "float",
+   "value": "0.72"
+  },
+  {
+   "name": "ambient.critter.lark.tileset",
+   "type": "string",
+   "value": "birds.tsx"
+  },
+  {
+   "name": "ambient.critter.lark.anchor",
+   "type": "string",
+   "value": "7,12"
+  },
+  {
+   "name": "ambient.critter.lark.behavior",
+   "type": "string",
+   "value": "songflight"
+  },
+  {
+   "name": "ambient.critter.lark.faces",
+   "type": "string",
+   "value": "right"
+  },
+  {
+   "name": "ambient.critter.lark.idle_tile",
+   "type": "int",
+   "value": "80"
+  },
+  {
+   "name": "ambient.critter.lark.fly_tile",
+   "type": "int",
+   "value": "84"
+  },
+  {
+   "name": "ambient.critter.lark.max",
+   "type": "int",
+   "value": "2"
+  },
+  {
+   "name": "ambient.critter.lark.interval_min",
+   "type": "float",
+   "value": "6.0"
+  },
+  {
+   "name": "ambient.critter.lark.interval_var",
+   "type": "float",
+   "value": "12.0"
+  },
+  {
+   "name": "ambient.critter.lark.enter_margin",
+   "type": "float",
+   "value": "24.0"
+  },
+  {
+   "name": "ambient.critter.lark.fly_speed",
+   "type": "float",
+   "value": "36.0"
+  },
+  {
+   "name": "ambient.critter.lark.song_height",
+   "type": "float",
+   "value": "72.0"
+  },
+  {
+   "name": "ambient.critter.lark.rise_speed",
+   "type": "float",
+   "value": "9.0"
+  },
+  {
+   "name": "ambient.critter.lark.song_min",
+   "type": "float",
+   "value": "6.0"
+  },
+  {
+   "name": "ambient.critter.lark.song_var",
+   "type": "float",
+   "value": "8.0"
+  },
+  {
+   "name": "ambient.critter.lark.sit_min",
+   "type": "float",
+   "value": "3.0"
+  },
+  {
+   "name": "ambient.critter.lark.sit_var",
+   "type": "float",
+   "value": "6.0"
+  },
+  {
+   "name": "ambient.critter.lark.active_from_tod",
+   "type": "float",
+   "value": "0.24"
+  },
+  {
+   "name": "ambient.critter.lark.active_to_tod",
+   "type": "float",
+   "value": "0.7"
+  },
+  {
+   "name": "ambient.critter.kestrel.tileset",
+   "type": "string",
+   "value": "birds.tsx"
+  },
+  {
+   "name": "ambient.critter.kestrel.anchor",
+   "type": "string",
+   "value": "7,12"
+  },
+  {
+   "name": "ambient.critter.kestrel.behavior",
+   "type": "string",
+   "value": "hover"
+  },
+  {
+   "name": "ambient.critter.kestrel.faces",
+   "type": "string",
+   "value": "right"
+  },
+  {
+   "name": "ambient.critter.kestrel.fly_tile",
+   "type": "int",
+   "value": "76"
+  },
+  {
+   "name": "ambient.critter.kestrel.max",
+   "type": "int",
+   "value": "1"
+  },
+  {
+   "name": "ambient.critter.kestrel.interval_min",
+   "type": "float",
+   "value": "12.0"
+  },
+  {
+   "name": "ambient.critter.kestrel.interval_var",
+   "type": "float",
+   "value": "20.0"
+  },
+  {
+   "name": "ambient.critter.kestrel.enter_margin",
+   "type": "float",
+   "value": "32.0"
+  },
+  {
+   "name": "ambient.critter.kestrel.fly_speed",
+   "type": "float",
+   "value": "44.0"
+  },
+  {
+   "name": "ambient.critter.kestrel.hover_height",
+   "type": "float",
+   "value": "84.0"
+  },
+  {
+   "name": "ambient.critter.kestrel.hover_min",
+   "type": "float",
+   "value": "4.0"
+  },
+  {
+   "name": "ambient.critter.kestrel.hover_var",
+   "type": "float",
+   "value": "6.0"
+  },
+  {
+   "name": "ambient.critter.kestrel.stoop_speed",
+   "type": "float",
+   "value": "90.0"
+  },
+  {
+   "name": "ambient.critter.kestrel.active_from_tod",
+   "type": "float",
+   "value": "0.222371"
+  },
+  {
+   "name": "ambient.critter.kestrel.active_to_tod",
+   "type": "float",
+   "value": "0.777629"
+  }
+ ],
+ "critterKeys": {
+  "_resident": [
+   "faces",
+   "idle_tile",
+   "act_tile",
+   "move_tile",
+   "rest_tile",
+   "w_idle",
+   "w_act",
+   "w_move",
+   "w_rest",
+   "act_min",
+   "act_var",
+   "walk_speed",
+   "flee_range"
+  ],
+  "graze": [
+   "run_speed",
+   "flee_dist",
+   "fly_tile",
+   "fly_speed",
+   "follow",
+   "circle"
+  ],
+  "bask": [
+   "hide_tile",
+   "hide_min",
+   "hide_var",
+   "alarm_range"
+  ],
+  "hop": [
+   "run_speed",
+   "flee_dist",
+   "hide_min",
+   "hide_var",
+   "hide_tile"
+  ],
+  "wade": [
+   "fly_tile",
+   "fly_speed"
+  ],
+  "swim": [
+   "hide_tile",
+   "dive_min",
+   "dive_var",
+   "frozen_seasons"
+  ],
+  "swarm": [
+   "move_tile",
+   "max",
+   "fly_speed",
+   "trip_chance",
+   "forage_range",
+   "trip_min",
+   "trip_var"
+  ],
+  "dart": [
+   "faces",
+   "idle_tile",
+   "move_tile",
+   "max",
+   "interval_min",
+   "interval_var",
+   "fly_speed",
+   "hop_range",
+   "rest_min",
+   "rest_var",
+   "hops"
+  ],
+  "songflight": [
+   "faces",
+   "idle_tile",
+   "fly_tile",
+   "max",
+   "interval_min",
+   "interval_var",
+   "enter_margin",
+   "fly_speed",
+   "song_height",
+   "rise_speed",
+   "song_min",
+   "song_var",
+   "sit_min",
+   "sit_var"
+  ],
+  "hover": [
+   "faces",
+   "fly_tile",
+   "max",
+   "interval_min",
+   "interval_var",
+   "enter_margin",
+   "fly_speed",
+   "hover_height",
+   "hover_min",
+   "hover_var",
+   "stoop_speed"
+  ]
+ },
+ "resident": [
+  "graze",
+  "bask",
+  "hop",
+  "wade",
+  "swim"
+ ],
+ "critterTypes": {
+  "tileset": "string",
+  "anchor": "string",
+  "faces": "string",
+  "behavior": "string",
+  "active_from_tod": "float",
+  "active_to_tod": "float",
+  "idle_tile": "int",
+  "act_tile": "int",
+  "move_tile": "int",
+  "rest_tile": "int",
+  "fly_tile": "int",
+  "hide_tile": "int",
+  "w_idle": "float",
+  "w_act": "float",
+  "w_move": "float",
+  "w_rest": "float",
+  "act_min": "float",
+  "act_var": "float",
+  "walk_speed": "float",
+  "run_speed": "float",
+  "flee_range": "float",
+  "flee_dist": "float",
+  "fly_speed": "float",
+  "follow": "float",
+  "circle": "float",
+  "hide_min": "float",
+  "hide_var": "float",
+  "alarm_range": "float",
+  "frozen_seasons": "string",
+  "dive_min": "float",
+  "dive_var": "float",
+  "max": "int",
+  "trip_chance": "float",
+  "forage_range": "float",
+  "trip_min": "float",
+  "trip_var": "float",
+  "interval_min": "float",
+  "interval_var": "float",
+  "hop_range": "float",
+  "rest_min": "float",
+  "rest_var": "float",
+  "hops": "int",
+  "enter_margin": "float",
+  "song_height": "float",
+  "rise_speed": "float",
+  "song_min": "float",
+  "song_var": "float",
+  "sit_min": "float",
+  "sit_var": "float",
+  "hover_height": "float",
+  "hover_min": "float",
+  "hover_var": "float",
+  "stoop_speed": "float"
+ },
+ "lights": {
+  "lamp": {
+   "shape": "Punkt",
+   "required": [
+    {
+     "name": "color",
+     "type": "color"
+    },
+    {
+     "name": "intensity",
+     "type": "float"
+    },
+    {
+     "name": "radius",
+     "type": "float"
+    },
+    {
+     "name": "gradient",
+     "type": "string"
+    },
+    {
+     "name": "on_dark",
+     "type": "float"
+    },
+    {
+     "name": "off_tod",
+     "type": "float"
+    },
+    {
+     "name": "sprite",
+     "type": "object"
+    },
+    {
+     "name": "flicker",
+     "type": "float"
+    },
+    {
+     "name": "flicker_wave",
+     "type": "string"
+    },
+    {
+     "name": "seed",
+     "type": "float"
+    }
+   ]
+  },
+  "window": {
+   "shape": "Rechteck",
+   "required": [
+    {
+     "name": "color",
+     "type": "color"
+    },
+    {
+     "name": "intensity",
+     "type": "float"
+    },
+    {
+     "name": "emissive",
+     "type": "float"
+    },
+    {
+     "name": "glow_radius",
+     "type": "float"
+    },
+    {
+     "name": "glow_gradient",
+     "type": "string"
+    },
+    {
+     "name": "ground_y",
+     "type": "float"
+    },
+    {
+     "name": "pool_offset",
+     "type": "float"
+    },
+    {
+     "name": "pool_rx",
+     "type": "float"
+    },
+    {
+     "name": "pool_ry",
+     "type": "float"
+    },
+    {
+     "name": "pool_gradient",
+     "type": "string"
+    },
+    {
+     "name": "pool_intensity",
+     "type": "float"
+    },
+    {
+     "name": "spill_offset",
+     "type": "float"
+    },
+    {
+     "name": "spill_rx",
+     "type": "float"
+    },
+    {
+     "name": "spill_ry",
+     "type": "float"
+    },
+    {
+     "name": "spill_gradient",
+     "type": "string"
+    },
+    {
+     "name": "building",
+     "type": "string"
+    },
+    {
+     "name": "glow_from_dark",
+     "type": "float"
+    },
+    {
+     "name": "glow_full_dark",
+     "type": "float"
+    },
+    {
+     "name": "flicker",
+     "type": "float"
+    },
+    {
+     "name": "flicker_wave",
+     "type": "string"
+    },
+    {
+     "name": "seed",
+     "type": "float"
+    }
+   ]
+  },
+  "spot": {
+   "shape": "Ellipse",
+   "required": [
+    {
+     "name": "color",
+     "type": "color"
+    },
+    {
+     "name": "intensity",
+     "type": "float"
+    },
+    {
+     "name": "gradient",
+     "type": "string"
+    },
+    {
+     "name": "target",
+     "type": "string"
+    },
+    {
+     "name": "glow_from_dark",
+     "type": "float"
+    },
+    {
+     "name": "glow_full_dark",
+     "type": "float"
+    },
+    {
+     "name": "flicker",
+     "type": "float"
+    },
+    {
+     "name": "flicker_wave",
+     "type": "string"
+    },
+    {
+     "name": "seed",
+     "type": "float"
+    }
+   ]
+  },
+  "fire": {
+   "shape": "Punkt",
+   "required": [
+    {
+     "name": "color",
+     "type": "color"
+    },
+    {
+     "name": "intensity",
+     "type": "float"
+    },
+    {
+     "name": "radius",
+     "type": "float"
+    },
+    {
+     "name": "radius_flicker",
+     "type": "float"
+    },
+    {
+     "name": "gradient",
+     "type": "string"
+    },
+    {
+     "name": "source",
+     "type": "string"
+    },
+    {
+     "name": "glow_from_dark",
+     "type": "float"
+    },
+    {
+     "name": "glow_full_dark",
+     "type": "float"
+    },
+    {
+     "name": "flicker",
+     "type": "float"
+    },
+    {
+     "name": "flicker_wave",
+     "type": "string"
+    },
+    {
+     "name": "seed",
+     "type": "float"
+    }
+   ]
+  },
+  "chimney": {
+   "shape": "Punkt",
+   "required": [
+    {
+     "name": "smoke",
+     "type": "float"
+    },
+    {
+     "name": "rate",
+     "type": "float"
+    },
+    {
+     "name": "seasons",
+     "type": "string"
+    },
+    {
+     "name": "from_tod",
+     "type": "float"
+    },
+    {
+     "name": "full_tod",
+     "type": "float"
+    },
+    {
+     "name": "building",
+     "type": "string"
+    }
+   ]
+  },
+  "steam": {
+   "shape": "Punkt oder Ellipse",
+   "required": [
+    {
+     "name": "style",
+     "type": "string"
+    },
+    {
+     "name": "strength",
+     "type": "float"
+    },
+    {
+     "name": "rate",
+     "type": "float"
+    },
+    {
+     "name": "source",
+     "type": "string"
+    },
+    {
+     "name": "target",
+     "type": "string"
+    },
+    {
+     "name": "seasons",
+     "type": "string"
+    },
+    {
+     "name": "seed",
+     "type": "float"
+    }
+   ]
+  }
+ },
+ "steamRules": {
+  "rise": "float",
+  "rise_var": "float",
+  "drag": "float",
+  "spread": "float",
+  "vx_var": "float",
+  "life": "float",
+  "life_var": "float",
+  "size_from": "float",
+  "size_to": "float",
+  "alpha": "float",
+  "wobble": "float",
+  "wobble_freq": "float",
+  "pulse": "float",
+  "pulse_depth": "float",
+  "burst": "int",
+  "color": "color",
+  "color_end": "color"
+ },
+ "steamSources": [
+  "fumarole",
+  "sinter_vent",
+  "hot_pool",
+  "mud_pool",
+  "bath",
+  "warm_brook",
+  "kiln",
+  "ground_oven",
+  "lava_crack",
+  "heat_crack",
+  "skylight",
+  "sulphur_vent",
+  "warm_mat"
+ ],
+ "steamShape": {
+  "pool": [
+   "ellipse"
+  ],
+  "mist": [
+   "ellipse"
+  ],
+  "mud": [
+   "point",
+   "ellipse"
+  ]
+ },
+ "forage": {
+  "forage_area": {
+   "shape": "Polygon",
+   "required": [
+    {
+     "name": "items",
+     "type": "string"
+    },
+    {
+     "name": "max",
+     "type": "int"
+    },
+    {
+     "name": "per_day",
+     "type": "int"
+    }
+   ]
+  },
+  "forage_spot": {
+   "shape": "Punkt",
+   "required": [
+    {
+     "name": "item",
+     "type": "string"
+    },
+    {
+     "name": "count",
+     "type": "int"
+    },
+    {
+     "name": "respawn_days",
+     "type": "int"
+    }
+   ]
+  }
+ },
+ "forageSeasons": [
+  "spring",
+  "summer",
+  "fall",
+  "winter"
+ ],
+ "ambientPoints": {
+  "butterfly_spot": [
+   {
+    "name": "sort_y",
+    "type": "float"
+   }
+  ],
+  "bird_perch": [
+   {
+    "name": "sort_y",
+    "type": "float"
+   },
+   {
+    "name": "tree",
+    "type": "object"
+   }
+  ],
+  "gull_spot": [
+   {
+    "name": "sort_y",
+    "type": "float"
+   },
+   {
+    "name": "walk",
+    "type": "float"
+   }
+  ],
+  "critter_home": [
+   {
+    "name": "species",
+    "type": "string"
+   },
+   {
+    "name": "sprite",
+    "type": "object"
+   },
+   {
+    "name": "roam",
+    "type": "float"
+   }
+  ],
+  "critter_spot": [
+   {
+    "name": "species",
+    "type": "string"
+   },
+   {
+    "name": "sort_y",
+    "type": "float"
+   }
+  ]
+ },
+ "ambientOptional": {
+  "bird_perch": [
+   {
+    "name": "exclusive",
+    "type": "bool"
+   },
+   {
+    "name": "species",
+    "type": "int"
+   }
+  ],
+  "gull_spot": [
+   {
+    "name": "object",
+    "type": "object"
+   }
+  ],
+  "critter_home": [
+   {
+    "name": "zone",
+    "type": "object"
+   },
+   {
+    "name": "group",
+    "type": "string"
+   },
+   {
+    "name": "cover",
+    "type": "string"
+   },
+   {
+    "name": "circuit",
+    "type": "string"
+   },
+   {
+    "name": "zone_water",
+    "type": "object"
+   },
+   {
+    "name": "zone_frozen",
+    "type": "object"
+   },
+   {
+    "name": "pose",
+    "type": "string"
+   }
+  ],
+  "critter_spot": [
+   {
+    "name": "object",
+    "type": "object"
+   }
+  ]
+ },
+ "critterZone": {
+  "kind": "critter_zone",
+  "shape": "Polygon",
+  "required": [
+   {
+    "name": "ground",
+    "type": "string"
+   }
+  ]
+ },
+ "critterGrounds": [
+  "land",
+  "water",
+  "bank"
+ ],
+ "critterSprites": [
+  "sheep",
+  "sheep_graze",
+  "sheep_lie",
+  "lamb",
+  "sheepdog",
+  "hare",
+  "hare_sit",
+  "ptarmigan",
+  "ptarmigan_pair",
+  "marmot",
+  "marmot2",
+  "lizard",
+  "adder",
+  "frog_sit",
+  "heron",
+  "grebe",
+  "otter",
+  "goat",
+  "goat2"
+ ],
+ "activity": {
+  "kind": "activity",
+  "shape": "Rechteck",
+  "required": [
+   {
+    "name": "activity",
+    "type": "string"
+   },
+   {
+    "name": "mode",
+    "type": "string"
+   },
+   {
+    "name": "output",
+    "type": "string"
+   }
+  ]
+ },
+ "activityOptional": [
+  {
+   "name": "input",
+   "type": "string"
+  },
+  {
+   "name": "price",
+   "type": "int"
+  },
+  {
+   "name": "minutes",
+   "type": "int"
+  },
+  {
+   "name": "ready_at",
+   "type": "string"
+  },
+  {
+   "name": "slots",
+   "type": "int"
+  },
+  {
+   "name": "per_day",
+   "type": "int"
+  },
+  {
+   "name": "seasons",
+   "type": "string"
+  },
+  {
+   "name": "hours",
+   "type": "string"
+  },
+  {
+   "name": "npc",
+   "type": "string"
+  },
+  {
+   "name": "requires_flag",
+   "type": "string"
+  },
+  {
+   "name": "sprite",
+   "type": "object"
+  },
+  {
+   "name": "steam",
+   "type": "object"
+  }
+ ],
+ "activityModes": [
+  "take",
+  "buy",
+  "trade",
+  "process"
+ ]
+}

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+  <g data-layer="wash">
+    <rect x="8" y="8" width="144" height="84" rx="8" fill="#000" opacity="0.16"/>
+  </g>
+  <g data-layer="ink">
+    <path d="M58 18v64M102 18v64" fill="none" stroke="#000" stroke-width="1.5" opacity="0.25"/>
+    <g fill="#000" opacity="0.5">
+      <rect x="20" y="22" width="28" height="4" rx="2"/>
+      <rect x="64" y="22" width="32" height="4" rx="2"/>
+      <path d="M108 22h4v4h-4zM115 22h4v4h-4zM122 22h4v4h-4z"/>
+      <rect x="20" y="58" width="22" height="4" rx="2"/>
+      <rect x="64" y="58" width="26" height="4" rx="2"/>
+      <path d="M108 58h4v4h-4zM115 58h4v4h-4z"/>
+      <rect x="20" y="74" width="32" height="4" rx="2"/>
+      <rect x="64" y="74" width="20" height="4" rx="2"/>
+      <path d="M108 74h4v4h-4zM115 74h4v4h-4zM122 74h4v4h-4zM129 74h4v4h-4z"/>
+    </g>
+  </g>
+  <g data-layer="accent">
+    <rect x="14" y="34" width="132" height="16" rx="4" fill="#000" opacity="0.14"/>
+    <rect x="20" y="40" width="30" height="4" rx="2" fill="#000"/>
+    <rect x="64" y="40" width="34" height="4" rx="2" fill="#000"/>
+    <path d="M108 40h4v4h-4zM115 40h4v4h-4zM122 40h4v4h-4zM129 40h4v4h-4z" fill="#000"/>
+  </g>
+</svg>

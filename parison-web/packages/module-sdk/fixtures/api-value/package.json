@@ -1,0 +1,8 @@
+{
+  "name": "parison-fixture-api-value",
+  "version": "1.2.0",
+  "private": true,
+  "description": "A host whose API file exports a value, which the build must refuse.",
+  "license": "Apache-2.0",
+  "type": "module"
+}

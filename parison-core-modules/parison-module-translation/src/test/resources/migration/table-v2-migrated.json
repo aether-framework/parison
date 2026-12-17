@@ -1,0 +1,26 @@
+{
+  "sourceLocale": "en",
+  "locales": ["en", "de"],
+  "entries": [
+    {
+      "id": "019a0000-0000-7000-8000-000000000001",
+      "key": "npc.mira.name",
+      "v2.v2.owner": "someone wrote this by hand",
+      "texts": {"en": {"text": "Mira"}, "de": {"text": "Mira", "basis": "0123456789abcdef"}},
+      "v2.owner": "taken",
+      "note": "the hero"
+    },
+    {
+      "id": "019a0000-0000-7000-8000-000000000002",
+      "key": "menu.start",
+      "texts": {"en": {"text": "Start"}},
+      "v2.owner": {"document": "d1", "slot": "name", "module": "core.npc"}
+    },
+    {
+      "id": "019a0000-0000-7000-8000-000000000003",
+      "key": "menu.quit",
+      "texts": {"en": {"text": "Quit"}}
+    }
+  ],
+  "owner": "a table field of the same name is left alone"
+}

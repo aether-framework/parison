@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.11.1" orientation="orthogonal" renderorder="right-down" width="30" height="20" tilewidth="16" tileheight="16" infinite="1" nextlayerid="3" nextobjectid="1">
+ <editorsettings>
+  <chunksize width="4" height="4"/>
+ </editorsettings>
+ <tileset firstgid="1" source="../starely/ground.tsx"/>
+ <layer id="1" name="Gzip" width="8" height="4">
+  <data encoding="base64" compression="gzip">
+   <chunk x="-4" y="0" width="4" height="4">
+   H4sIAAAAAAAAA2NkgAAmKM1IIh8AV/h3vUAAAAA=
+  </chunk>
+   <chunk x="0" y="0" width="4" height="4">
+   H4sIAAAAAAAAA2NgIB8wMzA4AABIjeQRQAAAAA==
+  </chunk>
+  </data>
+ </layer>
+ <layer id="2" name="Zlib" width="4" height="4">
+  <data encoding="base64" compression="zlib">
+   <chunk x="0" y="-4" width="4" height="4">
+   eJxjZIAAJijNSCIfAAHgAA0=
+  </chunk>
+  </data>
+ </layer>
+</map>

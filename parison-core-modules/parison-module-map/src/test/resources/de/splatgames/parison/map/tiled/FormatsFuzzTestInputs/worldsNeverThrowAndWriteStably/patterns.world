@@ -1,0 +1,20 @@
+{
+    "maps": [
+        {
+            "fileName": "isometric.tmx",
+            "x": -256,
+            "y": 128.5
+        }
+    ],
+    "onlyShowAdjacentMaps": true,
+    "patterns": [
+        {
+            "mapHeight": 320,
+            "mapWidth": 480,
+            "multiplierX": 480,
+            "multiplierY": 320,
+            "regexp": "ow-p(\\d+)-(\\d+)\\.tmx"
+        }
+    ],
+    "type": "world"
+}

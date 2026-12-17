@@ -1,0 +1,418 @@
+{
+  "version": "1.10",
+  "tiledVersion": "1.11.1",
+  "name": "south41",
+  "className": "",
+  "tileWidth": 160,
+  "tileHeight": 144,
+  "spacing": 0,
+  "margin": 0,
+  "tileCount": 25,
+  "columns": 0,
+  "grid": {
+    "orientation": "orthogonal",
+    "width": 1,
+    "height": 1
+  },
+  "properties": [],
+  "wangSets": [],
+  "tiles": [
+    {
+      "id": 0,
+      "type": "",
+      "probability": 1,
+      "properties": [],
+      "image": {
+        "source": "../map-assets/sprites/bld_forester.png",
+        "width": 160,
+        "height": 144,
+        "variants": []
+      },
+      "animation": []
+    },
+    {
+      "id": 1,
+      "type": "",
+      "probability": 1,
+      "properties": [],
+      "image": {
+        "source": "../map-assets/sprites/bld_fishers.png",
+        "width": 160,
+        "height": 144,
+        "variants": []
+      },
+      "animation": []
+    },
+    {
+      "id": 2,
+      "type": "",
+      "probability": 1,
+      "properties": [],
+      "image": {
+        "source": "../map-assets/sprites/covered_wagon.png",
+        "width": 64,
+        "height": 48,
+        "variants": []
+      },
+      "animation": []
+    },
+    {
+      "id": 3,
+      "type": "",
+      "probability": 1,
+      "properties": [],
+      "image": {
+        "source": "../map-assets/sprites/easel.png",
+        "width": 16,
+        "height": 32,
+        "variants": []
+      },
+      "animation": []
+    },
+    {
+      "id": 4,
+      "type": "",
+      "probability": 1,
+      "properties": [],
+      "image": {
+        "source": "../map-assets/sprites/bee_house.png",
+        "width": 64,
+        "height": 48,
+        "variants": []
+      },
+      "animation": []
+    },
+    {
+      "id": 5,
+      "type": "",
+      "probability": 1,
+      "properties": [],
+      "image": {
+        "source": "../map-assets/sprites/honey_stand.png",
+        "width": 32,
+        "height": 32,
+        "variants": []
+      },
+      "animation": []
+    },
+    {
+      "id": 6,
+      "type": "",
+      "probability": 1,
+      "properties": [],
+      "image": {
+        "source": "../map-assets/sprites/log_polter.png",
+        "width": 64,
+        "height": 32,
+        "variants": []
+      },
+      "animation": []
+    },
+    {
+      "id": 7,
+      "type": "",
+      "probability": 1,
+      "properties": [],
+      "image": {
+        "source": "../map-assets/sprites/high_seat.png",
+        "width": 32,
+        "height": 64,
+        "variants": []
+      },
+      "animation": []
+    },
+    {
+      "id": 8,
+      "type": "",
+      "probability": 1,
+      "properties": [],
+      "image": {
+        "source": "../map-assets/sprites/feeding_rack.png",
+        "width": 32,
+        "height": 32,
+        "variants": []
+      },
+      "animation": []
+    },
+    {
+      "id": 9,
+      "type": "",
+      "probability": 1,
+      "properties": [],
+      "image": {
+        "source": "../map-assets/sprites/salt_lick.png",
+        "width": 16,
+        "height": 32,
+        "variants": []
+      },
+      "animation": []
+    },
+    {
+      "id": 10,
+      "type": "",
+      "probability": 1,
+      "properties": [],
+      "image": {
+        "source": "../map-assets/sprites/beaver_stump.png",
+        "width": 16,
+        "height": 16,
+        "variants": []
+      },
+      "animation": []
+    },
+    {
+      "id": 11,
+      "type": "",
+      "probability": 1,
+      "properties": [],
+      "image": {
+        "source": "../map-assets/sprites/smokehouse.png",
+        "width": 32,
+        "height": 48,
+        "variants": []
+      },
+      "animation": []
+    },
+    {
+      "id": 12,
+      "type": "",
+      "probability": 1,
+      "properties": [],
+      "image": {
+        "source": "../map-assets/sprites/fish_rack.png",
+        "width": 32,
+        "height": 32,
+        "variants": []
+      },
+      "animation": []
+    },
+    {
+      "id": 13,
+      "type": "",
+      "probability": 1,
+      "properties": [],
+      "image": {
+        "source": "../map-assets/sprites/net_rack.png",
+        "width": 48,
+        "height": 32,
+        "variants": []
+      },
+      "animation": []
+    },
+    {
+      "id": 14,
+      "type": "",
+      "probability": 1,
+      "properties": [],
+      "image": {
+        "source": "../map-assets/sprites/eel_traps.png",
+        "width": 32,
+        "height": 16,
+        "variants": []
+      },
+      "animation": []
+    },
+    {
+      "id": 15,
+      "type": "",
+      "probability": 1,
+      "properties": [],
+      "image": {
+        "source": "../map-assets/sprites/boat_up.png",
+        "width": 48,
+        "height": 32,
+        "variants": []
+      },
+      "animation": []
+    },
+    {
+      "id": 16,
+      "type": "",
+      "probability": 1,
+      "properties": [],
+      "image": {
+        "source": "../map-assets/sprites/pine_wind.png",
+        "width": 48,
+        "height": 64,
+        "variants": []
+      },
+      "animation": []
+    },
+    {
+      "id": 17,
+      "type": "",
+      "probability": 1,
+      "properties": [],
+      "image": {
+        "source": "../map-assets/sprites/sea_buckthorn.png",
+        "width": 32,
+        "height": 32,
+        "variants": []
+      },
+      "animation": []
+    },
+    {
+      "id": 18,
+      "type": "",
+      "probability": 1,
+      "properties": [],
+      "image": {
+        "source": "../map-assets/sprites/sea_buckthorn_bare.png",
+        "width": 32,
+        "height": 32,
+        "variants": []
+      },
+      "animation": []
+    },
+    {
+      "id": 19,
+      "type": "",
+      "probability": 1,
+      "properties": [],
+      "image": {
+        "source": "../map-assets/sprites/broom.png",
+        "width": 32,
+        "height": 24,
+        "variants": []
+      },
+      "animation": []
+    },
+    {
+      "id": 20,
+      "type": "",
+      "probability": 1,
+      "properties": [],
+      "image": {
+        "source": "../map-assets/sprites/driftwood.png",
+        "width": 48,
+        "height": 16,
+        "variants": []
+      },
+      "animation": [],
+      "collision": {
+        "layer": {
+          "id": "019a0000-0000-7000-8000-0000000000c1",
+          "tmxId": 0,
+          "kind": "OBJECTS",
+          "name": "",
+          "className": "",
+          "width": 0,
+          "height": 0,
+          "visible": true,
+          "locked": false,
+          "opacity": 1,
+          "offsetX": 0,
+          "offsetY": 0,
+          "parallaxX": 1,
+          "parallaxY": 1,
+          "properties": [],
+          "drawOrder": "index",
+          "repeatX": false,
+          "repeatY": false,
+          "layers": []
+        },
+        "objects": [
+          {
+            "x": 0,
+            "y": 4,
+            "width": 40,
+            "height": 10,
+            "order": "00000",
+            "tmxId": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "type": "",
+      "probability": 1,
+      "properties": [],
+      "image": {
+        "source": "../map-assets/sprites/driftwood_s.png",
+        "width": 32,
+        "height": 16,
+        "variants": []
+      },
+      "collision": {
+        "layer": {
+          "id": "01a237fa-8d35-75dd-973e-ab579bad5725",
+          "tmxId": 0,
+          "kind": "OBJECTS",
+          "name": "",
+          "className": "",
+          "width": 0,
+          "height": 0,
+          "visible": true,
+          "locked": false,
+          "opacity": 1,
+          "offsetX": 0,
+          "offsetY": 0,
+          "parallaxX": 1,
+          "parallaxY": 1,
+          "properties": [],
+          "drawOrder": "index",
+          "repeatX": false,
+          "repeatY": false,
+          "layers": []
+        },
+        "objects": [
+          {
+            "x": 0,
+            "y": 4,
+            "tmxId": 1,
+            "order": "00000",
+            "width": 30,
+            "height": 11
+          }
+        ]
+      },
+      "animation": []
+    },
+    {
+      "id": 22,
+      "type": "",
+      "probability": 1,
+      "properties": [],
+      "image": {
+        "source": "../map-assets/sprites/festoon.png",
+        "width": 64,
+        "height": 48,
+        "variants": []
+      },
+      "animation": []
+    },
+    {
+      "id": 23,
+      "type": "",
+      "probability": 1,
+      "properties": [],
+      "image": {
+        "source": "../map-assets/sprites/bld_forester_wing.png",
+        "width": 65,
+        "height": 96,
+        "variants": []
+      },
+      "animation": []
+    },
+    {
+      "id": 24,
+      "type": "",
+      "probability": 1,
+      "properties": [],
+      "image": {
+        "source": "../map-assets/sprites/bld_fishers_wing.png",
+        "width": 65,
+        "height": 96,
+        "variants": []
+      },
+      "animation": []
+    }
+  ],
+  "file": {
+    "newline": "\n",
+    "byteOrderMark": false,
+    "finalNewline": true,
+    "indent": 1
+  }
+}

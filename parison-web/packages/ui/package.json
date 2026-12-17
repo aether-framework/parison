@@ -1,0 +1,64 @@
+{
+  "name": "@parison/ui",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The Parison UI kit: the shell's components, dialogs, menus, toasts and prism glass for module editors.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "parison-source": "./src/index.ts",
+      "types": "./target/dist/index.d.ts",
+      "default": "./target/dist/index.js"
+    },
+    "./shell": {
+      "parison-source": "./src/shell.ts",
+      "types": "./target/dist/shell.d.ts",
+      "default": "./target/dist/shell.js"
+    },
+    "./preset.css": "./src/preset.css",
+    "./theme.css": "./src/theme.css",
+    "./utilities.css": "./src/utilities.css",
+    "./components.css": "./src/components.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "target/dist",
+    "src/*.css"
+  ],
+  "scripts": {
+    "build": "node ../../scripts/clean-directory.mjs target/dist && tsc -p tsconfig.build.json"
+  },
+  "dependencies": {
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "lucide-react": "1.78.0",
+    "radix-ui": "1.8.1",
+    "tailwind-merge": "3.7.1"
+  },
+  "peerDependencies": {
+    "@parison/module-sdk": "0.1.0",
+    "@types/react": "^19.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@parison/module-sdk": "0.1.0",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.9",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "happy-dom": "21.0.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "6.0.3",
+    "vitest": "5.1.0"
+  }
+}

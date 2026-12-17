@@ -1,0 +1,164 @@
+{
+  "key": "mill_before_the_fire",
+  "map": {
+    "document": "0193b0a0-0000-7000-8000-000000000101"
+  },
+  "trigger": {
+    "kind": "after",
+    "scene": {
+      "document": "0193b0a0-0000-7000-8000-000000000106"
+    }
+  },
+  "skippable": false,
+  "cast": [
+    {
+      "id": "player",
+      "who": {
+        "player": true
+      },
+      "from": {
+        "wherever": true
+      }
+    },
+    {
+      "id": "elsa",
+      "who": {
+        "character": {
+          "document": "0193b0a0-0000-7000-8000-000000000105"
+        }
+      },
+      "from": {
+        "schedule": true
+      },
+      "after": "back"
+    }
+  ],
+  "steps": [
+    {
+      "id": "0193b0a0-0000-7000-8000-000000000a01",
+      "step": {
+        "$payload": "core.cutscene:memory",
+        "version": 1,
+        "data": {
+          "name": "Before the fire",
+          "world": {
+            "period": "spring",
+            "minute": 1140,
+            "flags": [
+              {
+                "flag": {
+                  "world": {
+                    "document": "0193b0a0-0000-7000-8000-000000000102"
+                  },
+                  "flag": "0193b0a0-0000-7000-8000-00000000010b"
+                },
+                "value": false
+              }
+            ]
+          },
+          "map": {
+            "document": "0193b0a0-0000-7000-8000-000000000100"
+          },
+          "variant": {
+            "era": "past"
+          },
+          "looks": {
+            "elsa": "young"
+          },
+          "places": {
+            "elsa": {
+              "at": "free",
+              "map": {
+                "document": "0193b0a0-0000-7000-8000-000000000100"
+              },
+              "x": 1864.5,
+              "y": 902
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "0193b0a0-0000-7000-8000-000000000a02",
+      "in": {
+        "step": "0193b0a0-0000-7000-8000-000000000a01",
+        "outcome": "inside"
+      },
+      "holds": false,
+      "step": {
+        "$payload": "starely.screen:look",
+        "version": 1,
+        "data": {
+          "look": "sepia",
+          "fade": 1200
+        }
+      }
+    },
+    {
+      "id": "0193b0a0-0000-7000-8000-000000000a03",
+      "in": {
+        "step": "0193b0a0-0000-7000-8000-000000000a01",
+        "outcome": "inside"
+      },
+      "step": {
+        "$payload": "core.cutscene:choice",
+        "version": 1,
+        "data": {
+          "answers": [
+            {
+              "id": "0193b0a0-0000-7000-8000-000000000a31"
+            },
+            {
+              "id": "0193b0a0-0000-7000-8000-000000000a32"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "0193b0a0-0000-7000-8000-000000000a04",
+      "in": {
+        "step": "0193b0a0-0000-7000-8000-000000000a03",
+        "outcome": "0193b0a0-0000-7000-8000-000000000a31"
+      },
+      "step": {
+        "$payload": "core.cutscene:change",
+        "version": 1,
+        "data": {
+          "effects": [
+            {
+              "set": "flag",
+              "flag": {
+                "world": {
+                  "document": "0193b0a0-0000-7000-8000-000000000102"
+                },
+                "flag": "0193b0a0-0000-7000-8000-00000000010c"
+              },
+              "value": true
+            }
+          ],
+          "lasts": true
+        }
+      }
+    },
+    {
+      "id": "0193b0a0-0000-7000-8000-000000000a05",
+      "step": {
+        "$payload": "core.cutscene:place",
+        "version": 1,
+        "data": {
+          "who": "player",
+          "at": {
+            "at": "place",
+            "location": {
+              "map": {
+                "document": "0193b0a0-0000-7000-8000-000000000101"
+              },
+              "object": "0193b0a0-0000-7000-8000-000000000109"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

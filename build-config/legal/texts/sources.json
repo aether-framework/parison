@@ -1,0 +1,17 @@
+{
+  "comment": "Canonical license texts, used for a component that ships no license text of its own. Each is the plain-text form from the SPDX License List data, release v3.29.0, retrieved 2026-12-11, unchanged.",
+  "texts": {
+    "0BSD": "https://raw.githubusercontent.com/spdx/license-list-data/v3.29.0/text/0BSD.txt",
+    "Apache-2.0": "https://raw.githubusercontent.com/spdx/license-list-data/v3.29.0/text/Apache-2.0.txt",
+    "BSD-2-Clause": "https://raw.githubusercontent.com/spdx/license-list-data/v3.29.0/text/BSD-2-Clause.txt",
+    "BSD-3-Clause": "https://raw.githubusercontent.com/spdx/license-list-data/v3.29.0/text/BSD-3-Clause.txt",
+    "CC0-1.0": "https://raw.githubusercontent.com/spdx/license-list-data/v3.29.0/text/CC0-1.0.txt",
+    "EPL-1.0": "https://raw.githubusercontent.com/spdx/license-list-data/v3.29.0/text/EPL-1.0.txt",
+    "EPL-2.0": "https://raw.githubusercontent.com/spdx/license-list-data/v3.29.0/text/EPL-2.0.txt",
+    "ISC": "https://raw.githubusercontent.com/spdx/license-list-data/v3.29.0/text/ISC.txt",
+    "MIT": "https://raw.githubusercontent.com/spdx/license-list-data/v3.29.0/text/MIT.txt",
+    "MIT-0": "https://raw.githubusercontent.com/spdx/license-list-data/v3.29.0/text/MIT-0.txt",
+    "MPL-2.0": "https://raw.githubusercontent.com/spdx/license-list-data/v3.29.0/text/MPL-2.0.txt",
+    "OFL-1.1": "https://raw.githubusercontent.com/spdx/license-list-data/v3.29.0/text/OFL-1.1.txt"
+  }
+}

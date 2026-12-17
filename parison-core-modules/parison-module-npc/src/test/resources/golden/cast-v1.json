@@ -1,0 +1,55 @@
+{
+  "roles": [
+    {
+      "key": "merchant",
+      "name": "Merchant"
+    }
+  ],
+  "activities": [
+    {
+      "id": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8e08",
+      "key": "selling",
+      "name": "Selling"
+    }
+  ],
+  "expressions": [
+    {
+      "id": "019a4f6e-8b2c-7d31-9f0e-3a5b6c7d8e09",
+      "key": "happy",
+      "name": "Happy"
+    }
+  ],
+  "relationTypes": [
+    {
+      "key": "parent",
+      "name": "Parent",
+      "inverse": "child"
+    },
+    {
+      "key": "child",
+      "name": "Child",
+      "inverse": "parent"
+    },
+    {
+      "key": "friend",
+      "name": "Friend",
+      "inverse": "friend"
+    }
+  ],
+  "fields": {
+    "fields": [
+      {
+        "id": "health",
+        "label": {
+          "text": "Health"
+        },
+        "type": {
+          "kind": "int"
+        },
+        "mandatory": true
+      }
+    ]
+  },
+  "relations": true,
+  "social": false
+}

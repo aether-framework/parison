@@ -1,0 +1,5805 @@
+{
+  "documents": [
+    {
+      "name": "Achievements",
+      "dataVersion": 1,
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en",
+          "de",
+          "ja"
+        ],
+        "entries": [
+          {
+            "id": "01a213e6-764f-75d3-b2ee-4e4519f9919c",
+            "key": "achievements.start_0",
+            "texts": {
+              "en": "Achievements line 1",
+              "de": "Achievements Zeile 1",
+              "ja": "Achievements 行 1"
+            }
+          },
+          {
+            "id": "01a213e6-764f-7120-8687-39fa9d1de2a0",
+            "key": "achievements.options_1",
+            "texts": {
+              "en": "Achievements line 2",
+              "de": "Achievements Zeile 2",
+              "ja": "Achievements 行 2"
+            }
+          },
+          {
+            "id": "01a213e6-764f-79d0-b53c-631cdfd43f37",
+            "key": "achievements.quit_2",
+            "texts": {
+              "en": "Achievements line 3",
+              "de": "Achievements Zeile 3",
+              "ja": "Achievements 行 3"
+            }
+          },
+          {
+            "id": "01a213e6-764f-7a24-a607-679d6050914a",
+            "key": "achievements.load_3",
+            "texts": {
+              "en": "Achievements line 4",
+              "de": "Achievements Zeile 4",
+              "ja": "Achievements 行 4"
+            }
+          },
+          {
+            "id": "01a213e6-764f-758f-b499-8d7c4093f6de",
+            "key": "achievements.save_4",
+            "texts": {
+              "en": "Achievements line 5",
+              "de": "Achievements Zeile 5",
+              "ja": "Achievements 行 5"
+            }
+          },
+          {
+            "id": "01a213e6-764f-7795-9d39-d0a89a2ef80f",
+            "key": "achievements.back_5",
+            "texts": {
+              "en": "Achievements line 6",
+              "de": "Achievements Zeile 6",
+              "ja": "Achievements 行 6"
+            }
+          },
+          {
+            "id": "01a213e6-764f-7d94-9d87-cec31f7296ab",
+            "key": "achievements.confirm_6",
+            "texts": {
+              "en": "Achievements line 7",
+              "de": "Achievements Zeile 7",
+              "ja": "Achievements 行 7"
+            }
+          },
+          {
+            "id": "01a213e6-764f-7fa7-be3b-fada7cf20724",
+            "key": "achievements.title_7",
+            "texts": {
+              "en": "Achievements line 8",
+              "de": "Achievements Zeile 8",
+              "ja": "Achievements 行 8"
+            }
+          },
+          {
+            "id": "01a213e6-764f-77bd-bafb-2c68774b15d7",
+            "key": "achievements.hint_8",
+            "texts": {
+              "en": "Achievements line 9",
+              "de": "Achievements Zeile 9",
+              "ja": "Achievements 行 9"
+            }
+          },
+          {
+            "id": "01a213e6-764f-724c-95fc-899e4fd58dbe",
+            "key": "achievements.label_9",
+            "texts": {
+              "en": "Achievements line 10",
+              "de": "Achievements Zeile 10"
+            }
+          },
+          {
+            "id": "01a213e6-764f-757a-bfea-a1551a28f7b3",
+            "key": "achievements.name_10",
+            "texts": {
+              "en": "Achievements line 11",
+              "de": "Achievements Zeile 11"
+            }
+          },
+          {
+            "id": "01a213e6-764f-77a9-83c7-1b9abd87a865",
+            "key": "achievements.desc_11",
+            "texts": {
+              "en": "Achievements line 12",
+              "de": "Achievements Zeile 12"
+            }
+          },
+          {
+            "id": "01a213e6-764f-7296-b12a-a1f6d42fddbb",
+            "key": "achievements.start_12",
+            "texts": {
+              "en": "Achievements line 13",
+              "de": "Achievements Zeile 13"
+            }
+          },
+          {
+            "id": "01a213e6-764f-7348-85e9-99f3842e7fc2",
+            "key": "achievements.options_13",
+            "texts": {
+              "en": "Achievements line 14",
+              "de": "Achievements Zeile 14"
+            }
+          },
+          {
+            "id": "01a213e6-764f-7873-b3b7-a50df373ca53",
+            "key": "achievements.quit_14",
+            "texts": {
+              "en": "Achievements line 15",
+              "de": "Achievements Zeile 15"
+            }
+          },
+          {
+            "id": "01a213e6-764f-7b08-a587-be6b5c9bcf35",
+            "key": "achievements.load_15",
+            "texts": {
+              "en": "Achievements line 16",
+              "de": "Achievements Zeile 16"
+            }
+          },
+          {
+            "id": "01a213e6-764f-706f-aa05-75438b0d590b",
+            "key": "achievements.save_16",
+            "texts": {
+              "en": "Achievements line 17",
+              "de": "Achievements Zeile 17"
+            }
+          },
+          {
+            "id": "01a213e6-764f-74c6-8732-2e25c215a82a",
+            "key": "achievements.back_17",
+            "texts": {
+              "en": "Achievements line 18",
+              "de": "Achievements Zeile 18"
+            }
+          },
+          {
+            "id": "01a213e6-764f-7dd2-a496-36a2fa7f0eab",
+            "key": "achievements.confirm_18",
+            "texts": {
+              "en": "Achievements line 19",
+              "de": "Achievements Zeile 19"
+            }
+          },
+          {
+            "id": "01a213e6-764f-7d86-b239-f3c7174c77a2",
+            "key": "achievements.title_19",
+            "texts": {
+              "en": "Achievements line 20",
+              "de": "Achievements Zeile 20"
+            }
+          },
+          {
+            "id": "01a213e6-764f-75de-84b5-a81842d87208",
+            "key": "achievements.hint_20",
+            "texts": {
+              "en": "Achievements line 21",
+              "de": "Achievements Zeile 21"
+            }
+          },
+          {
+            "id": "01a213e6-764f-75b0-aac3-4446e883a1d4",
+            "key": "achievements.label_21",
+            "texts": {
+              "en": "Achievements line 22",
+              "de": "Achievements Zeile 22"
+            }
+          },
+          {
+            "id": "01a213e6-764f-7884-b908-f227c59db916",
+            "key": "achievements.name_22",
+            "texts": {
+              "en": "Achievements line 23",
+              "de": "Achievements Zeile 23"
+            }
+          },
+          {
+            "id": "01a213e6-764f-780b-8770-24208aa4248c",
+            "key": "achievements.desc_23",
+            "texts": {
+              "en": "Achievements line 24",
+              "de": "Achievements Zeile 24"
+            }
+          },
+          {
+            "id": "01a213e6-764f-7392-a2ed-dbbd5464ecc2",
+            "key": "achievements.start_24",
+            "texts": {
+              "en": "Achievements line 25",
+              "de": "Achievements Zeile 25"
+            }
+          },
+          {
+            "id": "01a213e6-764f-7c9f-8fbf-33609cfc8652",
+            "key": "achievements.options_25",
+            "texts": {
+              "en": "Achievements line 26",
+              "de": "Achievements Zeile 26"
+            }
+          },
+          {
+            "id": "01a213e6-764f-7da7-8221-6b02fc241d0b",
+            "key": "achievements.quit_26",
+            "texts": {
+              "en": "Achievements line 27",
+              "de": "Achievements Zeile 27"
+            }
+          },
+          {
+            "id": "01a213e6-764f-73d7-8e5b-2a9231f51707",
+            "key": "achievements.load_27",
+            "texts": {
+              "en": "Achievements line 28",
+              "de": "Achievements Zeile 28"
+            }
+          },
+          {
+            "id": "01a213e6-764f-7bd5-a693-4036d17e4497",
+            "key": "achievements.save_28",
+            "texts": {
+              "en": "Achievements line 29"
+            }
+          },
+          {
+            "id": "01a213e6-764f-7330-ba0b-9965cda6c6fd",
+            "key": "achievements.back_29",
+            "texts": {
+              "en": "Achievements line 30"
+            }
+          },
+          {
+            "id": "01a213e6-764f-75b1-be26-f36a8483f8b8",
+            "key": "achievements.confirm_30",
+            "texts": {
+              "en": "Achievements line 31"
+            }
+          },
+          {
+            "id": "01a213e6-764f-7fd4-876b-3e36bb2313f5",
+            "key": "achievements.title_31",
+            "texts": {
+              "en": "Achievements line 32"
+            }
+          },
+          {
+            "id": "01a213e6-764f-747b-8a44-eb860726e25c",
+            "key": "achievements.hint_32",
+            "texts": {
+              "en": "Achievements line 33"
+            }
+          },
+          {
+            "id": "01a213e6-764f-7319-8259-405278e4b98d",
+            "key": "achievements.label_33",
+            "texts": {
+              "en": "Achievements line 34"
+            }
+          },
+          {
+            "id": "01a213e6-764f-7f4e-9aea-6429b1491e24",
+            "key": "achievements.name_34",
+            "texts": {
+              "en": "Achievements line 35"
+            }
+          },
+          {
+            "id": "01a213e6-764f-7ced-b27d-83495822cb77",
+            "key": "achievements.desc_35",
+            "texts": {
+              "en": "Achievements line 36"
+            }
+          },
+          {
+            "id": "01a213e6-764f-7fce-b91e-e9e5efe09f07",
+            "key": "achievements.start_36",
+            "texts": {
+              "en": "Achievements line 37"
+            }
+          },
+          {
+            "id": "01a213e6-764f-7f97-b47a-ebdd597a1ecf",
+            "key": "achievements.options_37",
+            "texts": {
+              "en": "Achievements line 38"
+            }
+          },
+          {
+            "id": "01a213e6-764f-7384-949e-259b5d58c705",
+            "key": "achievements.quit_38",
+            "texts": {
+              "en": "Achievements line 39"
+            }
+          },
+          {
+            "id": "01a213e6-764f-7784-ba12-917c1a26f889",
+            "key": "achievements.load_39",
+            "texts": {
+              "en": "Achievements line 40"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Credits",
+      "dataVersion": 1,
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en",
+          "de",
+          "ja"
+        ],
+        "entries": [
+          {
+            "id": "01a213e6-7797-7345-9675-f6ad325b55dd",
+            "key": "credits.start_0",
+            "texts": {
+              "en": "Credits line 1",
+              "de": "Credits Zeile 1",
+              "ja": "Credits 行 1"
+            }
+          },
+          {
+            "id": "01a213e6-7797-7fc2-9fc2-d0a17b8f2ab5",
+            "key": "credits.options_1",
+            "texts": {
+              "en": "Credits line 2",
+              "de": "Credits Zeile 2",
+              "ja": "Credits 行 2"
+            }
+          },
+          {
+            "id": "01a213e6-7797-7d72-9c3a-23cde67a9b75",
+            "key": "credits.quit_2",
+            "texts": {
+              "en": "Credits line 3",
+              "de": "Credits Zeile 3",
+              "ja": "Credits 行 3"
+            }
+          },
+          {
+            "id": "01a213e6-7797-7e8d-babe-c539007d1034",
+            "key": "credits.load_3",
+            "texts": {
+              "en": "Credits line 4",
+              "de": "Credits Zeile 4",
+              "ja": "Credits 行 4"
+            }
+          },
+          {
+            "id": "01a213e6-7797-7cc9-9810-d60ea72991b9",
+            "key": "credits.save_4",
+            "texts": {
+              "en": "Credits line 5",
+              "de": "Credits Zeile 5",
+              "ja": "Credits 行 5"
+            }
+          },
+          {
+            "id": "01a213e6-7797-7d58-95b4-0aeba4a45eff",
+            "key": "credits.back_5",
+            "texts": {
+              "en": "Credits line 6",
+              "de": "Credits Zeile 6",
+              "ja": "Credits 行 6"
+            }
+          },
+          {
+            "id": "01a213e6-7797-7e8c-9eb2-0109a91c2439",
+            "key": "credits.confirm_6",
+            "texts": {
+              "en": "Credits line 7",
+              "de": "Credits Zeile 7",
+              "ja": "Credits 行 7"
+            }
+          },
+          {
+            "id": "01a213e6-7797-7b63-8845-007063771407",
+            "key": "credits.title_7",
+            "texts": {
+              "en": "Credits line 8",
+              "de": "Credits Zeile 8",
+              "ja": "Credits 行 8"
+            }
+          },
+          {
+            "id": "01a213e6-7797-77a4-b306-98a1c0093492",
+            "key": "credits.hint_8",
+            "texts": {
+              "en": "Credits line 9",
+              "de": "Credits Zeile 9",
+              "ja": "Credits 行 9"
+            }
+          },
+          {
+            "id": "01a213e6-7797-76f0-adb3-997fe39639be",
+            "key": "credits.label_9",
+            "texts": {
+              "en": "Credits line 10",
+              "de": "Credits Zeile 10",
+              "ja": "Credits 行 10"
+            }
+          },
+          {
+            "id": "01a213e6-7797-7552-a2c6-8e45ca04c79f",
+            "key": "credits.name_10",
+            "texts": {
+              "en": "Credits line 11",
+              "de": "Credits Zeile 11",
+              "ja": "Credits 行 11"
+            }
+          },
+          {
+            "id": "01a213e6-7797-7f23-8d02-c5e116353d03",
+            "key": "credits.desc_11",
+            "texts": {
+              "en": "Credits line 12",
+              "de": "Credits Zeile 12",
+              "ja": "Credits 行 12"
+            }
+          },
+          {
+            "id": "01a213e6-7797-7656-b8c9-817af8be8831",
+            "key": "credits.start_12",
+            "texts": {
+              "en": "Credits line 13",
+              "de": "Credits Zeile 13",
+              "ja": "Credits 行 13"
+            }
+          },
+          {
+            "id": "01a213e6-7797-7be5-a6c1-494e7691b06f",
+            "key": "credits.options_13",
+            "texts": {
+              "en": "Credits line 14",
+              "de": "Credits Zeile 14",
+              "ja": "Credits 行 14"
+            }
+          },
+          {
+            "id": "01a213e6-7797-7b98-95bd-448ff26149ed",
+            "key": "credits.quit_14",
+            "texts": {
+              "en": "Credits line 15",
+              "de": "Credits Zeile 15",
+              "ja": "Credits 行 15"
+            }
+          },
+          {
+            "id": "01a213e6-7797-7fe0-ab85-5c1f28aaca51",
+            "key": "credits.load_15",
+            "texts": {
+              "en": "Credits line 16",
+              "de": "Credits Zeile 16",
+              "ja": "Credits 行 16"
+            }
+          },
+          {
+            "id": "01a213e6-7797-7268-870d-710920859634",
+            "key": "credits.save_16",
+            "texts": {
+              "en": "Credits line 17",
+              "de": "Credits Zeile 17",
+              "ja": "Credits 行 17"
+            }
+          },
+          {
+            "id": "01a213e6-7797-7773-a7a4-6309973f7986",
+            "key": "credits.back_17",
+            "texts": {
+              "en": "Credits line 18",
+              "de": "Credits Zeile 18",
+              "ja": "Credits 行 18"
+            }
+          },
+          {
+            "id": "01a213e6-7797-7256-a7e6-529bce76e9f4",
+            "key": "credits.confirm_18",
+            "texts": {
+              "en": "Credits line 19",
+              "de": "Credits Zeile 19",
+              "ja": "Credits 行 19"
+            }
+          },
+          {
+            "id": "01a213e6-7797-798b-9396-30d69c9011ef",
+            "key": "credits.title_19",
+            "texts": {
+              "en": "Credits line 20",
+              "de": "Credits Zeile 20",
+              "ja": "Credits 行 20"
+            }
+          },
+          {
+            "id": "01a213e6-7797-7a85-b96f-74adfaf55496",
+            "key": "credits.hint_20",
+            "texts": {
+              "en": "Credits line 21",
+              "de": "Credits Zeile 21",
+              "ja": "Credits 行 21"
+            }
+          },
+          {
+            "id": "01a213e6-7797-727d-99b4-4e92effddeea",
+            "key": "credits.label_21",
+            "texts": {
+              "en": "Credits line 22",
+              "de": "Credits Zeile 22",
+              "ja": "Credits 行 22"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Dialogue Ending",
+      "dataVersion": 1,
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en",
+          "de",
+          "ja"
+        ],
+        "entries": [
+          {
+            "id": "01a213e6-74e4-726b-b2a7-4de452e6b438",
+            "key": "dialogue_ending.start_0",
+            "texts": {
+              "en": "Dialogue Ending line 1",
+              "de": "Dialogue Ending Zeile 1",
+              "ja": "Dialogue Ending 行 1"
+            }
+          },
+          {
+            "id": "01a213e6-74e4-70c6-a6a3-a4506513270e",
+            "key": "dialogue_ending.options_1",
+            "texts": {
+              "en": "Dialogue Ending line 2",
+              "de": "Dialogue Ending Zeile 2",
+              "ja": "Dialogue Ending 行 2"
+            }
+          },
+          {
+            "id": "01a213e6-74e4-7893-923f-0824128b2f33",
+            "key": "dialogue_ending.quit_2",
+            "texts": {
+              "en": "Dialogue Ending line 3",
+              "de": "Dialogue Ending Zeile 3",
+              "ja": "Dialogue Ending 行 3"
+            }
+          },
+          {
+            "id": "01a213e6-74e4-7951-9d9d-c9f81818e811",
+            "key": "dialogue_ending.load_3",
+            "texts": {
+              "en": "Dialogue Ending line 4",
+              "de": "Dialogue Ending Zeile 4",
+              "ja": "Dialogue Ending 行 4"
+            }
+          },
+          {
+            "id": "01a213e6-74e4-781f-a8e2-5d940ed90475",
+            "key": "dialogue_ending.save_4",
+            "texts": {
+              "en": "Dialogue Ending line 5",
+              "de": "Dialogue Ending Zeile 5",
+              "ja": "Dialogue Ending 行 5"
+            }
+          },
+          {
+            "id": "01a213e6-74e4-7160-8999-50d836f675cc",
+            "key": "dialogue_ending.back_5",
+            "texts": {
+              "en": "Dialogue Ending line 6",
+              "de": "Dialogue Ending Zeile 6",
+              "ja": "Dialogue Ending 行 6"
+            }
+          },
+          {
+            "id": "01a213e6-74e4-711d-ab0d-549b6f03675a",
+            "key": "dialogue_ending.confirm_6",
+            "texts": {
+              "en": "Dialogue Ending line 7",
+              "de": "Dialogue Ending Zeile 7",
+              "ja": "Dialogue Ending 行 7"
+            }
+          },
+          {
+            "id": "01a213e6-74e4-78d0-9738-f7d93d9c1724",
+            "key": "dialogue_ending.title_7",
+            "texts": {
+              "en": "Dialogue Ending line 8",
+              "de": "Dialogue Ending Zeile 8",
+              "ja": "Dialogue Ending 行 8"
+            }
+          },
+          {
+            "id": "01a213e6-74e4-7d38-8f21-ddb66cad4a26",
+            "key": "dialogue_ending.hint_8",
+            "texts": {
+              "en": "Dialogue Ending line 9",
+              "de": "Dialogue Ending Zeile 9",
+              "ja": "Dialogue Ending 行 9"
+            }
+          },
+          {
+            "id": "01a213e6-74e4-7f28-9fb1-7c2390c192cf",
+            "key": "dialogue_ending.label_9",
+            "texts": {
+              "en": "Dialogue Ending line 10",
+              "de": "Dialogue Ending Zeile 10",
+              "ja": "Dialogue Ending 行 10"
+            }
+          },
+          {
+            "id": "01a213e6-74e4-7a0a-a170-b33839263059",
+            "key": "dialogue_ending.name_10",
+            "texts": {
+              "en": "Dialogue Ending line 11",
+              "de": "Dialogue Ending Zeile 11",
+              "ja": "Dialogue Ending 行 11"
+            }
+          },
+          {
+            "id": "01a213e6-74e4-70ff-b29d-0da9953f48f1",
+            "key": "dialogue_ending.desc_11",
+            "texts": {
+              "en": "Dialogue Ending line 12",
+              "de": "Dialogue Ending Zeile 12",
+              "ja": "Dialogue Ending 行 12"
+            }
+          },
+          {
+            "id": "01a213e6-74e4-765a-95e6-0af593bd04cf",
+            "key": "dialogue_ending.start_12",
+            "texts": {
+              "en": "Dialogue Ending line 13",
+              "de": "Dialogue Ending Zeile 13",
+              "ja": "Dialogue Ending 行 13"
+            }
+          },
+          {
+            "id": "01a213e6-74e4-738b-b9eb-dacc0cb1e29c",
+            "key": "dialogue_ending.options_13",
+            "texts": {
+              "en": "Dialogue Ending line 14",
+              "de": "Dialogue Ending Zeile 14",
+              "ja": "Dialogue Ending 行 14"
+            }
+          },
+          {
+            "id": "01a213e6-74e4-7dbe-8e81-973e0becd7b0",
+            "key": "dialogue_ending.quit_14",
+            "texts": {
+              "en": "Dialogue Ending line 15",
+              "de": "Dialogue Ending Zeile 15",
+              "ja": "Dialogue Ending 行 15"
+            }
+          },
+          {
+            "id": "01a213e6-74e4-76b5-8a23-d5962217bead",
+            "key": "dialogue_ending.load_15",
+            "texts": {
+              "en": "Dialogue Ending line 16",
+              "de": "Dialogue Ending Zeile 16",
+              "ja": "Dialogue Ending 行 16"
+            }
+          },
+          {
+            "id": "01a213e6-74e4-71e2-8a6a-63ec24ede6a4",
+            "key": "dialogue_ending.save_16",
+            "texts": {
+              "en": "Dialogue Ending line 17",
+              "de": "Dialogue Ending Zeile 17",
+              "ja": "Dialogue Ending 行 17"
+            }
+          },
+          {
+            "id": "01a213e6-74e4-78f5-8ef8-aa3892276658",
+            "key": "dialogue_ending.back_17",
+            "texts": {
+              "en": "Dialogue Ending line 18",
+              "de": "Dialogue Ending Zeile 18",
+              "ja": "Dialogue Ending 行 18"
+            }
+          },
+          {
+            "id": "01a213e6-74e4-72e6-ae97-ba94d0eda82f",
+            "key": "dialogue_ending.confirm_18",
+            "texts": {
+              "en": "Dialogue Ending line 19",
+              "de": "Dialogue Ending Zeile 19",
+              "ja": "Dialogue Ending 行 19"
+            }
+          },
+          {
+            "id": "01a213e6-74e4-7922-94e3-bf911a61dbe2",
+            "key": "dialogue_ending.title_19",
+            "texts": {
+              "en": "Dialogue Ending line 20",
+              "de": "Dialogue Ending Zeile 20",
+              "ja": "Dialogue Ending 行 20"
+            }
+          },
+          {
+            "id": "01a213e6-74e4-75f4-b018-50c5a38fd547",
+            "key": "dialogue_ending.hint_20",
+            "texts": {
+              "en": "Dialogue Ending line 21",
+              "de": "Dialogue Ending Zeile 21",
+              "ja": "Dialogue Ending 行 21"
+            }
+          },
+          {
+            "id": "01a213e6-74e4-7b66-8c38-fb2918f135d2",
+            "key": "dialogue_ending.label_21",
+            "texts": {
+              "en": "Dialogue Ending line 22",
+              "de": "Dialogue Ending Zeile 22",
+              "ja": "Dialogue Ending 行 22"
+            }
+          },
+          {
+            "id": "01a213e6-74e4-70f6-907a-70c31012f037",
+            "key": "dialogue_ending.name_22",
+            "texts": {
+              "en": "Dialogue Ending line 23",
+              "de": "Dialogue Ending Zeile 23",
+              "ja": "Dialogue Ending 行 23"
+            }
+          },
+          {
+            "id": "01a213e6-74e4-77f0-b4b9-b5df9e7769b1",
+            "key": "dialogue_ending.desc_23",
+            "texts": {
+              "en": "Dialogue Ending line 24",
+              "de": "Dialogue Ending Zeile 24",
+              "ja": "Dialogue Ending 行 24"
+            }
+          },
+          {
+            "id": "01a213e6-74e4-76d6-881e-d162ae2eb154",
+            "key": "dialogue_ending.start_24",
+            "texts": {
+              "en": "Dialogue Ending line 25",
+              "de": "Dialogue Ending Zeile 25",
+              "ja": "Dialogue Ending 行 25"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-7771-906b-f2efc6f87718",
+            "key": "dialogue_ending.options_25",
+            "texts": {
+              "en": "Dialogue Ending line 26",
+              "de": "Dialogue Ending Zeile 26",
+              "ja": "Dialogue Ending 行 26"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-7743-ac66-a78795e761d1",
+            "key": "dialogue_ending.quit_26",
+            "texts": {
+              "en": "Dialogue Ending line 27",
+              "de": "Dialogue Ending Zeile 27",
+              "ja": "Dialogue Ending 行 27"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-73f9-8cbd-87ad5c90a958",
+            "key": "dialogue_ending.load_27",
+            "texts": {
+              "en": "Dialogue Ending line 28",
+              "de": "Dialogue Ending Zeile 28",
+              "ja": "Dialogue Ending 行 28"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-7b2c-ae05-319acb5c7427",
+            "key": "dialogue_ending.save_28",
+            "texts": {
+              "en": "Dialogue Ending line 29",
+              "de": "Dialogue Ending Zeile 29",
+              "ja": "Dialogue Ending 行 29"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-714c-be7d-1bfbc7a2ea20",
+            "key": "dialogue_ending.back_29",
+            "texts": {
+              "en": "Dialogue Ending line 30",
+              "de": "Dialogue Ending Zeile 30",
+              "ja": "Dialogue Ending 行 30"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-7865-8cdd-2055930d6eaf",
+            "key": "dialogue_ending.confirm_30",
+            "texts": {
+              "en": "Dialogue Ending line 31",
+              "de": "Dialogue Ending Zeile 31",
+              "ja": "Dialogue Ending 行 31"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-757f-a009-02c77ebff206",
+            "key": "dialogue_ending.title_31",
+            "texts": {
+              "en": "Dialogue Ending line 32",
+              "de": "Dialogue Ending Zeile 32",
+              "ja": "Dialogue Ending 行 32"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-7499-b2e6-cc3ababced20",
+            "key": "dialogue_ending.hint_32",
+            "texts": {
+              "en": "Dialogue Ending line 33",
+              "de": "Dialogue Ending Zeile 33",
+              "ja": "Dialogue Ending 行 33"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-712b-baec-bd389be4bcfc",
+            "key": "dialogue_ending.label_33",
+            "texts": {
+              "en": "Dialogue Ending line 34",
+              "de": "Dialogue Ending Zeile 34",
+              "ja": "Dialogue Ending 行 34"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-76b2-830e-07bc1e398f10",
+            "key": "dialogue_ending.name_34",
+            "texts": {
+              "en": "Dialogue Ending line 35",
+              "de": "Dialogue Ending Zeile 35",
+              "ja": "Dialogue Ending 行 35"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-757b-81d3-fcff2a3af4d4",
+            "key": "dialogue_ending.desc_35",
+            "texts": {
+              "en": "Dialogue Ending line 36",
+              "de": "Dialogue Ending Zeile 36",
+              "ja": "Dialogue Ending 行 36"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-77d3-aeea-cbe226e87555",
+            "key": "dialogue_ending.start_36",
+            "texts": {
+              "en": "Dialogue Ending line 37",
+              "de": "Dialogue Ending Zeile 37",
+              "ja": "Dialogue Ending 行 37"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-7f64-8a09-7c976bf46c69",
+            "key": "dialogue_ending.options_37",
+            "texts": {
+              "en": "Dialogue Ending line 38",
+              "de": "Dialogue Ending Zeile 38",
+              "ja": "Dialogue Ending 行 38"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-7c38-93de-ef86ab1031d0",
+            "key": "dialogue_ending.quit_38",
+            "texts": {
+              "en": "Dialogue Ending line 39",
+              "de": "Dialogue Ending Zeile 39",
+              "ja": "Dialogue Ending 行 39"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-7ca2-92b1-d3f28ede0d7a",
+            "key": "dialogue_ending.load_39",
+            "texts": {
+              "en": "Dialogue Ending line 40",
+              "de": "Dialogue Ending Zeile 40",
+              "ja": "Dialogue Ending 行 40"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-7507-917f-9acae01f5057",
+            "key": "dialogue_ending.save_40",
+            "texts": {
+              "en": "Dialogue Ending line 41",
+              "de": "Dialogue Ending Zeile 41",
+              "ja": "Dialogue Ending 行 41"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-759a-b1fe-e08f57124242",
+            "key": "dialogue_ending.back_41",
+            "texts": {
+              "en": "Dialogue Ending line 42",
+              "de": "Dialogue Ending Zeile 42",
+              "ja": "Dialogue Ending 行 42"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-7945-bf26-144b98289fcd",
+            "key": "dialogue_ending.confirm_42",
+            "texts": {
+              "en": "Dialogue Ending line 43",
+              "de": "Dialogue Ending Zeile 43",
+              "ja": "Dialogue Ending 行 43"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-7119-b4c9-df6acc011cdd",
+            "key": "dialogue_ending.title_43",
+            "texts": {
+              "en": "Dialogue Ending line 44",
+              "de": "Dialogue Ending Zeile 44",
+              "ja": "Dialogue Ending 行 44"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-7f1c-97f5-e837d70820fe",
+            "key": "dialogue_ending.hint_44",
+            "texts": {
+              "en": "Dialogue Ending line 45",
+              "de": "Dialogue Ending Zeile 45",
+              "ja": "Dialogue Ending 行 45"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-7b25-b95e-8229451abd81",
+            "key": "dialogue_ending.label_45",
+            "texts": {
+              "en": "Dialogue Ending line 46",
+              "de": "Dialogue Ending Zeile 46",
+              "ja": "Dialogue Ending 行 46"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-70f8-90a3-d6b2aa05e11a",
+            "key": "dialogue_ending.name_46",
+            "texts": {
+              "en": "Dialogue Ending line 47",
+              "de": "Dialogue Ending Zeile 47",
+              "ja": "Dialogue Ending 行 47"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-74f6-b394-fb36bb2d420f",
+            "key": "dialogue_ending.desc_47",
+            "texts": {
+              "en": "Dialogue Ending line 48",
+              "de": "Dialogue Ending Zeile 48",
+              "ja": "Dialogue Ending 行 48"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-7fe2-93f4-48b3a5aa3c81",
+            "key": "dialogue_ending.start_48",
+            "texts": {
+              "en": "Dialogue Ending line 49",
+              "de": "Dialogue Ending Zeile 49",
+              "ja": "Dialogue Ending 行 49"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-7723-9269-a9a5ae658f33",
+            "key": "dialogue_ending.options_49",
+            "texts": {
+              "en": "Dialogue Ending line 50",
+              "de": "Dialogue Ending Zeile 50",
+              "ja": "Dialogue Ending 行 50"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-762e-b774-eb5248db40af",
+            "key": "dialogue_ending.quit_50",
+            "texts": {
+              "en": "Dialogue Ending line 51",
+              "de": "Dialogue Ending Zeile 51",
+              "ja": "Dialogue Ending 行 51"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-758e-ab2c-d31ee3151288",
+            "key": "dialogue_ending.load_51",
+            "texts": {
+              "en": "Dialogue Ending line 52",
+              "de": "Dialogue Ending Zeile 52",
+              "ja": "Dialogue Ending 行 52"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-7763-b0ce-583505c6af07",
+            "key": "dialogue_ending.save_52",
+            "texts": {
+              "en": "Dialogue Ending line 53",
+              "de": "Dialogue Ending Zeile 53",
+              "ja": "Dialogue Ending 行 53"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-79c4-ab05-37e65affb229",
+            "key": "dialogue_ending.back_53",
+            "texts": {
+              "en": "Dialogue Ending line 54",
+              "de": "Dialogue Ending Zeile 54",
+              "ja": "Dialogue Ending 行 54"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-70f1-be62-aa0a1df9fd78",
+            "key": "dialogue_ending.confirm_54",
+            "texts": {
+              "en": "Dialogue Ending line 55",
+              "de": "Dialogue Ending Zeile 55",
+              "ja": "Dialogue Ending 行 55"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-749b-84aa-eac137dc76fb",
+            "key": "dialogue_ending.title_55",
+            "texts": {
+              "en": "Dialogue Ending line 56",
+              "de": "Dialogue Ending Zeile 56",
+              "ja": "Dialogue Ending 行 56"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-73f6-bd05-61e6211c70cf",
+            "key": "dialogue_ending.hint_56",
+            "texts": {
+              "en": "Dialogue Ending line 57",
+              "de": "Dialogue Ending Zeile 57",
+              "ja": "Dialogue Ending 行 57"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-7ea9-a415-479c65dc9f50",
+            "key": "dialogue_ending.label_57",
+            "texts": {
+              "en": "Dialogue Ending line 58",
+              "de": "Dialogue Ending Zeile 58",
+              "ja": "Dialogue Ending 行 58"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-7149-bf1b-103cdf1582b0",
+            "key": "dialogue_ending.name_58",
+            "texts": {
+              "en": "Dialogue Ending line 59",
+              "de": "Dialogue Ending Zeile 59",
+              "ja": "Dialogue Ending 行 59"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-766d-b2fd-f2022a96fb1a",
+            "key": "dialogue_ending.desc_59",
+            "texts": {
+              "en": "Dialogue Ending line 60",
+              "de": "Dialogue Ending Zeile 60",
+              "ja": "Dialogue Ending 行 60"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-7e21-8720-771f8ca81811",
+            "key": "dialogue_ending.start_60",
+            "texts": {
+              "en": "Dialogue Ending line 61",
+              "de": "Dialogue Ending Zeile 61",
+              "ja": "Dialogue Ending 行 61"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-76e3-91bc-52d9230d977e",
+            "key": "dialogue_ending.options_61",
+            "texts": {
+              "en": "Dialogue Ending line 62",
+              "de": "Dialogue Ending Zeile 62",
+              "ja": "Dialogue Ending 行 62"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-7476-8cdb-305fdd2e1609",
+            "key": "dialogue_ending.quit_62",
+            "texts": {
+              "en": "Dialogue Ending line 63",
+              "de": "Dialogue Ending Zeile 63",
+              "ja": "Dialogue Ending 行 63"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-7fc9-aa50-df4db4d66a3a",
+            "key": "dialogue_ending.load_63",
+            "texts": {
+              "en": "Dialogue Ending line 64",
+              "de": "Dialogue Ending Zeile 64",
+              "ja": "Dialogue Ending 行 64"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-7e26-aec6-f0245bd86d40",
+            "key": "dialogue_ending.save_64",
+            "texts": {
+              "en": "Dialogue Ending line 65",
+              "de": "Dialogue Ending Zeile 65",
+              "ja": "Dialogue Ending 行 65"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-73b3-b52d-df5d616499c9",
+            "key": "dialogue_ending.back_65",
+            "texts": {
+              "en": "Dialogue Ending line 66",
+              "de": "Dialogue Ending Zeile 66",
+              "ja": "Dialogue Ending 行 66"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-72d0-953e-7c2a26a2c0bd",
+            "key": "dialogue_ending.confirm_66",
+            "texts": {
+              "en": "Dialogue Ending line 67",
+              "de": "Dialogue Ending Zeile 67",
+              "ja": "Dialogue Ending 行 67"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-7a88-bb61-867626bb7dbd",
+            "key": "dialogue_ending.title_67",
+            "texts": {
+              "en": "Dialogue Ending line 68",
+              "de": "Dialogue Ending Zeile 68",
+              "ja": "Dialogue Ending 行 68"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-77c0-8316-909e3bbbe9ea",
+            "key": "dialogue_ending.hint_68",
+            "texts": {
+              "en": "Dialogue Ending line 69",
+              "de": "Dialogue Ending Zeile 69",
+              "ja": "Dialogue Ending 行 69"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-72ea-96d0-cc5fd4c28c2e",
+            "key": "dialogue_ending.label_69",
+            "texts": {
+              "en": "Dialogue Ending line 70",
+              "de": "Dialogue Ending Zeile 70",
+              "ja": "Dialogue Ending 行 70"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-7011-882c-9cbc43435cc5",
+            "key": "dialogue_ending.name_70",
+            "texts": {
+              "en": "Dialogue Ending line 71",
+              "de": "Dialogue Ending Zeile 71"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-788d-ab40-13ef254b0c4e",
+            "key": "dialogue_ending.desc_71",
+            "texts": {
+              "en": "Dialogue Ending line 72",
+              "de": "Dialogue Ending Zeile 72"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-790e-9c1c-aaf75e8766ed",
+            "key": "dialogue_ending.start_72",
+            "texts": {
+              "en": "Dialogue Ending line 73",
+              "de": "Dialogue Ending Zeile 73"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-7203-b3fe-39c0519088f5",
+            "key": "dialogue_ending.options_73",
+            "texts": {
+              "en": "Dialogue Ending line 74",
+              "de": "Dialogue Ending Zeile 74"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-783f-9bf4-a8b2b0c4312d",
+            "key": "dialogue_ending.quit_74",
+            "texts": {
+              "en": "Dialogue Ending line 75",
+              "de": "Dialogue Ending Zeile 75"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-7a7a-9e1a-8ef4f341e07a",
+            "key": "dialogue_ending.load_75",
+            "texts": {
+              "en": "Dialogue Ending line 76",
+              "de": "Dialogue Ending Zeile 76"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-70de-bd62-8881ad1b72db",
+            "key": "dialogue_ending.save_76",
+            "texts": {
+              "en": "Dialogue Ending line 77",
+              "de": "Dialogue Ending Zeile 77"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-7def-a647-cb8f74e69a5d",
+            "key": "dialogue_ending.back_77",
+            "texts": {
+              "en": "Dialogue Ending line 78",
+              "de": "Dialogue Ending Zeile 78"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-7dff-b3ae-d0b6c7ac1491",
+            "key": "dialogue_ending.confirm_78",
+            "texts": {
+              "en": "Dialogue Ending line 79",
+              "de": "Dialogue Ending Zeile 79"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-78f3-8c41-69a3ae3a2b7f",
+            "key": "dialogue_ending.title_79",
+            "texts": {
+              "en": "Dialogue Ending line 80",
+              "de": "Dialogue Ending Zeile 80"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-7661-a5e7-e4236472f1a3",
+            "key": "dialogue_ending.hint_80",
+            "texts": {
+              "en": "Dialogue Ending line 81",
+              "de": "Dialogue Ending Zeile 81"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-77b4-9a81-682c64e50cad",
+            "key": "dialogue_ending.label_81",
+            "texts": {
+              "en": "Dialogue Ending line 82",
+              "de": "Dialogue Ending Zeile 82"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-70fd-a683-6886a260cd0b",
+            "key": "dialogue_ending.name_82",
+            "texts": {
+              "en": "Dialogue Ending line 83",
+              "de": "Dialogue Ending Zeile 83"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-7fc0-913d-b17d30cbc97d",
+            "key": "dialogue_ending.desc_83",
+            "texts": {
+              "en": "Dialogue Ending line 84",
+              "de": "Dialogue Ending Zeile 84"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-7299-b0cc-ec313571810a",
+            "key": "dialogue_ending.start_84",
+            "texts": {
+              "en": "Dialogue Ending line 85",
+              "de": "Dialogue Ending Zeile 85"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-799d-970d-c1951c2442f9",
+            "key": "dialogue_ending.options_85",
+            "texts": {
+              "en": "Dialogue Ending line 86",
+              "de": "Dialogue Ending Zeile 86"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-7000-9a35-8ca00d75985d",
+            "key": "dialogue_ending.quit_86",
+            "texts": {
+              "en": "Dialogue Ending line 87",
+              "de": "Dialogue Ending Zeile 87"
+            }
+          },
+          {
+            "id": "01a213e6-74e5-7894-a6b9-4c7f9118bb16",
+            "key": "dialogue_ending.load_87",
+            "texts": {
+              "en": "Dialogue Ending line 88",
+              "de": "Dialogue Ending Zeile 88"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Dialogue Intro",
+      "dataVersion": 1,
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en"
+        ],
+        "entries": []
+      }
+    },
+    {
+      "name": "Dialogue Sonnenbach",
+      "dataVersion": 1,
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en",
+          "de",
+          "ja"
+        ],
+        "entries": [
+          {
+            "id": "01a213e6-78db-721a-8c5c-715f8c74fc1e",
+            "key": "dialogue_sonnenbach.start_0",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 1",
+              "de": "Dialogue Sonnenbach Zeile 1"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7cc8-83a5-6cc1057a40b2",
+            "key": "dialogue_sonnenbach.options_1",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 2",
+              "de": "Dialogue Sonnenbach Zeile 2"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7a66-b9f3-635cf88c422b",
+            "key": "dialogue_sonnenbach.quit_2",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 3",
+              "de": "Dialogue Sonnenbach Zeile 3"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7bfe-86ce-03f91a4f44f9",
+            "key": "dialogue_sonnenbach.load_3",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 4",
+              "de": "Dialogue Sonnenbach Zeile 4"
+            }
+          },
+          {
+            "id": "01a213e6-78db-76f0-a3a5-ef88ef02090b",
+            "key": "dialogue_sonnenbach.save_4",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 5",
+              "de": "Dialogue Sonnenbach Zeile 5"
+            }
+          },
+          {
+            "id": "01a213e6-78db-731f-9f2a-8b79fc8e80b3",
+            "key": "dialogue_sonnenbach.back_5",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 6",
+              "de": "Dialogue Sonnenbach Zeile 6"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7363-9fb8-5c0dd37ee915",
+            "key": "dialogue_sonnenbach.confirm_6",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 7",
+              "de": "Dialogue Sonnenbach Zeile 7"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7365-8078-3f0a072a98d2",
+            "key": "dialogue_sonnenbach.title_7",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 8",
+              "de": "Dialogue Sonnenbach Zeile 8"
+            }
+          },
+          {
+            "id": "01a213e6-78db-73da-804c-25d64affdcd1",
+            "key": "dialogue_sonnenbach.hint_8",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 9",
+              "de": "Dialogue Sonnenbach Zeile 9"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7536-9620-bf0dc38084a0",
+            "key": "dialogue_sonnenbach.label_9",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 10",
+              "de": "Dialogue Sonnenbach Zeile 10"
+            }
+          },
+          {
+            "id": "01a213e6-78db-76b6-8b5a-b3ee4265bb31",
+            "key": "dialogue_sonnenbach.name_10",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 11",
+              "de": "Dialogue Sonnenbach Zeile 11"
+            }
+          },
+          {
+            "id": "01a213e6-78db-70f8-a18e-0b7bd58dcdb4",
+            "key": "dialogue_sonnenbach.desc_11",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 12",
+              "de": "Dialogue Sonnenbach Zeile 12"
+            }
+          },
+          {
+            "id": "01a213e6-78db-75aa-bd6b-881ae8f6e0bd",
+            "key": "dialogue_sonnenbach.start_12",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 13",
+              "de": "Dialogue Sonnenbach Zeile 13"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7a99-b54a-09cde5cfedfa",
+            "key": "dialogue_sonnenbach.options_13",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 14",
+              "de": "Dialogue Sonnenbach Zeile 14"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7e77-90a6-ec179556585e",
+            "key": "dialogue_sonnenbach.quit_14",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 15",
+              "de": "Dialogue Sonnenbach Zeile 15"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7d39-abae-4b5b844a7034",
+            "key": "dialogue_sonnenbach.load_15",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 16",
+              "de": "Dialogue Sonnenbach Zeile 16"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7807-a0cf-ab4ceaefc4d2",
+            "key": "dialogue_sonnenbach.save_16",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 17",
+              "de": "Dialogue Sonnenbach Zeile 17"
+            }
+          },
+          {
+            "id": "01a213e6-78db-726e-8825-ae562179b37d",
+            "key": "dialogue_sonnenbach.back_17",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 18",
+              "de": "Dialogue Sonnenbach Zeile 18"
+            }
+          },
+          {
+            "id": "01a213e6-78db-704e-82b3-359986048719",
+            "key": "dialogue_sonnenbach.confirm_18",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 19",
+              "de": "Dialogue Sonnenbach Zeile 19"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7c6d-b0ac-06acdf703017",
+            "key": "dialogue_sonnenbach.title_19",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 20",
+              "de": "Dialogue Sonnenbach Zeile 20"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7012-9bca-3cb72ee0289d",
+            "key": "dialogue_sonnenbach.hint_20",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 21",
+              "de": "Dialogue Sonnenbach Zeile 21"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7267-8c96-6f46c6aa7d55",
+            "key": "dialogue_sonnenbach.label_21",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 22",
+              "de": "Dialogue Sonnenbach Zeile 22"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7790-a43d-35702c1eea1f",
+            "key": "dialogue_sonnenbach.name_22",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 23",
+              "de": "Dialogue Sonnenbach Zeile 23"
+            }
+          },
+          {
+            "id": "01a213e6-78db-71ee-b9a6-442e9e7d6b37",
+            "key": "dialogue_sonnenbach.desc_23",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 24",
+              "de": "Dialogue Sonnenbach Zeile 24"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7534-8fcf-31ca8e752fdf",
+            "key": "dialogue_sonnenbach.start_24",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 25",
+              "de": "Dialogue Sonnenbach Zeile 25"
+            }
+          },
+          {
+            "id": "01a213e6-78db-787e-84b2-8054aead44b0",
+            "key": "dialogue_sonnenbach.options_25",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 26",
+              "de": "Dialogue Sonnenbach Zeile 26"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7c8d-bb84-44d18e317041",
+            "key": "dialogue_sonnenbach.quit_26",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 27",
+              "de": "Dialogue Sonnenbach Zeile 27"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7e20-9b29-fc99c6c80e2b",
+            "key": "dialogue_sonnenbach.load_27",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 28",
+              "de": "Dialogue Sonnenbach Zeile 28"
+            }
+          },
+          {
+            "id": "01a213e6-78db-73f8-8e8b-ec948f6f915f",
+            "key": "dialogue_sonnenbach.save_28",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 29",
+              "de": "Dialogue Sonnenbach Zeile 29"
+            }
+          },
+          {
+            "id": "01a213e6-78db-70ad-86e4-099030f97058",
+            "key": "dialogue_sonnenbach.back_29",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 30",
+              "de": "Dialogue Sonnenbach Zeile 30"
+            }
+          },
+          {
+            "id": "01a213e6-78db-781c-9905-d591c5b2e75a",
+            "key": "dialogue_sonnenbach.confirm_30",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 31",
+              "de": "Dialogue Sonnenbach Zeile 31"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7072-8fcd-7f4073c1cd2c",
+            "key": "dialogue_sonnenbach.title_31",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 32",
+              "de": "Dialogue Sonnenbach Zeile 32"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7e9b-a4dd-f9b9c28ee907",
+            "key": "dialogue_sonnenbach.hint_32",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 33",
+              "de": "Dialogue Sonnenbach Zeile 33"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7535-b178-ba0a1038f0b5",
+            "key": "dialogue_sonnenbach.label_33",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 34",
+              "de": "Dialogue Sonnenbach Zeile 34"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7817-b92e-23399ccea098",
+            "key": "dialogue_sonnenbach.name_34",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 35",
+              "de": "Dialogue Sonnenbach Zeile 35"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7332-831d-03bf9b2bd6c0",
+            "key": "dialogue_sonnenbach.desc_35",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 36",
+              "de": "Dialogue Sonnenbach Zeile 36"
+            }
+          },
+          {
+            "id": "01a213e6-78db-773d-86f5-a1b4b156d1ad",
+            "key": "dialogue_sonnenbach.start_36",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 37",
+              "de": "Dialogue Sonnenbach Zeile 37"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7cea-8885-64e88216858f",
+            "key": "dialogue_sonnenbach.options_37",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 38",
+              "de": "Dialogue Sonnenbach Zeile 38"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7f12-81fc-069e7a609683",
+            "key": "dialogue_sonnenbach.quit_38",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 39",
+              "de": "Dialogue Sonnenbach Zeile 39"
+            }
+          },
+          {
+            "id": "01a213e6-78db-785e-b2ff-f17b3f665ede",
+            "key": "dialogue_sonnenbach.load_39",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 40",
+              "de": "Dialogue Sonnenbach Zeile 40"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7f13-a040-015ce064a114",
+            "key": "dialogue_sonnenbach.save_40",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 41",
+              "de": "Dialogue Sonnenbach Zeile 41"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7ec1-8274-a3ebed84e91e",
+            "key": "dialogue_sonnenbach.back_41",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 42",
+              "de": "Dialogue Sonnenbach Zeile 42"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7f17-a48b-96628f3c4be3",
+            "key": "dialogue_sonnenbach.confirm_42",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 43",
+              "de": "Dialogue Sonnenbach Zeile 43"
+            }
+          },
+          {
+            "id": "01a213e6-78db-772b-970a-39d133dcd77f",
+            "key": "dialogue_sonnenbach.title_43",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 44",
+              "de": "Dialogue Sonnenbach Zeile 44"
+            }
+          },
+          {
+            "id": "01a213e6-78db-71f1-aaa8-b9e0231b3e14",
+            "key": "dialogue_sonnenbach.hint_44",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 45",
+              "de": "Dialogue Sonnenbach Zeile 45"
+            }
+          },
+          {
+            "id": "01a213e6-78db-750d-b12e-a6b36471fde4",
+            "key": "dialogue_sonnenbach.label_45",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 46",
+              "de": "Dialogue Sonnenbach Zeile 46"
+            }
+          },
+          {
+            "id": "01a213e6-78db-73da-abd0-d7fb12926185",
+            "key": "dialogue_sonnenbach.name_46",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 47",
+              "de": "Dialogue Sonnenbach Zeile 47"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7364-92b8-0aed6da79a87",
+            "key": "dialogue_sonnenbach.desc_47",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 48",
+              "de": "Dialogue Sonnenbach Zeile 48"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7c89-8d82-feacab6286cd",
+            "key": "dialogue_sonnenbach.start_48",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 49",
+              "de": "Dialogue Sonnenbach Zeile 49"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7c6f-a5a3-863e1f525265",
+            "key": "dialogue_sonnenbach.options_49",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 50",
+              "de": "Dialogue Sonnenbach Zeile 50"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7b77-b083-60852789d059",
+            "key": "dialogue_sonnenbach.quit_50",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 51",
+              "de": "Dialogue Sonnenbach Zeile 51"
+            }
+          },
+          {
+            "id": "01a213e6-78db-75da-a906-922fa4b9a9c4",
+            "key": "dialogue_sonnenbach.load_51",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 52",
+              "de": "Dialogue Sonnenbach Zeile 52"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7e21-80cb-acd0249a4584",
+            "key": "dialogue_sonnenbach.save_52",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 53",
+              "de": "Dialogue Sonnenbach Zeile 53"
+            }
+          },
+          {
+            "id": "01a213e6-78db-777b-b7b1-03df23231e1e",
+            "key": "dialogue_sonnenbach.back_53",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 54",
+              "de": "Dialogue Sonnenbach Zeile 54"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7f3e-bf26-8ea03836e865",
+            "key": "dialogue_sonnenbach.confirm_54",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 55",
+              "de": "Dialogue Sonnenbach Zeile 55"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7e29-a5f4-298618189af4",
+            "key": "dialogue_sonnenbach.title_55",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 56",
+              "de": "Dialogue Sonnenbach Zeile 56"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7fd4-a9ac-f1a57cbd1f5a",
+            "key": "dialogue_sonnenbach.hint_56",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 57",
+              "de": "Dialogue Sonnenbach Zeile 57"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7397-951b-1815aaf719f3",
+            "key": "dialogue_sonnenbach.label_57",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 58",
+              "de": "Dialogue Sonnenbach Zeile 58"
+            }
+          },
+          {
+            "id": "01a213e6-78db-76e6-b4d1-9ec12955d6f0",
+            "key": "dialogue_sonnenbach.name_58",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 59",
+              "de": "Dialogue Sonnenbach Zeile 59"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7676-83fe-b17bfe7b8ae4",
+            "key": "dialogue_sonnenbach.desc_59",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 60",
+              "de": "Dialogue Sonnenbach Zeile 60"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7321-abd8-c67656d050cd",
+            "key": "dialogue_sonnenbach.start_60",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 61",
+              "de": "Dialogue Sonnenbach Zeile 61"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7179-918a-e4525b4b1b75",
+            "key": "dialogue_sonnenbach.options_61",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 62",
+              "de": "Dialogue Sonnenbach Zeile 62"
+            }
+          },
+          {
+            "id": "01a213e6-78db-704d-9daf-106db8dee081",
+            "key": "dialogue_sonnenbach.quit_62",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 63",
+              "de": "Dialogue Sonnenbach Zeile 63"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7756-8dd6-3cb95685d624",
+            "key": "dialogue_sonnenbach.load_63",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 64",
+              "de": "Dialogue Sonnenbach Zeile 64"
+            }
+          },
+          {
+            "id": "01a213e6-78db-704a-b401-ba8570c1dca1",
+            "key": "dialogue_sonnenbach.save_64",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 65",
+              "de": "Dialogue Sonnenbach Zeile 65"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7845-94dd-0ba5626467ba",
+            "key": "dialogue_sonnenbach.back_65",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 66",
+              "de": "Dialogue Sonnenbach Zeile 66"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7831-8ba2-e1619fb9af50",
+            "key": "dialogue_sonnenbach.confirm_66",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 67",
+              "de": "Dialogue Sonnenbach Zeile 67"
+            }
+          },
+          {
+            "id": "01a213e6-78db-71cc-9075-5c97f5f554ed",
+            "key": "dialogue_sonnenbach.title_67",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 68",
+              "de": "Dialogue Sonnenbach Zeile 68"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7c9f-ab25-f8a1fc2e6a59",
+            "key": "dialogue_sonnenbach.hint_68",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 69",
+              "de": "Dialogue Sonnenbach Zeile 69"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7e07-b8c1-10fb3a828159",
+            "key": "dialogue_sonnenbach.label_69",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 70",
+              "de": "Dialogue Sonnenbach Zeile 70"
+            }
+          },
+          {
+            "id": "01a213e6-78db-743c-9585-0a031ad2d5f1",
+            "key": "dialogue_sonnenbach.name_70",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 71",
+              "de": "Dialogue Sonnenbach Zeile 71"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7e7c-8a22-7385459c945c",
+            "key": "dialogue_sonnenbach.desc_71",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 72",
+              "de": "Dialogue Sonnenbach Zeile 72"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7450-ae7a-26e9c76c603f",
+            "key": "dialogue_sonnenbach.start_72",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 73",
+              "de": "Dialogue Sonnenbach Zeile 73"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7d1c-a12a-8d9bc17a9262",
+            "key": "dialogue_sonnenbach.options_73",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 74",
+              "de": "Dialogue Sonnenbach Zeile 74"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7e97-997e-967b6c18d982",
+            "key": "dialogue_sonnenbach.quit_74",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 75",
+              "de": "Dialogue Sonnenbach Zeile 75"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7f23-91a8-9b37ad0c9bb6",
+            "key": "dialogue_sonnenbach.load_75",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 76",
+              "de": "Dialogue Sonnenbach Zeile 76"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7261-a7ec-326a42343354",
+            "key": "dialogue_sonnenbach.save_76",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 77",
+              "de": "Dialogue Sonnenbach Zeile 77"
+            }
+          },
+          {
+            "id": "01a213e6-78db-783f-ab4e-d2e3895e8b6b",
+            "key": "dialogue_sonnenbach.back_77",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 78",
+              "de": "Dialogue Sonnenbach Zeile 78"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7b35-be9e-e51d9212824c",
+            "key": "dialogue_sonnenbach.confirm_78",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 79",
+              "de": "Dialogue Sonnenbach Zeile 79"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7474-96e6-fec353b97377",
+            "key": "dialogue_sonnenbach.title_79",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 80",
+              "de": "Dialogue Sonnenbach Zeile 80"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7b03-8cb1-c51d0eba0ea8",
+            "key": "dialogue_sonnenbach.hint_80",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 81",
+              "de": "Dialogue Sonnenbach Zeile 81"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7e51-ace1-93c22eefa279",
+            "key": "dialogue_sonnenbach.label_81",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 82",
+              "de": "Dialogue Sonnenbach Zeile 82"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7f01-84d8-2a531289bafa",
+            "key": "dialogue_sonnenbach.name_82",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 83",
+              "de": "Dialogue Sonnenbach Zeile 83"
+            }
+          },
+          {
+            "id": "01a213e6-78db-716a-a26a-a0ae044f1574",
+            "key": "dialogue_sonnenbach.desc_83",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 84",
+              "de": "Dialogue Sonnenbach Zeile 84"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7155-82b3-8755cd37880e",
+            "key": "dialogue_sonnenbach.start_84",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 85",
+              "de": "Dialogue Sonnenbach Zeile 85"
+            }
+          },
+          {
+            "id": "01a213e6-78db-738f-9b31-ccd29bb183e1",
+            "key": "dialogue_sonnenbach.options_85",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 86",
+              "de": "Dialogue Sonnenbach Zeile 86"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7dcd-83b3-0f66110e2cb6",
+            "key": "dialogue_sonnenbach.quit_86",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 87",
+              "de": "Dialogue Sonnenbach Zeile 87"
+            }
+          },
+          {
+            "id": "01a213e6-78db-702d-b42a-80631f2642aa",
+            "key": "dialogue_sonnenbach.load_87",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 88",
+              "de": "Dialogue Sonnenbach Zeile 88"
+            }
+          },
+          {
+            "id": "01a213e6-78db-78db-be8a-d4a156d2a68c",
+            "key": "dialogue_sonnenbach.save_88",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 89",
+              "de": "Dialogue Sonnenbach Zeile 89"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7ea7-ad3a-32a86af25748",
+            "key": "dialogue_sonnenbach.back_89",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 90",
+              "de": "Dialogue Sonnenbach Zeile 90"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7212-9f27-f52c449274d2",
+            "key": "dialogue_sonnenbach.confirm_90",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 91",
+              "de": "Dialogue Sonnenbach Zeile 91"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7b5a-86e3-e7260b0f873b",
+            "key": "dialogue_sonnenbach.title_91",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 92",
+              "de": "Dialogue Sonnenbach Zeile 92"
+            }
+          },
+          {
+            "id": "01a213e6-78db-71c3-b029-05313d0a270b",
+            "key": "dialogue_sonnenbach.hint_92",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 93",
+              "de": "Dialogue Sonnenbach Zeile 93"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7430-a954-ba5cf81e54dd",
+            "key": "dialogue_sonnenbach.label_93",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 94",
+              "de": "Dialogue Sonnenbach Zeile 94"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7338-ae5f-950c0ce5af69",
+            "key": "dialogue_sonnenbach.name_94",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 95",
+              "de": "Dialogue Sonnenbach Zeile 95"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7a0d-8fde-bbeceea7bb64",
+            "key": "dialogue_sonnenbach.desc_95",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 96",
+              "de": "Dialogue Sonnenbach Zeile 96"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7c26-87f5-3ddd4e14d571",
+            "key": "dialogue_sonnenbach.start_96",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 97",
+              "de": "Dialogue Sonnenbach Zeile 97"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7721-8a3a-df9934b3ff60",
+            "key": "dialogue_sonnenbach.options_97",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 98",
+              "de": "Dialogue Sonnenbach Zeile 98"
+            }
+          },
+          {
+            "id": "01a213e6-78db-72da-ac12-7e938005ce74",
+            "key": "dialogue_sonnenbach.quit_98",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 99",
+              "de": "Dialogue Sonnenbach Zeile 99"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7cd9-98d5-0f1b4540f426",
+            "key": "dialogue_sonnenbach.load_99",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 100",
+              "de": "Dialogue Sonnenbach Zeile 100"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7403-be97-7c5604a65651",
+            "key": "dialogue_sonnenbach.save_100",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 101",
+              "de": "Dialogue Sonnenbach Zeile 101"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7048-83ed-b92009758340",
+            "key": "dialogue_sonnenbach.back_101",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 102",
+              "de": "Dialogue Sonnenbach Zeile 102"
+            }
+          },
+          {
+            "id": "01a213e6-78db-78d2-8172-8a07bbab27f6",
+            "key": "dialogue_sonnenbach.confirm_102",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 103",
+              "de": "Dialogue Sonnenbach Zeile 103"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7838-b080-3889fa619774",
+            "key": "dialogue_sonnenbach.title_103",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 104",
+              "de": "Dialogue Sonnenbach Zeile 104"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7ef4-bee4-da5a7989e9d0",
+            "key": "dialogue_sonnenbach.hint_104",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 105",
+              "de": "Dialogue Sonnenbach Zeile 105"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7a88-9b35-411b72723b9c",
+            "key": "dialogue_sonnenbach.label_105",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 106",
+              "de": "Dialogue Sonnenbach Zeile 106"
+            }
+          },
+          {
+            "id": "01a213e6-78db-76ea-a66d-58b5d1a4c01e",
+            "key": "dialogue_sonnenbach.name_106",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 107",
+              "de": "Dialogue Sonnenbach Zeile 107"
+            }
+          },
+          {
+            "id": "01a213e6-78db-78bd-beb8-6c57a81100a1",
+            "key": "dialogue_sonnenbach.desc_107",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 108",
+              "de": "Dialogue Sonnenbach Zeile 108"
+            }
+          },
+          {
+            "id": "01a213e6-78db-764b-a383-8b9ed5a9422a",
+            "key": "dialogue_sonnenbach.start_108",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 109",
+              "de": "Dialogue Sonnenbach Zeile 109"
+            }
+          },
+          {
+            "id": "01a213e6-78db-74ee-81b6-2bb5f86664ae",
+            "key": "dialogue_sonnenbach.options_109",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 110",
+              "de": "Dialogue Sonnenbach Zeile 110"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7fb8-b716-1c16b00fd7bb",
+            "key": "dialogue_sonnenbach.quit_110",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 111",
+              "de": "Dialogue Sonnenbach Zeile 111"
+            }
+          },
+          {
+            "id": "01a213e6-78db-732d-97bb-7d973ac4da9a",
+            "key": "dialogue_sonnenbach.load_111",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 112",
+              "de": "Dialogue Sonnenbach Zeile 112"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7b4f-a1c6-0aa3d510bb04",
+            "key": "dialogue_sonnenbach.save_112",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 113",
+              "de": "Dialogue Sonnenbach Zeile 113"
+            }
+          },
+          {
+            "id": "01a213e6-78db-723e-a2cf-62baba958810",
+            "key": "dialogue_sonnenbach.back_113",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 114",
+              "de": "Dialogue Sonnenbach Zeile 114"
+            }
+          },
+          {
+            "id": "01a213e6-78db-758f-bd4b-d030679a44dd",
+            "key": "dialogue_sonnenbach.confirm_114",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 115",
+              "de": "Dialogue Sonnenbach Zeile 115"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7d64-8dec-6823fb5c9d56",
+            "key": "dialogue_sonnenbach.title_115",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 116",
+              "de": "Dialogue Sonnenbach Zeile 116"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7120-83a6-3966213bca7f",
+            "key": "dialogue_sonnenbach.hint_116",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 117",
+              "de": "Dialogue Sonnenbach Zeile 117"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7e12-bdaa-ea00a01d616f",
+            "key": "dialogue_sonnenbach.label_117",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 118",
+              "de": "Dialogue Sonnenbach Zeile 118"
+            }
+          },
+          {
+            "id": "01a213e6-78db-729d-ae45-05f5416e99b0",
+            "key": "dialogue_sonnenbach.name_118",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 119",
+              "de": "Dialogue Sonnenbach Zeile 119"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7aa4-95a0-cce60e2ec40a",
+            "key": "dialogue_sonnenbach.desc_119",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 120",
+              "de": "Dialogue Sonnenbach Zeile 120"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7ded-a181-77ffd75d6769",
+            "key": "dialogue_sonnenbach.start_120",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 121",
+              "de": "Dialogue Sonnenbach Zeile 121"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7f8a-aba8-b9b38185797c",
+            "key": "dialogue_sonnenbach.options_121",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 122",
+              "de": "Dialogue Sonnenbach Zeile 122"
+            }
+          },
+          {
+            "id": "01a213e6-78db-73e2-9949-8ac4482cc78e",
+            "key": "dialogue_sonnenbach.quit_122",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 123",
+              "de": "Dialogue Sonnenbach Zeile 123"
+            }
+          },
+          {
+            "id": "01a213e6-78db-70b9-8b05-e1aeb153d69c",
+            "key": "dialogue_sonnenbach.load_123",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 124",
+              "de": "Dialogue Sonnenbach Zeile 124"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7284-af73-3b05759eb559",
+            "key": "dialogue_sonnenbach.save_124",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 125",
+              "de": "Dialogue Sonnenbach Zeile 125"
+            }
+          },
+          {
+            "id": "01a213e6-78db-700d-b221-8fdc44df96ff",
+            "key": "dialogue_sonnenbach.back_125",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 126",
+              "de": "Dialogue Sonnenbach Zeile 126"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7f61-9d38-5e064363e5d9",
+            "key": "dialogue_sonnenbach.confirm_126",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 127",
+              "de": "Dialogue Sonnenbach Zeile 127"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7fc3-b8fd-d20854348156",
+            "key": "dialogue_sonnenbach.title_127",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 128",
+              "de": "Dialogue Sonnenbach Zeile 128"
+            }
+          },
+          {
+            "id": "01a213e6-78db-73e9-92d3-1e1b8c0d0033",
+            "key": "dialogue_sonnenbach.hint_128",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 129",
+              "de": "Dialogue Sonnenbach Zeile 129"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7e1f-b735-efe608d18011",
+            "key": "dialogue_sonnenbach.label_129",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 130",
+              "de": "Dialogue Sonnenbach Zeile 130"
+            }
+          },
+          {
+            "id": "01a213e6-78db-75b4-b7c6-0e984f3e885e",
+            "key": "dialogue_sonnenbach.name_130",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 131",
+              "de": "Dialogue Sonnenbach Zeile 131"
+            }
+          },
+          {
+            "id": "01a213e6-78db-755c-8046-0d692ed65411",
+            "key": "dialogue_sonnenbach.desc_131",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 132",
+              "de": "Dialogue Sonnenbach Zeile 132"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7798-9579-da0a61b2480c",
+            "key": "dialogue_sonnenbach.start_132",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 133",
+              "de": "Dialogue Sonnenbach Zeile 133"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7a7e-80b5-244a4767e1fa",
+            "key": "dialogue_sonnenbach.options_133",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 134",
+              "de": "Dialogue Sonnenbach Zeile 134"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7810-bf88-af5933736dcc",
+            "key": "dialogue_sonnenbach.quit_134",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 135",
+              "de": "Dialogue Sonnenbach Zeile 135"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7174-8144-702bc6b789ef",
+            "key": "dialogue_sonnenbach.load_135",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 136",
+              "de": "Dialogue Sonnenbach Zeile 136"
+            }
+          },
+          {
+            "id": "01a213e6-78db-716f-9129-d06743a08f06",
+            "key": "dialogue_sonnenbach.save_136",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 137",
+              "de": "Dialogue Sonnenbach Zeile 137"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7961-a646-5d2824d4589c",
+            "key": "dialogue_sonnenbach.back_137",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 138",
+              "de": "Dialogue Sonnenbach Zeile 138"
+            }
+          },
+          {
+            "id": "01a213e6-78db-705d-a4db-c8d30aaaaf81",
+            "key": "dialogue_sonnenbach.confirm_138",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 139",
+              "de": "Dialogue Sonnenbach Zeile 139"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7a11-8de2-f8ad4cb59aa7",
+            "key": "dialogue_sonnenbach.title_139",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 140",
+              "de": "Dialogue Sonnenbach Zeile 140"
+            }
+          },
+          {
+            "id": "01a213e6-78db-795c-95a0-a8ae3b996870",
+            "key": "dialogue_sonnenbach.hint_140",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 141"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7da6-8778-f742f527b5c2",
+            "key": "dialogue_sonnenbach.label_141",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 142"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7a84-a7be-9ab1c0236e49",
+            "key": "dialogue_sonnenbach.name_142",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 143"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7c8a-b74b-589be48e9e02",
+            "key": "dialogue_sonnenbach.desc_143",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 144"
+            }
+          },
+          {
+            "id": "01a213e6-78db-763a-98b8-1c66e10c167d",
+            "key": "dialogue_sonnenbach.start_144",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 145"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7b85-937d-9128c3a9e889",
+            "key": "dialogue_sonnenbach.options_145",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 146"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7265-be83-4904fc173498",
+            "key": "dialogue_sonnenbach.quit_146",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 147"
+            }
+          },
+          {
+            "id": "01a213e6-78db-79e6-b962-45d348bfcbcf",
+            "key": "dialogue_sonnenbach.load_147",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 148"
+            }
+          },
+          {
+            "id": "01a213e6-78db-70b0-a50e-7b34a4aa07b4",
+            "key": "dialogue_sonnenbach.save_148",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 149"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7b73-95d5-891fd329d65c",
+            "key": "dialogue_sonnenbach.back_149",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 150"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7a0a-8352-bc85e456559c",
+            "key": "dialogue_sonnenbach.confirm_150",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 151"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7b36-bbdd-bb9b6de2fb1f",
+            "key": "dialogue_sonnenbach.title_151",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 152"
+            }
+          },
+          {
+            "id": "01a213e6-78db-723a-816b-2332cfed943b",
+            "key": "dialogue_sonnenbach.hint_152",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 153"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7c0a-8614-f504e8ee65a1",
+            "key": "dialogue_sonnenbach.label_153",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 154"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7d5a-9187-df42811e7616",
+            "key": "dialogue_sonnenbach.name_154",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 155"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7043-8dff-5a1cd01a914c",
+            "key": "dialogue_sonnenbach.desc_155",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 156"
+            }
+          },
+          {
+            "id": "01a213e6-78db-795a-afbc-9ca9d38f8c45",
+            "key": "dialogue_sonnenbach.start_156",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 157"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7b63-a490-7d49cc4793d7",
+            "key": "dialogue_sonnenbach.options_157",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 158"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7b17-b4c1-8226aed23b0f",
+            "key": "dialogue_sonnenbach.quit_158",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 159"
+            }
+          },
+          {
+            "id": "01a213e6-78db-715c-badd-6527a4946d15",
+            "key": "dialogue_sonnenbach.load_159",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 160"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7220-8ab7-798807fa22f7",
+            "key": "dialogue_sonnenbach.save_160",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 161"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7f59-9c57-532ba31a49dd",
+            "key": "dialogue_sonnenbach.back_161",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 162"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7d5d-a06a-0deb1adbce5d",
+            "key": "dialogue_sonnenbach.confirm_162",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 163"
+            }
+          },
+          {
+            "id": "01a213e6-78db-70ce-8efb-a442738e0b77",
+            "key": "dialogue_sonnenbach.title_163",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 164"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7a04-84d2-be09a0b55864",
+            "key": "dialogue_sonnenbach.hint_164",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 165"
+            }
+          },
+          {
+            "id": "01a213e6-78db-73ea-ae40-01e3880cb401",
+            "key": "dialogue_sonnenbach.label_165",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 166"
+            }
+          },
+          {
+            "id": "01a213e6-78db-700d-8387-ee7b7d42646f",
+            "key": "dialogue_sonnenbach.name_166",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 167"
+            }
+          },
+          {
+            "id": "01a213e6-78db-711f-8c35-e83474fa9412",
+            "key": "dialogue_sonnenbach.desc_167",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 168"
+            }
+          },
+          {
+            "id": "01a213e6-78db-780f-aeb8-9ff1bf8e51aa",
+            "key": "dialogue_sonnenbach.start_168",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 169"
+            }
+          },
+          {
+            "id": "01a213e6-78db-717a-8902-dafce5d9fe81",
+            "key": "dialogue_sonnenbach.options_169",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 170"
+            }
+          },
+          {
+            "id": "01a213e6-78db-710e-86a7-4a63a8c7d9e0",
+            "key": "dialogue_sonnenbach.quit_170",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 171"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7796-bc9e-28eabee80626",
+            "key": "dialogue_sonnenbach.load_171",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 172"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7133-8f28-f65e408fc146",
+            "key": "dialogue_sonnenbach.save_172",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 173"
+            }
+          },
+          {
+            "id": "01a213e6-78db-73c1-83fb-9fbcd89c36b2",
+            "key": "dialogue_sonnenbach.back_173",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 174"
+            }
+          },
+          {
+            "id": "01a213e6-78db-734b-81a6-24dcbab5b373",
+            "key": "dialogue_sonnenbach.confirm_174",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 175"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7a66-bd65-680c3b1185d9",
+            "key": "dialogue_sonnenbach.title_175",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 176"
+            }
+          },
+          {
+            "id": "01a213e6-78db-77e5-b5d8-d8a4f9c9c679",
+            "key": "dialogue_sonnenbach.hint_176",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 177"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7139-a1ef-7bd1d874bc79",
+            "key": "dialogue_sonnenbach.label_177",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 178"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7af3-a914-57db7aa068f1",
+            "key": "dialogue_sonnenbach.name_178",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 179"
+            }
+          },
+          {
+            "id": "01a213e6-78db-70bf-8458-272f498dbfa8",
+            "key": "dialogue_sonnenbach.desc_179",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 180"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7a4a-a1fe-b6249df2025f",
+            "key": "dialogue_sonnenbach.start_180",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 181"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7998-93d5-316f32c32444",
+            "key": "dialogue_sonnenbach.options_181",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 182"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7411-94ef-125a25bda659",
+            "key": "dialogue_sonnenbach.quit_182",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 183"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7b16-be43-7c7ba6caf4a3",
+            "key": "dialogue_sonnenbach.load_183",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 184"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7916-9f03-bc5a4dee4812",
+            "key": "dialogue_sonnenbach.save_184",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 185"
+            }
+          },
+          {
+            "id": "01a213e6-78db-77b4-8331-2ead222930ae",
+            "key": "dialogue_sonnenbach.back_185",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 186"
+            }
+          },
+          {
+            "id": "01a213e6-78db-744d-bc5d-42dc0f877ae3",
+            "key": "dialogue_sonnenbach.confirm_186",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 187"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7196-ac08-4ba5f8f659ac",
+            "key": "dialogue_sonnenbach.title_187",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 188"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7acc-b7ba-c233b1330c3f",
+            "key": "dialogue_sonnenbach.hint_188",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 189"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7b55-8a75-91f27d575d17",
+            "key": "dialogue_sonnenbach.label_189",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 190"
+            }
+          },
+          {
+            "id": "01a213e6-78db-776d-8919-61a1843baee9",
+            "key": "dialogue_sonnenbach.name_190",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 191"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7c45-b762-00b5774510ca",
+            "key": "dialogue_sonnenbach.desc_191",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 192"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7e4f-be48-ef631e563408",
+            "key": "dialogue_sonnenbach.start_192",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 193"
+            }
+          },
+          {
+            "id": "01a213e6-78db-74fc-b302-0ccd8c90473e",
+            "key": "dialogue_sonnenbach.options_193",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 194"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7ef8-95fa-8b65fa6672cd",
+            "key": "dialogue_sonnenbach.quit_194",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 195"
+            }
+          },
+          {
+            "id": "01a213e6-78db-74a0-847b-2c107912ef4a",
+            "key": "dialogue_sonnenbach.load_195",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 196"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7d1c-9393-2904757f1cba",
+            "key": "dialogue_sonnenbach.save_196",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 197"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7feb-b7d5-f12481b1c025",
+            "key": "dialogue_sonnenbach.back_197",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 198"
+            }
+          },
+          {
+            "id": "01a213e6-78db-744f-be74-9e67730f37f1",
+            "key": "dialogue_sonnenbach.confirm_198",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 199"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7ea8-b5b7-e44863087e52",
+            "key": "dialogue_sonnenbach.title_199",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 200"
+            }
+          },
+          {
+            "id": "01a213e6-78db-735f-ae37-9c65f21201e4",
+            "key": "dialogue_sonnenbach.hint_200",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 201"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7172-94db-5f8f1319d424",
+            "key": "dialogue_sonnenbach.label_201",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 202"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7862-bf5b-411b24491df6",
+            "key": "dialogue_sonnenbach.name_202",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 203"
+            }
+          },
+          {
+            "id": "01a213e6-78db-75c3-b3e6-ca734305e986",
+            "key": "dialogue_sonnenbach.desc_203",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 204"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7d1e-9a76-2d5421f267e2",
+            "key": "dialogue_sonnenbach.start_204",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 205"
+            }
+          },
+          {
+            "id": "01a213e6-78db-747a-823d-11eda1b501d6",
+            "key": "dialogue_sonnenbach.options_205",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 206"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7b40-9cd8-6fc1e3096619",
+            "key": "dialogue_sonnenbach.quit_206",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 207"
+            }
+          },
+          {
+            "id": "01a213e6-78db-77f4-bb3b-f4bf5d7cfed1",
+            "key": "dialogue_sonnenbach.load_207",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 208"
+            }
+          },
+          {
+            "id": "01a213e6-78db-77c7-a04b-0dcee5d00a4d",
+            "key": "dialogue_sonnenbach.save_208",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 209"
+            }
+          },
+          {
+            "id": "01a213e6-78db-7288-865b-8c3564e27602",
+            "key": "dialogue_sonnenbach.back_209",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 210"
+            }
+          },
+          {
+            "id": "01a213e6-78db-77df-b330-8ce500eb4e11",
+            "key": "dialogue_sonnenbach.confirm_210",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 211"
+            }
+          },
+          {
+            "id": "01a213e6-78db-767d-b365-06ecae7c8f09",
+            "key": "dialogue_sonnenbach.title_211",
+            "texts": {
+              "en": "Dialogue Sonnenbach line 212"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Items",
+      "dataVersion": 1,
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en",
+          "de",
+          "ja"
+        ],
+        "entries": [
+          {
+            "id": "01a213e6-7a26-7242-ba28-a6794d4ca9c7",
+            "key": "items.start_0",
+            "texts": {
+              "en": "Items line 1",
+              "de": "Items Zeile 1",
+              "ja": "Items 行 1"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7605-980d-c5ab6a8ad9cb",
+            "key": "items.options_1",
+            "texts": {
+              "en": "Items line 2",
+              "de": "Items Zeile 2",
+              "ja": "Items 行 2"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7d70-9ef3-ea4450ea7da7",
+            "key": "items.quit_2",
+            "texts": {
+              "en": "Items line 3",
+              "de": "Items Zeile 3",
+              "ja": "Items 行 3"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7530-8072-1f8454d1ac6b",
+            "key": "items.load_3",
+            "texts": {
+              "en": "Items line 4",
+              "de": "Items Zeile 4",
+              "ja": "Items 行 4"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7d6d-9699-08f6c0301b21",
+            "key": "items.save_4",
+            "texts": {
+              "en": "Items line 5",
+              "de": "Items Zeile 5",
+              "ja": "Items 行 5"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7f08-9ebb-079465f456aa",
+            "key": "items.back_5",
+            "texts": {
+              "en": "Items line 6",
+              "de": "Items Zeile 6",
+              "ja": "Items 行 6"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7b68-b21c-1744ed2879c1",
+            "key": "items.confirm_6",
+            "texts": {
+              "en": "Items line 7",
+              "de": "Items Zeile 7",
+              "ja": "Items 行 7"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7bd7-a6cd-10f103003005",
+            "key": "items.title_7",
+            "texts": {
+              "en": "Items line 8",
+              "de": "Items Zeile 8",
+              "ja": "Items 行 8"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-75f5-80d2-84064a327e2d",
+            "key": "items.hint_8",
+            "texts": {
+              "en": "Items line 9",
+              "de": "Items Zeile 9",
+              "ja": "Items 行 9"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-763d-a495-0dc210a25b19",
+            "key": "items.label_9",
+            "texts": {
+              "en": "Items line 10",
+              "de": "Items Zeile 10",
+              "ja": "Items 行 10"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-796f-9eb6-7ae7ffb0dd9e",
+            "key": "items.name_10",
+            "texts": {
+              "en": "Items line 11",
+              "de": "Items Zeile 11",
+              "ja": "Items 行 11"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7ecd-9c57-722e138efef9",
+            "key": "items.desc_11",
+            "texts": {
+              "en": "Items line 12",
+              "de": "Items Zeile 12",
+              "ja": "Items 行 12"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7467-8172-b2986d94dd6d",
+            "key": "items.start_12",
+            "texts": {
+              "en": "Items line 13",
+              "de": "Items Zeile 13",
+              "ja": "Items 行 13"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-747c-8c5b-4c59dab07929",
+            "key": "items.options_13",
+            "texts": {
+              "en": "Items line 14",
+              "de": "Items Zeile 14",
+              "ja": "Items 行 14"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7d58-8d36-ce2c1a09a840",
+            "key": "items.quit_14",
+            "texts": {
+              "en": "Items line 15",
+              "de": "Items Zeile 15",
+              "ja": "Items 行 15"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7a29-891e-99f5a97766fb",
+            "key": "items.load_15",
+            "texts": {
+              "en": "Items line 16",
+              "de": "Items Zeile 16",
+              "ja": "Items 行 16"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-73fc-a61f-40dfef82d1a3",
+            "key": "items.save_16",
+            "texts": {
+              "en": "Items line 17",
+              "de": "Items Zeile 17",
+              "ja": "Items 行 17"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-76f9-8406-c053f895fc55",
+            "key": "items.back_17",
+            "texts": {
+              "en": "Items line 18",
+              "de": "Items Zeile 18",
+              "ja": "Items 行 18"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7309-90cb-407a82ce786f",
+            "key": "items.confirm_18",
+            "texts": {
+              "en": "Items line 19",
+              "de": "Items Zeile 19",
+              "ja": "Items 行 19"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7c8d-9f93-d180c5ef5cfb",
+            "key": "items.title_19",
+            "texts": {
+              "en": "Items line 20",
+              "de": "Items Zeile 20",
+              "ja": "Items 行 20"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7e25-ad80-de7cf4c73f2b",
+            "key": "items.hint_20",
+            "texts": {
+              "en": "Items line 21",
+              "de": "Items Zeile 21",
+              "ja": "Items 行 21"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7c2f-8fdc-c257076d490a",
+            "key": "items.label_21",
+            "texts": {
+              "en": "Items line 22",
+              "de": "Items Zeile 22",
+              "ja": "Items 行 22"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7e9d-a669-2158a1826327",
+            "key": "items.name_22",
+            "texts": {
+              "en": "Items line 23",
+              "de": "Items Zeile 23",
+              "ja": "Items 行 23"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-78df-b0d1-ab56e02f9a72",
+            "key": "items.desc_23",
+            "texts": {
+              "en": "Items line 24",
+              "de": "Items Zeile 24",
+              "ja": "Items 行 24"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7b80-b414-5e878c9a3751",
+            "key": "items.start_24",
+            "texts": {
+              "en": "Items line 25",
+              "de": "Items Zeile 25",
+              "ja": "Items 行 25"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7eec-8caa-761214a0b00b",
+            "key": "items.options_25",
+            "texts": {
+              "en": "Items line 26",
+              "de": "Items Zeile 26",
+              "ja": "Items 行 26"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7735-a92f-d360bb7b738e",
+            "key": "items.quit_26",
+            "texts": {
+              "en": "Items line 27",
+              "de": "Items Zeile 27",
+              "ja": "Items 行 27"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7237-80ae-d9c59d6b023f",
+            "key": "items.load_27",
+            "texts": {
+              "en": "Items line 28",
+              "de": "Items Zeile 28",
+              "ja": "Items 行 28"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7497-9e96-2a6da4fd57c5",
+            "key": "items.save_28",
+            "texts": {
+              "en": "Items line 29",
+              "de": "Items Zeile 29",
+              "ja": "Items 行 29"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7e94-8c89-c0017c4ea603",
+            "key": "items.back_29",
+            "texts": {
+              "en": "Items line 30",
+              "de": "Items Zeile 30",
+              "ja": "Items 行 30"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-720a-8cd3-e418ed4142ba",
+            "key": "items.confirm_30",
+            "texts": {
+              "en": "Items line 31",
+              "de": "Items Zeile 31",
+              "ja": "Items 行 31"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-76a1-b8e1-0e702bb71c68",
+            "key": "items.title_31",
+            "texts": {
+              "en": "Items line 32",
+              "de": "Items Zeile 32",
+              "ja": "Items 行 32"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-74c1-8820-823157fa49e5",
+            "key": "items.hint_32",
+            "texts": {
+              "en": "Items line 33",
+              "de": "Items Zeile 33",
+              "ja": "Items 行 33"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7bd2-bd31-3bee41785bc6",
+            "key": "items.label_33",
+            "texts": {
+              "en": "Items line 34",
+              "de": "Items Zeile 34",
+              "ja": "Items 行 34"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-742a-a71f-11b2f9ee8bc8",
+            "key": "items.name_34",
+            "texts": {
+              "en": "Items line 35",
+              "de": "Items Zeile 35",
+              "ja": "Items 行 35"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-73d2-a7ef-4f5d67fd5499",
+            "key": "items.desc_35",
+            "texts": {
+              "en": "Items line 36",
+              "de": "Items Zeile 36",
+              "ja": "Items 行 36"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-78e9-bbb1-d1244d039b72",
+            "key": "items.start_36",
+            "texts": {
+              "en": "Items line 37",
+              "de": "Items Zeile 37",
+              "ja": "Items 行 37"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-71e9-a4f5-4969ab3b74fe",
+            "key": "items.options_37",
+            "texts": {
+              "en": "Items line 38",
+              "de": "Items Zeile 38",
+              "ja": "Items 行 38"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7296-a4a9-15d02ad64ce9",
+            "key": "items.quit_38",
+            "texts": {
+              "en": "Items line 39",
+              "de": "Items Zeile 39",
+              "ja": "Items 行 39"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7800-b537-2235133e6153",
+            "key": "items.load_39",
+            "texts": {
+              "en": "Items line 40",
+              "de": "Items Zeile 40",
+              "ja": "Items 行 40"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-77f7-8fd3-dd72e7ecfd0c",
+            "key": "items.save_40",
+            "texts": {
+              "en": "Items line 41",
+              "de": "Items Zeile 41",
+              "ja": "Items 行 41"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-773c-b853-933d8ce621ef",
+            "key": "items.back_41",
+            "texts": {
+              "en": "Items line 42",
+              "de": "Items Zeile 42",
+              "ja": "Items 行 42"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7ff1-9534-a034e8009d90",
+            "key": "items.confirm_42",
+            "texts": {
+              "en": "Items line 43",
+              "de": "Items Zeile 43",
+              "ja": "Items 行 43"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-76d5-b330-9b95c25e114f",
+            "key": "items.title_43",
+            "texts": {
+              "en": "Items line 44",
+              "de": "Items Zeile 44",
+              "ja": "Items 行 44"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7316-8c3b-a85923bc9152",
+            "key": "items.hint_44",
+            "texts": {
+              "en": "Items line 45",
+              "de": "Items Zeile 45"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-72c8-9739-10e33e7c6567",
+            "key": "items.label_45",
+            "texts": {
+              "en": "Items line 46",
+              "de": "Items Zeile 46"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7176-8e4d-c3a3578a60d8",
+            "key": "items.name_46",
+            "texts": {
+              "en": "Items line 47",
+              "de": "Items Zeile 47"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-75e4-bd37-664251bcd77a",
+            "key": "items.desc_47",
+            "texts": {
+              "en": "Items line 48",
+              "de": "Items Zeile 48"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-791f-8f32-1d634223b8aa",
+            "key": "items.start_48",
+            "texts": {
+              "en": "Items line 49",
+              "de": "Items Zeile 49"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7053-a322-e96d33bf9157",
+            "key": "items.options_49",
+            "texts": {
+              "en": "Items line 50",
+              "de": "Items Zeile 50"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-769b-9ee0-a843bfe98f8c",
+            "key": "items.quit_50",
+            "texts": {
+              "en": "Items line 51",
+              "de": "Items Zeile 51"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7bed-a9f4-46126201a9d3",
+            "key": "items.load_51",
+            "texts": {
+              "en": "Items line 52",
+              "de": "Items Zeile 52"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7604-b5c2-e229862fe231",
+            "key": "items.save_52",
+            "texts": {
+              "en": "Items line 53",
+              "de": "Items Zeile 53"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7c09-9694-7a7a452e704d",
+            "key": "items.back_53",
+            "texts": {
+              "en": "Items line 54",
+              "de": "Items Zeile 54"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7471-bf86-7d5f0fe321ec",
+            "key": "items.confirm_54",
+            "texts": {
+              "en": "Items line 55",
+              "de": "Items Zeile 55"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-75c3-b7ba-38b69304106e",
+            "key": "items.title_55",
+            "texts": {
+              "en": "Items line 56",
+              "de": "Items Zeile 56"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-780e-afcf-0e77203943f6",
+            "key": "items.hint_56",
+            "texts": {
+              "en": "Items line 57",
+              "de": "Items Zeile 57"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7ca6-a12f-3a94877b55cb",
+            "key": "items.label_57",
+            "texts": {
+              "en": "Items line 58",
+              "de": "Items Zeile 58"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7377-993f-f716dce47b21",
+            "key": "items.name_58",
+            "texts": {
+              "en": "Items line 59",
+              "de": "Items Zeile 59"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7e59-8561-9fc017b4834c",
+            "key": "items.desc_59",
+            "texts": {
+              "en": "Items line 60",
+              "de": "Items Zeile 60"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7665-a272-92f83f9aa884",
+            "key": "items.start_60",
+            "texts": {
+              "en": "Items line 61",
+              "de": "Items Zeile 61"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-76e9-b223-c68aa5529b05",
+            "key": "items.options_61",
+            "texts": {
+              "en": "Items line 62",
+              "de": "Items Zeile 62"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7d95-8fe0-4802f435a573",
+            "key": "items.quit_62",
+            "texts": {
+              "en": "Items line 63",
+              "de": "Items Zeile 63"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7f7f-9f75-c883d07884b7",
+            "key": "items.load_63",
+            "texts": {
+              "en": "Items line 64",
+              "de": "Items Zeile 64"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7084-a093-42ca05955fb9",
+            "key": "items.save_64",
+            "texts": {
+              "en": "Items line 65",
+              "de": "Items Zeile 65"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7c3a-b5a2-90616cd9e62a",
+            "key": "items.back_65",
+            "texts": {
+              "en": "Items line 66",
+              "de": "Items Zeile 66"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7793-8de3-47abe54c5de6",
+            "key": "items.confirm_66",
+            "texts": {
+              "en": "Items line 67",
+              "de": "Items Zeile 67"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-77d6-9651-32d6f7e147fd",
+            "key": "items.title_67",
+            "texts": {
+              "en": "Items line 68",
+              "de": "Items Zeile 68"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7640-92b9-2a01000bb5f9",
+            "key": "items.hint_68",
+            "texts": {
+              "en": "Items line 69",
+              "de": "Items Zeile 69"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7edb-ad44-8d4eee241c43",
+            "key": "items.label_69",
+            "texts": {
+              "en": "Items line 70",
+              "de": "Items Zeile 70"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7dae-8721-ecf8d359d07a",
+            "key": "items.name_70",
+            "texts": {
+              "en": "Items line 71",
+              "de": "Items Zeile 71"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-772f-b8e4-cb5c77d8c569",
+            "key": "items.desc_71",
+            "texts": {
+              "en": "Items line 72",
+              "de": "Items Zeile 72"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-71bf-8879-b6633f9b6bb2",
+            "key": "items.start_72",
+            "texts": {
+              "en": "Items line 73",
+              "de": "Items Zeile 73"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-726c-a785-5798394afbe9",
+            "key": "items.options_73",
+            "texts": {
+              "en": "Items line 74",
+              "de": "Items Zeile 74"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7aeb-b8cd-9ec385b9c09a",
+            "key": "items.quit_74",
+            "texts": {
+              "en": "Items line 75",
+              "de": "Items Zeile 75"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7d37-b105-86671be03df0",
+            "key": "items.load_75",
+            "texts": {
+              "en": "Items line 76",
+              "de": "Items Zeile 76"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7a5a-b374-fab6b8c3a4d2",
+            "key": "items.save_76",
+            "texts": {
+              "en": "Items line 77",
+              "de": "Items Zeile 77"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7e53-83c9-f7e3d8b4c831",
+            "key": "items.back_77",
+            "texts": {
+              "en": "Items line 78",
+              "de": "Items Zeile 78"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-78d0-95c2-c81a75134107",
+            "key": "items.confirm_78",
+            "texts": {
+              "en": "Items line 79",
+              "de": "Items Zeile 79"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7004-8a1f-b43bc6e0673a",
+            "key": "items.title_79",
+            "texts": {
+              "en": "Items line 80",
+              "de": "Items Zeile 80"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-73b8-a02a-b6fac844b8fd",
+            "key": "items.hint_80",
+            "texts": {
+              "en": "Items line 81",
+              "de": "Items Zeile 81"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-709b-ab7f-e26b91c3098c",
+            "key": "items.label_81",
+            "texts": {
+              "en": "Items line 82",
+              "de": "Items Zeile 82"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-74de-b70b-a858a53fddc9",
+            "key": "items.name_82",
+            "texts": {
+              "en": "Items line 83",
+              "de": "Items Zeile 83"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7a04-a0c2-6f71f662222e",
+            "key": "items.desc_83",
+            "texts": {
+              "en": "Items line 84",
+              "de": "Items Zeile 84"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7a2e-873b-99034075916e",
+            "key": "items.start_84",
+            "texts": {
+              "en": "Items line 85",
+              "de": "Items Zeile 85"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7c3a-b2d6-43a26ffb726a",
+            "key": "items.options_85",
+            "texts": {
+              "en": "Items line 86",
+              "de": "Items Zeile 86"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7120-9975-36b11cb4ba55",
+            "key": "items.quit_86",
+            "texts": {
+              "en": "Items line 87",
+              "de": "Items Zeile 87"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7f1a-8641-7b604ce3b0cc",
+            "key": "items.load_87",
+            "texts": {
+              "en": "Items line 88",
+              "de": "Items Zeile 88"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7634-b113-5de9953857d7",
+            "key": "items.save_88",
+            "texts": {
+              "en": "Items line 89",
+              "de": "Items Zeile 89"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7ca4-b93c-bcdd42c927b9",
+            "key": "items.back_89",
+            "texts": {
+              "en": "Items line 90",
+              "de": "Items Zeile 90"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7028-804b-7fd099df209b",
+            "key": "items.confirm_90",
+            "texts": {
+              "en": "Items line 91",
+              "de": "Items Zeile 91"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7ff1-8d30-7fe489980c50",
+            "key": "items.title_91",
+            "texts": {
+              "en": "Items line 92",
+              "de": "Items Zeile 92"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7f55-8752-919475efd233",
+            "key": "items.hint_92",
+            "texts": {
+              "en": "Items line 93",
+              "de": "Items Zeile 93"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7d6e-a502-e8a850fcc626",
+            "key": "items.label_93",
+            "texts": {
+              "en": "Items line 94",
+              "de": "Items Zeile 94"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7798-be0b-25cde23f03cc",
+            "key": "items.name_94",
+            "texts": {
+              "en": "Items line 95",
+              "de": "Items Zeile 95"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-78c0-bc19-c31586ba22dd",
+            "key": "items.desc_95",
+            "texts": {
+              "en": "Items line 96",
+              "de": "Items Zeile 96"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7f5c-877e-f32a3f3f37ea",
+            "key": "items.start_96",
+            "texts": {
+              "en": "Items line 97"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7a66-b464-2ea4696c63d6",
+            "key": "items.options_97",
+            "texts": {
+              "en": "Items line 98"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7058-8e28-b64f4eb19fca",
+            "key": "items.quit_98",
+            "texts": {
+              "en": "Items line 99"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7e29-bf91-428631b1891a",
+            "key": "items.load_99",
+            "texts": {
+              "en": "Items line 100"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-76ba-a5ac-d341aca99fd0",
+            "key": "items.save_100",
+            "texts": {
+              "en": "Items line 101"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-73a5-81db-898e14c2732a",
+            "key": "items.back_101",
+            "texts": {
+              "en": "Items line 102"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7ecd-aca0-6496aad7c7c0",
+            "key": "items.confirm_102",
+            "texts": {
+              "en": "Items line 103"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-77e0-ba0e-a6e15ec69be3",
+            "key": "items.title_103",
+            "texts": {
+              "en": "Items line 104"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-756a-b221-713908ba9bd9",
+            "key": "items.hint_104",
+            "texts": {
+              "en": "Items line 105"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-75cd-aba9-9d01b7e49f36",
+            "key": "items.label_105",
+            "texts": {
+              "en": "Items line 106"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7329-a577-bb54aebcb0aa",
+            "key": "items.name_106",
+            "texts": {
+              "en": "Items line 107"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-74af-8c0c-668201ba985a",
+            "key": "items.desc_107",
+            "texts": {
+              "en": "Items line 108"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7813-985b-bb6bbd37929d",
+            "key": "items.start_108",
+            "texts": {
+              "en": "Items line 109"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-77ec-b489-3498114340ff",
+            "key": "items.options_109",
+            "texts": {
+              "en": "Items line 110"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-74fc-b34e-51aff848a956",
+            "key": "items.quit_110",
+            "texts": {
+              "en": "Items line 111"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-731b-91eb-d086c40f3609",
+            "key": "items.load_111",
+            "texts": {
+              "en": "Items line 112"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7389-b711-b7573b164943",
+            "key": "items.save_112",
+            "texts": {
+              "en": "Items line 113"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7e3b-82ae-35d243d87a97",
+            "key": "items.back_113",
+            "texts": {
+              "en": "Items line 114"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7f38-9be7-f3cf4b80b828",
+            "key": "items.confirm_114",
+            "texts": {
+              "en": "Items line 115"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-79c1-beea-6fe19fa40dd6",
+            "key": "items.title_115",
+            "texts": {
+              "en": "Items line 116"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7393-a57f-76912ff3c23c",
+            "key": "items.hint_116",
+            "texts": {
+              "en": "Items line 117"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7e91-aac2-6ae07c2c6a87",
+            "key": "items.label_117",
+            "texts": {
+              "en": "Items line 118"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7f2c-8e71-597aaa50b96f",
+            "key": "items.name_118",
+            "texts": {
+              "en": "Items line 119"
+            }
+          },
+          {
+            "id": "01a213e6-7a26-7ec0-a579-5c189844f476",
+            "key": "items.desc_119",
+            "texts": {
+              "en": "Items line 120"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Loading Tips",
+      "dataVersion": 1,
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en",
+          "de",
+          "ja"
+        ],
+        "entries": [
+          {
+            "id": "01a213e6-7b6f-7368-8dea-6e4e64b9cb1c",
+            "key": "loading_tips.start_0",
+            "texts": {
+              "en": "Loading Tips line 1",
+              "de": "Loading Tips Zeile 1",
+              "ja": "Loading Tips 行 1"
+            }
+          },
+          {
+            "id": "01a213e6-7b6f-798b-b95f-e8a0060c8804",
+            "key": "loading_tips.options_1",
+            "texts": {
+              "en": "Loading Tips line 2",
+              "de": "Loading Tips Zeile 2",
+              "ja": "Loading Tips 行 2"
+            }
+          },
+          {
+            "id": "01a213e6-7b6f-70d5-aa56-aac3245448c8",
+            "key": "loading_tips.quit_2",
+            "texts": {
+              "en": "Loading Tips line 3",
+              "de": "Loading Tips Zeile 3",
+              "ja": "Loading Tips 行 3"
+            }
+          },
+          {
+            "id": "01a213e6-7b6f-72f0-8f65-0638b5b94af3",
+            "key": "loading_tips.load_3",
+            "texts": {
+              "en": "Loading Tips line 4",
+              "de": "Loading Tips Zeile 4",
+              "ja": "Loading Tips 行 4"
+            }
+          },
+          {
+            "id": "01a213e6-7b6f-7e5d-b31b-bc4164b0bb14",
+            "key": "loading_tips.save_4",
+            "texts": {
+              "en": "Loading Tips line 5",
+              "de": "Loading Tips Zeile 5",
+              "ja": "Loading Tips 行 5"
+            }
+          },
+          {
+            "id": "01a213e6-7b6f-7507-a232-8994b647e8a8",
+            "key": "loading_tips.back_5",
+            "texts": {
+              "en": "Loading Tips line 6",
+              "de": "Loading Tips Zeile 6",
+              "ja": "Loading Tips 行 6"
+            }
+          },
+          {
+            "id": "01a213e6-7b6f-7ff4-9cfb-0a06bb93c8eb",
+            "key": "loading_tips.confirm_6",
+            "texts": {
+              "en": "Loading Tips line 7",
+              "de": "Loading Tips Zeile 7",
+              "ja": "Loading Tips 行 7"
+            }
+          },
+          {
+            "id": "01a213e6-7b6f-72a7-ae7d-0ae2145103c7",
+            "key": "loading_tips.title_7",
+            "texts": {
+              "en": "Loading Tips line 8",
+              "de": "Loading Tips Zeile 8",
+              "ja": "Loading Tips 行 8"
+            }
+          },
+          {
+            "id": "01a213e6-7b6f-72f4-b0d0-a2b8544940e1",
+            "key": "loading_tips.hint_8",
+            "texts": {
+              "en": "Loading Tips line 9",
+              "de": "Loading Tips Zeile 9",
+              "ja": "Loading Tips 行 9"
+            }
+          },
+          {
+            "id": "01a213e6-7b6f-7867-af95-eee8a70828a7",
+            "key": "loading_tips.label_9",
+            "texts": {
+              "en": "Loading Tips line 10",
+              "de": "Loading Tips Zeile 10",
+              "ja": "Loading Tips 行 10"
+            }
+          },
+          {
+            "id": "01a213e6-7b6f-7081-b7b5-abcbbf0e11e0",
+            "key": "loading_tips.name_10",
+            "texts": {
+              "en": "Loading Tips line 11",
+              "de": "Loading Tips Zeile 11",
+              "ja": "Loading Tips 行 11"
+            }
+          },
+          {
+            "id": "01a213e6-7b6f-7b9a-aa18-13454fd3e758",
+            "key": "loading_tips.desc_11",
+            "texts": {
+              "en": "Loading Tips line 12",
+              "de": "Loading Tips Zeile 12",
+              "ja": "Loading Tips 行 12"
+            }
+          },
+          {
+            "id": "01a213e6-7b6f-75fb-96d1-06fb60ed33a0",
+            "key": "loading_tips.start_12",
+            "texts": {
+              "en": "Loading Tips line 13",
+              "de": "Loading Tips Zeile 13"
+            }
+          },
+          {
+            "id": "01a213e6-7b6f-7715-94ea-2061fc27d683",
+            "key": "loading_tips.options_13",
+            "texts": {
+              "en": "Loading Tips line 14",
+              "de": "Loading Tips Zeile 14"
+            }
+          },
+          {
+            "id": "01a213e6-7b6f-7008-9be4-a5db2b54af77",
+            "key": "loading_tips.quit_14",
+            "texts": {
+              "en": "Loading Tips line 15",
+              "de": "Loading Tips Zeile 15"
+            }
+          },
+          {
+            "id": "01a213e6-7b6f-7149-87a1-64e41407ab33",
+            "key": "loading_tips.load_15",
+            "texts": {
+              "en": "Loading Tips line 16",
+              "de": "Loading Tips Zeile 16"
+            }
+          },
+          {
+            "id": "01a213e6-7b6f-7f49-ab91-1f9759f9bb79",
+            "key": "loading_tips.save_16",
+            "texts": {
+              "en": "Loading Tips line 17",
+              "de": "Loading Tips Zeile 17"
+            }
+          },
+          {
+            "id": "01a213e6-7b6f-78f8-9fab-5884e29aacea",
+            "key": "loading_tips.back_17",
+            "texts": {
+              "en": "Loading Tips line 18",
+              "de": "Loading Tips Zeile 18"
+            }
+          },
+          {
+            "id": "01a213e6-7b6f-7353-8241-0ad1f6da7a63",
+            "key": "loading_tips.confirm_18",
+            "texts": {
+              "en": "Loading Tips line 19",
+              "de": "Loading Tips Zeile 19"
+            }
+          },
+          {
+            "id": "01a213e6-7b6f-7c4d-9b4c-0d7361502dee",
+            "key": "loading_tips.title_19",
+            "texts": {
+              "en": "Loading Tips line 20",
+              "de": "Loading Tips Zeile 20"
+            }
+          },
+          {
+            "id": "01a213e6-7b6f-7d25-8f06-e95ad252a617",
+            "key": "loading_tips.hint_20",
+            "texts": {
+              "en": "Loading Tips line 21",
+              "de": "Loading Tips Zeile 21"
+            }
+          },
+          {
+            "id": "01a213e6-7b6f-7165-aeb4-fff8cdcec408",
+            "key": "loading_tips.label_21",
+            "texts": {
+              "en": "Loading Tips line 22",
+              "de": "Loading Tips Zeile 22"
+            }
+          },
+          {
+            "id": "01a213e6-7b6f-7792-b48b-b0750c9c20ef",
+            "key": "loading_tips.name_22",
+            "texts": {
+              "en": "Loading Tips line 23",
+              "de": "Loading Tips Zeile 23"
+            }
+          },
+          {
+            "id": "01a213e6-7b6f-78a9-9f6a-35d9321a6ec1",
+            "key": "loading_tips.desc_23",
+            "texts": {
+              "en": "Loading Tips line 24",
+              "de": "Loading Tips Zeile 24"
+            }
+          },
+          {
+            "id": "01a213e6-7b6f-7315-b243-d47ceb64c5c4",
+            "key": "loading_tips.start_24",
+            "texts": {
+              "en": "Loading Tips line 25",
+              "de": "Loading Tips Zeile 25"
+            }
+          },
+          {
+            "id": "01a213e6-7b6f-7bcd-9d3f-69ce52c4641b",
+            "key": "loading_tips.options_25",
+            "texts": {
+              "en": "Loading Tips line 26",
+              "de": "Loading Tips Zeile 26"
+            }
+          },
+          {
+            "id": "01a213e6-7b6f-707d-b97b-1538e5a15b79",
+            "key": "loading_tips.quit_26",
+            "texts": {
+              "en": "Loading Tips line 27",
+              "de": "Loading Tips Zeile 27"
+            }
+          },
+          {
+            "id": "01a213e6-7b6f-73f5-a92a-4f0ea1b49bf7",
+            "key": "loading_tips.load_27",
+            "texts": {
+              "en": "Loading Tips line 28",
+              "de": "Loading Tips Zeile 28"
+            }
+          },
+          {
+            "id": "01a213e6-7b6f-7c46-a01a-c23acfd3bb74",
+            "key": "loading_tips.save_28",
+            "texts": {
+              "en": "Loading Tips line 29",
+              "de": "Loading Tips Zeile 29"
+            }
+          },
+          {
+            "id": "01a213e6-7b6f-7600-8a68-013d679f2d9e",
+            "key": "loading_tips.back_29",
+            "texts": {
+              "en": "Loading Tips line 30",
+              "de": "Loading Tips Zeile 30"
+            }
+          },
+          {
+            "id": "01a213e6-7b6f-7101-b6cc-057308ec379a",
+            "key": "loading_tips.confirm_30",
+            "texts": {
+              "en": "Loading Tips line 31",
+              "de": "Loading Tips Zeile 31"
+            }
+          },
+          {
+            "id": "01a213e6-7b6f-70ff-ab8a-25fccda79077",
+            "key": "loading_tips.title_31",
+            "texts": {
+              "en": "Loading Tips line 32",
+              "de": "Loading Tips Zeile 32"
+            }
+          },
+          {
+            "id": "01a213e6-7b6f-7bf4-b1e7-aed141cbcc3a",
+            "key": "loading_tips.hint_32",
+            "texts": {
+              "en": "Loading Tips line 33",
+              "de": "Loading Tips Zeile 33"
+            }
+          },
+          {
+            "id": "01a213e6-7b6f-79b3-a607-7d7910170d2b",
+            "key": "loading_tips.label_33",
+            "texts": {
+              "en": "Loading Tips line 34",
+              "de": "Loading Tips Zeile 34"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Map Labels Sonnenbach",
+      "dataVersion": 1,
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en",
+          "de",
+          "ja"
+        ],
+        "entries": [
+          {
+            "id": "01a213e6-7cb4-7459-9ceb-e21356cd42d2",
+            "key": "map_labels_sonnenbach.start_0",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 1",
+              "de": "Map Labels Sonnenbach Zeile 1"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-7f43-b52b-254955c0a74d",
+            "key": "map_labels_sonnenbach.options_1",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 2",
+              "de": "Map Labels Sonnenbach Zeile 2"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-7430-8b28-6c709df24d5e",
+            "key": "map_labels_sonnenbach.quit_2",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 3",
+              "de": "Map Labels Sonnenbach Zeile 3"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-7b0a-b775-70a4bf168da7",
+            "key": "map_labels_sonnenbach.load_3",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 4",
+              "de": "Map Labels Sonnenbach Zeile 4"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-746b-ac9a-360c5105122a",
+            "key": "map_labels_sonnenbach.save_4",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 5",
+              "de": "Map Labels Sonnenbach Zeile 5"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-7b88-80f7-2d3c4c22cab7",
+            "key": "map_labels_sonnenbach.back_5",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 6",
+              "de": "Map Labels Sonnenbach Zeile 6"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-7eaa-9877-2790c1726f06",
+            "key": "map_labels_sonnenbach.confirm_6",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 7",
+              "de": "Map Labels Sonnenbach Zeile 7"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-7f26-a24c-8407ce3fa028",
+            "key": "map_labels_sonnenbach.title_7",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 8",
+              "de": "Map Labels Sonnenbach Zeile 8"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-7060-90b9-9ac9f178d77f",
+            "key": "map_labels_sonnenbach.hint_8",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 9",
+              "de": "Map Labels Sonnenbach Zeile 9"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-71b4-bbde-a8c3d375eff1",
+            "key": "map_labels_sonnenbach.label_9",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 10",
+              "de": "Map Labels Sonnenbach Zeile 10"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-7f4e-b72f-ac4a79a5fd62",
+            "key": "map_labels_sonnenbach.name_10",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 11",
+              "de": "Map Labels Sonnenbach Zeile 11"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-7c6b-b433-7bd1773afe02",
+            "key": "map_labels_sonnenbach.desc_11",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 12",
+              "de": "Map Labels Sonnenbach Zeile 12"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-7407-8a30-421862f2a21b",
+            "key": "map_labels_sonnenbach.start_12",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 13",
+              "de": "Map Labels Sonnenbach Zeile 13"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-7d09-ae10-6c0ee9de0479",
+            "key": "map_labels_sonnenbach.options_13",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 14",
+              "de": "Map Labels Sonnenbach Zeile 14"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-7ed8-a1f9-1a997e544d56",
+            "key": "map_labels_sonnenbach.quit_14",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 15",
+              "de": "Map Labels Sonnenbach Zeile 15"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-7020-aed5-1b127f1d490e",
+            "key": "map_labels_sonnenbach.load_15",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 16",
+              "de": "Map Labels Sonnenbach Zeile 16"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-7bd3-ae59-b397cd751e08",
+            "key": "map_labels_sonnenbach.save_16",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 17",
+              "de": "Map Labels Sonnenbach Zeile 17"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-7b13-92a0-169d4da60990",
+            "key": "map_labels_sonnenbach.back_17",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 18",
+              "de": "Map Labels Sonnenbach Zeile 18"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-79b4-a6bc-9858c5d6d5e9",
+            "key": "map_labels_sonnenbach.confirm_18",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 19",
+              "de": "Map Labels Sonnenbach Zeile 19"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-7dc5-93ea-b0313c73d5f4",
+            "key": "map_labels_sonnenbach.title_19",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 20",
+              "de": "Map Labels Sonnenbach Zeile 20"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-75c9-b5f5-c1a051cdf2f9",
+            "key": "map_labels_sonnenbach.hint_20",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 21",
+              "de": "Map Labels Sonnenbach Zeile 21"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-798b-8841-721ec8a94814",
+            "key": "map_labels_sonnenbach.label_21",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 22",
+              "de": "Map Labels Sonnenbach Zeile 22"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-732a-830a-e19e143a5180",
+            "key": "map_labels_sonnenbach.name_22",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 23",
+              "de": "Map Labels Sonnenbach Zeile 23"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-728f-80bd-1d8464457ea4",
+            "key": "map_labels_sonnenbach.desc_23",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 24",
+              "de": "Map Labels Sonnenbach Zeile 24"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-7109-a862-bf793f4f8b9d",
+            "key": "map_labels_sonnenbach.start_24",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 25",
+              "de": "Map Labels Sonnenbach Zeile 25"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-77b4-88ab-4ae4a648a58c",
+            "key": "map_labels_sonnenbach.options_25",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 26",
+              "de": "Map Labels Sonnenbach Zeile 26"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-7536-8b6b-feae8d76d7a1",
+            "key": "map_labels_sonnenbach.quit_26",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 27",
+              "de": "Map Labels Sonnenbach Zeile 27"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-76d3-baf2-0ac0292322d3",
+            "key": "map_labels_sonnenbach.load_27",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 28",
+              "de": "Map Labels Sonnenbach Zeile 28"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-7fcc-9aef-ca62e22b64a6",
+            "key": "map_labels_sonnenbach.save_28",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 29",
+              "de": "Map Labels Sonnenbach Zeile 29"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-79fd-83cf-eadf1279688c",
+            "key": "map_labels_sonnenbach.back_29",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 30",
+              "de": "Map Labels Sonnenbach Zeile 30"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-7188-b555-d6ae15866ffb",
+            "key": "map_labels_sonnenbach.confirm_30",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 31",
+              "de": "Map Labels Sonnenbach Zeile 31"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-7fd1-bf9c-13216bca9b3f",
+            "key": "map_labels_sonnenbach.title_31",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 32",
+              "de": "Map Labels Sonnenbach Zeile 32"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-7727-b8dc-a309b5b39023",
+            "key": "map_labels_sonnenbach.hint_32",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 33",
+              "de": "Map Labels Sonnenbach Zeile 33"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-7220-bbf4-49fd2c564d56",
+            "key": "map_labels_sonnenbach.label_33",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 34",
+              "de": "Map Labels Sonnenbach Zeile 34"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-79ed-b5ff-199d6ab6114f",
+            "key": "map_labels_sonnenbach.name_34",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 35",
+              "de": "Map Labels Sonnenbach Zeile 35"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-73c2-ac92-61f1e429c87c",
+            "key": "map_labels_sonnenbach.desc_35",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 36",
+              "de": "Map Labels Sonnenbach Zeile 36"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-7d8e-89df-5e79bf7b6c6c",
+            "key": "map_labels_sonnenbach.start_36",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 37",
+              "de": "Map Labels Sonnenbach Zeile 37"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-7c26-aa17-c57cc61c96db",
+            "key": "map_labels_sonnenbach.options_37",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 38",
+              "de": "Map Labels Sonnenbach Zeile 38"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-7d77-879d-bc121f04a6ff",
+            "key": "map_labels_sonnenbach.quit_38",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 39",
+              "de": "Map Labels Sonnenbach Zeile 39"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-7479-8b35-4e934b3e90b7",
+            "key": "map_labels_sonnenbach.load_39",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 40",
+              "de": "Map Labels Sonnenbach Zeile 40"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-75f5-8485-c04f911f52dc",
+            "key": "map_labels_sonnenbach.save_40",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 41",
+              "de": "Map Labels Sonnenbach Zeile 41"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-742a-bcf1-fcb54109d8d6",
+            "key": "map_labels_sonnenbach.back_41",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 42"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-73f5-b07c-5f3d32fe1f36",
+            "key": "map_labels_sonnenbach.confirm_42",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 43"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-73c4-bece-9f2c2f8c6c08",
+            "key": "map_labels_sonnenbach.title_43",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 44"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-7e25-8806-d26f27401fa0",
+            "key": "map_labels_sonnenbach.hint_44",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 45"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-7302-940a-3537e8566431",
+            "key": "map_labels_sonnenbach.label_45",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 46"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-7654-9097-0046538ae1c1",
+            "key": "map_labels_sonnenbach.name_46",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 47"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-73ef-be11-1ebc406c6132",
+            "key": "map_labels_sonnenbach.desc_47",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 48"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-73b2-86bc-2b9981e004fb",
+            "key": "map_labels_sonnenbach.start_48",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 49"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-719b-8ef6-1d03a64ed996",
+            "key": "map_labels_sonnenbach.options_49",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 50"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-7fd9-b6c3-2dcda74068b2",
+            "key": "map_labels_sonnenbach.quit_50",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 51"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-7010-9a32-7537097a5942",
+            "key": "map_labels_sonnenbach.load_51",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 52"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-7d1b-a200-d218798a0d59",
+            "key": "map_labels_sonnenbach.save_52",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 53"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-772f-972e-b3a13b2a421a",
+            "key": "map_labels_sonnenbach.back_53",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 54"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-70a5-9fb6-5b55ea14843a",
+            "key": "map_labels_sonnenbach.confirm_54",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 55"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-73b9-8b2e-7245e07b59d8",
+            "key": "map_labels_sonnenbach.title_55",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 56"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-7308-8ce6-6f731e84fb36",
+            "key": "map_labels_sonnenbach.hint_56",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 57"
+            }
+          },
+          {
+            "id": "01a213e6-7cb4-7d3f-b914-3ef599b9ede7",
+            "key": "map_labels_sonnenbach.label_57",
+            "texts": {
+              "en": "Map Labels Sonnenbach line 58"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "NPC Names",
+      "dataVersion": 1,
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en",
+          "de",
+          "ja"
+        ],
+        "entries": [
+          {
+            "id": "01a213e6-7df8-7ee0-b1b4-932c954c2fc1",
+            "key": "npc_names.start_0",
+            "texts": {
+              "en": "NPC Names line 1",
+              "de": "NPC Names Zeile 1",
+              "ja": "NPC Names 行 1"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-7831-9f4a-ebeb133ad73d",
+            "key": "npc_names.options_1",
+            "texts": {
+              "en": "NPC Names line 2",
+              "de": "NPC Names Zeile 2",
+              "ja": "NPC Names 行 2"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-772c-ad81-9d38ddba8547",
+            "key": "npc_names.quit_2",
+            "texts": {
+              "en": "NPC Names line 3",
+              "de": "NPC Names Zeile 3",
+              "ja": "NPC Names 行 3"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-7c65-828b-f7739a60f919",
+            "key": "npc_names.load_3",
+            "texts": {
+              "en": "NPC Names line 4",
+              "de": "NPC Names Zeile 4",
+              "ja": "NPC Names 行 4"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-7f22-aa2d-6c38c71c588c",
+            "key": "npc_names.save_4",
+            "texts": {
+              "en": "NPC Names line 5",
+              "de": "NPC Names Zeile 5",
+              "ja": "NPC Names 行 5"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-7a30-9b14-66f6019f7781",
+            "key": "npc_names.back_5",
+            "texts": {
+              "en": "NPC Names line 6",
+              "de": "NPC Names Zeile 6",
+              "ja": "NPC Names 行 6"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-79ea-b5af-4c8a989d181c",
+            "key": "npc_names.confirm_6",
+            "texts": {
+              "en": "NPC Names line 7",
+              "de": "NPC Names Zeile 7",
+              "ja": "NPC Names 行 7"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-7098-b7b7-9c485985ea3f",
+            "key": "npc_names.title_7",
+            "texts": {
+              "en": "NPC Names line 8",
+              "de": "NPC Names Zeile 8",
+              "ja": "NPC Names 行 8"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-7241-970b-534d5e63af16",
+            "key": "npc_names.hint_8",
+            "texts": {
+              "en": "NPC Names line 9",
+              "de": "NPC Names Zeile 9",
+              "ja": "NPC Names 行 9"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-7ffc-b437-ccaa0b4e7f7c",
+            "key": "npc_names.label_9",
+            "texts": {
+              "en": "NPC Names line 10",
+              "de": "NPC Names Zeile 10",
+              "ja": "NPC Names 行 10"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-7994-89c9-d592414205c6",
+            "key": "npc_names.name_10",
+            "texts": {
+              "en": "NPC Names line 11",
+              "de": "NPC Names Zeile 11",
+              "ja": "NPC Names 行 11"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-7e9e-a6d2-1040bb7352c1",
+            "key": "npc_names.desc_11",
+            "texts": {
+              "en": "NPC Names line 12",
+              "de": "NPC Names Zeile 12",
+              "ja": "NPC Names 行 12"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-702f-9093-0b643414c2dc",
+            "key": "npc_names.start_12",
+            "texts": {
+              "en": "NPC Names line 13",
+              "de": "NPC Names Zeile 13",
+              "ja": "NPC Names 行 13"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-7689-93c6-9b0ad19f0be9",
+            "key": "npc_names.options_13",
+            "texts": {
+              "en": "NPC Names line 14",
+              "de": "NPC Names Zeile 14",
+              "ja": "NPC Names 行 14"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-72f5-9f2e-e40dada65cc4",
+            "key": "npc_names.quit_14",
+            "texts": {
+              "en": "NPC Names line 15",
+              "de": "NPC Names Zeile 15",
+              "ja": "NPC Names 行 15"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-713d-8fec-0f409efac292",
+            "key": "npc_names.load_15",
+            "texts": {
+              "en": "NPC Names line 16",
+              "de": "NPC Names Zeile 16",
+              "ja": "NPC Names 行 16"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-7cb8-880e-31b034128822",
+            "key": "npc_names.save_16",
+            "texts": {
+              "en": "NPC Names line 17",
+              "de": "NPC Names Zeile 17",
+              "ja": "NPC Names 行 17"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-77be-8c4c-aa837ee14b90",
+            "key": "npc_names.back_17",
+            "texts": {
+              "en": "NPC Names line 18",
+              "de": "NPC Names Zeile 18",
+              "ja": "NPC Names 行 18"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-719d-a87d-d5121032888d",
+            "key": "npc_names.confirm_18",
+            "texts": {
+              "en": "NPC Names line 19",
+              "de": "NPC Names Zeile 19",
+              "ja": "NPC Names 行 19"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-7a9d-a532-2a48cbbc6c94",
+            "key": "npc_names.title_19",
+            "texts": {
+              "en": "NPC Names line 20",
+              "de": "NPC Names Zeile 20",
+              "ja": "NPC Names 行 20"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-7a38-a790-bb018cd5d187",
+            "key": "npc_names.hint_20",
+            "texts": {
+              "en": "NPC Names line 21",
+              "de": "NPC Names Zeile 21",
+              "ja": "NPC Names 行 21"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-7a70-9755-c6de88b409c8",
+            "key": "npc_names.label_21",
+            "texts": {
+              "en": "NPC Names line 22",
+              "de": "NPC Names Zeile 22",
+              "ja": "NPC Names 行 22"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-7b21-a5d4-64fd29e78b06",
+            "key": "npc_names.name_22",
+            "texts": {
+              "en": "NPC Names line 23",
+              "de": "NPC Names Zeile 23",
+              "ja": "NPC Names 行 23"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-7fcd-a8e7-ed23456b312c",
+            "key": "npc_names.desc_23",
+            "texts": {
+              "en": "NPC Names line 24",
+              "de": "NPC Names Zeile 24",
+              "ja": "NPC Names 行 24"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-74ea-aaf5-a86e48866d48",
+            "key": "npc_names.start_24",
+            "texts": {
+              "en": "NPC Names line 25",
+              "de": "NPC Names Zeile 25",
+              "ja": "NPC Names 行 25"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-70d3-b404-2f1e6af7ea31",
+            "key": "npc_names.options_25",
+            "texts": {
+              "en": "NPC Names line 26",
+              "de": "NPC Names Zeile 26",
+              "ja": "NPC Names 行 26"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-7912-bece-71454ff6f2c5",
+            "key": "npc_names.quit_26",
+            "texts": {
+              "en": "NPC Names line 27",
+              "de": "NPC Names Zeile 27",
+              "ja": "NPC Names 行 27"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-76a1-9b70-42dfe239d3d7",
+            "key": "npc_names.load_27",
+            "texts": {
+              "en": "NPC Names line 28",
+              "de": "NPC Names Zeile 28",
+              "ja": "NPC Names 行 28"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-7dd0-84a9-9e636a9c2a33",
+            "key": "npc_names.save_28",
+            "texts": {
+              "en": "NPC Names line 29",
+              "de": "NPC Names Zeile 29",
+              "ja": "NPC Names 行 29"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-7cd7-bf22-82e6c4440054",
+            "key": "npc_names.back_29",
+            "texts": {
+              "en": "NPC Names line 30",
+              "de": "NPC Names Zeile 30",
+              "ja": "NPC Names 行 30"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-7326-a4fc-86215d20c6a6",
+            "key": "npc_names.confirm_30",
+            "texts": {
+              "en": "NPC Names line 31",
+              "de": "NPC Names Zeile 31",
+              "ja": "NPC Names 行 31"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-767a-ba60-491e6406f458",
+            "key": "npc_names.title_31",
+            "texts": {
+              "en": "NPC Names line 32",
+              "de": "NPC Names Zeile 32",
+              "ja": "NPC Names 行 32"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-701b-b126-16423423880b",
+            "key": "npc_names.hint_32",
+            "texts": {
+              "en": "NPC Names line 33",
+              "de": "NPC Names Zeile 33",
+              "ja": "NPC Names 行 33"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-7283-a6d1-43186f25630d",
+            "key": "npc_names.label_33",
+            "texts": {
+              "en": "NPC Names line 34",
+              "de": "NPC Names Zeile 34",
+              "ja": "NPC Names 行 34"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-7d20-9d10-e9316c7b31e2",
+            "key": "npc_names.name_34",
+            "texts": {
+              "en": "NPC Names line 35",
+              "de": "NPC Names Zeile 35",
+              "ja": "NPC Names 行 35"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-793d-a7fd-e1c3172a390a",
+            "key": "npc_names.desc_35",
+            "texts": {
+              "en": "NPC Names line 36",
+              "de": "NPC Names Zeile 36",
+              "ja": "NPC Names 行 36"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-775d-9d5e-c1ade201aafd",
+            "key": "npc_names.start_36",
+            "texts": {
+              "en": "NPC Names line 37",
+              "de": "NPC Names Zeile 37",
+              "ja": "NPC Names 行 37"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-7214-a99c-858dc5e6e62f",
+            "key": "npc_names.options_37",
+            "texts": {
+              "en": "NPC Names line 38",
+              "de": "NPC Names Zeile 38",
+              "ja": "NPC Names 行 38"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-78d0-8d3b-e8ee03cc2f9b",
+            "key": "npc_names.quit_38",
+            "texts": {
+              "en": "NPC Names line 39",
+              "de": "NPC Names Zeile 39",
+              "ja": "NPC Names 行 39"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-7ce6-a402-bb72247aabb5",
+            "key": "npc_names.load_39",
+            "texts": {
+              "en": "NPC Names line 40",
+              "de": "NPC Names Zeile 40",
+              "ja": "NPC Names 行 40"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-716d-a58f-62d1e8e84b0d",
+            "key": "npc_names.save_40",
+            "texts": {
+              "en": "NPC Names line 41",
+              "de": "NPC Names Zeile 41",
+              "ja": "NPC Names 行 41"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-7ed6-9f48-250d92a73f9d",
+            "key": "npc_names.back_41",
+            "texts": {
+              "en": "NPC Names line 42",
+              "de": "NPC Names Zeile 42",
+              "ja": "NPC Names 行 42"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-7812-bcbc-58a35eef9b8b",
+            "key": "npc_names.confirm_42",
+            "texts": {
+              "en": "NPC Names line 43",
+              "de": "NPC Names Zeile 43",
+              "ja": "NPC Names 行 43"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-7590-a558-d6c02bf39775",
+            "key": "npc_names.title_43",
+            "texts": {
+              "en": "NPC Names line 44",
+              "de": "NPC Names Zeile 44",
+              "ja": "NPC Names 行 44"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-7854-a96c-b08c4886058b",
+            "key": "npc_names.hint_44",
+            "texts": {
+              "en": "NPC Names line 45",
+              "de": "NPC Names Zeile 45",
+              "ja": "NPC Names 行 45"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-7113-aced-8ded2bfa1f10",
+            "key": "npc_names.label_45",
+            "texts": {
+              "en": "NPC Names line 46",
+              "de": "NPC Names Zeile 46",
+              "ja": "NPC Names 行 46"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-77d9-a23c-70ce1bd9d912",
+            "key": "npc_names.name_46",
+            "texts": {
+              "en": "NPC Names line 47",
+              "de": "NPC Names Zeile 47",
+              "ja": "NPC Names 行 47"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-7caf-8e08-43c2c0e908a8",
+            "key": "npc_names.desc_47",
+            "texts": {
+              "en": "NPC Names line 48",
+              "de": "NPC Names Zeile 48",
+              "ja": "NPC Names 行 48"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-732b-8e01-7551f78530bf",
+            "key": "npc_names.start_48",
+            "texts": {
+              "en": "NPC Names line 49",
+              "de": "NPC Names Zeile 49",
+              "ja": "NPC Names 行 49"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-7d64-a06c-28564d36a8ed",
+            "key": "npc_names.options_49",
+            "texts": {
+              "en": "NPC Names line 50",
+              "de": "NPC Names Zeile 50",
+              "ja": "NPC Names 行 50"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-7f98-8b22-a431f16d68f3",
+            "key": "npc_names.quit_50",
+            "texts": {
+              "en": "NPC Names line 51",
+              "de": "NPC Names Zeile 51",
+              "ja": "NPC Names 行 51"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-7509-bb94-9e54e9ad2bc7",
+            "key": "npc_names.load_51",
+            "texts": {
+              "en": "NPC Names line 52",
+              "de": "NPC Names Zeile 52",
+              "ja": "NPC Names 行 52"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-7ed2-9b8e-9a820da9f44a",
+            "key": "npc_names.save_52",
+            "texts": {
+              "en": "NPC Names line 53",
+              "de": "NPC Names Zeile 53",
+              "ja": "NPC Names 行 53"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-7161-a34d-1952a2e8fec0",
+            "key": "npc_names.back_53",
+            "texts": {
+              "en": "NPC Names line 54",
+              "de": "NPC Names Zeile 54",
+              "ja": "NPC Names 行 54"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-79ee-b659-f768e77b0475",
+            "key": "npc_names.confirm_54",
+            "texts": {
+              "en": "NPC Names line 55",
+              "de": "NPC Names Zeile 55",
+              "ja": "NPC Names 行 55"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-7e43-9316-15e5b02ef5f7",
+            "key": "npc_names.title_55",
+            "texts": {
+              "en": "NPC Names line 56",
+              "de": "NPC Names Zeile 56",
+              "ja": "NPC Names 行 56"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-7c92-a3ec-4d322907db86",
+            "key": "npc_names.hint_56",
+            "texts": {
+              "en": "NPC Names line 57",
+              "de": "NPC Names Zeile 57",
+              "ja": "NPC Names 行 57"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-79ec-b8d9-e9abdb495244",
+            "key": "npc_names.label_57",
+            "texts": {
+              "en": "NPC Names line 58",
+              "de": "NPC Names Zeile 58",
+              "ja": "NPC Names 行 58"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-7d8a-9d5e-e2f9678c4cb9",
+            "key": "npc_names.name_58",
+            "texts": {
+              "en": "NPC Names line 59",
+              "de": "NPC Names Zeile 59",
+              "ja": "NPC Names 行 59"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-7793-9445-a53e3234752b",
+            "key": "npc_names.desc_59",
+            "texts": {
+              "en": "NPC Names line 60",
+              "de": "NPC Names Zeile 60",
+              "ja": "NPC Names 行 60"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-737e-90bf-d7922ed6d460",
+            "key": "npc_names.start_60",
+            "texts": {
+              "en": "NPC Names line 61",
+              "de": "NPC Names Zeile 61",
+              "ja": "NPC Names 行 61"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-7f05-a655-b9f00aadacf0",
+            "key": "npc_names.options_61",
+            "texts": {
+              "en": "NPC Names line 62",
+              "de": "NPC Names Zeile 62"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-7620-a80f-005d84949aab",
+            "key": "npc_names.quit_62",
+            "texts": {
+              "en": "NPC Names line 63",
+              "de": "NPC Names Zeile 63"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-7264-9f80-a4e85bf508a0",
+            "key": "npc_names.load_63",
+            "texts": {
+              "en": "NPC Names line 64",
+              "de": "NPC Names Zeile 64"
+            }
+          },
+          {
+            "id": "01a213e6-7df8-7b9b-b87f-4a4d3f3f4072",
+            "key": "npc_names.save_64",
+            "texts": {
+              "en": "NPC Names line 65",
+              "de": "NPC Names Zeile 65"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Quests Tutorial",
+      "dataVersion": 1,
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en"
+        ],
+        "entries": []
+      }
+    },
+    {
+      "name": "Settings Menu",
+      "dataVersion": 1,
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en",
+          "de",
+          "ja"
+        ],
+        "entries": [
+          {
+            "id": "01a213e6-7f3c-7317-a5b5-206ed0ce6bc4",
+            "key": "settings_menu.start_0",
+            "texts": {
+              "en": "Settings Menu line 1",
+              "de": "Settings Menu Zeile 1",
+              "ja": "Settings Menu 行 1"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-78ff-a244-d05f0a857746",
+            "key": "settings_menu.options_1",
+            "texts": {
+              "en": "Settings Menu line 2",
+              "de": "Settings Menu Zeile 2",
+              "ja": "Settings Menu 行 2"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-7ac3-81e8-fb16d7ad18a7",
+            "key": "settings_menu.quit_2",
+            "texts": {
+              "en": "Settings Menu line 3",
+              "de": "Settings Menu Zeile 3",
+              "ja": "Settings Menu 行 3"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-7d6a-aafb-429409c2cd73",
+            "key": "settings_menu.load_3",
+            "texts": {
+              "en": "Settings Menu line 4",
+              "de": "Settings Menu Zeile 4",
+              "ja": "Settings Menu 行 4"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-763c-9e23-9eb452fef478",
+            "key": "settings_menu.save_4",
+            "texts": {
+              "en": "Settings Menu line 5",
+              "de": "Settings Menu Zeile 5",
+              "ja": "Settings Menu 行 5"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-78cd-b4aa-f340997a20be",
+            "key": "settings_menu.back_5",
+            "texts": {
+              "en": "Settings Menu line 6",
+              "de": "Settings Menu Zeile 6",
+              "ja": "Settings Menu 行 6"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-7c72-a085-da1fd958b1e6",
+            "key": "settings_menu.confirm_6",
+            "texts": {
+              "en": "Settings Menu line 7",
+              "de": "Settings Menu Zeile 7",
+              "ja": "Settings Menu 行 7"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-76ba-a626-b0974e640cd4",
+            "key": "settings_menu.title_7",
+            "texts": {
+              "en": "Settings Menu line 8",
+              "de": "Settings Menu Zeile 8",
+              "ja": "Settings Menu 行 8"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-73fe-9526-e3d04ee6f4ff",
+            "key": "settings_menu.hint_8",
+            "texts": {
+              "en": "Settings Menu line 9",
+              "de": "Settings Menu Zeile 9",
+              "ja": "Settings Menu 行 9"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-7a89-a3a3-66aa6cfd4940",
+            "key": "settings_menu.label_9",
+            "texts": {
+              "en": "Settings Menu line 10",
+              "de": "Settings Menu Zeile 10",
+              "ja": "Settings Menu 行 10"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-780d-b260-ca265e113423",
+            "key": "settings_menu.name_10",
+            "texts": {
+              "en": "Settings Menu line 11",
+              "de": "Settings Menu Zeile 11",
+              "ja": "Settings Menu 行 11"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-705c-adc3-78f27037e034",
+            "key": "settings_menu.desc_11",
+            "texts": {
+              "en": "Settings Menu line 12",
+              "de": "Settings Menu Zeile 12",
+              "ja": "Settings Menu 行 12"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-7fc6-9e6f-b2b700e5e813",
+            "key": "settings_menu.start_12",
+            "texts": {
+              "en": "Settings Menu line 13",
+              "de": "Settings Menu Zeile 13",
+              "ja": "Settings Menu 行 13"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-73c1-b71c-23e17d4ffa0f",
+            "key": "settings_menu.options_13",
+            "texts": {
+              "en": "Settings Menu line 14",
+              "de": "Settings Menu Zeile 14",
+              "ja": "Settings Menu 行 14"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-79e7-8379-023e7262b8a9",
+            "key": "settings_menu.quit_14",
+            "texts": {
+              "en": "Settings Menu line 15",
+              "de": "Settings Menu Zeile 15",
+              "ja": "Settings Menu 行 15"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-7757-91a8-0888c7ac6f37",
+            "key": "settings_menu.load_15",
+            "texts": {
+              "en": "Settings Menu line 16",
+              "de": "Settings Menu Zeile 16",
+              "ja": "Settings Menu 行 16"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-7cf4-adf8-3c66d627d2b8",
+            "key": "settings_menu.save_16",
+            "texts": {
+              "en": "Settings Menu line 17",
+              "de": "Settings Menu Zeile 17",
+              "ja": "Settings Menu 行 17"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-71b5-a67c-d60b7924dede",
+            "key": "settings_menu.back_17",
+            "texts": {
+              "en": "Settings Menu line 18",
+              "de": "Settings Menu Zeile 18",
+              "ja": "Settings Menu 行 18"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-75bc-a0e2-7c17112ed1df",
+            "key": "settings_menu.confirm_18",
+            "texts": {
+              "en": "Settings Menu line 19",
+              "de": "Settings Menu Zeile 19",
+              "ja": "Settings Menu 行 19"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-7175-9d86-6b346e3bbc97",
+            "key": "settings_menu.title_19",
+            "texts": {
+              "en": "Settings Menu line 20",
+              "de": "Settings Menu Zeile 20",
+              "ja": "Settings Menu 行 20"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-7811-b124-c205cd625a7f",
+            "key": "settings_menu.hint_20",
+            "texts": {
+              "en": "Settings Menu line 21",
+              "de": "Settings Menu Zeile 21",
+              "ja": "Settings Menu 行 21"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-70a6-a837-6dcd8299ed6e",
+            "key": "settings_menu.label_21",
+            "texts": {
+              "en": "Settings Menu line 22",
+              "de": "Settings Menu Zeile 22",
+              "ja": "Settings Menu 行 22"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-7216-a2ed-89620a68253a",
+            "key": "settings_menu.name_22",
+            "texts": {
+              "en": "Settings Menu line 23",
+              "de": "Settings Menu Zeile 23",
+              "ja": "Settings Menu 行 23"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-7bbf-ac10-72ee150dbf6a",
+            "key": "settings_menu.desc_23",
+            "texts": {
+              "en": "Settings Menu line 24",
+              "de": "Settings Menu Zeile 24",
+              "ja": "Settings Menu 行 24"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-7b87-8713-289150505652",
+            "key": "settings_menu.start_24",
+            "texts": {
+              "en": "Settings Menu line 25",
+              "de": "Settings Menu Zeile 25",
+              "ja": "Settings Menu 行 25"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-70dc-9478-c7b982f0779d",
+            "key": "settings_menu.options_25",
+            "texts": {
+              "en": "Settings Menu line 26",
+              "de": "Settings Menu Zeile 26",
+              "ja": "Settings Menu 行 26"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-7e52-8101-2ad6c086ee53",
+            "key": "settings_menu.quit_26",
+            "texts": {
+              "en": "Settings Menu line 27",
+              "de": "Settings Menu Zeile 27",
+              "ja": "Settings Menu 行 27"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-7f36-a71a-56c660bb9aee",
+            "key": "settings_menu.load_27",
+            "texts": {
+              "en": "Settings Menu line 28",
+              "de": "Settings Menu Zeile 28",
+              "ja": "Settings Menu 行 28"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-7068-a2dd-113cc8c42276",
+            "key": "settings_menu.save_28",
+            "texts": {
+              "en": "Settings Menu line 29",
+              "de": "Settings Menu Zeile 29",
+              "ja": "Settings Menu 行 29"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-7ff0-90fe-52d4db68f275",
+            "key": "settings_menu.back_29",
+            "texts": {
+              "en": "Settings Menu line 30",
+              "de": "Settings Menu Zeile 30",
+              "ja": "Settings Menu 行 30"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-7b16-bb69-e1f09d373731",
+            "key": "settings_menu.confirm_30",
+            "texts": {
+              "en": "Settings Menu line 31",
+              "de": "Settings Menu Zeile 31",
+              "ja": "Settings Menu 行 31"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-7318-9c0d-f645d0a32611",
+            "key": "settings_menu.title_31",
+            "texts": {
+              "en": "Settings Menu line 32",
+              "de": "Settings Menu Zeile 32",
+              "ja": "Settings Menu 行 32"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-7e2b-bb52-882f21b1aed2",
+            "key": "settings_menu.hint_32",
+            "texts": {
+              "en": "Settings Menu line 33",
+              "de": "Settings Menu Zeile 33",
+              "ja": "Settings Menu 行 33"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-7f4d-89b2-9bbe7deb30ad",
+            "key": "settings_menu.label_33",
+            "texts": {
+              "en": "Settings Menu line 34",
+              "de": "Settings Menu Zeile 34",
+              "ja": "Settings Menu 行 34"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-7cbb-aa81-ad63cf9d5d05",
+            "key": "settings_menu.name_34",
+            "texts": {
+              "en": "Settings Menu line 35",
+              "de": "Settings Menu Zeile 35",
+              "ja": "Settings Menu 行 35"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-7c9e-afa6-798a2a44bf93",
+            "key": "settings_menu.desc_35",
+            "texts": {
+              "en": "Settings Menu line 36",
+              "de": "Settings Menu Zeile 36",
+              "ja": "Settings Menu 行 36"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-738b-ae3a-b808b898a70c",
+            "key": "settings_menu.start_36",
+            "texts": {
+              "en": "Settings Menu line 37",
+              "de": "Settings Menu Zeile 37",
+              "ja": "Settings Menu 行 37"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-759f-9541-da5610c5ab83",
+            "key": "settings_menu.options_37",
+            "texts": {
+              "en": "Settings Menu line 38",
+              "de": "Settings Menu Zeile 38",
+              "ja": "Settings Menu 行 38"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-740b-8194-ff539c461992",
+            "key": "settings_menu.quit_38",
+            "texts": {
+              "en": "Settings Menu line 39",
+              "de": "Settings Menu Zeile 39",
+              "ja": "Settings Menu 行 39"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-7e59-92e7-1cf828a4fbd7",
+            "key": "settings_menu.load_39",
+            "texts": {
+              "en": "Settings Menu line 40",
+              "de": "Settings Menu Zeile 40"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-7e79-8665-ea199d106a37",
+            "key": "settings_menu.save_40",
+            "texts": {
+              "en": "Settings Menu line 41",
+              "de": "Settings Menu Zeile 41"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-724d-b4d6-d11fd0cce893",
+            "key": "settings_menu.back_41",
+            "texts": {
+              "en": "Settings Menu line 42",
+              "de": "Settings Menu Zeile 42"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-7f6e-8091-5aaf4110b8bc",
+            "key": "settings_menu.confirm_42",
+            "texts": {
+              "en": "Settings Menu line 43",
+              "de": "Settings Menu Zeile 43"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-7355-bae8-5484eb7f1414",
+            "key": "settings_menu.title_43",
+            "texts": {
+              "en": "Settings Menu line 44",
+              "de": "Settings Menu Zeile 44"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-79d9-834b-4b949785f4f8",
+            "key": "settings_menu.hint_44",
+            "texts": {
+              "en": "Settings Menu line 45",
+              "de": "Settings Menu Zeile 45"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-7518-bcc6-31418189ac45",
+            "key": "settings_menu.label_45",
+            "texts": {
+              "en": "Settings Menu line 46",
+              "de": "Settings Menu Zeile 46"
+            }
+          },
+          {
+            "id": "01a213e6-7f3c-732c-896d-e4215f4ce302",
+            "key": "settings_menu.name_46",
+            "texts": {
+              "en": "Settings Menu line 47",
+              "de": "Settings Menu Zeile 47"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Shop Items",
+      "dataVersion": 1,
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en"
+        ],
+        "entries": []
+      }
+    },
+    {
+      "name": "UI",
+      "dataVersion": 1,
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en"
+        ],
+        "entries": []
+      }
+    },
+    {
+      "name": "UI Texts",
+      "dataVersion": 1,
+      "content": {
+        "sourceLocale": "en",
+        "locales": [
+          "en"
+        ],
+        "entries": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "extends": "@parison/module-sdk/tsconfig.module.json",
+  "compilerOptions": {
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "types": [
+      "node",
+      "vite/client",
+      "@parison-api/core.map"
+    ]
+  },
+  "include": [
+    "src",
+    "vite.config.ts",
+    "vitest.config.ts",
+    "vitest.setup.ts"
+  ]
+}

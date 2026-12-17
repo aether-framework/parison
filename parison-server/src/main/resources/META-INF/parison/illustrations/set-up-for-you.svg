@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+  <g data-layer="wash">
+    <rect x="8" y="8" width="144" height="84" rx="8" fill="#000" opacity="0.16"/>
+  </g>
+  <g data-layer="ink">
+    <rect x="96" y="16" width="48" height="68" rx="5" fill="#000" opacity="0.07"/>
+    <g fill="#000" opacity="0.6">
+      <rect x="104" y="24" width="24" height="4" rx="2"/>
+      <rect x="104" y="64" width="20" height="4" rx="2"/>
+      <rect x="104" y="74" width="28" height="4" rx="2"/>
+    </g>
+    <g fill="none" stroke="#000" stroke-width="1.5" opacity="0.5">
+      <rect x="16.75" y="20.75" width="66.5" height="14.5" rx="3.25"/>
+      <rect x="16.75" y="64.75" width="66.5" height="14.5" rx="3.25"/>
+    </g>
+    <g fill="#000" opacity="0.85">
+      <rect x="24" y="26" width="34" height="4" rx="2"/>
+      <rect x="24" y="48" width="42" height="4" rx="2"/>
+      <rect x="24" y="70" width="26" height="4" rx="2"/>
+    </g>
+  </g>
+  <g data-layer="ink" data-scene="card-open">
+    <rect x="16.75" y="42.75" width="66.5" height="14.5" rx="3.25" fill="none" stroke="#000" stroke-width="1.5"
+        opacity="0.5"/>
+    <circle cx="75" cy="50" r="3.75" fill="none" stroke="#000" stroke-width="1.5" stroke-dasharray="2 2.2"
+        opacity="0.6"/>
+  </g>
+  <g data-layer="accent" data-scene="card-chosen">
+    <rect x="16.75" y="42.75" width="66.5" height="14.5" rx="3.25" fill="none" stroke="#000" stroke-width="1.5"/>
+    <circle cx="75" cy="50" r="4" fill="#000"/>
+  </g>
+  <g data-layer="ink" data-scene="area-closed">
+    <rect x="104.75" y="36.75" width="30.5" height="18.5" rx="3.25" fill="none" stroke="#000" stroke-width="1.5"
+        stroke-dasharray="3 3" opacity="0.5"/>
+  </g>
+  <g data-layer="accent" data-scene="area">
+    <rect x="104.75" y="36.75" width="30.5" height="18.5" rx="3.25" fill="none" stroke="#000" stroke-width="1.5"/>
+    <rect x="110" y="44" width="20" height="4" rx="2" fill="#000"/>
+  </g>
+</svg>

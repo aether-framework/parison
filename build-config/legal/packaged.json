@@ -1,0 +1,17 @@
+{
+  "comment": "Parts the build adds to the executable jar that are on no dependency list. 'partOf' names the class path library of the same project and release; the part ships under its license, notice and version.",
+  "components": [
+    {
+      "group": "org.springframework.boot",
+      "name": "spring-boot-loader",
+      "displayName": "Spring Boot Loader",
+      "partOf": "org.springframework.boot:spring-boot"
+    },
+    {
+      "group": "org.springframework.boot",
+      "name": "spring-boot-jarmode-tools",
+      "displayName": "Spring Boot Jarmode Tools",
+      "partOf": "org.springframework.boot:spring-boot"
+    }
+  ]
+}

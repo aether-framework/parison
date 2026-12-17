@@ -1,0 +1,133 @@
+{
+  "format" : "parison.dialog",
+  "formatVersion" : 1,
+  "dataVersion" : 1,
+  "name" : "The lost lamp",
+  "aside" : [ ],
+  "dialog" : {
+    "key" : "quest",
+    "cast" : [ {
+      "id" : "speaker",
+      "who" : {
+        "extra" : "Lamplighter"
+      }
+    }, {
+      "id" : "player",
+      "who" : {
+        "player" : true
+      }
+    } ],
+    "nodes" : [ {
+      "id" : "ask",
+      "kind" : "line",
+      "line" : {
+        "speaker" : "speaker"
+      },
+      "text" : {
+        "de" : "Mir ist meine Laterne in den alten Brunnen gefallen. Holst du sie mir?",
+        "en" : "I dropped my lamp in the old well. Could you fetch it for me?",
+        "ja" : "古い井戸にランタンを落としてしまった。取ってきてくれないか？"
+      }
+    }, {
+      "id" : "offer",
+      "kind" : "choice",
+      "choice" : {
+        "answers" : [ {
+          "id" : "accept",
+          "effects" : [ {
+            "minute" : 1200,
+            "set" : "time"
+          } ],
+          "text" : {
+            "de" : "Ich klettere hinunter und hole sie.",
+            "en" : "I'll climb down and get it.",
+            "ja" : "降りて取ってくるよ。"
+          }
+        }, {
+          "id" : "refuse",
+          "text" : {
+            "de" : "Heute nicht, tut mir leid.",
+            "en" : "Not today, sorry.",
+            "ja" : "今日はやめておくよ。"
+          }
+        } ]
+      }
+    }, {
+      "id" : "thanks",
+      "kind" : "line",
+      "in" : {
+        "node" : "offer",
+        "outcome" : "accept"
+      },
+      "line" : {
+        "speaker" : "speaker"
+      },
+      "text" : {
+        "de" : "Danke dir. Wenn du zurück bist, ist es dunkel.",
+        "en" : "Bless you. It will be dark by the time you are back.",
+        "ja" : "ありがとう。戻る頃には暗くなっているだろう。"
+      }
+    }, {
+      "id" : "sigh",
+      "kind" : "line",
+      "in" : {
+        "node" : "offer",
+        "outcome" : "refuse"
+      },
+      "line" : {
+        "speaker" : "speaker"
+      },
+      "text" : {
+        "de" : "Dann bleibt die Straße heute Nacht dunkel.",
+        "en" : "Then the street stays dark tonight.",
+        "ja" : "では今夜、通りは暗いままだ。"
+      }
+    }, {
+      "id" : "evening",
+      "kind" : "if",
+      "when" : {
+        "params" : {
+          "from" : 1080,
+          "to" : 1440
+        },
+        "subject" : "here",
+        "term" : "core.world/time"
+      }
+    }, {
+      "id" : "lit",
+      "kind" : "line",
+      "in" : {
+        "node" : "evening",
+        "outcome" : "then"
+      },
+      "line" : {
+        "speaker" : "speaker"
+      },
+      "text" : {
+        "de" : "Sieh nur, die erste Laterne brennt wieder.",
+        "en" : "Look, the first lamp is burning again.",
+        "ja" : "見て、最初の灯りがまたともった。"
+      }
+    }, {
+      "id" : "dusk",
+      "kind" : "line",
+      "in" : {
+        "node" : "evening",
+        "outcome" : "otherwise"
+      },
+      "line" : {
+        "speaker" : "speaker"
+      },
+      "text" : {
+        "de" : "Komm in der Dämmerung wieder, wenn die Laternen brennen.",
+        "en" : "Come back at dusk, when the lamps are lit.",
+        "ja" : "灯りがともる夕暮れにまた来てくれ。"
+      }
+    }, {
+      "id" : "over",
+      "kind" : "end"
+    } ]
+  },
+  "languages" : [ "de", "en", "ja" ],
+  "untold" : [ ]
+}

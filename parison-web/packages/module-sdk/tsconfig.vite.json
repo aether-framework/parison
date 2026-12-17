@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "./target/tsbuildinfo/tsconfig.vite.tsbuildinfo",
+    "lib": ["ES2023", "DOM"],
+    "types": ["node"]
+  },
+  "include": ["src/vite"],
+  "exclude": ["src/**/*.test.ts", "src/**/*.test.tsx"]
+}

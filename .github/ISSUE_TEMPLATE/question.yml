@@ -1,0 +1,39 @@
+name: ❓ Question
+description: You are stuck and the guides did not get you unstuck.
+title: "[Question]: "
+labels: [ question, needs-triage ]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Before filing: [docs/getting-started.md](https://github.com/aether-framework/parison/blob/main/docs/getting-started.md)
+        goes from the first start to a project with a team, and
+        [docs/configuration.md](https://github.com/aether-framework/parison/blob/main/docs/configuration.md) lists every
+        setting.
+
+  - type: textarea
+    id: question
+    attributes:
+      label: What you are trying to do
+    validations:
+      required: true
+
+  - type: textarea
+    id: attempt
+    attributes:
+      label: What you tried
+      description: Steps, configuration, and what came out.
+
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: "0.1.0"
+    validations:
+      required: true
+
+  - type: textarea
+    id: docs
+    attributes:
+      label: Which guide you looked at
+      description: Naming the page that should have answered this is genuinely useful; it usually turns into a fix of the guide.

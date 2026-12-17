@@ -1,0 +1,7 @@
+name: By chapter
+folders:
+  - name: Chapters
+    translations: { de: Kapitel }
+    folders:
+      - name: 01 Prologue
+        modules: [core.translation]

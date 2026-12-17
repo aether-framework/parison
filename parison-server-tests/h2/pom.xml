@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~ Copyright (c) 2026 Splatgames.de Software and Contributors
+  ~
+  ~ Licensed under the Apache License, Version 2.0 (the "License");
+  ~ you may not use this file except in compliance with the License.
+  ~ You may obtain a copy of the License at
+  ~
+  ~     http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~ Unless required by applicable law or agreed to in writing, software
+  ~ distributed under the License is distributed on an "AS IS" BASIS,
+  ~ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~ See the License for the specific language governing permissions and
+  ~ limitations under the License.
+  -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>de.splatgames.parison</groupId>
+        <artifactId>parison-server-tests</artifactId>
+        <version>0.1.0</version>
+    </parent>
+    <artifactId>parison-server-tests-h2</artifactId>
+    <packaging>pom</packaging>
+    <name>Parison Server Tests on H2</name>
+    <description>
+        Runs every test of the server on the built-in H2 database.
+    </description>
+
+    <properties>
+        <!-- Surefire's own switch, defined here so that this run's switch can follow it. -->
+        <skipTests>false</skipTests>
+        <!-- -Dparison.test.h2.skip=true skips this run; -DskipTests and -Dmaven.test.skip=true skip it as well. -->
+        <parison.test.h2.skip>${skipTests}</parison.test.h2.skip>
+        <!--
+            The classes this run leaves to the PostgreSQL run beside it: the SQL-heavy ones. They run here as well with
+            -Dparison.test.h2.full=true, with -Dparison.test.postgres.skip=true, and wherever PostgreSQL cannot run;
+            -Dtest=... runs its selection here in full. Running this module alone (-pl parison-server-tests/h2)
+            needs -Dparison.test.h2.full=true to include them.
+        -->
+        <parison.test.h2.deferred>${parison.test.sql.tests}</parison.test.h2.deferred>
+    </properties>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+            </plugin>
+            <!--
+                The tests run in the server's directory, as they did when they ran there: the architecture test reads
+                the server's sources, and what the tests write below target lands in the server's target.
+            -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <skipTests>${parison.test.h2.skip}</skipTests>
+                    <workingDirectory>${parison.server.directory}</workingDirectory>
+                    <systemPropertyVariables>
+                        <parison.test.h2.deferred>${parison.test.h2.deferred}</parison.test.h2.deferred>
+                        <parison.test.h2.full>${parison.test.h2.full}</parison.test.h2.full>
+                        <parison.test.postgres.tests>${parison.test.postgres.tests}</parison.test.postgres.tests>
+                        <parison.test.postgres.skip>${parison.test.postgres.skip}</parison.test.postgres.skip>
+                    </systemPropertyVariables>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <profiles>
+        <!-- -Dtest selects the tests of this run too, and runs every class it names here. -->
+        <profile>
+            <id>h2-follows-test</id>
+            <activation>
+                <property>
+                    <name>test</name>
+                </property>
+            </activation>
+            <properties>
+                <parison.test.h2.deferred/>
+            </properties>
+        </profile>
+    </profiles>
+</project>

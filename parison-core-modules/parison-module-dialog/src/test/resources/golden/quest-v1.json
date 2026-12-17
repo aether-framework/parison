@@ -1,0 +1,184 @@
+{
+  "key": "lost_lamp",
+  "cast": [
+    {
+      "id": "mira",
+      "who": {
+        "character": {
+          "document": "0193b0a0-0000-7000-8000-000000000002"
+        }
+      }
+    },
+    {
+      "id": "player",
+      "who": {
+        "player": true
+      }
+    }
+  ],
+  "nodes": [
+    {
+      "id": "ask",
+      "kind": "line",
+      "line": {
+        "speaker": "mira"
+      }
+    },
+    {
+      "id": "offer",
+      "kind": "choice",
+      "choice": {
+        "answers": [
+          {
+            "id": "accept",
+            "when": {
+              "not": {
+                "term": "core.world/flag",
+                "subject": "here",
+                "params": {
+                  "flag": {
+                    "world": {
+                      "document": "0193b0a0-0000-7000-8000-000000000001"
+                    },
+                    "flag": "0193b0a0-0000-7000-8000-0000000000f1"
+                  }
+                }
+              }
+            },
+            "effects": [
+              {
+                "set": "flag",
+                "flag": {
+                  "world": {
+                    "document": "0193b0a0-0000-7000-8000-000000000001"
+                  },
+                  "flag": "0193b0a0-0000-7000-8000-0000000000f1"
+                },
+                "value": true
+              }
+            ]
+          },
+          {
+            "id": "refuse",
+            "effects": [
+              {
+                "set": "variable",
+                "variable": {
+                  "world": {
+                    "document": "0193b0a0-0000-7000-8000-000000000001"
+                  },
+                  "variable": "0193b0a0-0000-7000-8000-0000000000f2"
+                },
+                "change": "add",
+                "value": {
+                  "integer": -1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "happy",
+      "in": {
+        "node": "offer",
+        "outcome": "accept"
+      },
+      "kind": "line",
+      "line": {
+        "speaker": "mira",
+        "expression": {
+          "cast": {
+            "document": "0193b0a0-0000-7000-8000-000000000003"
+          },
+          "expression": "0193b0a0-0000-7000-8000-0000000000e1"
+        }
+      }
+    },
+    {
+      "id": "search",
+      "in": {
+        "node": "offer",
+        "outcome": "accept"
+      },
+      "kind": "call",
+      "waits": true,
+      "scene": {
+        "document": "0193b0a0-0000-7000-8000-000000000004"
+      }
+    },
+    {
+      "id": "sad",
+      "in": {
+        "node": "offer",
+        "outcome": "refuse"
+      },
+      "kind": "line",
+      "line": {
+        "speaker": "mira"
+      }
+    },
+    {
+      "id": "found",
+      "kind": "if",
+      "when": {
+        "term": "core.world/flag",
+        "subject": "here",
+        "params": {
+          "flag": {
+            "world": {
+              "document": "0193b0a0-0000-7000-8000-000000000001"
+            },
+            "flag": "0193b0a0-0000-7000-8000-0000000000f1"
+          }
+        }
+      }
+    },
+    {
+      "id": "reward",
+      "in": {
+        "node": "found",
+        "outcome": "then"
+      },
+      "kind": "line",
+      "line": {
+        "speaker": "mira"
+      }
+    },
+    {
+      "id": "paid",
+      "in": {
+        "node": "found",
+        "outcome": "then"
+      },
+      "kind": "change",
+      "effects": [
+        {
+          "set": "variable",
+          "variable": {
+            "world": {
+              "document": "0193b0a0-0000-7000-8000-000000000001"
+            },
+            "variable": "0193b0a0-0000-7000-8000-0000000000f2"
+          },
+          "change": "add",
+          "value": {
+            "integer": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "later",
+      "in": {
+        "node": "found",
+        "outcome": "otherwise"
+      },
+      "kind": "line",
+      "line": {
+        "speaker": "mira"
+      }
+    }
+  ]
+}

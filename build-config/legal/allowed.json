@@ -1,0 +1,17 @@
+{
+  "comment": "The SPDX ids a shipped component may be used under. Adding an id is the author's decision; GPL, AGPL and LGPL are not listed, so a component offered only under them fails the build.",
+  "allowed": [
+    "0BSD",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "CC0-1.0",
+    "EPL-1.0",
+    "EPL-2.0",
+    "ISC",
+    "MIT",
+    "MIT-0",
+    "MPL-2.0",
+    "OFL-1.1"
+  ]
+}

@@ -1,0 +1,122 @@
+name: 🐛 Bug report
+description: Something Parison does that it should not, or does not do that it should.
+title: "[Bug]: "
+labels: [ bug, needs-triage ]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to file this. If anything you stored went missing or changed on its own, say so
+        first: those reports are handled before everything else.
+
+        Please do **not** report security issues here. See the
+        [security policy](https://github.com/aether-framework/parison/blob/main/SECURITY.md).
+
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The Parison version, shown under Legal information in Parison and at `GET /api/v1/system`.
+      placeholder: "0.1.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where it happens
+      description: Pick "Not sure" if you do not know.
+      options:
+        - Translation module
+        - Maps module
+        - World module
+        - Characters module
+        - Story module
+        - Dialogs module
+        - Cutscenes module
+        - Glazz2D module
+        - Projects, folders and files
+        - Live editing, comments, history and undo
+        - Import and export
+        - Accounts, sign-in and administration
+        - AI agents (MCP endpoint)
+        - Module API (writing a module)
+        - Installation, configuration, database
+        - Building from source
+        - Not sure
+    validations:
+      required: true
+
+  - type: dropdown
+    id: data-loss
+    attributes:
+      label: Was data lost or changed without you doing it?
+      options:
+        - "No"
+        - "Yes"
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: What you did, step by step, starting from a state someone else can reach.
+      placeholder: |
+        1. Open a project with a dialog
+        2. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead
+      description: A screenshot or a short recording helps for anything in the browser.
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Server log or browser console
+      description: The lines around the error. Remove anything private (addresses, names, secrets) first.
+      render: shell
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Java, operating system of the server, database, browser, and the modules turned on in the project.
+      placeholder: |
+        Java: Temurin 25.0.1
+        Server OS: Ubuntu 24.04 (amd64)
+        Database: built-in H2 / PostgreSQL 18
+        Browser: Firefox 146 / Chrome 143 / Safari 26
+        Modules: translation, map, npc, dialog
+    validations:
+      required: true
+
+  - type: dropdown
+    id: regression
+    attributes:
+      label: Is this a regression?
+      options:
+        - "No, or I do not know"
+        - "Yes, it worked in an earlier version"
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched the existing issues and this is not a duplicate
+          required: true
+        - label: I am on the latest released version, or I have said why I am not

@@ -1,0 +1,1077 @@
+[ {
+  "type" : "core.cutscene:line",
+  "version" : 1,
+  "title" : {
+    "en" : "Say something",
+    "de" : "Etwas sagen",
+    "ja" : "話す"
+  },
+  "sentence" : {
+    "en" : "{speaker} speaks",
+    "de" : "{speaker} spricht",
+    "ja" : "{speaker}が話す"
+  },
+  "container" : false,
+  "schema" : {
+    "fields" : [ {
+      "id" : "speaker",
+      "label" : {
+        "text" : "Who speaks",
+        "translations" : {
+          "de" : "Wer spricht",
+          "ja" : "話す人"
+        }
+      },
+      "type" : {
+        "kind" : "custom",
+        "custom" : "core.cutscene/cast-member"
+      }
+    }, {
+      "id" : "expression",
+      "label" : {
+        "text" : "Expression",
+        "translations" : {
+          "de" : "Gesichtsausdruck",
+          "ja" : "表情"
+        }
+      },
+      "type" : {
+        "kind" : "custom",
+        "custom" : "core.cutscene/expression"
+      }
+    }, {
+      "id" : "voice",
+      "label" : {
+        "text" : "Voice recording",
+        "translations" : {
+          "de" : "Sprachaufnahme",
+          "ja" : "ボイス"
+        }
+      },
+      "type" : {
+        "kind" : "file"
+      }
+    } ]
+  },
+  "length" : {
+    "kind" : "until-player",
+    "slot" : "text"
+  }
+}, {
+  "type" : "core.cutscene:choice",
+  "version" : 1,
+  "title" : {
+    "en" : "Let the player answer",
+    "de" : "Den Spieler antworten lassen",
+    "ja" : "選択肢"
+  },
+  "sentence" : {
+    "en" : "The player answers",
+    "de" : "Der Spieler antwortet",
+    "ja" : "プレイヤーが答える"
+  },
+  "container" : true,
+  "schema" : {
+    "fields" : [ {
+      "id" : "answers",
+      "label" : {
+        "text" : "Answers",
+        "translations" : {
+          "de" : "Antworten",
+          "ja" : "選択肢"
+        }
+      },
+      "type" : {
+        "kind" : "custom",
+        "custom" : "core.cutscene/answers"
+      },
+      "mandatory" : true
+    } ]
+  },
+  "length" : {
+    "kind" : "until-player"
+  }
+}, {
+  "type" : "core.cutscene:walk",
+  "version" : 1,
+  "title" : {
+    "en" : "Walk somewhere",
+    "de" : "Irgendwohin gehen",
+    "ja" : "歩く"
+  },
+  "sentence" : {
+    "en" : "{who} walks to {to}",
+    "de" : "{who} geht nach {to}",
+    "ja" : "{who}が{to}へ歩く"
+  },
+  "container" : false,
+  "schema" : {
+    "fields" : [ {
+      "id" : "who",
+      "label" : {
+        "text" : "Who walks",
+        "translations" : {
+          "de" : "Wer geht",
+          "ja" : "歩く人"
+        }
+      },
+      "type" : {
+        "kind" : "custom",
+        "custom" : "core.cutscene/cast-member"
+      },
+      "mandatory" : true
+    }, {
+      "id" : "to",
+      "label" : {
+        "text" : "Where to",
+        "translations" : {
+          "de" : "Wohin",
+          "ja" : "行き先"
+        }
+      },
+      "type" : {
+        "kind" : "custom",
+        "custom" : "core.cutscene/spot"
+      },
+      "mandatory" : true
+    }, {
+      "id" : "pace",
+      "label" : {
+        "text" : "Pace",
+        "translations" : {
+          "de" : "Tempo",
+          "ja" : "速さ"
+        }
+      },
+      "type" : {
+        "kind" : "float"
+      },
+      "unit" : "px/s",
+      "min" : 1,
+      "max" : 2000
+    }, {
+      "id" : "blocked",
+      "label" : {
+        "text" : "If the way is blocked",
+        "translations" : {
+          "de" : "Wenn der Weg versperrt ist",
+          "ja" : "道がふさがれた時"
+        }
+      },
+      "type" : {
+        "kind" : "choice",
+        "options" : [ "around-or-appear", "stop" ]
+      },
+      "defaultValue" : "around-or-appear"
+    } ]
+  },
+  "length" : {
+    "kind" : "way",
+    "fields" : [ "who", "to", "pace" ]
+  }
+}, {
+  "type" : "core.cutscene:place",
+  "version" : 1,
+  "title" : {
+    "en" : "Put somebody somewhere",
+    "de" : "Jemanden hinstellen",
+    "ja" : "立たせる"
+  },
+  "sentence" : {
+    "en" : "{who} stands at {at}",
+    "de" : "{who} steht bei {at}",
+    "ja" : "{who}が{at}に立つ"
+  },
+  "container" : false,
+  "schema" : {
+    "fields" : [ {
+      "id" : "who",
+      "label" : {
+        "text" : "Who",
+        "translations" : {
+          "de" : "Wer",
+          "ja" : "誰が"
+        }
+      },
+      "type" : {
+        "kind" : "custom",
+        "custom" : "core.cutscene/cast-member"
+      },
+      "mandatory" : true
+    }, {
+      "id" : "at",
+      "label" : {
+        "text" : "Where",
+        "translations" : {
+          "de" : "Wo",
+          "ja" : "場所"
+        }
+      },
+      "type" : {
+        "kind" : "custom",
+        "custom" : "core.cutscene/spot"
+      },
+      "mandatory" : true
+    }, {
+      "id" : "facing",
+      "label" : {
+        "text" : "Looks",
+        "translations" : {
+          "de" : "Blickrichtung",
+          "ja" : "向き"
+        }
+      },
+      "type" : {
+        "kind" : "choice",
+        "options" : [ "NORTH", "EAST", "SOUTH", "WEST" ]
+      }
+    } ]
+  },
+  "length" : {
+    "kind" : "instant"
+  }
+}, {
+  "type" : "core.cutscene:leave",
+  "version" : 1,
+  "title" : {
+    "en" : "Let somebody leave",
+    "de" : "Jemanden verschwinden lassen",
+    "ja" : "退場させる"
+  },
+  "sentence" : {
+    "en" : "{who} is gone",
+    "de" : "{who} ist weg",
+    "ja" : "{who}がいなくなる"
+  },
+  "container" : false,
+  "schema" : {
+    "fields" : [ {
+      "id" : "who",
+      "label" : {
+        "text" : "Who",
+        "translations" : {
+          "de" : "Wer",
+          "ja" : "誰が"
+        }
+      },
+      "type" : {
+        "kind" : "custom",
+        "custom" : "core.cutscene/cast-member"
+      },
+      "mandatory" : true
+    } ]
+  },
+  "length" : {
+    "kind" : "instant"
+  }
+}, {
+  "type" : "core.cutscene:turn",
+  "version" : 1,
+  "title" : {
+    "en" : "Turn",
+    "de" : "Umdrehen",
+    "ja" : "向きを変える"
+  },
+  "sentence" : {
+    "en" : "{who} turns",
+    "de" : "{who} dreht sich",
+    "ja" : "{who}が向きを変える"
+  },
+  "container" : false,
+  "schema" : {
+    "fields" : [ {
+      "id" : "who",
+      "label" : {
+        "text" : "Who turns",
+        "translations" : {
+          "de" : "Wer sich dreht",
+          "ja" : "向きを変える人"
+        }
+      },
+      "type" : {
+        "kind" : "custom",
+        "custom" : "core.cutscene/cast-member"
+      },
+      "mandatory" : true
+    }, {
+      "id" : "facing",
+      "label" : {
+        "text" : "In which direction",
+        "translations" : {
+          "de" : "In welche Richtung",
+          "ja" : "向き"
+        }
+      },
+      "type" : {
+        "kind" : "choice",
+        "options" : [ "NORTH", "EAST", "SOUTH", "WEST" ]
+      }
+    }, {
+      "id" : "toward",
+      "label" : {
+        "text" : "Or toward",
+        "translations" : {
+          "de" : "Oder zu",
+          "ja" : "または相手・場所"
+        }
+      },
+      "type" : {
+        "kind" : "custom",
+        "custom" : "core.cutscene/spot"
+      }
+    } ]
+  },
+  "length" : {
+    "kind" : "instant"
+  }
+}, {
+  "type" : "core.cutscene:act",
+  "version" : 1,
+  "title" : {
+    "en" : "Do something",
+    "de" : "Etwas tun",
+    "ja" : "動作をする"
+  },
+  "sentence" : {
+    "en" : "{who} does {action}",
+    "de" : "{who} macht {action}",
+    "ja" : "{who}が{action}をする"
+  },
+  "container" : false,
+  "schema" : {
+    "fields" : [ {
+      "id" : "who",
+      "label" : {
+        "text" : "Who",
+        "translations" : {
+          "de" : "Wer",
+          "ja" : "誰が"
+        }
+      },
+      "type" : {
+        "kind" : "custom",
+        "custom" : "core.cutscene/cast-member"
+      },
+      "mandatory" : true
+    }, {
+      "id" : "action",
+      "label" : {
+        "text" : "What",
+        "translations" : {
+          "de" : "Was",
+          "ja" : "動作"
+        }
+      },
+      "type" : {
+        "kind" : "custom",
+        "custom" : "core.cutscene/action"
+      },
+      "mandatory" : true
+    }, {
+      "id" : "times",
+      "label" : {
+        "text" : "How often",
+        "translations" : {
+          "de" : "Wie oft",
+          "ja" : "回数"
+        }
+      },
+      "type" : {
+        "kind" : "int"
+      },
+      "min" : 1,
+      "max" : 100
+    } ]
+  },
+  "length" : {
+    "kind" : "unknown"
+  }
+}, {
+  "type" : "core.cutscene:if",
+  "version" : 1,
+  "title" : {
+    "en" : "Only if",
+    "de" : "Nur wenn",
+    "ja" : "条件で分かれる"
+  },
+  "sentence" : {
+    "en" : "It depends on the world",
+    "de" : "Es kommt auf die Welt an",
+    "ja" : "状況によって変わる"
+  },
+  "container" : true,
+  "schema" : {
+    "fields" : [ {
+      "id" : "when",
+      "label" : {
+        "text" : "If",
+        "translations" : {
+          "de" : "Wenn",
+          "ja" : "条件"
+        }
+      },
+      "type" : {
+        "kind" : "custom",
+        "custom" : "core.cutscene/condition"
+      },
+      "mandatory" : true
+    } ]
+  },
+  "length" : {
+    "kind" : "instant"
+  }
+}, {
+  "type" : "core.cutscene:memory",
+  "version" : 1,
+  "title" : {
+    "en" : "A memory",
+    "de" : "Eine Erinnerung",
+    "ja" : "回想"
+  },
+  "sentence" : {
+    "en" : "A memory: {name}",
+    "de" : "Eine Erinnerung: {name}",
+    "ja" : "回想：{name}"
+  },
+  "container" : true,
+  "schema" : {
+    "fields" : [ {
+      "id" : "name",
+      "label" : {
+        "text" : "Name",
+        "translations" : {
+          "de" : "Name",
+          "ja" : "名前"
+        }
+      },
+      "type" : {
+        "kind" : "text"
+      },
+      "maxLength" : 80
+    }, {
+      "id" : "world",
+      "label" : {
+        "text" : "What is different",
+        "translations" : {
+          "de" : "Was anders ist",
+          "ja" : "違うところ"
+        }
+      },
+      "type" : {
+        "kind" : "custom",
+        "custom" : "core.cutscene/world"
+      }
+    }, {
+      "id" : "map",
+      "label" : {
+        "text" : "Map",
+        "translations" : {
+          "de" : "Karte",
+          "ja" : "マップ"
+        }
+      },
+      "type" : {
+        "kind" : "reference",
+        "documentTypes" : [ "core.map:map" ]
+      }
+    }, {
+      "id" : "variant",
+      "label" : {
+        "text" : "Look of the map",
+        "translations" : {
+          "de" : "Aussehen der Karte",
+          "ja" : "マップの様子"
+        }
+      },
+      "type" : {
+        "kind" : "custom",
+        "custom" : "core.cutscene/variant"
+      }
+    }, {
+      "id" : "looks",
+      "label" : {
+        "text" : "How people look",
+        "translations" : {
+          "de" : "Wie Leute aussehen",
+          "ja" : "人物の見た目"
+        }
+      },
+      "type" : {
+        "kind" : "custom",
+        "custom" : "core.cutscene/looks"
+      }
+    }, {
+      "id" : "places",
+      "label" : {
+        "text" : "Where people stand",
+        "translations" : {
+          "de" : "Wo Leute stehen",
+          "ja" : "人物の場所"
+        }
+      },
+      "type" : {
+        "kind" : "custom",
+        "custom" : "core.cutscene/places"
+      }
+    } ]
+  },
+  "length" : {
+    "kind" : "instant"
+  }
+}, {
+  "type" : "core.cutscene:wait",
+  "version" : 1,
+  "title" : {
+    "en" : "Wait",
+    "de" : "Warten",
+    "ja" : "待つ"
+  },
+  "sentence" : {
+    "en" : "Nothing happens for {millis} ms",
+    "de" : "{millis} ms lang geschieht nichts",
+    "ja" : "{millis}ミリ秒待つ"
+  },
+  "container" : false,
+  "schema" : {
+    "fields" : [ {
+      "id" : "millis",
+      "label" : {
+        "text" : "How long",
+        "translations" : {
+          "de" : "Wie lange",
+          "ja" : "長さ"
+        }
+      },
+      "type" : {
+        "kind" : "int"
+      },
+      "unit" : "ms",
+      "defaultValue" : 1000,
+      "min" : 0,
+      "max" : 600000
+    } ]
+  },
+  "length" : {
+    "kind" : "field",
+    "fields" : [ "millis" ]
+  }
+}, {
+  "type" : "core.cutscene:change",
+  "version" : 1,
+  "title" : {
+    "en" : "Remember something",
+    "de" : "Etwas merken",
+    "ja" : "変化を記録する"
+  },
+  "sentence" : {
+    "en" : "The game remembers something",
+    "de" : "Das Spiel merkt sich etwas",
+    "ja" : "ゲームが何かを記憶する"
+  },
+  "container" : false,
+  "schema" : {
+    "fields" : [ {
+      "id" : "effects",
+      "label" : {
+        "text" : "What changes",
+        "translations" : {
+          "de" : "Was sich ändert",
+          "ja" : "変わること"
+        }
+      },
+      "type" : {
+        "kind" : "custom",
+        "custom" : "core.cutscene/effects"
+      },
+      "mandatory" : true
+    }, {
+      "id" : "lasts",
+      "label" : {
+        "text" : "Stays after a memory",
+        "translations" : {
+          "de" : "Bleibt nach einer Erinnerung",
+          "ja" : "回想の後も残る"
+        }
+      },
+      "type" : {
+        "kind" : "bool"
+      },
+      "defaultValue" : false
+    } ]
+  },
+  "length" : {
+    "kind" : "instant"
+  }
+}, {
+  "type" : "core.cutscene:camera",
+  "version" : 1,
+  "title" : {
+    "en" : "Move the camera",
+    "de" : "Kamera bewegen",
+    "ja" : "カメラを動かす"
+  },
+  "sentence" : {
+    "en" : "The camera moves",
+    "de" : "Die Kamera bewegt sich",
+    "ja" : "カメラが動く"
+  },
+  "container" : false,
+  "schema" : {
+    "fields" : [ {
+      "id" : "to",
+      "label" : {
+        "text" : "To (empty: back to the player)",
+        "translations" : {
+          "de" : "Wohin (leer: zurück zum Spieler)",
+          "ja" : "行き先（空欄はプレイヤー）"
+        }
+      },
+      "type" : {
+        "kind" : "custom",
+        "custom" : "core.cutscene/spot"
+      }
+    }, {
+      "id" : "zoom",
+      "label" : {
+        "text" : "Zoom",
+        "translations" : {
+          "de" : "Zoom",
+          "ja" : "ズーム"
+        }
+      },
+      "type" : {
+        "kind" : "float"
+      },
+      "min" : 0.1,
+      "max" : 16
+    } ]
+  },
+  "length" : {
+    "kind" : "millis",
+    "millis" : 1000
+  }
+}, {
+  "type" : "core.cutscene:fade",
+  "version" : 1,
+  "title" : {
+    "en" : "Fade",
+    "de" : "Überblenden",
+    "ja" : "フェード"
+  },
+  "sentence" : {
+    "en" : "The picture fades",
+    "de" : "Das Bild blendet über",
+    "ja" : "画面がフェードする"
+  },
+  "container" : false,
+  "schema" : {
+    "fields" : [ {
+      "id" : "covers",
+      "label" : {
+        "text" : "Away (off: back)",
+        "translations" : {
+          "de" : "Weg (aus: wieder da)",
+          "ja" : "隠す（オフで戻す）"
+        }
+      },
+      "type" : {
+        "kind" : "bool"
+      },
+      "defaultValue" : true
+    }, {
+      "id" : "color",
+      "label" : {
+        "text" : "Color",
+        "translations" : {
+          "de" : "Farbe",
+          "ja" : "色"
+        }
+      },
+      "type" : {
+        "kind" : "color"
+      }
+    } ]
+  },
+  "length" : {
+    "kind" : "millis",
+    "millis" : 1000
+  }
+}, {
+  "type" : "core.cutscene:flash",
+  "version" : 1,
+  "title" : {
+    "en" : "Flash",
+    "de" : "Aufblitzen",
+    "ja" : "フラッシュ"
+  },
+  "sentence" : {
+    "en" : "The picture flashes",
+    "de" : "Das Bild blitzt auf",
+    "ja" : "画面が光る"
+  },
+  "container" : false,
+  "schema" : {
+    "fields" : [ {
+      "id" : "color",
+      "label" : {
+        "text" : "Color",
+        "translations" : {
+          "de" : "Farbe",
+          "ja" : "色"
+        }
+      },
+      "type" : {
+        "kind" : "color"
+      }
+    }, {
+      "id" : "strength",
+      "label" : {
+        "text" : "Strength",
+        "translations" : {
+          "de" : "Stärke",
+          "ja" : "強さ"
+        }
+      },
+      "type" : {
+        "kind" : "float"
+      },
+      "defaultValue" : 0.5,
+      "min" : 0,
+      "max" : 1
+    }, {
+      "id" : "times",
+      "label" : {
+        "text" : "How often",
+        "translations" : {
+          "de" : "Wie oft",
+          "ja" : "回数"
+        }
+      },
+      "type" : {
+        "kind" : "int"
+      },
+      "defaultValue" : 1,
+      "min" : 1,
+      "max" : 20
+    } ]
+  },
+  "length" : {
+    "kind" : "millis",
+    "millis" : 300
+  }
+}, {
+  "type" : "core.cutscene:shake",
+  "version" : 1,
+  "title" : {
+    "en" : "Shake",
+    "de" : "Wackeln",
+    "ja" : "揺らす"
+  },
+  "sentence" : {
+    "en" : "The picture shakes",
+    "de" : "Das Bild wackelt",
+    "ja" : "画面が揺れる"
+  },
+  "container" : false,
+  "schema" : {
+    "fields" : [ {
+      "id" : "strength",
+      "label" : {
+        "text" : "Strength",
+        "translations" : {
+          "de" : "Stärke",
+          "ja" : "強さ"
+        }
+      },
+      "type" : {
+        "kind" : "float"
+      },
+      "unit" : "px",
+      "defaultValue" : 4,
+      "min" : 0,
+      "max" : 100
+    } ]
+  },
+  "length" : {
+    "kind" : "millis",
+    "millis" : 500
+  }
+}, {
+  "type" : "core.cutscene:bars",
+  "version" : 1,
+  "title" : {
+    "en" : "Black bars",
+    "de" : "Schwarze Balken",
+    "ja" : "黒帯"
+  },
+  "sentence" : {
+    "en" : "The black bars come or go",
+    "de" : "Die schwarzen Balken kommen oder gehen",
+    "ja" : "黒帯が出入りする"
+  },
+  "container" : false,
+  "schema" : {
+    "fields" : [ {
+      "id" : "shown",
+      "label" : {
+        "text" : "There",
+        "translations" : {
+          "de" : "Da",
+          "ja" : "表示"
+        }
+      },
+      "type" : {
+        "kind" : "bool"
+      },
+      "defaultValue" : true
+    } ]
+  },
+  "length" : {
+    "kind" : "millis",
+    "millis" : 400
+  }
+}, {
+  "type" : "core.cutscene:go-to-map",
+  "version" : 1,
+  "title" : {
+    "en" : "Go to another map",
+    "de" : "Auf eine andere Karte wechseln",
+    "ja" : "別のマップへ"
+  },
+  "sentence" : {
+    "en" : "The scene goes on at another map",
+    "de" : "Die Szene geht auf einer anderen Karte weiter",
+    "ja" : "シーンが別のマップへ移る"
+  },
+  "container" : false,
+  "schema" : {
+    "fields" : [ {
+      "id" : "map",
+      "label" : {
+        "text" : "Map",
+        "translations" : {
+          "de" : "Karte",
+          "ja" : "マップ"
+        }
+      },
+      "type" : {
+        "kind" : "reference",
+        "documentTypes" : [ "core.map:map" ]
+      },
+      "mandatory" : true
+    } ]
+  },
+  "length" : {
+    "kind" : "instant"
+  }
+}, {
+  "type" : "core.cutscene:sound-start",
+  "version" : 1,
+  "title" : {
+    "en" : "Play a sound",
+    "de" : "Klang abspielen",
+    "ja" : "音を鳴らす"
+  },
+  "sentence" : {
+    "en" : "A sound plays on {channel}",
+    "de" : "Auf {channel} spielt ein Klang",
+    "ja" : "{channel}で音が鳴る"
+  },
+  "container" : false,
+  "schema" : {
+    "fields" : [ {
+      "id" : "file",
+      "label" : {
+        "text" : "Sound",
+        "translations" : {
+          "de" : "Klang",
+          "ja" : "音"
+        }
+      },
+      "type" : {
+        "kind" : "file"
+      },
+      "mandatory" : true
+    }, {
+      "id" : "channel",
+      "label" : {
+        "text" : "Channel",
+        "translations" : {
+          "de" : "Kanal",
+          "ja" : "チャンネル"
+        }
+      },
+      "type" : {
+        "kind" : "text"
+      },
+      "defaultValue" : "music",
+      "maxLength" : 40
+    }, {
+      "id" : "loops",
+      "label" : {
+        "text" : "Again and again",
+        "translations" : {
+          "de" : "Immer wieder",
+          "ja" : "繰り返す"
+        }
+      },
+      "type" : {
+        "kind" : "bool"
+      },
+      "defaultValue" : false
+    }, {
+      "id" : "fade",
+      "label" : {
+        "text" : "Fades in over",
+        "translations" : {
+          "de" : "Wird lauter über",
+          "ja" : "フェードイン"
+        }
+      },
+      "type" : {
+        "kind" : "int"
+      },
+      "unit" : "ms",
+      "min" : 0,
+      "max" : 600000
+    }, {
+      "id" : "volume",
+      "label" : {
+        "text" : "Volume",
+        "translations" : {
+          "de" : "Lautstärke",
+          "ja" : "音量"
+        }
+      },
+      "type" : {
+        "kind" : "float"
+      },
+      "min" : 0,
+      "max" : 1
+    } ]
+  },
+  "length" : {
+    "kind" : "field",
+    "fields" : [ "fade" ]
+  }
+}, {
+  "type" : "core.cutscene:sound-fade",
+  "version" : 1,
+  "title" : {
+    "en" : "Make a sound louder or quieter",
+    "de" : "Klang lauter oder leiser machen",
+    "ja" : "音量を変える"
+  },
+  "sentence" : {
+    "en" : "The sound on {channel} changes",
+    "de" : "Der Klang auf {channel} ändert sich",
+    "ja" : "{channel}の音量が変わる"
+  },
+  "container" : false,
+  "schema" : {
+    "fields" : [ {
+      "id" : "channel",
+      "label" : {
+        "text" : "Channel",
+        "translations" : {
+          "de" : "Kanal",
+          "ja" : "チャンネル"
+        }
+      },
+      "type" : {
+        "kind" : "text"
+      },
+      "defaultValue" : "music",
+      "maxLength" : 40
+    }, {
+      "id" : "to",
+      "label" : {
+        "text" : "New volume",
+        "translations" : {
+          "de" : "Neue Lautstärke",
+          "ja" : "新しい音量"
+        }
+      },
+      "type" : {
+        "kind" : "float"
+      },
+      "defaultValue" : 0,
+      "min" : 0,
+      "max" : 1
+    }, {
+      "id" : "over",
+      "label" : {
+        "text" : "Over",
+        "translations" : {
+          "de" : "Über",
+          "ja" : "時間"
+        }
+      },
+      "type" : {
+        "kind" : "int"
+      },
+      "unit" : "ms",
+      "defaultValue" : 1000,
+      "min" : 0,
+      "max" : 600000
+    } ]
+  },
+  "length" : {
+    "kind" : "field",
+    "fields" : [ "over" ]
+  }
+}, {
+  "type" : "core.cutscene:sound-stop",
+  "version" : 1,
+  "title" : {
+    "en" : "Stop a sound",
+    "de" : "Klang beenden",
+    "ja" : "音を止める"
+  },
+  "sentence" : {
+    "en" : "{channel} falls silent",
+    "de" : "{channel} verstummt",
+    "ja" : "{channel}が止まる"
+  },
+  "container" : false,
+  "schema" : {
+    "fields" : [ {
+      "id" : "channel",
+      "label" : {
+        "text" : "Channel",
+        "translations" : {
+          "de" : "Kanal",
+          "ja" : "チャンネル"
+        }
+      },
+      "type" : {
+        "kind" : "text"
+      },
+      "defaultValue" : "music",
+      "maxLength" : 40
+    } ]
+  },
+  "length" : {
+    "kind" : "instant"
+  }
+}, {
+  "type" : "core.cutscene:end",
+  "version" : 1,
+  "title" : {
+    "en" : "End the scene",
+    "de" : "Die Szene beenden",
+    "ja" : "シーンを終える"
+  },
+  "sentence" : {
+    "en" : "The scene ends here",
+    "de" : "Die Szene endet hier",
+    "ja" : "シーンはここで終わる"
+  },
+  "container" : false,
+  "schema" : {
+    "fields" : [ ]
+  },
+  "length" : {
+    "kind" : "instant"
+  }
+} ]

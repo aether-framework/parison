@@ -1,0 +1,729 @@
+{
+    "automappingRulesFile": "",
+    "commands": [
+    ],
+    "compatibilityVersion": 1100,
+    "extensionsPath": "extensions",
+    "folders": [
+        "."
+    ],
+    "properties": [
+    ],
+    "propertyTypes": [
+        {
+            "color": "#ffa0a0a4",
+            "drawFill": true,
+            "id": 1,
+            "members": [
+                {
+                    "name": "color",
+                    "type": "color",
+                    "value": ""
+                },
+                {
+                    "name": "intensity",
+                    "type": "float",
+                    "value": 0
+                },
+                {
+                    "name": "radius",
+                    "type": "float",
+                    "value": 0
+                },
+                {
+                    "name": "gradient",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "on_dark",
+                    "type": "float",
+                    "value": 0
+                },
+                {
+                    "name": "off_tod",
+                    "type": "float",
+                    "value": 0
+                },
+                {
+                    "name": "sprite",
+                    "type": "object",
+                    "value": 0
+                },
+                {
+                    "name": "flicker",
+                    "type": "float",
+                    "value": 0
+                },
+                {
+                    "name": "flicker_wave",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "seed",
+                    "type": "float",
+                    "value": 0
+                }
+            ],
+            "name": "lamp",
+            "type": "class",
+            "useAs": [
+                "object"
+            ]
+        },
+        {
+            "color": "#ffa0a0a4",
+            "drawFill": true,
+            "id": 2,
+            "members": [
+                {
+                    "name": "color",
+                    "type": "color",
+                    "value": ""
+                },
+                {
+                    "name": "intensity",
+                    "type": "float",
+                    "value": 0
+                },
+                {
+                    "name": "emissive",
+                    "type": "float",
+                    "value": 0
+                },
+                {
+                    "name": "glow_radius",
+                    "type": "float",
+                    "value": 0
+                },
+                {
+                    "name": "glow_gradient",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "ground_y",
+                    "type": "float",
+                    "value": 0
+                },
+                {
+                    "name": "pool_offset",
+                    "type": "float",
+                    "value": 0
+                },
+                {
+                    "name": "pool_rx",
+                    "type": "float",
+                    "value": 0
+                },
+                {
+                    "name": "pool_ry",
+                    "type": "float",
+                    "value": 0
+                },
+                {
+                    "name": "pool_gradient",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "pool_intensity",
+                    "type": "float",
+                    "value": 0
+                },
+                {
+                    "name": "spill_offset",
+                    "type": "float",
+                    "value": 0
+                },
+                {
+                    "name": "spill_rx",
+                    "type": "float",
+                    "value": 0
+                },
+                {
+                    "name": "spill_ry",
+                    "type": "float",
+                    "value": 0
+                },
+                {
+                    "name": "spill_gradient",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "building",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "glow_from_dark",
+                    "type": "float",
+                    "value": 0
+                },
+                {
+                    "name": "glow_full_dark",
+                    "type": "float",
+                    "value": 0
+                },
+                {
+                    "name": "flicker",
+                    "type": "float",
+                    "value": 0
+                },
+                {
+                    "name": "flicker_wave",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "seed",
+                    "type": "float",
+                    "value": 0
+                }
+            ],
+            "name": "window",
+            "type": "class",
+            "useAs": [
+                "object"
+            ]
+        },
+        {
+            "color": "#ffa0a0a4",
+            "drawFill": true,
+            "id": 3,
+            "members": [
+                {
+                    "name": "color",
+                    "type": "color",
+                    "value": ""
+                },
+                {
+                    "name": "intensity",
+                    "type": "float",
+                    "value": 0
+                },
+                {
+                    "name": "gradient",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "target",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "glow_from_dark",
+                    "type": "float",
+                    "value": 0
+                },
+                {
+                    "name": "glow_full_dark",
+                    "type": "float",
+                    "value": 0
+                },
+                {
+                    "name": "flicker",
+                    "type": "float",
+                    "value": 0
+                },
+                {
+                    "name": "flicker_wave",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "seed",
+                    "type": "float",
+                    "value": 0
+                }
+            ],
+            "name": "spot",
+            "type": "class",
+            "useAs": [
+                "object"
+            ]
+        },
+        {
+            "color": "#ffa0a0a4",
+            "drawFill": true,
+            "id": 4,
+            "members": [
+                {
+                    "name": "color",
+                    "type": "color",
+                    "value": ""
+                },
+                {
+                    "name": "intensity",
+                    "type": "float",
+                    "value": 0
+                },
+                {
+                    "name": "radius",
+                    "type": "float",
+                    "value": 0
+                },
+                {
+                    "name": "radius_flicker",
+                    "type": "float",
+                    "value": 0
+                },
+                {
+                    "name": "gradient",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "source",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "glow_from_dark",
+                    "type": "float",
+                    "value": 0
+                },
+                {
+                    "name": "glow_full_dark",
+                    "type": "float",
+                    "value": 0
+                },
+                {
+                    "name": "flicker",
+                    "type": "float",
+                    "value": 0
+                },
+                {
+                    "name": "flicker_wave",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "seed",
+                    "type": "float",
+                    "value": 0
+                }
+            ],
+            "name": "fire",
+            "type": "class",
+            "useAs": [
+                "object"
+            ]
+        },
+        {
+            "color": "#ffa0a0a4",
+            "drawFill": true,
+            "id": 5,
+            "members": [
+                {
+                    "name": "smoke",
+                    "type": "float",
+                    "value": 0
+                },
+                {
+                    "name": "rate",
+                    "type": "float",
+                    "value": 0
+                },
+                {
+                    "name": "seasons",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "from_tod",
+                    "type": "float",
+                    "value": 0
+                },
+                {
+                    "name": "full_tod",
+                    "type": "float",
+                    "value": 0
+                },
+                {
+                    "name": "building",
+                    "type": "string",
+                    "value": ""
+                }
+            ],
+            "name": "chimney",
+            "type": "class",
+            "useAs": [
+                "object"
+            ]
+        },
+        {
+            "color": "#ffa0a0a4",
+            "drawFill": true,
+            "id": 6,
+            "members": [
+                {
+                    "name": "style",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "strength",
+                    "type": "float",
+                    "value": 0
+                },
+                {
+                    "name": "rate",
+                    "type": "float",
+                    "value": 0
+                },
+                {
+                    "name": "source",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "target",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "seasons",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "seed",
+                    "type": "float",
+                    "value": 0
+                }
+            ],
+            "name": "steam",
+            "type": "class",
+            "useAs": [
+                "object"
+            ]
+        },
+        {
+            "color": "#ffa0a0a4",
+            "drawFill": true,
+            "id": 7,
+            "members": [
+                {
+                    "name": "items",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "max",
+                    "type": "int",
+                    "value": 0
+                },
+                {
+                    "name": "per_day",
+                    "type": "int",
+                    "value": 0
+                }
+            ],
+            "name": "forage_area",
+            "type": "class",
+            "useAs": [
+                "object"
+            ]
+        },
+        {
+            "color": "#ffa0a0a4",
+            "drawFill": true,
+            "id": 8,
+            "members": [
+                {
+                    "name": "item",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "count",
+                    "type": "int",
+                    "value": 0
+                },
+                {
+                    "name": "respawn_days",
+                    "type": "int",
+                    "value": 0
+                }
+            ],
+            "name": "forage_spot",
+            "type": "class",
+            "useAs": [
+                "object"
+            ]
+        },
+        {
+            "color": "#ffa0a0a4",
+            "drawFill": true,
+            "id": 9,
+            "members": [
+                {
+                    "name": "sort_y",
+                    "type": "float",
+                    "value": 0
+                }
+            ],
+            "name": "butterfly_spot",
+            "type": "class",
+            "useAs": [
+                "object"
+            ]
+        },
+        {
+            "color": "#ffa0a0a4",
+            "drawFill": true,
+            "id": 10,
+            "members": [
+                {
+                    "name": "sort_y",
+                    "type": "float",
+                    "value": 0
+                },
+                {
+                    "name": "tree",
+                    "type": "object",
+                    "value": 0
+                },
+                {
+                    "name": "exclusive",
+                    "type": "bool",
+                    "value": false
+                },
+                {
+                    "name": "species",
+                    "type": "int",
+                    "value": 0
+                }
+            ],
+            "name": "bird_perch",
+            "type": "class",
+            "useAs": [
+                "object"
+            ]
+        },
+        {
+            "color": "#ffa0a0a4",
+            "drawFill": true,
+            "id": 11,
+            "members": [
+                {
+                    "name": "sort_y",
+                    "type": "float",
+                    "value": 0
+                },
+                {
+                    "name": "walk",
+                    "type": "float",
+                    "value": 0
+                },
+                {
+                    "name": "object",
+                    "type": "object",
+                    "value": 0
+                }
+            ],
+            "name": "gull_spot",
+            "type": "class",
+            "useAs": [
+                "object"
+            ]
+        },
+        {
+            "color": "#ffa0a0a4",
+            "drawFill": true,
+            "id": 12,
+            "members": [
+                {
+                    "name": "species",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "sprite",
+                    "type": "object",
+                    "value": 0
+                },
+                {
+                    "name": "roam",
+                    "type": "float",
+                    "value": 0
+                },
+                {
+                    "name": "zone",
+                    "type": "object",
+                    "value": 0
+                },
+                {
+                    "name": "group",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "cover",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "circuit",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "zone_water",
+                    "type": "object",
+                    "value": 0
+                },
+                {
+                    "name": "zone_frozen",
+                    "type": "object",
+                    "value": 0
+                },
+                {
+                    "name": "pose",
+                    "type": "string",
+                    "value": ""
+                }
+            ],
+            "name": "critter_home",
+            "type": "class",
+            "useAs": [
+                "object"
+            ]
+        },
+        {
+            "color": "#ffa0a0a4",
+            "drawFill": true,
+            "id": 13,
+            "members": [
+                {
+                    "name": "species",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "sort_y",
+                    "type": "float",
+                    "value": 0
+                },
+                {
+                    "name": "object",
+                    "type": "object",
+                    "value": 0
+                }
+            ],
+            "name": "critter_spot",
+            "type": "class",
+            "useAs": [
+                "object"
+            ]
+        },
+        {
+            "color": "#ffa0a0a4",
+            "drawFill": true,
+            "id": 14,
+            "members": [
+                {
+                    "name": "ground",
+                    "type": "string",
+                    "value": ""
+                }
+            ],
+            "name": "critter_zone",
+            "type": "class",
+            "useAs": [
+                "object"
+            ]
+        },
+        {
+            "color": "#ffa0a0a4",
+            "drawFill": true,
+            "id": 15,
+            "members": [
+                {
+                    "name": "activity",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "mode",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "output",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "input",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "price",
+                    "type": "int",
+                    "value": 0
+                },
+                {
+                    "name": "minutes",
+                    "type": "int",
+                    "value": 0
+                },
+                {
+                    "name": "ready_at",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "slots",
+                    "type": "int",
+                    "value": 0
+                },
+                {
+                    "name": "per_day",
+                    "type": "int",
+                    "value": 0
+                },
+                {
+                    "name": "seasons",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "hours",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "npc",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "requires_flag",
+                    "type": "string",
+                    "value": ""
+                },
+                {
+                    "name": "sprite",
+                    "type": "object",
+                    "value": 0
+                },
+                {
+                    "name": "steam",
+                    "type": "object",
+                    "value": 0
+                }
+            ],
+            "name": "activity",
+            "type": "class",
+            "useAs": [
+                "object"
+            ]
+        }
+    ]
+}

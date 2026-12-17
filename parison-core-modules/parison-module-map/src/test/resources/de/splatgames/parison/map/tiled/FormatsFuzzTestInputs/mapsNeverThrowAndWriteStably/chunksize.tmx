@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" orientation="orthogonal" width="1" height="1" tilewidth="16" tileheight="16" infinite="1" nextlayerid="9" nextobjectid="9">
+ <editorsettings>
+  <chunksize width="65536" height="65536"/>
+ </editorsettings>
+</map>

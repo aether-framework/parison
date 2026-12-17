@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100">
+  <g data-layer="wash">
+    <rect x="8" y="8" width="144" height="84" rx="8" fill="#000" opacity="0.16"/>
+  </g>
+  <g data-layer="ink" fill="none" stroke="#000" stroke-width="1.5" opacity="0.25">
+    <rect x="16.75" y="18.75" width="126.5" height="64.5" rx="3.25"/>
+    <path d="M48 18v66M80 18v66M112 18v66M16 40h128M16 62h128"/>
+  </g>
+  <g data-layer="ink" data-scene="spawn-tile">
+    <rect x="80.75" y="40.75" width="30.5" height="20.5" rx="2.25" fill="none" stroke="#000" stroke-width="1.5"
+        opacity="0.85"/>
+  </g>
+  <g data-layer="accent" data-scene="spawn-point">
+    <path d="M96 42.5c-3.9 0-6.5 2.9-6.5 6.4 0 4.4 6.5 9.6 6.5 9.6s6.5-5.2 6.5-9.6c0-3.5-2.6-6.4-6.5-6.4zm0 4a2.4 2.4 0 1 1 0 4.8 2.4 2.4 0 0 1 0-4.8z"
+        fill="#000" fill-rule="evenodd"/>
+  </g>
+</svg>

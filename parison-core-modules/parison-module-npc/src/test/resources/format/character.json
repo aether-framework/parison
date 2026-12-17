@@ -1,0 +1,152 @@
+{
+  "format" : "parison.character",
+  "formatVersion" : 1,
+  "type" : "core.npc:character",
+  "dataVersion" : 2,
+  "content" : {
+    "key" : "mira",
+    "formerKeys" : [ "mira_old" ],
+    "inherits" : {
+      "archetype" : {
+        "document" : "0190a1b2-c3d4-7e5f-8a9b-0c1d2e3f4a5b"
+      }
+    },
+    "values" : {
+      "name" : {
+        "table" : {
+          "document" : "592ad309-7d98-7a5d-a5b3-f440be1a4792"
+        },
+        "entry" : "6a63fced-b394-7b59-be0b-e7ecd2e8c6b7"
+      },
+      "description" : {
+        "table" : {
+          "document" : "592ad309-7d98-7a5d-a5b3-f440be1a4792"
+        },
+        "entry" : "560e3196-4d19-70cf-aad6-1cf4b95809ec"
+      },
+      "appearance" : {
+        "look" : {
+          "layered" : {
+            "rig" : {
+              "rig" : {
+                "document" : "c54c61ed-9f02-7ba7-b84e-818eb69539d9"
+              }
+            },
+            "bodyType" : "adult",
+            "parts" : {
+              "hair" : {
+                "part" : {
+                  "rig" : {
+                    "document" : "c54c61ed-9f02-7ba7-b84e-818eb69539d9"
+                  },
+                  "part" : "63e0a232-c1bb-7d6e-96f9-86d5223ec9d6"
+                }
+              }
+            },
+            "locked" : false,
+            "recolors" : { }
+          }
+        },
+        "variants" : [ ]
+      },
+      "schedule" : {
+        "planSets" : [ {
+          "id" : "a2626a50-e73b-7e35-910c-47ef15ce9b04",
+          "name" : "Spring",
+          "when" : {
+            "all" : [ ]
+          },
+          "plans" : [ {
+            "id" : "5aa38006-9ee7-719b-8603-4d3669d65580",
+            "name" : "Workday",
+            "when" : {
+              "all" : [ ]
+            },
+            "body" : {
+              "stops" : [ {
+                "id" : "bb8efae9-bee1-71fe-af93-c95798015770",
+                "at" : {
+                  "map" : {
+                    "document" : "1ee88ee9-40ae-7fdf-9993-e7beb252edfc"
+                  },
+                  "object" : "f0f2a763-75e3-7bc0-a9a9-0842e7582a49"
+                },
+                "time" : {
+                  "leaveAt" : 268
+                },
+                "activity" : {
+                  "cast" : {
+                    "document" : "bb0f1798-a377-7418-bfc9-945a02770b39"
+                  },
+                  "activity" : "c74c216a-02f9-77b0-8a18-b094fca8eb98"
+                }
+              }, {
+                "id" : "640bf97b-544b-78b0-84f5-c190c08d7f0f",
+                "at" : {
+                  "map" : {
+                    "document" : "154de301-afca-74e5-adc2-6f161bfba4ce"
+                  },
+                  "object" : "17af330e-4689-769c-8c42-244fb52d94c8"
+                },
+                "time" : {
+                  "arriveBy" : 1321
+                },
+                "facing" : "NORTH"
+              }, {
+                "id" : "84668772-f95c-7a7b-9508-59f97c8c4def",
+                "at" : {
+                  "map" : {
+                    "document" : "154de301-afca-74e5-adc2-6f161bfba4ce"
+                  },
+                  "object" : "66c4e166-498f-7d63-a870-62b87a6d2183"
+                },
+                "time" : {
+                  "arriveBy" : 1237
+                },
+                "facing" : "NORTH"
+              } ]
+            }
+          }, {
+            "id" : "d80d42f2-5cf5-7faf-9189-afa63c98cea2",
+            "name" : "Like a friend",
+            "when" : {
+              "all" : [ ]
+            },
+            "body" : {
+              "reuse" : {
+                "character" : {
+                  "document" : "9a1c1880-ec0a-7f32-b25a-3908bd8e0113"
+                },
+                "plan" : "d3ee5afe-7e8d-776f-b436-3d35f046dff7"
+              }
+            }
+          } ],
+          "onNoPlan" : "STAY_HOME"
+        } ]
+      },
+      "relations" : [ ],
+      "social" : {
+        "romanceable" : true,
+        "gifts" : [ {
+          "id" : "c33057f3-d15e-771c-8a79-4b50361728ca",
+          "item" : "apple",
+          "reaction" : "LOVE"
+        } ]
+      },
+      "walkSpeed" : 0.75
+    },
+    "aspects" : [ {
+      "$payload" : "acme.absent:mood",
+      "version" : 3,
+      "data" : {
+        "z" : 1,
+        "a" : "Ä \"quoted\" </script>"
+      }
+    } ],
+    "fields" : {
+      "voice" : {
+        "asset" : "0487faa4-8234-300c-b11d-4f134c709793"
+      }
+    }
+  }
+}

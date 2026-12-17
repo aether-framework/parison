@@ -1,0 +1,143 @@
+{
+  "about": "Property schemas in their JSON form, shared by the Java and the TypeScript tests: a schema with every value type as the tests read it, one exactly as the Java codec writes it (written), values checked against its fields with the problem expected (null for none), typed values written as Tiled's text and read back, and project types with the schemas of their classes.",
+  "schema": {
+    "closed": false,
+    "fields": [
+      { "name": "title", "type": "text", "label": { "en": "Title", "de": "Titel", "ja": "タイトル" }, "required": true, "pattern": "[A-Za-z ]+", "maxLength": 12 },
+      { "name": "note", "type": "multiline", "label": { "en": "Note" }, "description": { "en": "What the place is for", "de": "Wofür der Ort da ist" } },
+      { "name": "count", "type": "int", "default": "2", "min": 0, "max": 10, "step": 2 },
+      { "name": "radius", "type": "float", "unit": "pixels", "min": 0, "max": 1024, "step": 0.5, "default": "64" },
+      { "name": "delay", "type": "float", "unit": "milliseconds", "min": 0 },
+      { "name": "lit", "type": "bool", "default": "true" },
+      { "name": "tint", "type": "color" },
+      { "name": "face", "type": "enum", "label": { "en": "Facing", "de": "Blickrichtung", "ja": "向き" }, "values": ["down", "up", "left", "right"], "storage": "string", "propertyType": "Facing", "default": "down" },
+      { "name": "dir", "type": "enum", "values": ["North", "East", "South", "West"], "storage": "int", "propertyType": "Direction" },
+      { "name": "mood", "type": "enum", "values": ["calm", "angry", "sad"], "flags": true, "storage": "string", "propertyType": "Mood" },
+      { "name": "seasons", "type": "enum", "values": ["spring", "summer", "autumn", "winter"], "flags": true, "storage": "int", "propertyType": "Seasons" },
+      { "name": "glow", "type": "vector", "arity": 3 },
+      { "name": "kinds", "type": "list", "item": { "name": "", "type": "text" } },
+      { "name": "where", "type": "class", "propertyType": "Point", "members": { "closed": false, "fields": [ { "name": "x", "type": "float", "default": "0.5" } ] } },
+      { "name": "sprite", "type": "file" },
+      { "name": "target", "type": "object", "kinds": ["acme.npc:npc-spot"] },
+      { "name": "home", "type": "location", "kinds": ["acme.npc:npc-spot"] },
+      { "name": "next", "type": "map" },
+      { "name": "item", "type": "reference", "reference": "acme.items/item" }
+    ]
+  },
+  "written": {
+    "closed": true,
+    "fields": [
+      { "name": "title", "type": "text", "label": { "en": "Title", "de": "Titel", "ja": "タイトル" }, "required": true, "pattern": "[A-Za-z ]+", "maxLength": 32 },
+      { "name": "notes", "type": "multiline", "description": { "en": "Notes for the team" } },
+      { "name": "count", "type": "int", "default": "3", "min": 0, "max": 10, "step": 1 },
+      { "name": "radius", "type": "float", "unit": "pixels", "min": 0, "max": 1024, "step": 0.5 },
+      { "name": "hidden", "type": "bool", "default": "false" },
+      { "name": "tint", "type": "color" },
+      { "name": "face", "type": "enum", "default": "down", "values": ["down", "up", "left", "right"], "storage": "string", "propertyType": "Facing" },
+      { "name": "seasons", "type": "enum", "values": ["spring", "summer", "fall", "winter"], "flags": true, "storage": "int" },
+      { "name": "offset", "type": "vector", "unit": "pixels", "arity": 3 },
+      { "name": "tags", "type": "list", "item": { "name": "", "type": "text", "maxLength": 16 } },
+      { "name": "light", "type": "class", "members": { "closed": false, "fields": [{ "name": "intensity", "type": "float", "default": "1", "min": 0, "max": 4 }] }, "propertyType": "Light" },
+      { "name": "sprite", "type": "file" },
+      { "name": "target", "type": "object", "kinds": ["acme.npc:npc-spot"] },
+      { "name": "home", "type": "location", "kinds": ["acme.npc:npc-spot"] },
+      { "name": "destination", "type": "map" },
+      { "name": "item", "type": "reference", "reference": "acme.items/item" },
+      { "name": "gradient", "type": "text", "codec": "acme.lights:gradient" }
+    ]
+  },
+  "checks": [
+    { "field": "title", "text": "Bakery", "problem": null },
+    { "field": "title", "text": "", "problem": { "code": "required" } },
+    { "field": "title", "text": "Bakery 2", "problem": { "code": "pattern" } },
+    { "field": "title", "text": "A very long name", "problem": { "code": "max-length", "limit": 12 } },
+    { "field": "note", "text": "", "problem": null },
+    { "field": "note", "text": "line one\nline two", "problem": null },
+    { "field": "count", "text": "4", "problem": null },
+    { "field": "count", "text": "1.5", "problem": { "code": "integer" } },
+    { "field": "count", "text": "-2", "problem": { "code": "min", "limit": 0 } },
+    { "field": "count", "text": "12", "problem": { "code": "max", "limit": 10 } },
+    { "field": "count", "text": "3", "problem": { "code": "step", "limit": 2 } },
+    { "field": "radius", "text": "64.5", "problem": null },
+    { "field": "radius", "text": "abc", "problem": { "code": "number" } },
+    { "field": "radius", "text": "2000", "problem": { "code": "max", "limit": 1024 } },
+    { "field": "radius", "text": "0.25", "problem": { "code": "step", "limit": 0.5 } },
+    { "field": "delay", "text": "", "problem": null },
+    { "field": "lit", "text": "false", "problem": null },
+    { "field": "lit", "text": "yes", "problem": { "code": "bool" } },
+    { "field": "tint", "text": "#ff8800", "problem": null },
+    { "field": "tint", "text": "#80ff8800", "problem": null },
+    { "field": "tint", "text": "orange", "problem": { "code": "color" } },
+    { "field": "face", "text": "up", "problem": null },
+    { "field": "face", "text": "north", "problem": { "code": "enum" } },
+    { "field": "dir", "text": "2", "problem": null },
+    { "field": "dir", "text": "4", "problem": { "code": "enum" } },
+    { "field": "mood", "text": "calm,sad", "problem": null },
+    { "field": "mood", "text": "calm,happy", "problem": { "code": "enum" } },
+    { "field": "seasons", "text": "9", "problem": null },
+    { "field": "seasons", "text": "16", "problem": { "code": "enum" } },
+    { "field": "glow", "text": "1,0.5,0", "problem": null },
+    { "field": "glow", "text": "1,0.5", "problem": { "code": "vector", "limit": 3 } },
+    { "field": "target", "text": "37", "problem": null },
+    { "field": "target", "text": "door", "problem": { "code": "object" } },
+    { "field": "next", "text": "", "problem": null }
+  ],
+  "tiled": [
+    { "field": "title", "value": "Bakery", "text": "Bakery", "type": "string" },
+    { "field": "count", "value": 4, "text": "4", "type": "int" },
+    { "field": "radius", "value": 0.5, "text": "0.5", "type": "float" },
+    { "field": "lit", "value": false, "text": "false", "type": "bool" },
+    { "field": "tint", "value": "#80ff8800", "text": "#80ff8800", "type": "color" },
+    { "field": "face", "value": ["up"], "text": "up", "type": "string", "propertyType": "Facing" },
+    { "field": "dir", "value": ["South"], "text": "2", "type": "int", "propertyType": "Direction" },
+    { "field": "mood", "value": ["calm", "sad"], "text": "calm,sad", "type": "string", "propertyType": "Mood" },
+    { "field": "seasons", "value": ["spring", "autumn"], "text": "5", "type": "int", "propertyType": "Seasons" },
+    { "field": "glow", "value": [1, 0.5, 0], "text": "1,0.5,0", "type": "string" },
+    { "field": "kinds", "value": "", "text": "", "type": "list" },
+    { "field": "where", "value": "", "text": "", "type": "class", "propertyType": "Point" },
+    { "field": "sprite", "value": "lamp.png", "text": "lamp.png", "type": "file" },
+    { "field": "target", "value": "37", "text": "37", "type": "object" },
+    { "field": "home", "value": "019a0000-0000-7000-8000-000000000001#019a0000-0000-7000-8000-0000000000d1", "text": "019a0000-0000-7000-8000-000000000001#019a0000-0000-7000-8000-0000000000d1", "type": "string" },
+    { "field": "next", "value": "harbor", "text": "harbor", "type": "string" },
+    { "field": "item", "value": "starely:item/rock_crystal", "text": "starely:item/rock_crystal", "type": "string" }
+  ],
+  "types": {
+    "types": [
+      { "id": 1, "name": "Spawn", "type": "class", "color": "#ffa0a0a4", "drawFill": true, "useAs": ["property", "object"],
+        "members": [
+          { "name": "count", "type": "int", "value": { "kind": "number", "text": "0", "members": [], "items": [] }, "unknown": [] },
+          { "name": "where", "type": "class", "propertyType": "Point", "value": { "kind": "object", "text": "", "members": [], "items": [] }, "unknown": [] },
+          { "name": "facing", "type": "int", "propertyType": "Direction", "value": { "kind": "number", "text": "2", "members": [], "items": [] }, "unknown": [] },
+          { "name": "mood", "type": "string", "propertyType": "Mood", "value": { "kind": "string", "text": "calm", "members": [], "items": [] }, "unknown": [] },
+          { "name": "door", "type": "object", "value": { "kind": "number", "text": "0", "members": [], "items": [] }, "unknown": [] },
+          { "name": "label", "type": "string", "value": { "kind": "string", "text": "", "members": [], "items": [] }, "unknown": [] }
+        ],
+        "values": [], "unknown": [] },
+      { "id": 2, "name": "Point", "type": "class", "color": "#ff000000", "drawFill": false, "useAs": ["property"],
+        "members": [ { "name": "x", "type": "float", "value": { "kind": "number", "text": "0.5", "members": [], "items": [] }, "unknown": [] } ],
+        "values": [], "unknown": [] },
+      { "id": 3, "name": "Direction", "type": "enum", "useAs": [], "members": [], "storageType": "int", "values": ["North", "East", "South", "West"], "valuesAsFlags": false, "unknown": [] },
+      { "id": 4, "name": "Mood", "type": "enum", "useAs": [], "members": [], "storageType": "string", "values": ["calm", "angry"], "valuesAsFlags": true, "unknown": [] },
+      { "id": 5, "name": "Loop", "type": "class", "useAs": ["object"],
+        "members": [ { "name": "again", "type": "class", "propertyType": "Loop", "value": { "kind": "object", "text": "", "members": [], "items": [] }, "unknown": [] } ],
+        "values": [], "unknown": [] }
+    ],
+    "unknown": []
+  },
+  "classes": {
+    "Spawn": {
+      "closed": false,
+      "fields": [
+        { "name": "count", "type": "int", "default": "0" },
+        { "name": "where", "type": "class", "propertyType": "Point", "members": { "closed": false, "fields": [ { "name": "x", "type": "float", "default": "0.5" } ] } },
+        { "name": "facing", "type": "enum", "default": "2", "values": ["North", "East", "South", "West"], "storage": "int", "propertyType": "Direction" },
+        { "name": "mood", "type": "enum", "default": "calm", "values": ["calm", "angry"], "flags": true, "storage": "string", "propertyType": "Mood" },
+        { "name": "door", "type": "object", "default": "0" },
+        { "name": "label", "type": "text" }
+      ]
+    },
+    "Point": { "closed": false, "fields": [ { "name": "x", "type": "float", "default": "0.5" } ] },
+    "Loop": { "closed": false, "fields": [ { "name": "again", "type": "class", "propertyType": "Loop", "members": { "closed": false, "fields": [] } } ] }
+  },
+  "objectClasses": ["Loop", "Spawn"]
+}

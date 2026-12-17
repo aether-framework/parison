@@ -1,0 +1,637 @@
+[
+  {
+    "name": "an empty conversation",
+    "accepted": true,
+    "dialog": {}
+  },
+  {
+    "name": "a key, a note and no nodes",
+    "accepted": true,
+    "dialog": {
+      "key": "greeting",
+      "note": "At the well",
+      "cast": [],
+      "nodes": []
+    }
+  },
+  {
+    "name": "a key that is a number",
+    "accepted": false,
+    "dialog": {
+      "key": 5
+    }
+  },
+  {
+    "name": "a key that is null",
+    "accepted": true,
+    "dialog": {
+      "key": null
+    }
+  },
+  {
+    "name": "a note that is a number",
+    "accepted": false,
+    "dialog": {
+      "note": 5
+    }
+  },
+  {
+    "name": "a note that is null",
+    "accepted": true,
+    "dialog": {
+      "note": null
+    }
+  },
+  {
+    "name": "nodes that are no list",
+    "accepted": false,
+    "dialog": {
+      "nodes": {
+        "id": "a"
+      }
+    }
+  },
+  {
+    "name": "nodes that are null",
+    "accepted": true,
+    "dialog": {
+      "nodes": null
+    }
+  },
+  {
+    "name": "a cast that is no list",
+    "accepted": false,
+    "dialog": {
+      "cast": "mira"
+    }
+  },
+  {
+    "name": "a cast that is null",
+    "accepted": true,
+    "dialog": {
+      "cast": null
+    }
+  },
+  {
+    "name": "a node that is no object",
+    "accepted": false,
+    "dialog": {
+      "nodes": [
+        {
+          "id": "a",
+          "kind": "end"
+        },
+        "b"
+      ]
+    }
+  },
+  {
+    "name": "a node that is null",
+    "accepted": false,
+    "dialog": {
+      "nodes": [
+        null
+      ]
+    }
+  },
+  {
+    "name": "a node without an id",
+    "accepted": false,
+    "dialog": {
+      "nodes": [
+        {
+          "kind": "end"
+        }
+      ]
+    }
+  },
+  {
+    "name": "a node whose id is a number",
+    "accepted": false,
+    "dialog": {
+      "nodes": [
+        {
+          "id": 5,
+          "kind": "end"
+        }
+      ]
+    }
+  },
+  {
+    "name": "a node whose id is null",
+    "accepted": false,
+    "dialog": {
+      "nodes": [
+        {
+          "id": null,
+          "kind": "end"
+        }
+      ]
+    }
+  },
+  {
+    "name": "a node with an empty id",
+    "accepted": false,
+    "dialog": {
+      "nodes": [
+        {
+          "id": "",
+          "kind": "end"
+        }
+      ]
+    }
+  },
+  {
+    "name": "a node id with a capital and a space",
+    "accepted": false,
+    "dialog": {
+      "nodes": [
+        {
+          "id": "A b",
+          "kind": "end"
+        }
+      ]
+    }
+  },
+  {
+    "name": "a node id that starts with a hyphen",
+    "accepted": false,
+    "dialog": {
+      "nodes": [
+        {
+          "id": "-a",
+          "kind": "end"
+        }
+      ]
+    }
+  },
+  {
+    "name": "a node id that ends with a line break",
+    "accepted": false,
+    "dialog": {
+      "nodes": [
+        {
+          "id": "a\n",
+          "kind": "end"
+        }
+      ]
+    }
+  },
+  {
+    "name": "a node id of 36 characters",
+    "accepted": true,
+    "dialog": {
+      "nodes": [
+        {
+          "id": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+          "kind": "end"
+        }
+      ]
+    }
+  },
+  {
+    "name": "a node id of 37 characters",
+    "accepted": false,
+    "dialog": {
+      "nodes": [
+        {
+          "id": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+          "kind": "end"
+        }
+      ]
+    }
+  },
+  {
+    "name": "two nodes with the same id",
+    "accepted": false,
+    "dialog": {
+      "nodes": [
+        {
+          "id": "a",
+          "kind": "end"
+        },
+        {
+          "id": "b",
+          "kind": "end"
+        },
+        {
+          "id": "a",
+          "kind": "sing"
+        }
+      ]
+    }
+  },
+  {
+    "name": "a node whose name is null",
+    "accepted": true,
+    "dialog": {
+      "nodes": [
+        {
+          "id": "a",
+          "kind": "end",
+          "name": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "a node whose name is a number",
+    "accepted": false,
+    "dialog": {
+      "nodes": [
+        {
+          "id": "a",
+          "kind": "end",
+          "name": 5
+        }
+      ]
+    }
+  },
+  {
+    "name": "a node whose place is null",
+    "accepted": true,
+    "dialog": {
+      "nodes": [
+        {
+          "id": "a",
+          "kind": "end",
+          "in": null
+        }
+      ]
+    }
+  },
+  {
+    "name": "a node whose place is a text",
+    "accepted": false,
+    "dialog": {
+      "nodes": [
+        {
+          "id": "a",
+          "kind": "end",
+          "in": "b"
+        }
+      ]
+    }
+  },
+  {
+    "name": "a node whose place names nothing",
+    "accepted": true,
+    "dialog": {
+      "nodes": [
+        {
+          "id": "a",
+          "kind": "end",
+          "in": {}
+        }
+      ]
+    }
+  },
+  {
+    "name": "a node whose place holds null",
+    "accepted": true,
+    "dialog": {
+      "nodes": [
+        {
+          "id": "a",
+          "kind": "end",
+          "in": {
+            "node": null,
+            "outcome": null
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "a node whose place holds a number for the node",
+    "accepted": false,
+    "dialog": {
+      "nodes": [
+        {
+          "id": "a",
+          "kind": "end",
+          "in": {
+            "node": 5,
+            "outcome": "then"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "a node whose place holds a number for the outcome",
+    "accepted": false,
+    "dialog": {
+      "nodes": [
+        {
+          "id": "a",
+          "kind": "end",
+          "in": {
+            "node": "b",
+            "outcome": 5
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "a node in one that is gone",
+    "accepted": true,
+    "dialog": {
+      "nodes": [
+        {
+          "id": "a",
+          "kind": "end",
+          "in": {
+            "node": "gone",
+            "outcome": "then"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "a node of a newer kind",
+    "accepted": true,
+    "dialog": {
+      "nodes": [
+        {
+          "id": "a",
+          "kind": "sing",
+          "song": [
+            1
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "name": "a node without a kind",
+    "accepted": true,
+    "dialog": {
+      "nodes": [
+        {
+          "id": "a"
+        }
+      ]
+    }
+  },
+  {
+    "name": "a node whose kind is a number",
+    "accepted": true,
+    "dialog": {
+      "nodes": [
+        {
+          "id": "a",
+          "kind": 5
+        }
+      ]
+    }
+  },
+  {
+    "name": "a line that is no object",
+    "accepted": true,
+    "dialog": {
+      "nodes": [
+        {
+          "id": "a",
+          "kind": "line",
+          "line": 5
+        }
+      ]
+    }
+  },
+  {
+    "name": "a call that does not say whether it waits",
+    "accepted": true,
+    "dialog": {
+      "nodes": [
+        {
+          "id": "a",
+          "kind": "call",
+          "scene": {
+            "document": "d"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "a choice with a malformed answer id",
+    "accepted": true,
+    "dialog": {
+      "nodes": [
+        {
+          "id": "a",
+          "kind": "choice",
+          "choice": {
+            "answers": [
+              {
+                "id": "A b"
+              },
+              {
+                "id": "no"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "a cast of a character, the player and somebody without a character",
+    "accepted": true,
+    "dialog": {
+      "cast": [
+        {
+          "id": "mira",
+          "who": {
+            "character": {
+              "document": "d"
+            }
+          }
+        },
+        {
+          "id": "you",
+          "who": {
+            "player": true
+          }
+        },
+        {
+          "id": "guard",
+          "who": {
+            "extra": "Guard"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "a participant that is no object",
+    "accepted": false,
+    "dialog": {
+      "cast": [
+        "mira"
+      ]
+    }
+  },
+  {
+    "name": "a participant without an id",
+    "accepted": false,
+    "dialog": {
+      "cast": [
+        {
+          "who": {
+            "player": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "a participant with a malformed id",
+    "accepted": false,
+    "dialog": {
+      "cast": [
+        {
+          "id": "Mira",
+          "who": {
+            "player": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "a participant id of 36 characters",
+    "accepted": true,
+    "dialog": {
+      "cast": [
+        {
+          "id": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+          "who": {
+            "player": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "a participant id of 37 characters",
+    "accepted": false,
+    "dialog": {
+      "cast": [
+        {
+          "id": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+          "who": {
+            "player": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "two participants with the same id",
+    "accepted": false,
+    "dialog": {
+      "cast": [
+        {
+          "id": "a",
+          "who": {
+            "player": true
+          }
+        },
+        {
+          "id": "a",
+          "who": {
+            "extra": "Guard"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "a participant that cannot be read with the id of another",
+    "accepted": false,
+    "dialog": {
+      "cast": [
+        {
+          "id": "a",
+          "who": {
+            "player": true
+          }
+        },
+        {
+          "id": "a",
+          "who": {}
+        }
+      ]
+    }
+  },
+  {
+    "name": "a participant who is nobody",
+    "accepted": true,
+    "dialog": {
+      "cast": [
+        {
+          "id": "a",
+          "who": {}
+        }
+      ]
+    }
+  },
+  {
+    "name": "a participant without who",
+    "accepted": true,
+    "dialog": {
+      "cast": [
+        {
+          "id": "a"
+        }
+      ]
+    }
+  },
+  {
+    "name": "a participant who is two kinds at once",
+    "accepted": true,
+    "dialog": {
+      "cast": [
+        {
+          "id": "a",
+          "who": {
+            "extra": "Guard",
+            "player": true
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "a participant with an empty name",
+    "accepted": true,
+    "dialog": {
+      "cast": [
+        {
+          "id": "a",
+          "who": {
+            "extra": ""
+          }
+        }
+      ]
+    }
+  },
+  {
+    "name": "a participant of a newer kind",
+    "accepted": true,
+    "dialog": {
+      "cast": [
+        {
+          "id": "a",
+          "who": {
+            "crowd": 3
+          }
+        }
+      ]
+    }
+  }
+]

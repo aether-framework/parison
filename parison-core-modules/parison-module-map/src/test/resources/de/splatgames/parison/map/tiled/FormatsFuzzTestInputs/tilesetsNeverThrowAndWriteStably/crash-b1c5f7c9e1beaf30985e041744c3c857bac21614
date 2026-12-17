@@ -1,0 +1,6 @@
+<!--><!#--><?x-l versi8"?>
+<tileset version="0.10" tiledversion="1.11.1" name="south41" firstgid="160" tiargin="0">
+ <grid spacingon="orthogonal" width="1" height="1"/>
+ <tile id="21">
+  </tile>
+</tileset>

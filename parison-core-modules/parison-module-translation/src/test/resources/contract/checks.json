@@ -1,0 +1,585 @@
+{
+  "checks": [
+    {
+      "case": "equal texts pass every check",
+      "source": "Fire!",
+      "text": "Fire!",
+      "findings": []
+    },
+    {
+      "case": "a plain translation passes",
+      "source": "Start",
+      "text": "Starten",
+      "findings": []
+    },
+    {
+      "case": "at the maximum length",
+      "source": "Fire",
+      "text": "Feuer",
+      "maxLength": 5,
+      "findings": []
+    },
+    {
+      "case": "one over the maximum length",
+      "source": "Fire!",
+      "text": "Feuer!",
+      "maxLength": 5,
+      "findings": [
+        {
+          "id": "maxLength",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "case": "length counts code points: four astral characters fit four",
+      "source": "Ha",
+      "text": "𠮷𠮷𠮷𠮷",
+      "maxLength": 4,
+      "findings": []
+    },
+    {
+      "case": "length counts code points: a combining mark is a code point",
+      "source": "Cafe",
+      "text": "Café",
+      "maxLength": 4,
+      "findings": [
+        {
+          "id": "maxLength",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "case": "a source over the maximum length is a warning",
+      "source": null,
+      "text": "Hello there",
+      "maxLength": 5,
+      "isSource": true,
+      "findings": [
+        {
+          "id": "maxLength",
+          "severity": "warning"
+        }
+      ]
+    },
+    {
+      "case": "a source at the maximum length passes",
+      "source": null,
+      "text": "Hello",
+      "maxLength": 5,
+      "isSource": true,
+      "findings": []
+    },
+    {
+      "case": "without a source only the length is checked",
+      "source": null,
+      "text": "  Hallo {x}  ",
+      "maxLength": 3,
+      "findings": [
+        {
+          "id": "maxLength",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "case": "without a source nothing else fails",
+      "source": null,
+      "text": "  Hallo {x}.  \n",
+      "findings": []
+    },
+    {
+      "case": "a blank source counts as none",
+      "source": "   ",
+      "text": "Hallo {x}",
+      "findings": []
+    },
+    {
+      "case": "a named placeholder kept",
+      "source": "Hello {player}",
+      "text": "Hallo {player}",
+      "findings": []
+    },
+    {
+      "case": "a named placeholder missing",
+      "source": "Hello {player}",
+      "text": "Hallo",
+      "findings": [
+        {
+          "id": "placeholderMissing",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "case": "a placeholder renamed is missing and extra",
+      "source": "Hello {player}",
+      "text": "Hallo {spieler}",
+      "findings": [
+        {
+          "id": "placeholderMissing",
+          "severity": "error"
+        },
+        {
+          "id": "placeholderExtra",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "case": "an extra placeholder",
+      "source": "Hello",
+      "text": "Hallo {player}",
+      "findings": [
+        {
+          "id": "placeholderExtra",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "case": "numbered placeholders in another order",
+      "source": "{0} of {1}",
+      "text": "{1} von {0}",
+      "findings": []
+    },
+    {
+      "case": "double braces are one placeholder",
+      "source": "Hi {{name}}",
+      "text": "Hallo {{name}}",
+      "findings": []
+    },
+    {
+      "case": "double braces are not single braces",
+      "source": "Hi {{name}}",
+      "text": "Hallo {name}",
+      "findings": [
+        {
+          "id": "placeholderMissing",
+          "severity": "error"
+        },
+        {
+          "id": "placeholderExtra",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "case": "printf placeholders",
+      "source": "%s has %d coins and %.2f%%",
+      "text": "%s hat %d Münzen und %.2f %%",
+      "findings": []
+    },
+    {
+      "case": "a positional printf placeholder",
+      "source": "%1$s and %2$s",
+      "text": "%2$s und %1$s",
+      "findings": []
+    },
+    {
+      "case": "printf counts repetitions",
+      "source": "%s and %s",
+      "text": "%s und",
+      "findings": [
+        {
+          "id": "placeholderMissing",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "case": "an escaped percent sign is no placeholder",
+      "source": "100%",
+      "text": "100 %%",
+      "findings": []
+    },
+    {
+      "case": "percent signs before a letter after an escape",
+      "source": "50%%s",
+      "text": "50%%s",
+      "findings": []
+    },
+    {
+      "case": "a percent sign before a space is text",
+      "source": "100 % sure",
+      "text": "100 % sicher",
+      "findings": []
+    },
+    {
+      "case": "braces around a space are text",
+      "source": "{ not }",
+      "text": "{ nicht }",
+      "findings": []
+    },
+    {
+      "case": "a placeholder twice in the source needs both",
+      "source": "{a} and {a}",
+      "text": "{a}",
+      "findings": [
+        {
+          "id": "placeholderMissing",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "case": "case matters",
+      "source": "{Player}",
+      "text": "{player}",
+      "findings": [
+        {
+          "id": "placeholderMissing",
+          "severity": "error"
+        },
+        {
+          "id": "placeholderExtra",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "case": "tags kept",
+      "source": "<b>Fire</b>!",
+      "text": "<b>Feuer</b>!",
+      "findings": []
+    },
+    {
+      "case": "a tag missing",
+      "source": "<b>Fire</b>!",
+      "text": "Feuer!",
+      "findings": [
+        {
+          "id": "tags",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "case": "tags crossed",
+      "source": "<b><i>Fire</i></b>",
+      "text": "<b><i>Feuer</b></i>",
+      "findings": [
+        {
+          "id": "tags",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "case": "tags in another order, nested correctly",
+      "source": "<b>a</b> <i>b</i>",
+      "text": "<i>b</i> <b>a</b>",
+      "findings": []
+    },
+    {
+      "case": "a self-closing tag",
+      "source": "Line<br/>two",
+      "text": "Zeile<br/>zwei",
+      "findings": []
+    },
+    {
+      "case": "a self-closing tag with a space",
+      "source": "Line<br />two",
+      "text": "Zeile<br/>zwei",
+      "findings": [
+        {
+          "id": "tags",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "case": "rich text tags with values",
+      "source": "<color=#ff0000>Fire</color>",
+      "text": "<color=#ff0000>Feuer</color>",
+      "findings": []
+    },
+    {
+      "case": "a changed tag value",
+      "source": "<color=red>Fire</color>",
+      "text": "<color=blue>Feuer</color>",
+      "findings": [
+        {
+          "id": "tags",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "case": "an unbalanced source is compared only by its tags",
+      "source": "<b>Fire",
+      "text": "<b>Feuer",
+      "findings": []
+    },
+    {
+      "case": "a comparison sign is not a tag",
+      "source": "a < b > c",
+      "text": "a < b > c",
+      "findings": []
+    },
+    {
+      "case": "a tag and a placeholder together",
+      "source": "<b>{name}</b>",
+      "text": "{name}",
+      "findings": [
+        {
+          "id": "tags",
+          "severity": "error"
+        }
+      ]
+    },
+    {
+      "case": "a trailing space missing",
+      "source": "Name: ",
+      "text": "Name:",
+      "findings": [
+        {
+          "id": "whitespace",
+          "severity": "warning"
+        }
+      ]
+    },
+    {
+      "case": "a leading space added",
+      "source": "Name",
+      "text": " Name",
+      "findings": [
+        {
+          "id": "whitespace",
+          "severity": "warning"
+        }
+      ]
+    },
+    {
+      "case": "the same leading and trailing white space",
+      "source": "  Name\t",
+      "text": "  Name\t",
+      "findings": []
+    },
+    {
+      "case": "a different kind of trailing white space",
+      "source": "Name ",
+      "text": "Name　",
+      "findings": [
+        {
+          "id": "whitespace",
+          "severity": "warning"
+        }
+      ]
+    },
+    {
+      "case": "a no-break space is not white space",
+      "source": "Name",
+      "text": "Name ",
+      "findings": []
+    },
+    {
+      "case": "an exclamation mark missing",
+      "source": "Fire!",
+      "text": "Feuer",
+      "findings": [
+        {
+          "id": "punctuation",
+          "severity": "warning"
+        }
+      ]
+    },
+    {
+      "case": "full-width punctuation counts as equal",
+      "source": "Fire!",
+      "text": "火を灯せ！",
+      "findings": []
+    },
+    {
+      "case": "an ideographic full stop counts as a full stop",
+      "source": "Done.",
+      "text": "完了。",
+      "findings": []
+    },
+    {
+      "case": "a question mark against a full-width one",
+      "source": "Ready?",
+      "text": "準備はいい？",
+      "findings": []
+    },
+    {
+      "case": "an ellipsis against three dots",
+      "source": "Loading...",
+      "text": "読み込み中…",
+      "findings": []
+    },
+    {
+      "case": "a full stop added",
+      "source": "Start",
+      "text": "Starten.",
+      "findings": [
+        {
+          "id": "punctuation",
+          "severity": "warning"
+        }
+      ]
+    },
+    {
+      "case": "question and exclamation in other order",
+      "source": "What?!",
+      "text": "Was!?",
+      "findings": [
+        {
+          "id": "punctuation",
+          "severity": "warning"
+        }
+      ]
+    },
+    {
+      "case": "punctuation before trailing white space",
+      "source": "Fire! ",
+      "text": "Feuer! ",
+      "findings": []
+    },
+    {
+      "case": "a comma against an ideographic comma",
+      "source": "First,",
+      "text": "最初、",
+      "findings": []
+    },
+    {
+      "case": "a colon against a full-width colon",
+      "source": "Name:",
+      "text": "名前：",
+      "findings": []
+    },
+    {
+      "case": "a closing quote ends both",
+      "source": "\"Fire!\"",
+      "text": "„Feuer“",
+      "findings": []
+    },
+    {
+      "case": "two spaces where the source has none",
+      "source": "Fire now",
+      "text": "Feuer  jetzt",
+      "findings": [
+        {
+          "id": "doubleSpace",
+          "severity": "warning"
+        }
+      ]
+    },
+    {
+      "case": "two spaces where the source has two",
+      "source": "Fire  now",
+      "text": "Feuer  jetzt",
+      "findings": []
+    },
+    {
+      "case": "two ideographic spaces are not checked",
+      "source": "Fire now",
+      "text": "火　　今",
+      "findings": []
+    },
+    {
+      "case": "a line break missing",
+      "source": "Line one\nline two",
+      "text": "Zeile eins Zeile zwei",
+      "findings": [
+        {
+          "id": "lineBreaks",
+          "severity": "warning"
+        }
+      ]
+    },
+    {
+      "case": "a CRLF counts as one line break",
+      "source": "a\nb",
+      "text": "a\r\nb",
+      "findings": []
+    },
+    {
+      "case": "a lone carriage return counts as one",
+      "source": "a\nb",
+      "text": "a\rb",
+      "findings": []
+    },
+    {
+      "case": "CR CR LF counts as two",
+      "source": "a\n\nb",
+      "text": "a\r\r\nb",
+      "findings": []
+    },
+    {
+      "case": "an extra line break",
+      "source": "Fire",
+      "text": "Feuer\n",
+      "findings": [
+        {
+          "id": "whitespace",
+          "severity": "warning"
+        },
+        {
+          "id": "lineBreaks",
+          "severity": "warning"
+        }
+      ]
+    },
+    {
+      "case": "every warning at once",
+      "source": "Hello, {name}!",
+      "text": " Hallo,  {name} \n",
+      "findings": [
+        {
+          "id": "whitespace",
+          "severity": "warning"
+        },
+        {
+          "id": "punctuation",
+          "severity": "warning"
+        },
+        {
+          "id": "doubleSpace",
+          "severity": "warning"
+        },
+        {
+          "id": "lineBreaks",
+          "severity": "warning"
+        }
+      ]
+    },
+    {
+      "case": "errors come before warnings, in check order",
+      "source": "<b>{a}</b>!",
+      "text": "{b}  ",
+      "maxLength": 4,
+      "findings": [
+        {
+          "id": "maxLength",
+          "severity": "error"
+        },
+        {
+          "id": "placeholderMissing",
+          "severity": "error"
+        },
+        {
+          "id": "placeholderExtra",
+          "severity": "error"
+        },
+        {
+          "id": "tags",
+          "severity": "error"
+        },
+        {
+          "id": "whitespace",
+          "severity": "warning"
+        },
+        {
+          "id": "punctuation",
+          "severity": "warning"
+        },
+        {
+          "id": "doubleSpace",
+          "severity": "warning"
+        }
+      ]
+    }
+  ]
+}

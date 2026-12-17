@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📖 Guides
+    url: https://github.com/aether-framework/parison/tree/main/docs
+    about: Running a server, configuration, agents, importing files and writing modules.
+  - name: 🔒 Report a security vulnerability
+    url: https://github.com/aether-framework/parison/security/advisories/new
+    about: Report privately. Never in a public issue.
+  - name: 🤝 Contributing
+    url: https://github.com/aether-framework/parison/blob/main/CONTRIBUTING.md
+    about: How to build the project, the checks it runs, and how a change gets reviewed.

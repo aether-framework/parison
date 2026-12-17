@@ -1,0 +1,8 @@
+{
+  "name": "cjs-hooks",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A CommonJS hook library that requires React, as use-sync-external-store/shim does; the tests copy it into a fixture's node_modules.",
+  "license": "Apache-2.0",
+  "main": "index.cjs"
+}

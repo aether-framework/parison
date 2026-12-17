@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:parison:schema:cutscene-scene:1",
+  "title": "Parison scene, open format, version 1",
+  "description": "The file scene.json of a scene exported in the open format parison-scene. Reading help for engine developers: within version 1 fields and kinds are only added, so a reader keeps going past fields it does not know. Whatever changes the meaning gets a new name in requires.",
+  "type": "object",
+  "required": ["format", "version", "scene", "cast", "keys", "steps", "lost", "problems", "adds", "requires"],
+  "properties": {
+    "format": {"const": "parison.scene", "description": "Always parison.scene."},
+    "version": {"const": 1, "description": "The version of the format."},
+    "scene": {
+      "type": "object",
+      "description": "The scene itself: its document id, its name and everything stored but the steps.",
+      "required": ["id", "name", "stored"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1, "description": "The id of the scene's document."},
+        "name": {"type": "string", "description": "The scene's name as people read it."},
+        "stored": {
+          "type": "object",
+          "description": "The scene as Parison stores it, without steps: key, map, trigger, world, skippable, depth, cast and any field a later version adds.",
+          "properties": {
+            "key": {"type": "string", "description": "The scene's name for code, such as festival_opening."},
+            "skippable": {"type": "boolean", "description": "false when the player may not skip the scene; missing means true."},
+            "cast": {"type": "array", "items": {"type": "object", "required": ["id"]}, "description": "Who plays in the scene, as stored."},
+            "trigger": {"type": "object", "description": "What starts the scene: kind, place, who, scene, when, once."},
+            "world": {"type": "object", "description": "How the world differs while the scene plays."}
+          }
+        }
+      }
+    },
+    "cast": {
+      "type": "array",
+      "description": "Who plays in the scene, with the key of their character and where they start, when that is known.",
+      "items": {
+        "type": "object",
+        "required": ["id", "key"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1, "description": "The id steps name the member by."},
+          "key": {"type": "string", "description": "The key of the character, or the member's id when the character has none."},
+          "start": {"$ref": "#/$defs/position"}
+        }
+      }
+    },
+    "keys": {
+      "type": "object",
+      "description": "The keys of flags and variables by their id, for engines that name them in plain text.",
+      "properties": {
+        "flags": {"$ref": "#/$defs/names"},
+        "variables": {"$ref": "#/$defs/names"}
+      }
+    },
+    "steps": {"type": "array", "items": {"$ref": "#/$defs/step"}, "description": "The steps in reading order; steps inside an answer stand in its steps."},
+    "lost": {"type": "array", "items": {"$ref": "#/$defs/step"}, "description": "Steps that lie where no path leads, so they never play; each keeps its in."},
+    "problems": {"type": "array", "items": {"$ref": "#/$defs/problem"}, "description": "What the check found and what the export noticed, in words. Problems never block an export."},
+    "adds": {"type": "array", "items": {"type": "string"}, "description": "The kinds of steps no core kind is, such as acme.shop:give."},
+    "requires": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "The parts of the format the scene needs beyond plain steps, such as conditions, timing and outcomes. A reader refuses the file when it does not know one."
+    },
+    "flashing": {
+      "type": "object",
+      "description": "Present when somebody confirmed the scene's strong flashing before the export.",
+      "required": ["confirmed"],
+      "properties": {"confirmed": {"type": "string", "minLength": 1, "description": "The yes, kept with the numbers it was given for."}}
+    }
+  },
+  "$defs": {
+    "names": {
+      "type": "object",
+      "additionalProperties": {"type": "string"},
+      "description": "Keys by id."
+    },
+    "step": {
+      "type": "object",
+      "description": "One step: its timing, its kind with its own version and data, its texts and what it changes.",
+      "required": ["id"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1, "description": "Unique in the scene."},
+        "in": {"type": "object", "description": "Only in lost: the step or answer the step lies in."},
+        "when": {"$ref": "#/$defs/condition"},
+        "start": {
+          "type": "object",
+          "description": "When the step starts; missing means after the step before it.",
+          "properties": {
+            "with": {"type": "string", "description": "Starts together with this step."},
+            "after": {"type": "string", "description": "Starts after this step."},
+            "delay": {"type": "integer", "minimum": 0, "description": "Milliseconds later."}
+          }
+        },
+        "length": {"type": "integer", "minimum": 0, "description": "How long the step lasts, in milliseconds, when it is set."},
+        "holds": {"type": "boolean", "description": "false: the steps after it do not wait for it."},
+        "note": {"type": "string", "description": "The author's note."},
+        "kind": {"type": "string", "description": "The kind of step, such as core.cutscene:walk."},
+        "version": {"type": "integer", "minimum": 1, "description": "The version of the kind's data."},
+        "data": {"description": "The kind's own data, as its module stores it."},
+        "texts": {"type": "object", "additionalProperties": {"type": "string"}, "description": "The step's texts by name; each value is a key in strings/<language>.json."},
+        "changes": {"$ref": "#/$defs/changes"},
+        "outcomes": {"type": "array", "items": {"$ref": "#/$defs/outcome"}, "description": "The answers of a choice or the ways of an if."}
+      }
+    },
+    "outcome": {
+      "type": "object",
+      "description": "One answer or way, with its condition, its words, its changes and its steps.",
+      "required": ["id", "changes", "steps"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1, "description": "Unique in its step."},
+        "when": {"$ref": "#/$defs/condition"},
+        "text": {"type": "string", "description": "The key of its words in strings/<language>.json."},
+        "changes": {"$ref": "#/$defs/changes"},
+        "steps": {"type": "array", "items": {"$ref": "#/$defs/step"}, "description": "The steps it plays."}
+      }
+    },
+    "changes": {
+      "description": "What the step changes when it ends, or unknown when only the engine of its kind knows.",
+      "oneOf": [
+        {"const": "unknown"},
+        {"type": "array", "items": {"$ref": "#/$defs/change"}}
+      ]
+    },
+    "change": {
+      "type": "object",
+      "description": "One change: of the world, of where someone is, of where someone looks, someone leaving, or another map.",
+      "properties": {
+        "world": {"type": "object", "required": ["set"], "description": "A change of the game: set is flag, variable, input, time or fact.", "properties": {"set": {"type": "string"}}},
+        "placed": {"type": "string", "description": "The cast member now standing at at."},
+        "turned": {"type": "string", "description": "The cast member who turned."},
+        "at": {"$ref": "#/$defs/spot"},
+        "toward": {"$ref": "#/$defs/spot"},
+        "facing": {"enum": ["north", "east", "south", "west"], "description": "Where they look."},
+        "left": {"type": "string", "description": "The cast member who left the picture."},
+        "map": {"type": "string", "description": "The id of the map the scene goes on on."}
+      },
+      "anyOf": [
+        {"required": ["world"]},
+        {"required": ["placed", "at"]},
+        {"required": ["turned"]},
+        {"required": ["left"]},
+        {"required": ["map"]}
+      ]
+    },
+    "spot": {
+      "type": "object",
+      "description": "A spot as stored: at is place, cell, free or near. on is where it lies, when Parison knows.",
+      "required": ["at"],
+      "properties": {
+        "at": {"type": "string", "description": "place, cell, free or near; a later version may add one."},
+        "who": {"type": "string", "description": "near: the cast member."},
+        "direction": {"description": "near: the side, as a step of x and y."},
+        "layer": {"type": "string"},
+        "on": {"$ref": "#/$defs/position"}
+      }
+    },
+    "position": {
+      "type": "object",
+      "description": "A point on a map, in pixels, with its cell and place when they are known.",
+      "required": ["map", "x", "y"],
+      "properties": {
+        "map": {"type": "string", "description": "The id of the map."},
+        "x": {"type": "number"},
+        "y": {"type": "number"},
+        "cell": {"type": "array", "prefixItems": [{"type": "integer"}, {"type": "integer"}], "minItems": 2, "maxItems": 2},
+        "place": {"type": "string", "description": "The name of the place."},
+        "layer": {"type": "string"}
+      }
+    },
+    "condition": {
+      "description": "A condition: all, any and not of others, or a term such as core.world/flag about a subject.",
+      "type": "object",
+      "oneOf": [
+        {"required": ["all"], "properties": {"all": {"type": "array", "items": {"$ref": "#/$defs/condition"}}}},
+        {"required": ["any"], "properties": {"any": {"type": "array", "items": {"$ref": "#/$defs/condition"}}}},
+        {"required": ["not"], "properties": {"not": {"$ref": "#/$defs/condition"}}},
+        {
+          "required": ["term", "subject"],
+          "properties": {
+            "term": {"type": "string", "pattern": "^[^/]+/.+$", "description": "<module id>/<name>, such as core.world/flag."},
+            "subject": {"description": "this, here, player, or an object with character."},
+            "params": {"type": "object", "description": "The term's parameters, such as flag and value."}
+          }
+        }
+      ]
+    },
+    "problem": {
+      "type": "object",
+      "description": "Something a person should know about the export, in English, German and Japanese.",
+      "required": ["code", "severity", "steps", "message"],
+      "properties": {
+        "code": {"type": "string", "description": "Such as text-missing, kind-unknown, step-lost or changes-unknown, or a code of the check."},
+        "severity": {"enum": ["error", "warning", "info"]},
+        "steps": {"type": "array", "items": {"type": "string"}, "description": "The ids of the steps it is about."},
+        "place": {"type": "string", "description": "Where in the scene the check found it."},
+        "message": {
+          "type": "object",
+          "required": ["en", "de", "ja"],
+          "additionalProperties": {"type": "string"},
+          "description": "The words by language."
+        }
+      }
+    }
+  }
+}

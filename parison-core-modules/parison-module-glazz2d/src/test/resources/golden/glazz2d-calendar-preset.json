@@ -1,0 +1,28 @@
+{
+  "name": "glazz2d",
+  "title": {"text": "Glazz2D", "translations": {"de": "Glazz2D", "ja": "Glazz2D"}},
+  "calendar": {
+    "day": {"start": 300, "end": 1740},
+    "weekdays": [
+      {"key": "mon", "name": "Monday"},
+      {"key": "tue", "name": "Tuesday"},
+      {"key": "wed", "name": "Wednesday"},
+      {"key": "thu", "name": "Thursday"},
+      {"key": "fri", "name": "Friday"},
+      {"key": "sat", "name": "Saturday"},
+      {"key": "sun", "name": "Sunday"}
+    ],
+    "periodKind": "SEASONS",
+    "periods": [
+      {"key": "spring", "name": "Spring", "days": 28},
+      {"key": "summer", "name": "Summer", "days": 28},
+      {"key": "fall", "name": "Fall", "days": 28},
+      {"key": "winter", "name": "Winter", "days": 28}
+    ],
+    "secondsPerMinute": 1.0
+  },
+  "bindings": [
+    {"dimension": "season", "source": "PERIOD"},
+    {"dimension": "weather", "source": "INPUT", "name": "core.glazz2d/weather"}
+  ]
+}

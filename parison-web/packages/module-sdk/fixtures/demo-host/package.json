@@ -1,0 +1,8 @@
+{
+  "name": "parison-fixture-demo-host",
+  "version": "0.0.0",
+  "private": true,
+  "description": "A module UI whose live demo imports the shell's demo host, which the preset must refuse to bundle.",
+  "license": "Apache-2.0",
+  "type": "module"
+}
