@@ -21,8 +21,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 import de.splatgames.parison.server.ParisonServerApplication;
 import de.splatgames.parison.server.platform.host.service.HostCommands;
 import java.io.ByteArrayOutputStream;
+import java.io.IOException;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import org.jetbrains.annotations.NotNull;
 import org.junit.jupiter.api.DisplayName;
@@ -79,6 +81,21 @@ final class HostCliTest {
         final Run help = run("admin", database, modules);
         assertThat(help.code()).isEqualTo(HostCommands.OK);
         assertThat(help.out()).isEqualTo(HostCommands.HELP);
+    }
+
+    @Test
+    @DisplayName("a command leaves the temporary files of a server running beside it alone")
+    void keepsTheServersTemporaryFiles(@NotNull @TempDir final Path directory) throws IOException {
+        final Path data = directory.resolve("data");
+        final Path temporary = Files.createDirectories(data.resolve("tmp"));
+        final Path export = Files.writeString(temporary.resolve("parison-1.tmp"), "x");
+
+        final Run link = run("admin", "reset-link", "nobody", "--spring.datasource.url=jdbc:h2:file:"
+                + directory.resolve("parison") + ";MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH",
+                "--parison.modules.directory=" + directory.resolve("modules"), "--parison.data-directory=" + data);
+
+        assertThat(link.err()).isEqualTo("There is no user nobody.\n");
+        assertThat(export).exists();
     }
 
     /**

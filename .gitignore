@@ -13,3 +13,5 @@ temp/
 parison-web/public/__mock/
 *.iml
 *.tsbuildinfo
+/dist/
+.env

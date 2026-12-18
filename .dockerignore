@@ -1,0 +1,7 @@
+# Only what the Dockerfile copies.
+*
+!dist/parison-server-*-exec.jar
+!dist/parison-module-*.jar
+!docker/healthcheck.sh
+!LICENSE
+!NOTICE

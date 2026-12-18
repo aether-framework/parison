@@ -64,7 +64,7 @@ turns on what it needs and tells you so.
 
 ## 🧰 Requirements
 
-- **Java 25** to run the server.
+- **Java 25** to run the server, or Docker, whose image brings its own.
 - Nothing else for a first try: data lives in a built-in H2 database file. For a team, PostgreSQL is recommended.
 - To build from source: Maven 3.9.9 or newer and Node.js 22.18 or newer with npm.
 
@@ -107,6 +107,21 @@ java -jar parison-server-0.1.0-exec.jar
 ```
 
 Every setting, its default and how to set it is in [docs/configuration.md](docs/configuration.md).
+
+### 🐳 With Docker
+
+The image `ghcr.io/aether-framework/parison` holds the server, every module above and Java. With
+[compose.yaml](compose.yaml) it runs together with PostgreSQL:
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/aether-framework/parison/v0.1.0/compose.yaml
+curl -fsSL https://raw.githubusercontent.com/aether-framework/parison/v0.1.0/.env.example -o .env
+# set POSTGRES_PASSWORD in .env, then
+docker compose up -d --wait
+```
+
+Parison then answers on `http://localhost:8080/`, from this machine only, so that nobody else can set it up before you.
+[docs/docker.md](docs/docker.md) covers HTTPS, upgrades, backups and modules of your own.
 
 ## 🏁 First Start
 

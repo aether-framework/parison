@@ -1,7 +1,7 @@
 # ---------------------------------------------------------------------------------------------
 # Release.
 #
-# Triggered by a tag: `v0.1.0` releases 0.1.0. Nothing else in this repository can publish, and
+# Triggered by a tag: `v0.1.0` releases 0.1.0. Nothing else in this repository can release, and
 # nothing is published that has not passed `mvn clean verify` at the release version.
 #
 # What goes where:
@@ -12,6 +12,8 @@
 #   * The GitHub Release receives what people run: the server jar and the module jars, each with
 #     its signature, SHA256SUMS, the CycloneDX bill of materials and a build provenance
 #     attestation. Its notes are the release's section of CHANGELOG.md.
+#   * The GitHub container registry receives the Docker image with those same jars, from a run of its
+#     own (docker.yml) that this workflow starts once the GitHub Release exists.
 #
 # The version is committed, not derived: the release branch sets it in every pom, and this
 # workflow refuses a tag that disagrees with the poms or that has no section in CHANGELOG.md.
@@ -407,3 +409,26 @@ jobs:
             --notes-file body.md \
             --verify-tag \
             "${FLAGS[@]}"
+
+  # -------------------------------------------------------------------------------------------
+  # Start the publication of the Docker image.
+  #
+  # It is started, not called: a release made with GITHUB_TOKEN triggers no workflow, while a
+  # dispatch does, and a called workflow would be part of this file, so that a mistake in it could
+  # stop the release before it begins. Everything else is published by the time this job runs.
+  # -------------------------------------------------------------------------------------------
+  docker-image:
+    name: Start the Docker image
+    needs: [ verify, github-release ]
+    if: needs.verify.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+
+    steps:
+      - name: Start the Docker workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.verify.outputs.version }}
+        run: gh workflow run docker.yml --repo "$GITHUB_REPOSITORY" --ref "v$VERSION" -f version="$VERSION"

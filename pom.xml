@@ -613,7 +613,7 @@
                             <skip>${parison.scripts.skip}</skip>
                             <arguments>
                                 <argument>--test</argument>
-                                <argument>scripts/</argument>
+                                <argument>scripts/**/*.test.mjs</argument>
                             </arguments>
                         </configuration>
                     </execution>

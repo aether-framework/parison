@@ -46,6 +46,24 @@ final class TemporaryFilesTest {
     Path data;
 
     @Test
+    @DisplayName("a recovery command leaves the files of a running server alone")
+    void recoveryCommandRemovesNothing() throws IOException {
+        final DataDirectory root = new DataDirectory(this.data.toString());
+        final TemporaryFiles server = new TemporaryFiles(root);
+        final Path spooled = Files.writeString(server.multipartDirectory().resolve("upload_1.tmp"), "part");
+        try (TemporaryFile export = server.create()) {
+            new TemporaryFiles(root, true);
+
+            assertThat(server.directory()).isDirectoryContaining(file -> file.getFileName().toString()
+                    .startsWith(TemporaryFiles.PREFIX));
+            assertThat(spooled).exists();
+            assertThat(export.size()).isZero();
+        }
+        new TemporaryFiles(root, false);
+        assertThat(spooled).doesNotExist();
+    }
+
+    @Test
     @DisplayName("creates its directories below the data directory and the file it hands out is removed on close")
     void createsAndRemoves() throws IOException {
         final TemporaryFiles temporary = new TemporaryFiles(new DataDirectory(this.data.toString()));

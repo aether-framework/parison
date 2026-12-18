@@ -14,6 +14,8 @@ The first public release.
 🖥️ **Server and installation**
 
 - One executable jar that serves the browser application, the REST API and the MCP endpoint; Java 25.
+- A Docker image, `ghcr.io/aether-framework/parison`, for amd64 and arm64 with every module, and a `compose.yaml` that
+  runs it with PostgreSQL ([docs/docker.md](https://github.com/aether-framework/parison/blob/main/docs/docker.md)).
 - Built-in H2 database for a start without any service; PostgreSQL for production. The schema is created and updated
   at start-up.
 - One-time setup of the first administrator in the browser, and recovery commands on the host

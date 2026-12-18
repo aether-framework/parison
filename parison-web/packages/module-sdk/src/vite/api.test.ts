@@ -26,7 +26,7 @@
  */
 
 import assert from "node:assert/strict";
-import { execFile, execFileSync } from "node:child_process";
+import { execFile } from "node:child_process";
 import {
   cpSync, existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, symlinkSync,
 } from "node:fs";
@@ -268,13 +268,8 @@ describe("extension API packages in builds", () => {
       filter: (source) => !/[\\/](node_modules|target)([\\/]|$)/.test(relative(contributor, source)),
     });
     mkdirSync(tarballs);
-    installPackedModule(REPOSITORY, tarballs, web);
-    const packed = JSON.parse(execFileSync("npm", ["pack", "--json", "--pack-destination", tarballs],
-      { cwd: join(host, "target", "dist-api"), encoding: "utf8" })) as { readonly filename: string }[];
-    const tarball = packed[0]?.filename ?? "";
-    assert.match(tarball, /^parison-api-fixture\.host-1\.2\.0\.tgz$/);
-    execFileSync("npm", ["install", "--offline", "--no-save", "--ignore-scripts", "--no-audit", "--no-fund",
-      join(tarballs, tarball)], { cwd: web, stdio: "pipe" });
+    installPackedModule(REPOSITORY, tarballs, web, [join(host, "target", "dist-api")]);
+    assert.ok(existsSync(join(tarballs, "parison-api-fixture.host-1.2.0.tgz")));
     const installed = join(web, "node_modules", "@parison-api", "fixture.host");
     assert.equal(lstatSync(installed).isSymbolicLink(), false);
     assert.deepEqual(filesBelow(installed), ["index.d.ts", "package.json"]);

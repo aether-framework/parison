@@ -31,6 +31,8 @@ import java.util.Objects;
 import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 /**
@@ -45,7 +47,8 @@ import org.springframework.stereotype.Component;
  * A crash, a kill or a power loss can leave files behind. When the server starts, this component removes every
  * regular file directly in {@link #directory()} whose name has the form above, and every regular file directly in
  * {@link #multipartDirectory()}, by the exact path it lists. It never follows a link, never descends into a directory
- * and never touches anything outside those two directories.
+ * and never touches anything outside those two directories. A recovery command removes nothing: with PostgreSQL it runs
+ * beside the server, whose uploads and exports have their files here.
  *
  * <p>The component is thread-safe.
  *
@@ -99,7 +102,7 @@ public class TemporaryFiles {
     private final Path multipart;
 
     /**
-     * Creates the directories and removes what an earlier run left behind.
+     * Creates the directories and removes what an earlier run left behind, as the server does when it starts.
      *
      * @param data the data directory
      * @throws NullPointerException if {@code data} is {@code null}
@@ -107,6 +110,22 @@ public class TemporaryFiles {
      * @throws IllegalStateException if a temporary directory is a symbolic link
      */
     public TemporaryFiles(@NotNull final DataDirectory data) {
+        this(data, false);
+    }
+
+    /**
+     * Creates the directories and, unless a recovery command asks for them, removes what an earlier run left behind.
+     *
+     * @param data        the data directory
+     * @param hostCommand whether a recovery command runs rather than the server; the files can then belong to a
+     *                    running server and are left alone
+     * @throws NullPointerException if {@code data} is {@code null}
+     * @throws UncheckedIOException  if a directory cannot be created or listed
+     * @throws IllegalStateException if a temporary directory is a symbolic link
+     */
+    @Autowired
+    public TemporaryFiles(@NotNull final DataDirectory data,
+                          @Value("${parison.host-command:false}") final boolean hostCommand) {
         Objects.requireNonNull(data, "data");
         this.directory = data.directory(DIRECTORY);
         this.multipart = this.directory.resolve(MULTIPART);
@@ -120,6 +139,9 @@ public class TemporaryFiles {
                 throw new IllegalStateException("The temporary directory " + own + " is a link or no directory; the "
                         + "server removes what it finds there at start, so it must be a directory of its own");
             }
+        }
+        if (hostCommand) {
+            return;
         }
         final int removed = sweep(this.directory, true) + sweep(this.multipart, false);
         if (removed > 0) {

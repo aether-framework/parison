@@ -1,0 +1,63 @@
+# Parison with PostgreSQL.
+#
+#   cp .env.example .env      and set POSTGRES_PASSWORD in it
+#   docker compose up -d
+#
+# docs/docker.md describes the setup, upgrades, backups, HTTPS and modules of your own.
+name: parison
+
+services:
+
+  parison:
+    image: ghcr.io/aether-framework/parison:${PARISON_VERSION:-0.1}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/parison
+      SPRING_DATASOURCE_USERNAME: parison
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in the file .env}
+      # "native" once a reverse proxy is in front of Parison, and only then.
+      SERVER_FORWARD_HEADERS_STRATEGY: ${PARISON_FORWARD_HEADERS:-none}
+    ports:
+      # Only this machine reaches Parison until PARISON_BIND says otherwise: whoever opens a fresh server first
+      # becomes its administrator.
+      - "${PARISON_BIND:-127.0.0.1}:${PARISON_PORT:-8080}:8080"
+    volumes:
+      # Stored files and the key that encrypts stored secrets.
+      - data:/opt/parison/data
+    # The Java heap takes 60 % of it.
+    mem_limit: ${PARISON_MEMORY:-2g}
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    # A stop lets running requests and jobs finish, which takes up to 70 seconds in the worst case. Docker's default
+    # of 10 seconds would kill the server in the middle of it.
+    stop_grace_period: 2m
+
+  db:
+    # A PostgreSQL major version reads only its own files, and the Debian release decides how texts are sorted in
+    # the indexes. Both are pinned; docs/docker.md shows how to move to another major version.
+    image: postgres:18-trixie
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: parison
+      POSTGRES_USER: parison
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in the file .env}
+    # No ports: only Parison reaches the database, over the network Compose creates for the two.
+    volumes:
+      - database:/var/lib/postgresql
+    healthcheck:
+      # Over TCP: while PostgreSQL creates the database for the first time it listens on its local socket only.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "parison", "-d", "parison"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+    stop_grace_period: 1m
+
+volumes:
+  data:
+  database:

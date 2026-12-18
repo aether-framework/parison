@@ -76,6 +76,9 @@ interface Manifest {
  */
 const BOUNDED = { timeout: 120_000, killSignal: "SIGKILL" } as const;
 
+/** The part of a package's `package.json` that its lockfile entry repeats. */
+type PackageManifest = Pick<LockEntry, "version" | "dependencies" | "peerDependencies" | "peerDependenciesMeta">;
+
 /** One tarball written by `npm pack --json`. */
 interface PackResult {
   /** The package name. */
@@ -96,32 +99,44 @@ const PACKED = ["@parison/module-sdk", "@parison/ui"] as const;
  * @param tarballs - the directory the tarballs are written to; inside `moduleDirectory`, because an install that runs in
  *   a sandbox may read nothing else
  * @param moduleDirectory - the module's web directory, holding its `package.json`
+ * @param others - the directories of further packages to pack and install, such as another module's types package. They
+ *   belong into the same install: adding one later makes npm 10 look up the module's peers in the registry again
  * @throws Error if a package is missing from the workspace's lockfile, or if `npm` fails
  */
-export function installPackedModule(repository: string, tarballs: string, moduleDirectory: string): void {
+export function installPackedModule(repository: string, tarballs: string, moduleDirectory: string,
+  others: readonly string[] = []): void {
   const packed = JSON.parse(execFileSync("npm", ["pack", "--json", "--pack-destination", tarballs,
     ...PACKED.flatMap((name) => ["--workspace", name])], { cwd: repository, encoding: "utf8", ...BOUNDED })) as PackResult[];
   const workspaceLock = JSON.parse(readFileSync(join(repository, "package-lock.json"), "utf8")) as Lockfile;
   const manifestPath = join(moduleDirectory, "package.json");
   const manifest = JSON.parse(readFileSync(manifestPath, "utf8")) as Manifest;
 
+  const sources = packed.map((result) => ({ result, entry: workspaceEntryOf(workspaceLock, result.name) as PackageManifest }));
+  for (const other of others) {
+    const [result] = JSON.parse(execFileSync("npm", ["pack", "--json", "--pack-destination", tarballs],
+      { cwd: other, encoding: "utf8", ...BOUNDED })) as PackResult[];
+    if (result === undefined) {
+      throw new Error(`npm packed nothing in ${other}.`);
+    }
+    sources.push({ result, entry: JSON.parse(readFileSync(join(other, "package.json"), "utf8")) as PackageManifest });
+  }
+
   const packages: Record<string, LockEntry> = {};
   const pending: { readonly name: string; readonly from: string }[] = [];
-  for (const result of packed) {
+  for (const { result, entry } of sources) {
     const spec = `file:${relative(moduleDirectory, join(tarballs, result.filename))}`;
     manifest.dependencies[result.name] = spec;
-    const workspaceEntry = workspaceEntryOf(workspaceLock, result.name);
     packages[`node_modules/${result.name}`] = {
-      version: workspaceEntry.version,
+      version: entry.version,
       resolved: spec,
       integrity: result.integrity,
-      dependencies: workspaceEntry.dependencies,
-      peerDependencies: workspaceEntry.peerDependencies,
-      peerDependenciesMeta: workspaceEntry.peerDependenciesMeta,
+      dependencies: entry.dependencies,
+      peerDependencies: entry.peerDependencies,
+      peerDependenciesMeta: entry.peerDependenciesMeta,
     };
-    pending.push(...dependenciesOf(workspaceEntry).map((name) => ({ name, from: "" })));
+    pending.push(...dependenciesOf(entry).map((name) => ({ name, from: "" })));
   }
-  const packedNames: readonly string[] = PACKED;
+  const packedNames: readonly string[] = sources.map(({ result }) => result.name);
   for (const name of [...Object.keys(manifest.dependencies), ...Object.keys(manifest.devDependencies)]) {
     if (!packedNames.includes(name)) {
       pending.push({ name, from: "" });
