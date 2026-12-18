@@ -148,7 +148,7 @@ jobs:
           fi
 
       - name: Set up JDK 25
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '25'
@@ -185,7 +185,7 @@ jobs:
       - uses: actions/checkout@v5
 
       - name: Set up JDK 25 with the signing key
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '25'
@@ -278,7 +278,7 @@ jobs:
       - uses: actions/checkout@v5
 
       - name: Set up JDK 25 with the signing key
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '25'
