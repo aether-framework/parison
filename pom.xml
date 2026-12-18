@@ -142,7 +142,7 @@
         <plugin.install.version>3.2.0</plugin.install.version>
         <plugin.deploy.version>3.2.0</plugin.deploy.version>
         <plugin.site.version>3.22.0</plugin.site.version>
-        <plugin.enforcer.version>3.6.3</plugin.enforcer.version>
+        <plugin.enforcer.version>3.7.0</plugin.enforcer.version>
         <plugin.checkstyle.version>3.6.0</plugin.checkstyle.version>
         <checkstyle.version>14.1.0</checkstyle.version>
         <plugin.javadoc.version>3.12.0</plugin.javadoc.version>
