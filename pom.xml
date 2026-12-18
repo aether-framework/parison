@@ -115,19 +115,19 @@
         <argLine>-Xmx1g -XX:+ExitOnOutOfMemoryError -XX:+EnableDynamicAgentLoading --enable-native-access=ALL-UNNAMED --sun-misc-unsafe-memory-access=allow</argLine>
 
         <!-- Platform and runtime dependency versions -->
-        <spring-boot.version>4.2.0</spring-boot.version>
-        <springdoc.version>3.2.1</springdoc.version>
+        <spring-boot.version>4.2.1</spring-boot.version>
+        <springdoc.version>3.3.0</springdoc.version>
         <aether-datafixers.version>1.0.0-rc.1</aether-datafixers.version>
         <pf4j.version>3.16.1</pf4j.version>
         <jetbrains-annotations.version>26.1.0</jetbrains-annotations.version>
         <!-- The YAML parser below Jackson's YAML format; named directly because folder templates read its nodes and
              their positions. Kept at the version Jackson's YAML format depends on. -->
-        <snakeyaml-engine.version>3.0.1</snakeyaml-engine.version>
+        <snakeyaml-engine.version>3.2</snakeyaml-engine.version>
         <jazzer.version>0.30.0</jazzer.version>
         <!-- Decodes WebP for the server's image previews; the JDK decodes PNG, JPEG and GIF itself. -->
         <twelvemonkeys.version>3.15.3</twelvemonkeys.version>
         <!-- The protocol layer of the agents' endpoint (Model Context Protocol), used by the server only. -->
-        <mcp-sdk.version>2.2.0</mcp-sdk.version>
+        <mcp-sdk.version>2.2.1</mcp-sdk.version>
 
         <!-- Compiler checks -->
         <error-prone.version>2.50.0</error-prone.version>
@@ -137,17 +137,17 @@
         <plugin.clean.version>3.5.0</plugin.clean.version>
         <plugin.resources.version>3.5.0</plugin.resources.version>
         <plugin.compiler.version>3.16.0</plugin.compiler.version>
-        <plugin.surefire.version>3.6.0</plugin.surefire.version>
+        <plugin.surefire.version>3.7.0</plugin.surefire.version>
         <plugin.jar.version>3.5.1</plugin.jar.version>
         <plugin.install.version>3.2.0</plugin.install.version>
         <plugin.deploy.version>3.2.0</plugin.deploy.version>
         <plugin.site.version>3.22.0</plugin.site.version>
-        <plugin.enforcer.version>3.6.3</plugin.enforcer.version>
+        <plugin.enforcer.version>3.7.0</plugin.enforcer.version>
         <plugin.checkstyle.version>3.6.0</plugin.checkstyle.version>
-        <checkstyle.version>14.1.0</checkstyle.version>
+        <checkstyle.version>14.5.0</checkstyle.version>
         <plugin.javadoc.version>3.12.0</plugin.javadoc.version>
         <plugin.source.version>3.4.0</plugin.source.version>
-        <plugin.exec.version>3.7.0</plugin.exec.version>
+        <plugin.exec.version>3.8.0</plugin.exec.version>
         <plugin.dependency.version>3.11.0</plugin.dependency.version>
         <!-- Release only (the release profile): signing, publication to Maven Central and the bill of materials. -->
         <plugin.gpg.version>3.2.8</plugin.gpg.version>

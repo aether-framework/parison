@@ -140,13 +140,15 @@ final class TestPostgresTest {
     @Test
     @DisplayName("a leftover's pid counts as its server only with the binary, the start time and the data directory")
     void identifiesALeftoverServerExactly() throws Exception {
-        assumeTrue(Files.isExecutable(Path.of("/bin/sleep")), "needs /bin/sleep");
+        assumeTrue(Files.isExecutable(Path.of("/bin/bash")), "needs /bin/bash");
+        // Bash runs under any name, while a Linux distribution may build sleep into one program that picks its task by
+        // the name it is called with. "read" is part of Bash, so no other program replaces it, and it waits for input.
         final Path root = Files.createDirectories(this.base.resolve("target").resolve("postgres"));
         final Path bin = Files.createDirectories(root.resolve("dist-test").resolve("bin"));
-        final Path fake = Files.copy(Path.of("/bin/sleep"), bin.resolve("postgres"),
+        final Path fake = Files.copy(Path.of("/bin/bash"), bin.resolve("postgres"),
                 StandardCopyOption.COPY_ATTRIBUTES);
-        final Process server = this.start(fake.toString(), "600");
-        final Process outsider = this.start("/bin/sleep", "600");
+        final Process server = this.start(fake.toString(), "-c", "read");
+        final Process outsider = this.start("/bin/bash", "-c", "read");
         final Path data = root.resolve("cluster-" + UUID.randomUUID()).resolve("data");
         final Path pidFile = this.base.resolve("postmaster.pid");
         final long serverStart = server.info().startInstant().map(Instant::getEpochSecond).orElseThrow();
