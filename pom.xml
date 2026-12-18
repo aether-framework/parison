@@ -147,7 +147,7 @@
         <checkstyle.version>14.1.0</checkstyle.version>
         <plugin.javadoc.version>3.12.0</plugin.javadoc.version>
         <plugin.source.version>3.4.0</plugin.source.version>
-        <plugin.exec.version>3.7.0</plugin.exec.version>
+        <plugin.exec.version>3.8.0</plugin.exec.version>
         <plugin.dependency.version>3.11.0</plugin.dependency.version>
         <!-- Release only (the release profile): signing, publication to Maven Central and the bill of materials. -->
         <plugin.gpg.version>3.2.8</plugin.gpg.version>
