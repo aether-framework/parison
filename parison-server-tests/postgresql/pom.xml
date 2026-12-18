@@ -40,7 +40,7 @@
             PostgreSQL as well, and -Dparison.test.postgres.skip=true skips this run with that reason. -Dtest=... runs
             the same selection in both runs, and -DskipTests and -Dmaven.test.skip=true skip both.
         -->
-        <parison.test.postgres.version>18.7.0</parison.test.postgres.version>
+        <parison.test.postgres.version>19.0.0</parison.test.postgres.version>
         <!-- Set by the platform profiles below; without a match there are no binaries to unpack. -->
         <parison.test.postgres.platform>none</parison.test.postgres.platform>
         <parison.test.postgres.no-binaries>true</parison.test.postgres.no-binaries>
