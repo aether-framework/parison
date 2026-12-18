@@ -55,7 +55,7 @@ jobs:
       # The browser application, the module UIs and the packages for module authors are built by
       # Maven through npm; the build downloads no Node.js of its own.
       - name: Set up Node.js 22
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: npm
@@ -103,7 +103,7 @@ jobs:
           cache: maven
 
       - name: Set up Node.js 22
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
           cache: npm
