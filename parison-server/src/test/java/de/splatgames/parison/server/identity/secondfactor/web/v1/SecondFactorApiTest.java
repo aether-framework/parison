@@ -304,8 +304,8 @@ final class SecondFactorApiTest {
         final ByteArrayOutputStream out = new ByteArrayOutputStream();
         this.commands.run(List.of("reset-link", "gus", "--clear-2fa"), new PrintStream(out, true,
                 StandardCharsets.UTF_8), new PrintStream(new ByteArrayOutputStream(), true, StandardCharsets.UTF_8));
-        assertThat(out.toString(StandardCharsets.UTF_8)).contains("Second factors removed (totp): 1.\n",
-                "Second factors removed (recovery-codes): 10.\n");
+        assertThat(out.toString(StandardCharsets.UTF_8).replace(System.lineSeparator(), "\n")).contains(
+                "Second factors removed (totp): 1.\n", "Second factors removed (recovery-codes): 10.\n");
         assertThat(this.jdbc.sql("SELECT count(*) FROM totp_secret t JOIN app_user u ON u.id = t.user_id "
                 + "WHERE u.username = 'gus'").query(Long.class).single()).isZero();
     }

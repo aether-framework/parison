@@ -27,7 +27,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { readFileSync, rmSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, describe, test } from "node:test";
 
@@ -514,8 +514,8 @@ describe("helpers", () => {
     test("arguments resolve against the root and reject unknown options", () => {
         const options = parseArguments(["--root", "/r", "--dependency-list", "l.txt", "--output", "o.json",
             "--version", "1", "--web-skip", "true"]);
-        assert.equal(options.dependencyList, "/r/l.txt");
-        assert.equal(options.policyDirectory, "/r/build-config/legal");
+        assert.equal(options.dependencyList, resolve("/r", "l.txt"));
+        assert.equal(options.policyDirectory, resolve("/r", "build-config", "legal"));
         assert.equal(options.webSkip, true);
         assert.throws(() => parseArguments(["--bogus", "x"]), /unknown option --bogus/);
         assert.throws(() => parseArguments(["--output", "o"]), /--dependency-list is required/);

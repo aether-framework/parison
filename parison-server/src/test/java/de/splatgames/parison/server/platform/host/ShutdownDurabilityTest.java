@@ -36,6 +36,8 @@ import java.util.concurrent.TimeUnit;
 import org.jetbrains.annotations.NotNull;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.DisabledOnOs;
+import org.junit.jupiter.api.condition.OS;
 import org.junit.jupiter.api.io.TempDir;
 
 /**
@@ -65,6 +67,8 @@ final class ShutdownDurabilityTest {
 
     @Test
     @DisplayName("after SIGTERM the database holds what was committed before and during the shutdown")
+    @DisabledOnOs(value = OS.WINDOWS, disabledReason = "Windows has no SIGTERM: it ends a process without its "
+            + "shutdown hooks")
     void sigtermKeepsCommittedData(@NotNull @TempDir final Path directory)
             throws IOException, InterruptedException, SQLException {
         Files.createDirectories(directory.resolve("modules"));

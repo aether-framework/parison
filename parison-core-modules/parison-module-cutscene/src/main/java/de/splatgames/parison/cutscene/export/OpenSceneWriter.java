@@ -50,6 +50,8 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import org.jetbrains.annotations.NotNull;
+import tools.jackson.core.util.DefaultIndenter;
+import tools.jackson.core.util.DefaultPrettyPrinter;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.databind.node.ArrayNode;
@@ -71,6 +73,13 @@ final class OpenSceneWriter {
      */
     @NotNull
     private static final JsonMapper JSON = JsonMapper.builder().build();
+
+    /**
+     * Indents objects with two spaces and a line feed, whatever the platform's line separator, so a project exports
+     * to the same bytes everywhere.
+     */
+    private static final DefaultPrettyPrinter PRETTY_PRINTER = new DefaultPrettyPrinter()
+            .withObjectIndenter(new DefaultIndenter("  ", "\n"));
 
     /**
      * Where a problem of the check lies when it is about a step.
@@ -472,7 +481,7 @@ final class OpenSceneWriter {
      */
     @NotNull
     private static String text(@NotNull final JsonNode node) {
-        return JSON.writerWithDefaultPrettyPrinter().writeValueAsString(sorted(node)) + "\n";
+        return JSON.writer().with(PRETTY_PRINTER).writeValueAsString(sorted(node)) + "\n";
     }
 
     /**

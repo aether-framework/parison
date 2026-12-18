@@ -193,7 +193,8 @@ describe("extension API packages in builds", () => {
   let directory = "";
 
   before(() => {
-    directory = realpathSync(mkdtempSync(join(tmpdir(), "parison-api-")));
+    // The native call also expands the short names Windows may give the temporary directory, as Vite does in its ids.
+    directory = realpathSync.native(mkdtempSync(join(tmpdir(), "parison-api-")));
     rmSync(join(host, "target"), { recursive: true, force: true });
     rmSync(join(contributor, "target"), { recursive: true, force: true });
     rmSync(join(contributor, "node_modules"), { recursive: true, force: true });

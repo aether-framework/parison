@@ -52,7 +52,9 @@ permissions:
   contents: read
 
 env:
-  MAVEN_ARGS: -B -ntp -e
+  # A runner of a private repository has two cores and 8 GB of memory. One module at a time and two test JVMs for the
+  # server's tests fit into that; the defaults, made for a developer's machine, start eight and run out of memory.
+  MAVEN_ARGS: -B -ntp -e --threads 1 -Dparison.test.forks=2 -Dparison.test.postgres.forks=2
   # The artifacts Maven Central receives, and nothing else. The publish job compares the bundle
   # against this list before it uploads anything.
   CENTRAL_ARTIFACTS: >-
@@ -70,7 +72,7 @@ jobs:
     name: Verify
     runs-on: ubuntu-latest
     # As long as the build in build.yml: only a build that hangs reaches it.
-    timeout-minutes: 120
+    timeout-minutes: 240
     outputs:
       version: ${{ steps.resolve.outputs.version }}
       prerelease: ${{ steps.resolve.outputs.prerelease }}
@@ -163,7 +165,18 @@ jobs:
 
       # The same gate a pull request runs, against the version being released.
       - name: Build and verify
-        run: mvn ${{ env.MAVEN_ARGS }} clean verify
+        shell: bash
+        run: mvn ${{ env.MAVEN_ARGS }} clean verify 2>&1 | tee "$RUNNER_TEMP/build.log"
+
+      # The log of a run is shown to signed-in users only; this note is public.
+      - name: Name the errors
+        if: failure()
+        shell: bash
+        run: |
+          ERRORS="$(grep -aE '^\[ERROR\]|<<< (FAILURE|ERROR)|(^|[ |])FAIL |: FAILED|^not ok|✖' "$RUNNER_TEMP/build.log" | grep -v 'Error fetching link' | head -n 40 | cut -c 1-400 || true)"
+          ERRORS="${ERRORS//'%'/%25}"
+          ERRORS="${ERRORS//$'\r'/}"
+          echo "::error title=Build errors::${ERRORS//$'\n'/%0A}"
 
   # -------------------------------------------------------------------------------------------
   # Publish to Maven Central.

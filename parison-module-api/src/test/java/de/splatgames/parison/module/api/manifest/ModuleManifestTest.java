@@ -31,6 +31,7 @@ import java.io.InputStream;
 import java.io.PrintStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -507,10 +508,13 @@ final class ModuleManifestTest {
     @DisplayName("writes line feeds whatever the platform's line separator")
     void writesLineFeedsOnEveryPlatform() throws IOException, InterruptedException {
         final Path java = Path.of(System.getProperty("java.home"), "bin", "java");
-        final Process process = new ProcessBuilder(java.toString(), "-Dline.separator=\r\n", "-cp",
-                System.getProperty("java.class.path"), ManifestPrinter.class.getName())
-                .redirectErrorStream(true)
-                .start();
+        final List<String> command = new ArrayList<>(List.of(java.toString(), "-cp",
+                System.getProperty("java.class.path"), ManifestPrinter.class.getName()));
+        if (!"\r\n".equals(System.lineSeparator())) {
+            // Windows has this separator already, and its command lines are no place for control characters.
+            command.add(1, "-Dline.separator=\r\n");
+        }
+        final Process process = new ProcessBuilder(command).redirectErrorStream(true).start();
         final byte[] output;
         try (InputStream stream = process.getInputStream()) {
             output = stream.readAllBytes();

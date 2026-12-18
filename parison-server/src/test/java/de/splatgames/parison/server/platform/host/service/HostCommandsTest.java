@@ -238,7 +238,19 @@ final class HostCommandsTest {
         final ByteArrayOutputStream err = new ByteArrayOutputStream();
         final int code = this.commands.run(List.of(args), new PrintStream(out, true, StandardCharsets.UTF_8),
                 new PrintStream(err, true, StandardCharsets.UTF_8));
-        return new Run(code, out.toString(StandardCharsets.UTF_8), err.toString(StandardCharsets.UTF_8));
+        return new Run(code, text(out), text(err));
+    }
+
+    /**
+     * Returns what was printed, with every line ended by a line feed: the commands end their lines as the platform
+     * does.
+     *
+     * @param printed the printed bytes
+     * @return the text
+     */
+    @NotNull
+    private static String text(@NotNull final ByteArrayOutputStream printed) {
+        return printed.toString(StandardCharsets.UTF_8).replace(System.lineSeparator(), "\n");
     }
 
     /**

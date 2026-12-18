@@ -27,7 +27,7 @@
  */
 
 import { execFileSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 
 import { patience } from "../../src/testing/patience.ts";
@@ -42,8 +42,6 @@ interface LockEntry {
   readonly integrity?: string;
   /** Whether the entry links to a workspace directory. */
   readonly link?: boolean;
-  /** The commands it brings, by name, with the file that runs each. */
-  readonly bin?: Readonly<Record<string, string>>;
   /** The dependencies. */
   readonly dependencies?: Readonly<Record<string, string>>;
   /** The optional dependencies. */
@@ -209,13 +207,11 @@ export function installPackedModule(repository: string, tarballs: string, module
       const nested = join(installed, "node_modules");
       cpSync(installed, join(moduleDirectory, path), { recursive: true, filter: (source) => source !== nested });
       copied[path] = packages[path];
-      const bins = join(moduleDirectory, path.slice(0, path.lastIndexOf("node_modules/")), "node_modules", ".bin");
-      mkdirSync(bins, { recursive: true });
-      for (const [command, file] of Object.entries(packages[path]?.bin ?? {})) {
-        symlinkSync(relative(bins, join(moduleDirectory, path, file)), join(bins, command));
-      }
     }
   }
+  // Puts the packages' commands into `.bin`, in the form npm expects them on this platform: links, or on Windows three
+  // command files each. It fetches nothing. The record below must be younger than everything in `node_modules`.
+  npm(["rebuild", "--offline", "--ignore-scripts", "--no-audit", "--no-fund"], moduleDirectory);
   // npm's own record of an installed tree; without it, or without the commands above, npm fetches the packages again.
   writeFileSync(join(moduleDirectory, "node_modules", ".package-lock.json"), `${JSON.stringify({
     name: manifest.name, version: manifest.version, lockfileVersion: 3, requires: true, packages: copied,

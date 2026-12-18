@@ -22,6 +22,8 @@ import java.util.Objects;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import tools.jackson.core.JacksonException;
+import tools.jackson.core.util.DefaultIndenter;
+import tools.jackson.core.util.DefaultPrettyPrinter;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.databind.node.NullNode;
@@ -59,6 +61,13 @@ public final class TreeText {
     private static final JsonMapper JSON = JsonMapper.builder().build();
 
     /**
+     * Indents objects with two spaces and a line feed, whatever the platform's line separator, so a project exports
+     * to the same bytes everywhere.
+     */
+    private static final DefaultPrettyPrinter PRETTY_PRINTER = new DefaultPrettyPrinter()
+            .withObjectIndenter(new DefaultIndenter("  ", "\n"));
+
+    /**
      * Writes YAML.
      */
     private static final YAMLMapper YAML = YAMLMapper.builder()
@@ -81,7 +90,7 @@ public final class TreeText {
      */
     @NotNull
     public static String json(@NotNull final JsonNode tree) {
-        return JSON.writerWithDefaultPrettyPrinter().writeValueAsString(Objects.requireNonNull(tree, "tree")) + "\n";
+        return JSON.writer().with(PRETTY_PRINTER).writeValueAsString(Objects.requireNonNull(tree, "tree")) + "\n";
     }
 
     /**

@@ -36,6 +36,7 @@ import java.util.Objects;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 import org.jetbrains.annotations.NotNull;
 import org.junit.jupiter.api.DisplayName;
@@ -64,6 +65,12 @@ final class LivePartsLockTest {
      * The directory with the jars of Translation and the contributor fixture.
      */
     private static final Path MODULES = ContributorFixture.modulesDirectory();
+
+    /**
+     * Runs each of the two sides on a thread of its own: on a machine with two cores the common pool has a single
+     * thread, and the side that holds the lock would wait there for an edit that never starts.
+     */
+    private static final Executor OWN_THREAD = task -> Thread.ofPlatform().daemon().start(task);
 
     /**
      * The port the server under test listens on.
@@ -130,13 +137,13 @@ final class LivePartsLockTest {
                     locked.countDown();
                     await(editing);
                     this.entities.remove(document);
-                }));
+                }), OWN_THREAD);
         await(locked);
         final CompletableFuture<Throwable> edit = CompletableFuture.supplyAsync(() -> {
             editing.countDown();
             return catchThrowable(() -> this.documents.applyLive(projectId, documentId, user,
                     context -> Map.of()));
-        });
+        }, OWN_THREAD);
 
         holder.get(Patience.seconds(10), TimeUnit.SECONDS);
         final Throwable refused = edit.get(Patience.seconds(10), TimeUnit.SECONDS);

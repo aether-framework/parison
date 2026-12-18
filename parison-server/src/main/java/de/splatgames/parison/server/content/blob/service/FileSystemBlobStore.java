@@ -16,6 +16,7 @@
 
 package de.splatgames.parison.server.content.blob.service;
 
+import de.splatgames.parison.server.common.files.AtomicReplace;
 import de.splatgames.parison.server.common.files.DataDirectory;
 import de.splatgames.parison.server.common.files.TemporaryFile;
 import de.splatgames.parison.server.common.files.TemporaryFiles;
@@ -60,7 +61,8 @@ import org.springframework.stereotype.Component;
  * {@link #stage} streams content into a {@link TemporaryFile} while it hashes and counts it, and forces it to the
  * disk. {@link #commit} moves the file to its place with one atomic rename and forces the directory, and the parent
  * of every directory it had to create, so a crash leaves either the whole content in place or none of it; content the
- * store already holds is replaced by the same bytes, which also renews its time. Temporary files live below the same
+ * store already holds is replaced by the same bytes, which also renews its time; Windows may keep the old file and
+ * renew its time instead, see {@link AtomicReplace}. Temporary files live below the same
  * data directory, so the rename does not cross file systems; where it would, the file is first copied into
  * {@value #STAGING_DIRECTORY}{@code /} beside the content and renamed from there. A start removes what a crash left
  * there.
@@ -302,14 +304,13 @@ public class FileSystemBlobStore implements BlobStore {
         try {
             this.createParents(target);
             try {
-                Files.move(source, target, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+                AtomicReplace.move(source, target);
             } catch (final AtomicMoveNotSupportedException exception) {
                 final Path sibling = Files.createTempFile(this.staging, "staging-", ".tmp");
                 try {
                     Files.copy(source, sibling, StandardCopyOption.REPLACE_EXISTING);
                     this.force(sibling, false);
-                    Files.move(sibling, target, StandardCopyOption.ATOMIC_MOVE,
-                            StandardCopyOption.REPLACE_EXISTING);
+                    AtomicReplace.move(sibling, target);
                 } finally {
                     Files.deleteIfExists(sibling);
                 }

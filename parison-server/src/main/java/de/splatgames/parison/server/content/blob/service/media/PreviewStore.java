@@ -16,6 +16,7 @@
 
 package de.splatgames.parison.server.content.blob.service.media;
 
+import de.splatgames.parison.server.common.files.AtomicReplace;
 import de.splatgames.parison.server.common.files.DataDirectory;
 import de.splatgames.parison.server.content.blob.service.BlobCollector;
 import de.splatgames.parison.server.content.blob.service.BlobHash;
@@ -26,7 +27,6 @@ import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
 import java.nio.file.LinkOption;
 import java.nio.file.Path;
-import java.nio.file.StandardCopyOption;
 import java.time.Instant;
 import java.util.Objects;
 import java.util.Optional;
@@ -267,7 +267,7 @@ public class PreviewStore {
             final Path temporary = Files.createTempFile(target.getParent(), "preview-", ".tmp");
             try {
                 Files.write(temporary, bytes);
-                Files.move(temporary, target, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+                AtomicReplace.move(temporary, target);
             } finally {
                 Files.deleteIfExists(temporary);
             }

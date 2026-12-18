@@ -49,7 +49,9 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.condition.DisabledOnOs;
 import org.junit.jupiter.api.condition.EnabledIf;
+import org.junit.jupiter.api.condition.OS;
 
 /**
  * Checks the PostgreSQL harness of the server tests: deletes and sweeps that race each other, the identity checks
@@ -57,11 +59,13 @@ import org.junit.jupiter.api.condition.EnabledIf;
  * the PostgreSQL run, that a server answers only as itself and that a failed migration leaves nothing behind.
  *
  * <p>Every test works in a directory of its own below {@code target/test-postgres}, which it deletes afterwards, and
- * stops every process it starts by its handle.
+ * stops every process it starts by its handle. The class does not run on Windows, where {@link PostgresRequirements}
+ * never lets the harness start.
  *
  * @author Erik Pförtner
  * @since 0.1.0
  */
+@DisabledOnOs(value = OS.WINDOWS, disabledReason = "The PostgreSQL harness does not run on Windows")
 final class TestPostgresTest {
 
     /**

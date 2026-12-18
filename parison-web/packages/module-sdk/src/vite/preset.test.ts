@@ -524,7 +524,8 @@ describe("module outside the workspace", () => {
   let directory = "";
 
   before(() => {
-    directory = realpathSync(mkdtempSync(join(tmpdir(), "parison-outside-")));
+    // The native call also expands the short names Windows may give the temporary directory, as Vite does in its ids.
+    directory = realpathSync.native(mkdtempSync(join(tmpdir(), "parison-outside-")));
   });
 
   after(() => {

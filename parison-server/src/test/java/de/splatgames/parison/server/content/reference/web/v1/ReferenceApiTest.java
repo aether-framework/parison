@@ -51,6 +51,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -671,6 +672,8 @@ final class ReferenceApiTest {
         final UUID documentId = UUID.fromString(sheet.substring(sheet.lastIndexOf('/') + 1));
         final CountDownLatch locked = new CountDownLatch(1);
         final CountDownLatch release = new CountDownLatch(1);
+        // On two cores the common pool has a single thread, where the deletion would wait for a thread, not the lock.
+        final Executor ownThread = task -> Thread.ofPlatform().daemon().start(task);
         final CompletableFuture<Void> save = CompletableFuture.runAsync(() -> this.transactions.executeWithoutResult(
                 status -> {
                     this.references.replace(projectId, documentId, null, List.of(new ReferenceStore.Row("",
@@ -682,11 +685,11 @@ final class ReferenceApiTest {
                         Thread.currentThread().interrupt();
                         throw new IllegalStateException(exception);
                     }
-                }));
+                }), ownThread);
         assertThat(locked.await(Patience.seconds(30), TimeUnit.SECONDS)).isTrue();
 
         final CompletableFuture<HttpTestClient.Answer> deletion = CompletableFuture.supplyAsync(() -> this.owner
-                .send("DELETE", this.project + "/assets/" + id(image) + "?version=0", null));
+                .send("DELETE", this.project + "/assets/" + id(image) + "?version=0", null), ownThread);
         assertThatThrownBy(() -> deletion.get(300, TimeUnit.MILLISECONDS)).as("the deletion waits for the save's lock")
                 .isInstanceOf(TimeoutException.class);
         release.countDown();
