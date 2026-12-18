@@ -19,6 +19,7 @@ package de.splatgames.parison.server.content.live.parts;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowable;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.ParisonServerApplication;
 import de.splatgames.parison.server.common.web.ApiException;
 import de.splatgames.parison.server.content.document.persistence.DocumentEntity;
@@ -137,8 +138,8 @@ final class LivePartsLockTest {
                     context -> Map.of()));
         });
 
-        holder.get(10, TimeUnit.SECONDS);
-        final Throwable refused = edit.get(10, TimeUnit.SECONDS);
+        holder.get(Patience.seconds(10), TimeUnit.SECONDS);
+        final Throwable refused = edit.get(Patience.seconds(10), TimeUnit.SECONDS);
         assertThat(refused).isInstanceOf(ApiException.class);
         assertThat(((ApiException) refused).status().value()).isEqualTo(404);
     }
@@ -150,7 +151,7 @@ final class LivePartsLockTest {
      */
     private static void await(@NotNull final CountDownLatch latch) {
         try {
-            if (!latch.await(10, TimeUnit.SECONDS)) {
+            if (!latch.await(Patience.seconds(10), TimeUnit.SECONDS)) {
                 throw new IllegalStateException("The signal did not come within ten seconds");
             }
         } catch (final InterruptedException exception) {

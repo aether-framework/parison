@@ -26,7 +26,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { seedRange } from "@parison/module-sdk/testing";
+import { patience, seedRange } from "@parison/module-sdk/testing";
 
 import {
   customize,
@@ -363,7 +363,7 @@ function check(at: string, server: ReadonlyMap<string, CharacterJson>, archetype
 }
 
 for (const seed of seedRange(1, 300, 20)) {
-  test(`inheritance survives concurrent edits, seed ${String(seed)}`, { timeout: 10_000 }, () => {
+  test(`inheritance survives concurrent edits, seed ${String(seed)}`, { timeout: patience(10_000) }, () => {
     runSeed(seed);
   });
 }

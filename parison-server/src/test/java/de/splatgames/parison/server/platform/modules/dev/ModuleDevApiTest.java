@@ -18,6 +18,7 @@ package de.splatgames.parison.server.platform.modules.dev;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.ParisonServerApplication;
 import de.splatgames.parison.server.platform.modules.loading.UiJars;
 import de.splatgames.parison.server.testing.HttpTestClient;
@@ -71,7 +72,7 @@ final class ModuleDevApiTest {
     /**
      * The bound of every wait for the server.
      */
-    private static final long WAIT_SECONDS = 10;
+    private static final long WAIT_SECONDS = Patience.seconds(10);
 
     /**
      * Reads the events.

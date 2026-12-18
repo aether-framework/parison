@@ -18,6 +18,7 @@ package de.splatgames.parison.server.common.web;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.ParisonServerApplication;
 import de.splatgames.parison.server.common.files.TemporaryFiles;
 import java.io.BufferedReader;
@@ -55,7 +56,7 @@ final class MultipartLimitsApiTest {
      * How long a request may take.
      */
     @NotNull
-    private static final Duration TIMEOUT = Duration.ofSeconds(30);
+    private static final Duration TIMEOUT = Patience.of(Duration.ofSeconds(30));
 
     /**
      * A multipart body a little above the general limit of 16 MiB.

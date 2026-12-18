@@ -22,7 +22,7 @@
  * @packageDocumentation
  */
 
-import { createFakeHost, DOCUMENT_TIMING, renderView } from "@parison/module-sdk/testing";
+import { createFakeHost, DOCUMENT_TIMING, patience, renderView } from "@parison/module-sdk/testing";
 import { act, cleanup, waitFor } from "@testing-library/react";
 import { useState } from "react";
 import type { ReactElement } from "react";
@@ -92,7 +92,7 @@ async function takeTheVillagers(view: View): Promise<void> {
  */
 async function saved(view: View): Promise<void> {
   await act(() => view.document.handle.flush());
-  await waitFor(() => expect(view.document.handle.saveState.status).toBe("saved"), { timeout: 5000 });
+  await waitFor(() => expect(view.document.handle.saveState.status).toBe("saved"), { timeout: patience(5000) });
 }
 
 afterEach(() => cleanup());
@@ -121,7 +121,7 @@ describe("a name typed while a colleague takes the archetype's day", () => {
     const view = await open();
     await view.findByRole("textbox", { name: "Name of the plan" });
     await takeTheVillagers(view);
-    await waitFor(() => expect(view.queryByRole("textbox", { name: "Name of the plan" })).toBeNull(), { timeout: 5000 });
+    await waitFor(() => expect(view.queryByRole("textbox", { name: "Name of the plan" })).toBeNull(), { timeout: patience(5000) });
     expect(view.queryByRole("alert")).toBeNull();
     expect(view.document.handle.saveState.status).toBe("saved");
   });
@@ -204,7 +204,7 @@ test.each([
   view.host.server.edit(view.documentId, (content) => JSON.parse(JSON.stringify(content).replace('"Work"', '"Forge"')) as CharacterJson);
   await act(() => view.host.clock.advance(DOCUMENT_TIMING.refreshMs));
   await act(() => view.document.handle.flush());
-  await waitFor(() => expect(view.document.handle.conflicts).toHaveLength(1), { timeout: 5000 });
+  await waitFor(() => expect(view.document.handle.conflicts).toHaveLength(1), { timeout: patience(5000) });
   const name = (await view.findByRole("textbox", { name: "Name of the plan" })) as HTMLInputElement;
   const decided = name.value;
   await type(view, "Name of the plan", "Mill");
@@ -229,7 +229,7 @@ test("a name is stored, and a plan removed here takes a name not stored with it"
   await act(() => view.host.clock.advance(DOCUMENT_TIMING.refreshMs));
   expect((await view.findByRole("alert")).textContent).toContain("Bakery");
   await view.user.click(view.getByRole("button", { name: "Remove plan “Bakery”" }));
-  await waitFor(() => expect(view.queryByRole("textbox", { name: "Name of the plan" })).toBeNull(), { timeout: 5000 });
+  await waitFor(() => expect(view.queryByRole("textbox", { name: "Name of the plan" })).toBeNull(), { timeout: patience(5000) });
   expect(view.queryByRole("alert")).toBeNull();
   await saved(view);
 });

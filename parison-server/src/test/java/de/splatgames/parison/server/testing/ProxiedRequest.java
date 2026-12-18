@@ -16,6 +16,7 @@
 
 package de.splatgames.parison.server.testing;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -54,7 +55,7 @@ public record ProxiedRequest(int status, @NotNull Map<String, String> headers, @
     /**
      * How long connecting and every read may take.
      */
-    private static final int TIMEOUT_MILLIS = 10_000;
+    private static final int TIMEOUT_MILLIS = Math.toIntExact(Patience.seconds(10) * 1_000);
 
     /**
      * Reads bodies as JSON.

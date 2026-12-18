@@ -180,7 +180,8 @@ the behavior in plain English. A helper whose logic is not obvious gets a commen
   with fakes and in-memory implementations.
 - A test class per production type (`FooTest`), plus scenario tests for behavior that spans types.
 - **No test waits without a bound.** Every join, await, latch, future and poll takes a timeout and fails when it
-  passes. No sleeping for timing: latches, fake clocks or deterministic executors.
+  passes. No sleeping for timing: latches, fake clocks or deterministic executors. The limit goes through `Patience`
+  in Java and `patience` in TypeScript: on CI it only ever ends a test that hangs, never a slow one.
 - Every documented contract has a test: null rejection, each exception and its trigger, defaults, ordering, idempotent
   `close()`, limits (at the limit and one over), empty and maximal input, and text edge cases (surrogate pairs,
   combining marks, CR/LF/CRLF, BOM, invalid UTF-8).

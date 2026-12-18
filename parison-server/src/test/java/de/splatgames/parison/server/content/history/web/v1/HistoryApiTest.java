@@ -18,6 +18,7 @@ package de.splatgames.parison.server.content.history.web.v1;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.ParisonServerApplication;
 import de.splatgames.parison.server.content.history.service.HistoryPruner;
 import de.splatgames.parison.server.testing.HttpTestClient;
@@ -197,11 +198,11 @@ final class HistoryApiTest {
             final Future<?> first = pool.submit(() -> this.saveMany(alice, document, "alice", start));
             final Future<?> second = pool.submit(() -> this.saveMany(bob, document, "bob", start));
             start.countDown();
-            first.get(60, TimeUnit.SECONDS);
-            second.get(60, TimeUnit.SECONDS);
+            first.get(Patience.seconds(60), TimeUnit.SECONDS);
+            second.get(Patience.seconds(60), TimeUnit.SECONDS);
         } finally {
             pool.shutdownNow();
-            assertThat(pool.awaitTermination(30, TimeUnit.SECONDS)).isTrue();
+            assertThat(pool.awaitTermination(Patience.seconds(30), TimeUnit.SECONDS)).isTrue();
         }
 
         final JsonNode revisions = this.history(this.owner, document, "?limit=100");
@@ -581,7 +582,7 @@ final class HistoryApiTest {
                           @NotNull final String name,
                           @NotNull final CountDownLatch start) {
         try {
-            assertThat(start.await(30, TimeUnit.SECONDS)).isTrue();
+            assertThat(start.await(Patience.seconds(30), TimeUnit.SECONDS)).isTrue();
         } catch (final InterruptedException exception) {
             Thread.currentThread().interrupt();
             throw new IllegalStateException(exception);

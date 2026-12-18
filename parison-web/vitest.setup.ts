@@ -23,6 +23,7 @@
  * a lazily loaded view waits for Vite to transform that view and everything it imports, which takes longer than a
  * second on a machine that runs the rest of the build at the same time, and the test then fails although the page is
  * right. Five seconds covers that transform; the test's own ten-second bound still ends a page that never gets there.
+ * On CI both are as much longer as `patience` says.
  *
  * happy-dom's `fetch` is a real HTTP client, and the page's address is `http://localhost:3000`. A view that loads
  * something its test does not mock would open a connection there, which fails with `ECONNREFUSED` (or reaches whatever
@@ -37,7 +38,9 @@
 import { configure } from "@testing-library/react";
 import type { IFetchInterceptor } from "happy-dom";
 
-configure({ asyncUtilTimeout: 5_000 });
+import { patience } from "./packages/module-sdk/src/testing/patience.ts";
+
+configure({ asyncUtilTimeout: patience(5_000) });
 
 /** The part of happy-dom's window that holds the browser settings. */
 interface HappyDomWindow {

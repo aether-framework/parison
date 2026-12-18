@@ -29,6 +29,7 @@ import type { DocumentViewDefinition } from "../contracts/module.ts";
 import { DOCUMENT_TIMING } from "../contracts/protocol.ts";
 import { documentType } from "../define/define.ts";
 import { useDocument } from "../document/useDocument.ts";
+import { patience } from "../testing/patience.ts";
 import { renderView } from "../testing/renderView.ts";
 import { historyPath } from "./paths.ts";
 import { restoreRevision } from "./restore.ts";
@@ -239,8 +240,8 @@ describe("useDocumentHistory", () => {
     shown.host.server.edit(shown.documentId, (content) => content);
     await shown.document.refresh();
     const list = shown.getByLabelText("filtered");
-    await expect.poll(() => list.textContent, { timeout: 2000 }).toBe("Late;");
+    await expect.poll(() => list.textContent, { timeout: patience(2000) }).toBe("Late;");
     await shown.user.click(shown.getByRole("button", { name: "Aiko" }));
-    await expect.poll(() => list.textContent, { timeout: 2000 }).toBe("Stone;");
+    await expect.poll(() => list.textContent, { timeout: patience(2000) }).toBe("Stone;");
   });
 });

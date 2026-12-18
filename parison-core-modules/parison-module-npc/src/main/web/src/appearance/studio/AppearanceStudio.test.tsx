@@ -16,7 +16,7 @@
 
 import { defineModule, defineProvidedComponent, documentType, provideComponent } from "@parison/module-sdk";
 import type { ProvidedProps } from "@parison/module-sdk";
-import { createFakeHost, renderView, seedRange, seedsTitle } from "@parison/module-sdk/testing";
+import { createFakeHost, patience, renderView, seedRange, seedsTitle } from "@parison/module-sdk/testing";
 import { act, cleanup, fireEvent, waitFor } from "@testing-library/react";
 import { useEffect, useState } from "react";
 import type { ReactElement } from "react";
@@ -374,5 +374,5 @@ describe("the appearance studio", () => {
       }
       cleanup();
     }
-  }, 120_000);
+  }, patience(120_000));
 });

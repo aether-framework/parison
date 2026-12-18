@@ -16,6 +16,7 @@
 
 package de.splatgames.parison.server.testing;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
@@ -149,7 +150,7 @@ final class TestPostgres {
     /**
      * How long a start, a stop or a tool may take before it counts as hung.
      */
-    private static final Duration TIMEOUT = Duration.ofSeconds(60);
+    private static final Duration TIMEOUT = Patience.of(Duration.ofSeconds(60));
 
     /**
      * How far the start time of a process may lie from the one {@code postmaster.pid} records, in seconds; the file

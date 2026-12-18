@@ -36,6 +36,7 @@ import "@/i18n/i18n";
 import { AccountSecurity, isSecurityAction, standingOf } from "@/routes/account/security/AccountSecurity";
 import { confirmWays, NotConfirmed, shownFailure } from "@/routes/account/security/ConfirmIdentity";
 import { codeDigits, groupKey, suggestedPasskeyLabel } from "@/routes/account/security/parts";
+import { patience } from "@parison/module-sdk/testing";
 
 /**
  * Builds the security of an account.
@@ -271,7 +272,7 @@ describe("passkeys", () => {
     const confirm = await screen.findByRole("dialog", { name: "Confirm it is you" });
     await userEvent.type(within(confirm).getByLabelText("Your password"), "a long secret pass");
     await userEvent.click(within(confirm).getByRole("button", { name: "Confirm" }));
-    await vi.waitFor(() => expect(api.addPasskey).toHaveBeenCalled());
+    await vi.waitFor(() => expect(api.addPasskey).toHaveBeenCalled(), patience(1_000));
     expect(api.passkeyOptions).toHaveBeenCalledTimes(2);
   });
 
@@ -345,7 +346,7 @@ describe("after confirming through a provider", () => {
   it("removes the passkey the person chose, and opens the form again for a new one", async () => {
     api.removePasskey.mockResolvedValueOnce(undefined);
     returned(security({ passkeys: [phone] }), "passkey-remove:k1");
-    await vi.waitFor(() => expect(api.removePasskey).toHaveBeenCalledWith("k1"));
+    await vi.waitFor(() => expect(api.removePasskey).toHaveBeenCalledWith("k1"), patience(1_000));
     cleanup();
     api.passkeyOptions.mockClear();
     returned(security(), "passkey-add");
@@ -393,8 +394,8 @@ describe("after confirming through a provider", () => {
         <Address />
       </MemoryRouter>,
     );
-    await vi.waitFor(() => expect(api.regenerateRecoveryCodes).toHaveBeenCalledTimes(1));
-    await vi.waitFor(() => expect(address).toBe(""));
+    await vi.waitFor(() => expect(api.regenerateRecoveryCodes).toHaveBeenCalledTimes(1), patience(1_000));
+    await vi.waitFor(() => expect(address).toBe(""), patience(1_000));
     expect(sessionStorage.getItem("parison.confirm.resume")).toBeNull();
   });
 

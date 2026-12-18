@@ -22,7 +22,7 @@
  */
 
 import { defineModule, documentType, ProvidedOutlet, useDocument } from "@parison/module-sdk";
-import { createFakeHost, renderView, seedRange, seedsTitle } from "@parison/module-sdk/testing";
+import { createFakeHost, patience, renderView, seedRange, seedsTitle } from "@parison/module-sdk/testing";
 import { act, cleanup } from "@testing-library/react";
 import { useState } from "react";
 import type { ReactElement } from "react";
@@ -306,6 +306,6 @@ describe("typing in a test someone else deletes", () => {
       const typed = JSON.stringify(time(1170));
       expect(stored.filter((part) => JSON.stringify(part) === typed)).toHaveLength(1);
       expect(stored.filter((part) => JSON.stringify(part) !== typed)).toEqual(parts.filter((part) => !isMine(part)));
-    }, 30_000);
+    }, patience(30_000));
   }
 });

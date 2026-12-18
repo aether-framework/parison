@@ -20,6 +20,7 @@
  * @packageDocumentation
  */
 
+import { patience } from "@parison/module-sdk/testing";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { afterEach, describe, expect, test, vi } from "vitest";
@@ -314,7 +315,7 @@ describe("Toaster", () => {
       const assertive = [...document.querySelectorAll("[aria-live=assertive]")].map((node) => node.textContent);
       expect(polite.some((text) => text.includes("Entry removed"))).toBe(true);
       expect(assertive.some((text) => text.includes("Entry removed"))).toBe(false);
-    }, { timeout: 1_000 });
+    }, { timeout: patience(1_000) });
   });
 
   test("announces how to reach a toast's action in place of the button", () => {
@@ -339,7 +340,7 @@ describe("Toaster", () => {
       const polite = [...document.querySelectorAll("[aria-live=polite]")].map((node) => node.textContent);
       expect(assertive.some((text) => text.includes("Not saved"))).toBe(true);
       expect(polite.some((text) => text.includes("Saved") && !text.includes("Not saved"))).toBe(true);
-    }, { timeout: 1_000 });
+    }, { timeout: patience(1_000) });
   });
 
   test("moves the focus to the toasts with F6 while some show, from a text field too, and never types", async () => {
@@ -372,7 +373,7 @@ describe("Toaster", () => {
     act(() => {
       document.documentElement.lang = "ja";
     });
-    await waitFor(() => expect(screen.getByRole("region", { name: "通知（F6）" })).toBeTruthy(), { timeout: 1_000 });
+    await waitFor(() => expect(screen.getByRole("region", { name: "通知（F6）" })).toBeTruthy(), { timeout: patience(1_000) });
   });
 
   test("speaks German on a German page", () => {

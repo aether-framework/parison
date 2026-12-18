@@ -33,6 +33,7 @@ import { clearResources, invalidate } from "@/data/resource";
 import i18n from "@/i18n/i18n";
 import { revokedMessage } from "@/routes/account/agents/AgentsScreen";
 import { AgentsScreen } from "@/routes/account/agents/AgentsScreen";
+import { patience } from "@parison/module-sdk/testing";
 
 const PROJECT = "0193a1b2-0000-7000-8000-00000000000a";
 const DOCUMENT = "0193a1b2-0000-7000-8000-0000000000d1";
@@ -185,7 +186,7 @@ describe("revoking", () => {
     expect(reject.getAttribute("aria-checked")).toBe("false");
     await user.click(within(dialog).getByRole("button", { name: "Revoke" }));
     expect(api.revokeAgent).toHaveBeenCalledWith("a-1", { undo: false, rejectSuggestions: false });
-    await vi.waitFor(() => expect(shown).toHaveBeenCalledWith({ kind: "info", message: "Lektor-Bot is revoked." }), { timeout: 2000 });
+    await vi.waitFor(() => expect(shown).toHaveBeenCalledWith({ kind: "info", message: "Lektor-Bot is revoked." }), { timeout: patience(2000) });
     shown.mockRestore();
   });
 
@@ -203,7 +204,7 @@ describe("revoking", () => {
     await user.click(screen.getByRole("button", { name: "Revoke" }));
     expect(api.revokeAgent).toHaveBeenCalledWith("a-1", { undo: true, rejectSuggestions: true });
     await vi.waitFor(() => expect(shown).toHaveBeenCalledWith({ kind: "info",
-      message: "Lektor-Bot is revoked. 200 of its changes went back; 3 stayed because someone built on them. 6 open suggestions rejected." }), { timeout: 2000 });
+      message: "Lektor-Bot is revoked. 200 of its changes went back; 3 stayed because someone built on them. 6 open suggestions rejected." }), { timeout: patience(2000) });
     shown.mockRestore();
   });
 
@@ -369,7 +370,7 @@ describe("undoing an agent's work", () => {
     expect(within(dialog).getByText(/Its open suggestions stay open/)).toBeTruthy();
     await user.click(within(dialog).getByRole("button", { name: "Undo 200 changes" }));
     expect(api.runRevert).toHaveBeenCalledWith("a-1", "LAST_RUN", "t-1", undefined);
-    await vi.waitFor(() => expect(screen.queryByRole("dialog")).toBeNull(), { timeout: 2000 });
+    await vi.waitFor(() => expect(screen.queryByRole("dialog")).toBeNull(), { timeout: patience(2000) });
   });
 
   it("shows what it would do now when something changed since the preview, and stores nothing until confirmed again", async () => {
@@ -434,7 +435,7 @@ describe("undoing an agent's work", () => {
       .toBe("It deleted this document. It stays deleted: the trash keeps a document for a day, and this one is gone for good.");
     await user.click(within(dialog).getByRole("button", { name: "Undo 6 changes" }));
     expect(api.runRevert).toHaveBeenCalledWith("a-1", "LAST_RUN", "t-1", undefined);
-    await vi.waitFor(() => expect(shown).toHaveBeenCalledWith({ kind: "success", message: "6 changes went back. The undo is in the history and can be undone there." }), { timeout: 2000 });
+    await vi.waitFor(() => expect(shown).toHaveBeenCalledWith({ kind: "success", message: "6 changes went back. The undo is in the history and can be undone there." }), { timeout: patience(2000) });
     shown.mockRestore();
   });
 
@@ -497,7 +498,7 @@ describe("undoing an agent's work", () => {
     expect(within(dialog).getByRole("list", { name: "What it did to Quests" }).textContent).toBe("It renamed this document. It stays: the undo cannot change this document.");
     await user.click(within(dialog).getByRole("button", { name: "Undo 4 changes" }));
     await vi.waitFor(() => expect(shown).toHaveBeenCalledWith({ kind: "info",
-      message: "4 changes went back. The undo is in the history and can be undone there. 1 document was left as it is: Parison refused to undo anything in it." }), { timeout: 2000 });
+      message: "4 changes went back. The undo is in the history and can be undone there. 1 document was left as it is: Parison refused to undo anything in it." }), { timeout: patience(2000) });
     shown.mockRestore();
   });
 });

@@ -22,7 +22,7 @@
  */
 
 import { defineModule, documentType, ProvidedOutlet } from "@parison/module-sdk";
-import { createFakeHost, renderView, seedRange, seedsTitle } from "@parison/module-sdk/testing";
+import { createFakeHost, patience, renderView, seedRange, seedsTitle } from "@parison/module-sdk/testing";
 import { act, cleanup, waitFor, within } from "@testing-library/react";
 import { useState } from "react";
 import type { ReactElement } from "react";
@@ -313,6 +313,6 @@ describe("the field for changes", () => {
           model.flatMap((each) => (each.box === null ? [] : [each.box])),
         );
       }
-    }, 30_000);
+    }, patience(30_000));
   }
 });

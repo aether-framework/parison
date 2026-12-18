@@ -19,6 +19,7 @@ package de.splatgames.parison.server.common.config;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import java.time.Clock;
 import java.time.Instant;
 import java.time.ZoneId;
@@ -99,11 +100,12 @@ final class ForwardClockTest {
                 }));
             }
             for (final Future<Boolean> run : runs) {
-                assertThat(run.get(30, TimeUnit.SECONDS)).as("a thread saw the clock stand or go back").isTrue();
+                assertThat(run.get(Patience.seconds(30), TimeUnit.SECONDS))
+                        .as("a thread saw the clock stand or go back").isTrue();
             }
         } finally {
             pool.shutdownNow();
-            assertThat(pool.awaitTermination(30, TimeUnit.SECONDS)).isTrue();
+            assertThat(pool.awaitTermination(Patience.seconds(30), TimeUnit.SECONDS)).isTrue();
         }
     }
 

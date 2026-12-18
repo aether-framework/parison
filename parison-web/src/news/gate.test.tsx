@@ -28,6 +28,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { News } from "@/api/types";
 import { clearResources } from "@/data/resource";
 import { forgetEntries, markNewsSeen, NEWS_WAIT_MS, useNewsGate, type NewsMoment } from "@/news/gate";
+import { patience } from "@parison/module-sdk/testing";
 
 const api = vi.hoisted(() => ({
   news: null as unknown,
@@ -167,7 +168,7 @@ describe("the gate of the page of news", () => {
     gate({ atStart: false }).unmount();
     clearResources();
     const next = gate();
-    await waitFor(() => expect(next.result.current).toBe("show"), { timeout: 2000 });
+    await waitFor(() => expect(next.result.current).toBe("show"), { timeout: patience(2000) });
   });
 
   it("lets the person in when the news takes too long, and does not stop them later", () => {

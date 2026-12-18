@@ -36,6 +36,7 @@ import { useInLiveDemo } from "@/components/demo/liveDemoScope";
 import { SHELL_DEMOS } from "@/components/demo/shellDemos";
 import { MotionProvider } from "@/components/illustration/motion";
 import "@/i18n/i18n";
+import { patience } from "@parison/module-sdk/testing";
 
 vi.mock("@/session/session", () => ({
   useUser: () => ({ username: "lina", displayName: "Lina", administrator: false }),
@@ -271,7 +272,7 @@ describe("the player", () => {
     for (const value of broken) {
       forgetDemoFailures();
       card(source(value));
-      expect(await screen.findByTestId("illustration", undefined, { timeout: 4_000 })).toBeTruthy();
+      expect(await screen.findByTestId("illustration", undefined, { timeout: patience(4_000) })).toBeTruthy();
       cleanup();
     }
     silence.mockRestore();

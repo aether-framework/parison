@@ -23,7 +23,7 @@
  */
 
 import type { CalendarJson, WorldCalendar } from "@parison-api/core.world";
-import { createFakeHost, DOCUMENT_TIMING, fakeService, renderView } from "@parison/module-sdk/testing";
+import { createFakeHost, DOCUMENT_TIMING, fakeService, patience, renderView } from "@parison/module-sdk/testing";
 import type { FakeHost } from "@parison/module-sdk/testing";
 import { act, cleanup, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, test } from "vitest";
@@ -151,7 +151,7 @@ describe("the birthday", () => {
     await view.user.type(view.getByLabelText("Season or month"), "spring{Enter}");
     await waitFor(() => expect(birthdayOf(view)).toEqual({ period: "spring", day: 14 }));
     await act(() => view.document.handle.flush());
-    await waitFor(() => expect(view.document.handle.saveState.status).toBe("saved"), { timeout: 5000 });
+    await waitFor(() => expect(view.document.handle.saveState.status).toBe("saved"), { timeout: patience(5000) });
   });
 
   test("a begun birthday that is put away leaves nothing unsaved", async () => {
@@ -159,7 +159,7 @@ describe("the birthday", () => {
     await view.user.click(await view.findByRole("button", { name: "Add birthday" }));
     await view.user.type(view.getByLabelText("Season or month"), "春{Enter}");
     await view.user.click(view.getByRole("button", { name: "Remove birthday" }));
-    await waitFor(() => expect(view.document.handle.saveState.status).toBe("saved"), { timeout: 5000 });
+    await waitFor(() => expect(view.document.handle.saveState.status).toBe("saved"), { timeout: patience(5000) });
     await view.user.click(view.getByRole("button", { name: "Add birthday" }));
     expect((view.getByLabelText("Season or month") as HTMLInputElement).value).toBe("");
   });
@@ -250,7 +250,7 @@ describe("the birthday", () => {
     await view.user.click(view.getByRole("button", { name: "Discard mine" }));
     expect((view.getByRole("textbox", { name: "Day" }) as HTMLInputElement).value).toBe("2");
     await act(() => view.document.handle.flush());
-    await waitFor(() => expect(view.document.handle.saveState.status).toBe("saved"), { timeout: 5000 });
+    await waitFor(() => expect(view.document.handle.saveState.status).toBe("saved"), { timeout: patience(5000) });
   });
 
   test("a refused day goes when the person takes the archetype's values instead", async () => {
@@ -266,7 +266,7 @@ describe("the birthday", () => {
     await view.user.click(view.getByRole("button", { name: "Use Villager's again" }));
     expect(await view.findByText("Spring, day 2")).toBeTruthy();
     await act(() => view.document.handle.flush());
-    await waitFor(() => expect(view.document.handle.saveState.status).toBe("saved"), { timeout: 5000 });
+    await waitFor(() => expect(view.document.handle.saveState.status).toBe("saved"), { timeout: patience(5000) });
   });
 
   describe("a day typed while someone else takes the archetype's values", () => {
@@ -309,7 +309,7 @@ describe("the birthday", () => {
       await view.user.click(view.getByRole("button", { name: "Discard mine" }));
       expect(view.queryByRole("alert")).toBeNull();
       await act(() => view.document.handle.flush());
-      await waitFor(() => expect(view.document.handle.saveState.status).toBe("saved"), { timeout: 5000 });
+      await waitFor(() => expect(view.document.handle.saveState.status).toBe("saved"), { timeout: patience(5000) });
       expect(birthdayOf(view)).toBeUndefined();
     });
 
@@ -342,7 +342,7 @@ describe("the birthday", () => {
       await view.user.click(await view.findByRole("button", { name: "Use Villager's again" }));
       await waitFor(() => expect(view.queryByRole("alert")).toBeNull());
       await act(() => view.document.handle.flush());
-      await waitFor(() => expect(view.document.handle.saveState.status).toBe("saved"), { timeout: 5000 });
+      await waitFor(() => expect(view.document.handle.saveState.status).toBe("saved"), { timeout: patience(5000) });
     });
   });
 
@@ -454,7 +454,7 @@ describe("the birthday", () => {
       expect(birthdayOf(view)).toEqual({ period: "frost", day: 7 });
       expect(view.queryByRole("alert")).toBeNull();
       await act(() => view.document.handle.flush());
-      await waitFor(() => expect(view.document.handle.saveState.status).toBe("saved"), { timeout: 5000 });
+      await waitFor(() => expect(view.document.handle.saveState.status).toBe("saved"), { timeout: patience(5000) });
     });
 
     test("the person can drop theirs, and focus stays on the page", async () => {
@@ -464,7 +464,7 @@ describe("the birthday", () => {
       expect(birthdayOf(view)).toBeUndefined();
       expect(document.activeElement).toBe(view.getByRole("button", { name: "Add birthday" }));
       await act(() => view.document.handle.flush());
-      await waitFor(() => expect(view.document.handle.saveState.status).toBe("saved"), { timeout: 5000 });
+      await waitFor(() => expect(view.document.handle.saveState.status).toBe("saved"), { timeout: patience(5000) });
     });
 
     test("a day that does not fit says why instead of offering to store it", async () => {
@@ -518,7 +518,7 @@ describe("the birthday", () => {
       expect(birthdayOf(view)).toBeUndefined();
       expect(view.queryByRole("alert")).toBeNull();
       await act(() => view.document.handle.flush());
-      await waitFor(() => expect(view.document.handle.saveState.status).toBe("saved"), { timeout: 5000 });
+      await waitFor(() => expect(view.document.handle.saveState.status).toBe("saved"), { timeout: patience(5000) });
     });
   });
 

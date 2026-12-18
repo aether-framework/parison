@@ -16,10 +16,10 @@
 
 /**
  * Test support for module UIs: an in-memory host, rendering a view or a contribution against it, the seeds of
- * seeded tests, and seeded chaos for a document whose texts live in another one.
+ * seeded tests, time limits that only a hanging test reaches, and seeded chaos for a document whose texts live in another one.
  *
  * @remarks
- * {@link createFakeHost}, {@link seedShare} and {@link createProjectChaos} need nothing but Node. {@link renderView}, {@link renderContribution} and {@link renderDemo} need a DOM test runner and the optional peer
+ * {@link createFakeHost}, {@link seedShare}, {@link patience} and {@link createProjectChaos} need nothing but Node. {@link renderView}, {@link renderContribution} and {@link renderDemo} need a DOM test runner and the optional peer
  * dependencies `@testing-library/react`, `@testing-library/dom` and `@testing-library/user-event`.
  *
  * @packageDocumentation
@@ -107,6 +107,7 @@ export type {
   ProjectChaosStep,
 } from "./projectChaos/contract.ts";
 export type { ChaosTextAnswer, ChaosTextLink, ChaosTextOutbox, ChaosTextRow, ChaosWaitingText } from "./projectChaos/texts.ts";
+export { patience } from "./patience.ts";
 export { seedRange, seedRun, seedShare, seedsTitle } from "./seeds.ts";
 export {
   cellsSuggestionFixture,

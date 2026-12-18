@@ -26,6 +26,7 @@ import de.splatgames.parison.map.api.schema.PropertySchema;
 import de.splatgames.parison.map.api.tilemap.TileMap;
 import de.splatgames.parison.module.api.format.ProjectDocument;
 import de.splatgames.parison.module.api.testing.ModuleTester;
+import de.splatgames.parison.module.api.testing.Patience;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -85,7 +86,7 @@ class StarelyTypesTest {
         final String contract;
         try {
             process.getOutputStream().close();
-            final boolean ended = process.waitFor(60, TimeUnit.SECONDS);
+            final boolean ended = process.waitFor(Patience.seconds(60), TimeUnit.SECONDS);
             if (!ended) {
                 process.destroyForcibly();
             }

@@ -38,6 +38,7 @@ import { resetLegalGate } from "@/legal/gate";
 import { signOutDocuments } from "@/modules/runtime/runtime";
 import { ConsentScreen } from "@/routes/connect/ConsentScreen";
 import { forgetTexts, keepText, keepTextFor, keptText } from "@/session/keptText";
+import { patience } from "@parison/module-sdk/testing";
 
 const PROJECT = "0193a1b2-0000-7000-8000-00000000000a";
 
@@ -333,7 +334,7 @@ describe("the consent page", () => {
     await user.type(within(confirm).getByLabelText("Your password"), "a long secret pass");
     await user.click(within(confirm).getByRole("button", { name: "Confirm" }));
 
-    await vi.waitFor(() => expect(navigated).toHaveBeenCalledTimes(1), { timeout: 2000 });
+    await vi.waitFor(() => expect(navigated).toHaveBeenCalledTimes(1), { timeout: patience(2000) });
     expect(navigated).toHaveBeenCalledWith(CODE_BACK);
     expect(host.handedBack).toEqual([handed(ALLOWED)]);
     expect(answers()).toHaveLength(2);
@@ -392,7 +393,7 @@ describe("the consent page", () => {
     await user.click(screen.getByRole("button", { name: "Allow" }));
     const confirm = await screen.findByRole("dialog", { name: "Confirm it is you" });
     await user.click(await within(confirm).findByRole("button", { name: /Studio sign-in/ }));
-    await vi.waitFor(() => expect(host.left).toHaveLength(1), { timeout: 2000 });
+    await vi.waitFor(() => expect(host.left).toHaveLength(1), { timeout: patience(2000) });
     const back = decodeURIComponent(new URL(host.left[0] ?? "").searchParams.get("return") ?? "");
     expect(back.startsWith("/connect?")).toBe(true);
     expect(new URLSearchParams(back.slice("/connect".length)).get("state")).toBe("s-1");
@@ -402,7 +403,7 @@ describe("the consent page", () => {
     clearResources();
     host.fresh = true;
     open(`${back.slice("/connect".length)}&confirmed=keycloak`);
-    await vi.waitFor(() => expect(navigated).toHaveBeenCalledTimes(1), { timeout: 2000 });
+    await vi.waitFor(() => expect(navigated).toHaveBeenCalledTimes(1), { timeout: patience(2000) });
     expect(navigated).toHaveBeenCalledWith(CODE_BACK);
     expect(host.handedBack).toEqual([handed(ALLOWED)]);
     expect(answers().at(-1)).toEqual({
@@ -440,7 +441,7 @@ describe("the consent page", () => {
     open();
     await user.type(await screen.findByLabelText("Name"), " 2");
     await user.click(await screen.findByRole("button", { name: "Don't allow" }));
-    await vi.waitFor(() => expect(navigated).toHaveBeenCalledTimes(1), { timeout: 2000 });
+    await vi.waitFor(() => expect(navigated).toHaveBeenCalledTimes(1), { timeout: patience(2000) });
     expect(navigated).toHaveBeenCalledWith("https://claude.ai/api/mcp/auth_callback?error=access_denied&state=client-state&iss=http%3A%2F%2Fparison.test");
     expect(host.handedBack).toEqual([handed(waiting().deny)]);
     expect(answers()).toHaveLength(0);
@@ -502,7 +503,7 @@ describe("the consent page", () => {
     await user.click(screen.getByRole("button", { name: "Allow" }));
     await screen.findByRole("dialog", { name: "Confirm it is you" });
     await user.keyboard("{Escape}");
-    await vi.waitFor(() => expect(screen.queryByRole("dialog", { name: "Confirm it is you" })).toBeNull(), { timeout: 2000 });
+    await vi.waitFor(() => expect(screen.queryByRole("dialog", { name: "Confirm it is you" })).toBeNull(), { timeout: patience(2000) });
     expect(navigated).not.toHaveBeenCalled();
     expect(host.handedBack).toHaveLength(0);
     expect(screen.queryByRole("alert")).toBeNull();
@@ -558,11 +559,11 @@ describe("the consent page while the person has not agreed to the server's docum
     host.gated = "/api/v1/agents/consent";
     await user.click(screen.getByRole("button", { name: "Allow" }));
     await user.click(within(await screen.findByRole("dialog")).getByRole("button", { name: "I agree" }));
-    await vi.waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    await vi.waitFor(() => expect(screen.queryByRole("dialog")).toBeNull(), patience(1_000));
     expect((screen.getByLabelText("Name") as HTMLInputElement).value).toBe("Helper");
     expect(screen.queryByText(/Agree to the documents/)).toBeNull();
     await user.click(screen.getByRole("button", { name: "Allow" }));
-    await vi.waitFor(() => expect(navigated).toHaveBeenCalledWith(CODE_BACK));
+    await vi.waitFor(() => expect(navigated).toHaveBeenCalledWith(CODE_BACK), patience(1_000));
     const [refused, allowed] = answers();
     expect(answers()).toHaveLength(2);
     expect(allowed).toMatchObject({ name: "Helper" });
@@ -578,7 +579,7 @@ describe("the consent page while the person has not agreed to the server's docum
     await userEvent.click(within(step).getByRole("button", { name: "Sign out" }));
     expect((await within(step).findByRole("alert")).textContent).toMatch(/Signing out did not work/);
     await userEvent.click(within(step).getByRole("button", { name: "Sign out" }));
-    await vi.waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    await vi.waitFor(() => expect(screen.queryByRole("dialog")).toBeNull(), patience(1_000));
     expect(host.logOut).toHaveBeenCalledTimes(2);
   });
 

@@ -18,6 +18,7 @@ package de.splatgames.parison.server.content.history.persistence;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.ParisonServerApplication;
 import java.time.Duration;
 import org.junit.jupiter.api.DisplayName;
@@ -50,7 +51,7 @@ final class ContentChangeIndexTest {
     /**
      * The time a page of a thousand rows must be served in, judged on the fastest of many reads.
      */
-    private static final Duration LIMIT = Duration.ofMillis(100);
+    private static final Duration LIMIT = Patience.of(Duration.ofMillis(100));
 
     /**
      * The port the server under test listens on.

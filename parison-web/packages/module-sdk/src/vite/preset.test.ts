@@ -38,6 +38,7 @@ import { evaluateInPage, findChromium } from "../../fixtures/support/browser.ts"
 import { installPackedModule } from "../../fixtures/support/packedModule.ts";
 import type { BundleDescriptor } from "../contracts/bundle.ts";
 import { DEV_DESCRIPTOR_PATH } from "../contracts/bundle.ts";
+import { patience } from "../testing/patience.ts";
 import { checkStylesheet } from "./cssGuard.ts";
 import { scopeCondition, unscopedSelectors } from "./cssScope.ts";
 import { listFiles } from "./descriptor.ts";
@@ -65,7 +66,7 @@ const DEV_PORT = 5220;
 const GOOD_SCOPE = scopeCondition("fixture.good");
 
 /** The longest a single build may take. */
-const BUILD_TIMEOUT = 60_000;
+const BUILD_TIMEOUT = patience(60_000);
 
 /** The versions every fixture is built against: the workspace's. */
 const VERSIONS = { sdk: "0.1.0", react: "19.3.1", radix: "1.8.1", tailwindcss: "4.3.5" };
@@ -389,7 +390,7 @@ describe("scoping in the browser", () => {
   const chromium = findChromium();
 
   test("keeps a module's utilities off the shell's elements and on the module's own", {
-    timeout: 120_000,
+    timeout: patience(120_000),
     skip: chromium === undefined ? "no Chromium: set CHROMIUM to run the cascade test in a browser" : false,
   }, async () => {
     const fixture = join(FIXTURES, "scope-leak");
@@ -444,14 +445,14 @@ describe("development server", () => {
       { cwd: join(FIXTURES, "good"), env });
     server.stdout?.on("data", (chunk: Buffer) => { output += chunk.toString(); });
     server.stderr?.on("data", (chunk: Buffer) => { output += chunk.toString(); });
-    await poll(async () => (await get(`${origin}${DEV_DESCRIPTOR_PATH}`)).ok, 30_000, () => output);
-  }, { timeout: 40_000 });
+    await poll(async () => (await get(`${origin}${DEV_DESCRIPTOR_PATH}`)).ok, patience(30_000), () => output);
+  }, { timeout: patience(40_000) });
 
   after(() => {
     server?.kill();
   });
 
-  test("describes the module with its entry and versions", { timeout: 30_000 }, async () => {
+  test("describes the module with its entry and versions", { timeout: patience(30_000) }, async () => {
     const response = await get(`${origin}${DEV_DESCRIPTOR_PATH}`);
     assert.equal(response.headers.get("access-control-allow-origin"), "http://localhost:5173");
     const fromLoopback = await get(`${origin}${DEV_DESCRIPTOR_PATH}`, { Origin: "http://127.0.0.1:5173" });
@@ -463,7 +464,7 @@ describe("development server", () => {
     });
   });
 
-  test("serves shims of the shell's shared modules, readable by the shell", { timeout: 30_000 }, async () => {
+  test("serves shims of the shell's shared modules, readable by the shell", { timeout: patience(30_000) }, async () => {
     const react = await get(`${origin}/@parison-shim/react.js`);
     assert.equal(react.headers.get("content-type"), "text/javascript; charset=utf-8");
     assert.equal(react.headers.get("access-control-allow-origin"), "http://localhost:5173");
@@ -471,7 +472,7 @@ describe("development server", () => {
     assert.equal(await (await get(`${origin}/@parison-shim/parison-ui.js`)).text(), "export * from \"@parison/ui\";\n");
   });
 
-  test("rewrites shared imports to the shims and adds the probe", { timeout: 30_000 }, async () => {
+  test("rewrites shared imports to the shims and adds the probe", { timeout: patience(30_000) }, async () => {
     const entry = await (await get(`${origin}/src/index.ts`)).text();
     assert.match(entry, /from "http:\/\/localhost:5220\/@parison-shim\/parison-module-sdk\.js"/);
     assert.match(entry, /import \{ useState as __parisonProbeUseState \} from "http:\/\/localhost:5220\/@parison-shim\/react\.js"/);
@@ -482,13 +483,13 @@ describe("development server", () => {
     assert.match(view, /from "http:\/\/localhost:5173\/@react-refresh"/);
   });
 
-  test("checks and scopes the module's stylesheets", { timeout: 30_000 }, async () => {
+  test("checks and scopes the module's stylesheets", { timeout: patience(30_000) }, async () => {
     const css = await (await get(`${origin}/src/module.css?direct`)).text();
     assert.ok(css.includes(`.good-note td${GOOD_SCOPE}`), css);
     assert.deepEqual(unscopedSelectors(css, "fixture.good"), []);
   });
 
-  test("pre-bundles lucide-react and a hook library against the shell's React", { timeout: 60_000 }, async () => {
+  test("pre-bundles lucide-react and a hook library against the shell's React", { timeout: patience(60_000) }, async () => {
     const bodies = new Map<string, string>();
     await poll(async () => {
       bodies.clear();
@@ -502,7 +503,7 @@ describe("development server", () => {
         bodies.set(url ?? "", body);
       }
       return bodies.size === 3;
-    }, 45_000, () => output);
+    }, patience(45_000), () => output);
     for (const [url, body] of bodies) {
       assert.doesNotMatch(body, /react\.transitional\.element|__CLIENT_INTERNALS|__require\(/, url);
       if (!url.includes("cjs-hooks")) {
@@ -530,7 +531,7 @@ describe("module outside the workspace", () => {
     rmSync(directory, { recursive: true, force: true });
   });
 
-  test("builds from packed tarballs with its own tools and the default layout", { timeout: 180_000 }, async () => {
+  test("builds from packed tarballs with its own tools and the default layout", { timeout: patience(180_000) }, async () => {
     const project = join(directory, "acme-notes");
     const web = join(project, "src", "main", "web");
     const tarballs = join(web, "tarballs");
@@ -556,7 +557,7 @@ describe("module outside the workspace", () => {
  * @throws Error if no response arrives within ten seconds
  */
 function get(url: string, headers: Readonly<Record<string, string>> = {}): Promise<Response> {
-  return fetch(url, { headers, signal: AbortSignal.timeout(10_000) });
+  return fetch(url, { headers, signal: AbortSignal.timeout(patience(10_000)) });
 }
 
 /**

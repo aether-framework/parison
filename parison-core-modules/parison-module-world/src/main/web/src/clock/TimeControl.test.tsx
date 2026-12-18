@@ -15,7 +15,7 @@
  */
 
 import { documentType } from "@parison/module-sdk";
-import { createFakeHost, renderView } from "@parison/module-sdk/testing";
+import { createFakeHost, patience, renderView } from "@parison/module-sdk/testing";
 import { cleanup, fireEvent, waitFor, within } from "@testing-library/react";
 import type { ReactElement } from "react";
 import { afterEach, describe, expect, test } from "vitest";
@@ -121,7 +121,7 @@ describe("the time control", () => {
     play.focus();
     await view.user.keyboard("{Enter}");
     expect(within(view.getByTestId("compact")).getByRole("button", { name: "Pause" })).toBeTruthy();
-    await waitFor(() => expect(shownTime(view)).not.toBe("06:00"), { timeout: 3000 });
+    await waitFor(() => expect(shownTime(view)).not.toBe("06:00"), { timeout: patience(3000) });
     await view.user.keyboard("{Enter}");
     const paused = shownTime(view);
     expect(full.getByRole("button", { name: "Play" })).toBe(document.activeElement);

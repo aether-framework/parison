@@ -36,6 +36,7 @@ import { beforeAll, describe, expect, test, vi } from "vitest";
 import type { DocumentOwnership, DocumentStore, HostBridge, HostChannel, HostClock } from "../../contracts/host.ts";
 import { HEAD_CONFLICT, type PartChanges, type PartsRead, type PartsReadRequest, type PartsSaved } from "../../contracts/parts.ts";
 import { DOCUMENT_TIMING, type ProblemResult } from "../../contracts/protocol.ts";
+import { patience } from "../../testing/patience.ts";
 import { REQUEST_TIMEOUT_MS } from "../store/bounded.ts";
 import { partDiscardedKey, PartsStore } from "./parts.ts";
 import { DocumentTabs, type TabMember, type TabMembership } from "../store/tabs.ts";
@@ -1853,7 +1854,7 @@ beforeAll(async () => {
       }
     }
   }
-}, 60_000);
+}, patience(60_000));
 
 describe("parts stores under a chaotic network, 240 seeds of 60 operations", () => {
   test("no value a person wrote is lost without their decision", async () => {
@@ -1919,7 +1920,7 @@ describe("parts stores under a chaotic network where people decide their conflic
       const shown = world.violations.find((violation) => violation.kind === first.kind) ?? first;
       expect.fail([`${shown.kind}: ${shown.detail}`, `seed ${String(seed + 10_000)} with decisions`, ...world.trace.map((line, index) => `  ${String(index + 1)}. ${line}`)].join("\n"));
     }
-  }, 120_000);
+  }, patience(120_000));
 });
 
 /**

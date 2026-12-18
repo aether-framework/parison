@@ -40,6 +40,7 @@ import type { FakeHost } from "../../contracts/testing.ts";
 import { documentType } from "../../define/define.ts";
 import { createDocumentStoreRegistry } from "../../host/documents.ts";
 import { createFakeHost, fakeHostBridge } from "../../testing/fakeHost.ts";
+import { patience } from "../../testing/patience.ts";
 import { seedRange } from "../../testing/seeds.ts";
 import { deepEqual } from "./diff.ts";
 
@@ -449,7 +450,7 @@ describe("refused saves under chaos", () => {
   const STEPS = 100;
 
   for (const seed of SEEDS) {
-    test(`seed ${String(seed)}: nothing typed vanishes when a rule refuses it, refused values are held and named as refused, and everyone ends alike`, { timeout: 30_000 }, async () => {
+    test(`seed ${String(seed)}: nothing typed vanishes when a rule refuses it, refused values are held and named as refused, and everyone ends alike`, { timeout: patience(30_000) }, async () => {
       const run = start(seed);
       await (run.clients[0] as Client).host.clock.advance(0);
       for (let count = 0; count < STEPS; count++) {
@@ -460,7 +461,7 @@ describe("refused saves under chaos", () => {
     });
   }
 
-  test("the sweep reaches what it is about: refused saves, held refused values, reloads and rule changes", { timeout: 30_000 }, async () => {
+  test("the sweep reaches what it is about: refused saves, held refused values, reloads and rule changes", { timeout: patience(30_000) }, async () => {
     let refusals = 0;
     let held = 0;
     for (let seed = 1; seed <= 5; seed++) {
@@ -475,7 +476,7 @@ describe("refused saves under chaos", () => {
     assert.ok(held >= 10, `refused values were held after only ${String(held)} steps in five runs`);
   });
 
-  test("a value typed into a language the translator may not change is held, refused and never stored; the rest is saved", { timeout: 10_000 }, async () => {
+  test("a value typed into a language the translator may not change is held, refused and never stored; the rest is saved", { timeout: patience(10_000) }, async () => {
     const run = start(0);
     const mira = run.clients[0] as Client;
     const clock = mira.host.clock;
@@ -506,7 +507,7 @@ describe("refused saves under chaos", () => {
     assert.equal(again[0]?.mine, "t1");
   });
 
-  test("a refusal that names no place the store can find keeps every value and stops retrying", { timeout: 10_000 }, async () => {
+  test("a refusal that names no place the store can find keeps every value and stops retrying", { timeout: patience(10_000) }, async () => {
     const run = start(0);
     const mira = run.clients[0] as Client;
     mira.host.server.restrict("d1", null);

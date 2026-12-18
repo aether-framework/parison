@@ -18,6 +18,7 @@ package de.splatgames.parison.server.content.archive.web.v1;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import de.splatgames.parison.module.api.StableIds;
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.ParisonServerApplication;
 import de.splatgames.parison.server.content.document.following.OwedFollowing;
 import de.splatgames.parison.server.content.document.web.v1.ChaosRun;
@@ -555,7 +556,8 @@ final class CutsceneModuleApiTest {
     @NotNull
     private Map<String, String> active(@NotNull final String project, @NotNull final String scene) {
         try {
-            assertThat(this.owed.awaitIdle(Duration.ofSeconds(60))).as("the background work ended").isTrue();
+            assertThat(this.owed.awaitIdle(Patience.of(Duration.ofSeconds(60))))
+                    .as("the background work ended").isTrue();
         } catch (final InterruptedException interrupted) {
             Thread.currentThread().interrupt();
             throw new IllegalStateException(interrupted);
@@ -637,7 +639,8 @@ final class CutsceneModuleApiTest {
     private List<String> gone(@NotNull final String scene) {
         for (int attempt = 0; attempt < 10; attempt++) {
             try {
-                assertThat(this.checks.awaitIdle(Duration.ofSeconds(20))).as("the checks settle in time").isTrue();
+                assertThat(this.checks.awaitIdle(Patience.of(Duration.ofSeconds(20))))
+                        .as("the checks settle in time").isTrue();
             } catch (final InterruptedException interrupted) {
                 Thread.currentThread().interrupt();
                 throw new AssertionError("Interrupted while waiting for the checks", interrupted);

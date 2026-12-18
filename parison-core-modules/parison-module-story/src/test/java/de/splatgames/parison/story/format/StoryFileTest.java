@@ -19,6 +19,7 @@ package de.splatgames.parison.story.format;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import de.splatgames.parison.module.api.format.ProjectDocument;
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.story.StoryProject;
 import de.splatgames.parison.story.api.KeptFields;
 import de.splatgames.parison.story.api.reading.Reading;
@@ -226,7 +227,7 @@ final class StoryFileTest {
     void writesVeryLargeStories() {
         final StorySource source = many(10_000, "*_|".repeat(700));
 
-        Assertions.assertTimeout(Duration.ofSeconds(20), () -> {
+        Assertions.assertTimeout(Patience.of(Duration.ofSeconds(20)), () -> {
             for (final StoryFile file : StoryFile.values()) {
                 final StoryPage.Written written = file.write(source, FileLanguage.GERMAN);
 

@@ -26,6 +26,7 @@ import "@/i18n/i18n";
 import { LegalAdminScreen } from "@/routes/server/legal/LegalAdmin";
 import { LegalDocumentEditor } from "@/routes/server/legal/LegalEditor";
 import { followOtherTabs, forgetTexts, keepTextFor } from "@/session/keptText";
+import { patience } from "@parison/module-sdk/testing";
 
 const api = vi.hoisted(() => ({
   getAdminDocuments: vi.fn(),
@@ -44,7 +45,7 @@ const api = vi.hoisted(() => ({
 vi.mock("@/api/legal", async (original) => ({ ...(await original<object>()), ...api }));
 
 /** The bound of every wait in these tests. */
-const BOUND = { timeout: 3000 };
+const BOUND = { timeout: patience(3000) };
 
 /** The document as the server holds it; a save replaces its draft. */
 let server: AdminDocument;

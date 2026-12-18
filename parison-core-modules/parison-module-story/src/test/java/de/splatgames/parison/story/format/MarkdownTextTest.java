@@ -18,6 +18,7 @@ package de.splatgames.parison.story.format;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.module.api.testing.Seeds;
 import java.time.Duration;
 import java.util.List;
@@ -126,7 +127,7 @@ final class MarkdownTextTest {
     @Test
     @DisplayName("the longest text of one kind of character takes no time worth mentioning")
     void isLinear() {
-        Assertions.assertTimeout(Duration.ofSeconds(5), () -> {
+        Assertions.assertTimeout(Patience.of(Duration.ofSeconds(5)), () -> {
             for (final String piece : List.of("\u202A\u2069", "\u2066", "*", "\n", "www.", "1", " ", ":/")) {
                 MarkdownText.paragraphs("\u202A".repeat(50_000) + piece.repeat(50_000 / piece.length()));
                 MarkdownText.line(piece.repeat(100_000 / piece.length()));

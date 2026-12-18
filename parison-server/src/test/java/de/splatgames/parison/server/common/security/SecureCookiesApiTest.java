@@ -18,6 +18,7 @@ package de.splatgames.parison.server.common.security;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.ParisonServerApplication;
 import de.splatgames.parison.server.testing.HttpTestClient;
 import java.io.IOException;
@@ -102,7 +103,8 @@ final class SecureCookiesApiTest {
                                       @Nullable final String csrf,
                                       @Nullable final String body) {
         final HttpRequest.Builder request = HttpRequest.newBuilder(URI.create("http://localhost:" + this.port + path))
-                .timeout(Duration.ofSeconds(10)).header("Accept", "application/json, application/problem+json")
+                .timeout(Patience.of(Duration.ofSeconds(10)))
+                .header("Accept", "application/json, application/problem+json")
                 .method(method, body == null ? HttpRequest.BodyPublishers.noBody()
                         : HttpRequest.BodyPublishers.ofString(body));
         if (body != null) {
@@ -111,7 +113,7 @@ final class SecureCookiesApiTest {
         if (csrf != null) {
             request.header("Cookie", "XSRF-TOKEN=" + csrf).header("X-XSRF-TOKEN", csrf);
         }
-        try (HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build()) {
+        try (HttpClient client = HttpClient.newBuilder().connectTimeout(Patience.of(Duration.ofSeconds(10))).build()) {
             return client.send(request.build(), HttpResponse.BodyHandlers.ofString());
         } catch (final IOException exception) {
             throw new UncheckedIOException(exception);

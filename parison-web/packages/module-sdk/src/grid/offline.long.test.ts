@@ -33,6 +33,7 @@ import type { PartsReadRequest, PartsReadResult } from "../contracts/parts.ts";
 import { createLiveChannel, LIVE_TIMING, type LiveChannel, type LiveSocket, type LiveSocketEvents } from "../host/live.ts";
 import { shrink } from "../document/chaos/shrink.ts";
 import { createFakeHost } from "../testing/fakeHost.ts";
+import { patience } from "../testing/patience.ts";
 import { seedRange } from "../testing/seeds.ts";
 import { GRID_CHUNK_CELLS, GRID_CHUNK_SIZE, encodeGridChunk } from "./chunks.ts";
 import { COVERED_KEY_PREFIX, CoveredCells } from "./covered.ts";
@@ -2227,7 +2228,7 @@ describe("an undo that waits for its stroke's answer outlives the page", () => {
 
   // Fewer cells where Bea takes back too, so what she gives back often lies under strokes of Ada's, and as many again.
   for (const [undoes, width, known] of [[false, 4, FORGOTTEN_WRITERS], [true, 2, NO_SEEDS], [true, 4, NO_SEEDS]] as const) {
-    test(`whatever a person paints, undoes and redoes, the next page stores what the closed one showed and keeps what others painted${undoes ? `, undid and redid in ${String(width)} cells` : ""}, seeded`, { timeout: 120_000 }, async () => {
+    test(`whatever a person paints, undoes and redoes, the next page stores what the closed one showed and keeps what others painted${undoes ? `, undid and redid in ${String(width)} cells` : ""}, seeded`, { timeout: patience(120_000) }, async () => {
       const failures: string[] = [];
       const forgotten: number[] = [];
       const seeds = seedRange(1, 800, 200);
@@ -3039,7 +3040,7 @@ describe("the undo of a stroke whose value lies in the cell after a restart", ()
 });
 
 describe("painting while many slices wait", () => {
-  test("a slice painted after many that wait takes no longer than an early one", { timeout: 120_000 }, async () => {
+  test("a slice painted after many that wait takes no longer than an early one", { timeout: patience(120_000) }, async () => {
     const { clock, people } = await world(["ada"]);
     const [ada] = people as [Client];
     ada.drop();
@@ -3091,7 +3092,7 @@ describe("painting while many slices wait", () => {
       ada.openPage();
     }],
   ] as const) {
-    test(`four times as many slices do not take sixteen times as much work to send once ${way}`, { timeout: 120_000 }, async () => {
+    test(`four times as many slices do not take sixteen times as much work to send once ${way}`, { timeout: patience(120_000) }, async () => {
       const [short, long] = [await flush(300, back), await flush(1200, back)];
       assert.ok(short.blocks > layout(300) / 2, `the work was counted: ${String(short.blocks)} blocks`);
       assert.ok(long.blocks < short.blocks * 16, `300 slices take ${String(short.blocks)} blocks, 1200 take ${String(long.blocks)}`);
@@ -3100,7 +3101,7 @@ describe("painting while many slices wait", () => {
     });
   }
 
-  test("slices that go out again without the cells painted over take no more work than whole ones", { timeout: 120_000 }, async () => {
+  test("slices that go out again without the cells painted over take no more work than whole ones", { timeout: patience(120_000) }, async () => {
     const back = (_clock: Clock, ada: Client): void => ada.restore();
     const [whole, reduced] = [await flush(1200, back), await flush(1200, back, 3 * MINUTE)];
     // Fewer cells wait, so less than one laying out of them all; the whole ones alone would hide a walk both take.
@@ -3108,7 +3109,7 @@ describe("painting while many slices wait", () => {
     assert.ok(reduced.blocks > 0 && reduced.blocks < whole.blocks, `whole slices take ${String(whole.blocks)} blocks, reduced ones ${String(reduced.blocks)}`);
   });
 
-  test("a cell left out of a resend goes to the same later stroke as a walk over everything that waits finds, seeded", { timeout: 120_000 }, async () => {
+  test("a cell left out of a resend goes to the same later stroke as a walk over everything that waits finds, seeded", { timeout: patience(120_000) }, async () => {
     const failures: string[] = [];
     let compared = 0;
     for (const seed of seedRange(1, 2400, 1200)) {
@@ -3513,7 +3514,7 @@ describe("painting that arrives after newer painting of somebody else", () => {
     assert.deepEqual([server.cells.get("0,0"), ada.offered().size, bea.offered().size], [3, 0, 0]);
   });
 
-  test("20,000 cells that arrive late are told apart without a pause", { timeout: 120_000 }, async () => {
+  test("20,000 cells that arrive late are told apart without a pause", { timeout: patience(120_000) }, async () => {
     const { clock, people } = await world(["ada", "bea"]);
     const [ada, bea] = people as [Client, Client];
     const side = GRID_CHUNK_SIZE;
@@ -3532,12 +3533,12 @@ describe("painting that arrives after newer painting of somebody else", () => {
     console.log(`late arrival of 20,000 cells in 1,000 strokes over one chunk: ${took.toFixed(0)} ms, ${String(left)} cells offered`);
     assert.equal(left, side * side);
     assert.equal(ada.storage.outbox(), 0);
-    assert.ok(took < 20_000, `took ${took.toFixed(0)} ms`);
+    assert.ok(took < patience(20_000), `took ${took.toFixed(0)} ms`);
   });
 });
 
 describe("three people painting through drops, reconnects, reloads and long waits, seeded", () => {
-  test("nothing painted is dropped, no older write lands after a newer one, and everyone converges", { timeout: 120_000 }, async () => {
+  test("nothing painted is dropped, no older write lands after a newer one, and everyone converges", { timeout: patience(120_000) }, async () => {
     const failures: string[] = [];
     for (const seed of seedRange(1, 200, 50)) {
       if (failures.length >= 3) {
@@ -3553,7 +3554,7 @@ describe("three people painting through drops, reconnects, reloads and long wait
     assert.deepEqual(failures, []);
   });
 
-  test("late painting by two people leaves what is newer and offers the rest, and one click and one undo are exact", { timeout: 300_000 }, async () => {
+  test("late painting by two people leaves what is newer and offers the rest, and one click and one undo are exact", { timeout: patience(300_000) }, async () => {
     const failures: string[] = [];
     for (const seed of seedRange(1, 2_000, 300)) {
       if (failures.length >= 3) {
@@ -3569,7 +3570,7 @@ describe("three people painting through drops, reconnects, reloads and long wait
     assert.deepEqual(failures, []);
   });
 
-  test("two tabs beside a chunk border, storages that take nothing and reads that fail: nothing is overwritten, lost or asked without need", { timeout: 300_000 }, async () => {
+  test("two tabs beside a chunk border, storages that take nothing and reads that fail: nothing is overwritten, lost or asked without need", { timeout: patience(300_000) }, async () => {
     const failures: string[] = [];
     for (const seed of seedRange(1, 3_000, 400)) {
       if (failures.length >= 6) {
@@ -3585,7 +3586,7 @@ describe("three people painting through drops, reconnects, reloads and long wait
     assert.deepEqual(failures, []);
   });
 
-  test("the same while the server is busy at times and its answers are lost", { timeout: 120_000 }, async () => {
+  test("the same while the server is busy at times and its answers are lost", { timeout: patience(120_000) }, async () => {
     const failures: string[] = [];
     for (const seed of seedRange(1, 400, 100)) {
       if (failures.length >= 3) {
@@ -3673,7 +3674,7 @@ describe("what a busy server refused, its answers lost", () => {
     });
 
     for (const seconds of [15, 30]) {
-      test(`${String(seconds)} seconds of brush work offline end as painted when the line goes again while they are sent, ${way}`, { timeout: 120_000 }, async () => {
+      test(`${String(seconds)} seconds of brush work offline end as painted when the line goes again while they are sent, ${way}`, { timeout: patience(120_000) }, async () => {
         for (const seed of seedRange(1, 20, 4)) {
           const { clock, server, people } = await world(["ada"]);
           const [ada] = people as [Client];
@@ -4309,7 +4310,7 @@ describe("an undo of objects outlives the page", () => {
     assert.deepEqual(await playFields([...before, ["edit", "bea", 1, 7], ["leave", "ada", 0, 1], ["leave", "bea", 1, 4]]), []);
   });
 
-  test("and every edit of two people on the fields of one object keeps the newest value or asks, also when both undo and lose the line, seeded", { timeout: 120_000 }, async () => {
+  test("and every edit of two people on the fields of one object keeps the newest value or asks, also when both undo and lose the line, seeded", { timeout: patience(120_000) }, async () => {
     const failures: string[] = [];
     for (const seed of seedRange(1, 1500, 150)) {
       if (failures.length >= 3) {
@@ -4371,7 +4372,7 @@ describe("an undo of objects outlives the page", () => {
     assert.deepEqual(await playPins([["busy", 0], ["drop", 2], ["name", 3], ["delete", 3], ["restore", 0], ["leave", 1], ["size", 3]]), []);
   });
 
-  test("whatever a person edits, undoes and redoes, leaving the map in between, is stored or offered, and nothing goes over a colleague's later edit, seeded", { timeout: 120_000 }, async () => {
+  test("whatever a person edits, undoes and redoes, leaving the map in between, is stored or offered, and nothing goes over a colleague's later edit, seeded", { timeout: patience(120_000) }, async () => {
     const failures: string[] = [];
     for (const seed of seedRange(1, 400, 80)) {
       if (failures.length >= 3) {

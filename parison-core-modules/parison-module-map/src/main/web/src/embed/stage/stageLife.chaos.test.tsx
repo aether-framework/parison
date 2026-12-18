@@ -35,7 +35,7 @@
  */
 
 import { defineModule, documentType, ProvidedOutlet } from "@parison/module-sdk";
-import { createFakeHost, renderView } from "@parison/module-sdk/testing";
+import { createFakeHost, patience, renderView } from "@parison/module-sdk/testing";
 import { act, cleanup, createEvent, fireEvent } from "@testing-library/react";
 import { useState } from "react";
 import type { ReactElement } from "react";
@@ -227,7 +227,7 @@ async function played(steps: readonly Step[]): Promise<Failure | null> {
    */
   const until = async (rule: string, holds: () => string | null): Promise<void> => {
     // Generous, as it only ends a run that is broken: a failed read is tried again after three seconds.
-    const end = performance.now() + 15_000;
+    const end = performance.now() + patience(15_000);
     for (;;) {
       await tick();
       if (broken !== null) {
@@ -442,7 +442,7 @@ function near(a: Camera, b: Camera): boolean {
 }
 
 // The stage's code is loaded when a stage is first shown, which takes long on a busy machine.
-beforeAll(() => import("../MapStageEmbed.tsx"), 60_000);
+beforeAll(() => import("../MapStageEmbed.tsx"), patience(60_000));
 
 afterEach(cleanup);
 
@@ -453,5 +453,5 @@ describe("an embedded stage through whatever happens", () => {
     if (failure !== null) {
       expect.fail(report("the life of a stage", seed, failure, await shrink(steps, failure, played, 15)));
     }
-  }, 300_000);
+  }, patience(300_000));
 });

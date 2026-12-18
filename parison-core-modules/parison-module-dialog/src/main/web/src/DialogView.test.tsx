@@ -22,6 +22,7 @@
  */
 
 import type { HistorySource } from "@parison/module-sdk";
+import { patience } from "@parison/module-sdk/testing";
 import { act, cleanup, within } from "@testing-library/react";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
@@ -112,7 +113,7 @@ describe("by the keyboard alone", () => {
     await view.user.keyboard("{Alt>}{Enter}{/Alt}");
     await view.user.click(await view.findByRole("menuitem", { name: "Answers to choose from" }));
     expect(ids()).toHaveLength(NODES.length + 1);
-    await vi.waitFor(() => expect(at()).toMatch(/\/.+/));
+    await vi.waitFor(() => expect(at()).toMatch(/\/.+/), patience(1_000));
   });
 
   test("a name half typed is gone with Escape and stored with Enter, and the keyboard is back on the row", async () => {

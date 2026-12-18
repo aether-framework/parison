@@ -34,6 +34,7 @@ import { ChangelogScreen } from "@/news/Changelog";
 import { forgetEntries } from "@/news/gate";
 import { NewsLine } from "@/news/NewsLine";
 import { WhatsNewSection } from "@/routes/account/YourAccount";
+import { patience } from "@parison/module-sdk/testing";
 
 const api = vi.hoisted(() => ({
   changelogFor: [] as (string | undefined)[],
@@ -225,7 +226,7 @@ describe("the changelog", () => {
     expect(link.getAttribute("target")).toBe("_blank");
     expect(screen.getByText(/with what concerns your work in Sonnenbach first/)).toBeTruthy();
     expect((await screen.findByRole("link", { name: "Back to Sonnenbach" })).getAttribute("href")).toBe("/projects/p1");
-    await vi.waitFor(() => expect(api.seen).toEqual([NEWS.owners]));
+    await vi.waitFor(() => expect(api.seen).toEqual([NEWS.owners]), patience(1_000));
     expect(api.how).toEqual([{ project: "p1", highlights: false }]);
   });
 
@@ -250,9 +251,9 @@ describe("the changelog", () => {
         .getAllByRole("heading", { level: 3 })
         .filter((heading) => heading.textContent?.includes("New since your visit") === true)
         .map((heading) => heading.querySelector("span")?.textContent ?? "");
-    await vi.waitFor(() => expect(marked()).toEqual(["Version 0.4.0", "Version 0.3.1"]));
+    await vi.waitFor(() => expect(marked()).toEqual(["Version 0.4.0", "Version 0.3.1"]), patience(1_000));
     // The server has nothing left to tell once the page recorded it; the marks stay while the page is open.
-    await vi.waitFor(() => expect(api.newsReads).toBeGreaterThanOrEqual(2));
+    await vi.waitFor(() => expect(api.newsReads).toBeGreaterThanOrEqual(2), patience(1_000));
     expect(marked()).toEqual(["Version 0.4.0", "Version 0.3.1"]);
   });
 
@@ -283,7 +284,7 @@ describe("the changelog", () => {
     const filter = screen.getByRole("navigation", { name: "Changes of" });
     expect(within(filter).getByRole("link", { name: "Maps" }).getAttribute("aria-current")).toBe("page");
     expect(within(filter).getByRole("link", { name: "Parison" }).getAttribute("href")).toBe("/whats-new/shell?project=p1");
-    await vi.waitFor(() => expect(api.seen).toEqual([[NEWS.owners[1]]]));
+    await vi.waitFor(() => expect(api.seen).toEqual([[NEWS.owners[1]]]), patience(1_000));
     await userEvent.click(within(filter).getByRole("link", { name: "Everything" }));
     expect(screen.getAllByRole("heading", { level: 2 }).map((heading) => heading.textContent)).toEqual(["Parison", "Maps"]);
   });
@@ -331,7 +332,7 @@ describe("the start page's line", () => {
         <NewsLine project={{ id: "p1", name: "Sonnenbach" } as Project} />
       </MemoryRouter>,
     );
-    await vi.waitFor(() => expect(api.news).toBeTruthy());
+    await vi.waitFor(() => expect(api.news).toBeTruthy(), patience(1_000));
     await new Promise((resolve) => setTimeout(resolve, 20));
     expect(container.textContent).toBe("");
   });
@@ -348,7 +349,7 @@ describe("the switch under Your account", () => {
     expect(box.getAttribute("aria-checked")).toBe("true");
     await userEvent.click(box);
     expect(api.settings).toEqual([false]);
-    await vi.waitFor(() => expect(screen.getByRole("checkbox", { name: "Show what's new after updates" }).getAttribute("aria-checked")).toBe("false"));
+    await vi.waitFor(() => expect(screen.getByRole("checkbox", { name: "Show what's new after updates" }).getAttribute("aria-checked")).toBe("false"), patience(1_000));
     expect(screen.getByRole("link", { name: "What's new" }).getAttribute("href")).toBe("/whats-new");
   });
 
@@ -364,7 +365,7 @@ describe("the switch under Your account", () => {
     expect(box.getAttribute("aria-checked")).toBe("false");
     expect(box.hasAttribute("disabled")).toBe(false);
     expect(document.activeElement).toBe(box);
-    await vi.waitFor(() => expect(api.settings).toEqual([false]));
+    await vi.waitFor(() => expect(api.settings).toEqual([false]), patience(1_000));
     expect(document.activeElement).toBe(screen.getByRole("checkbox", { name: "Show what's new after updates" }));
   });
 });
@@ -535,7 +536,7 @@ describe("a release told as a story", () => {
     Element.prototype.scrollIntoView = scrolled;
     show("/whats-new/acme.tilemap#story-acme.tilemap-water");
     const section = await screen.findByRole("heading", { level: 4, name: "Animate tiles" });
-    await vi.waitFor(() => expect((section.closest("details") as HTMLDetailsElement).open).toBe(true));
+    await vi.waitFor(() => expect((section.closest("details") as HTMLDetailsElement).open).toBe(true), patience(1_000));
     expect(scrolled).toHaveBeenCalled();
   });
 });

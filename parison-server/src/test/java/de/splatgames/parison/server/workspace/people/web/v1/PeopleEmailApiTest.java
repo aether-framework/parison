@@ -18,6 +18,7 @@ package de.splatgames.parison.server.workspace.people.web.v1;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.ParisonServerApplication;
 import de.splatgames.parison.server.content.history.web.v1.SettableClock;
 import de.splatgames.parison.server.platform.mail.FakeSmtpServer;
@@ -62,7 +63,7 @@ final class PeopleEmailApiTest {
     /**
      * How long a test waits for an email.
      */
-    private static final Duration WAIT = Duration.ofSeconds(10);
+    private static final Duration WAIT = Patience.of(Duration.ofSeconds(10));
 
     /**
      * A one-time link in an email.

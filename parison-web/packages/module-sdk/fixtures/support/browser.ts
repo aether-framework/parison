@@ -22,16 +22,25 @@
  * It is found through the `CHROMIUM` environment variable, then at `~/.local/bin/chromium-portable`, then as
  * `chromium` on the `PATH`. Every wait is bounded.
  *
+ * On GitHub's runners the browser starts without its sandbox: their Ubuntu forbids the user namespaces that the sandbox
+ * needs, so Chromium would not start at all. The pages are the tests' own files and the machine is thrown away after
+ * the job. Everywhere else the sandbox stays on.
+ *
  * @packageDocumentation
  */
 
-import { spawn } from "node:child_process";
+import { type ChildProcess, spawn } from "node:child_process";
 import { existsSync, mkdtempSync, rmSync } from "node:fs";
 import { homedir, tmpdir } from "node:os";
 import { delimiter, join } from "node:path";
 
+import { patience } from "../../src/testing/patience.ts";
+
 /** The longest wait for one step of the browser, in milliseconds. */
-const STEP_TIMEOUT = 20_000;
+const STEP_TIMEOUT = patience(20_000);
+
+/** The longest wait for the browser to end after each signal, in milliseconds. */
+const END_TIMEOUT = patience(5_000);
 
 /**
  * Finds a Chromium executable.
@@ -65,6 +74,61 @@ async function bounded<T>(promise: Promise<T>, what: string): Promise<T> {
 }
 
 /**
+ * Waits until a process has ended.
+ *
+ * @param browser - the process
+ * @returns whether it ended within the end timeout
+ */
+async function ended(browser: ChildProcess): Promise<boolean> {
+  if (browser.pid === undefined || browser.exitCode !== null || browser.signalCode !== null) {
+    return true;
+  }
+  return new Promise((resolve) => {
+    const onExit = (): void => {
+      clearTimeout(timer);
+      resolve(true);
+    };
+    const timer = setTimeout(() => {
+      browser.off("exit", onExit);
+      resolve(false);
+    }, END_TIMEOUT);
+    browser.once("exit", onExit);
+  });
+}
+
+/**
+ * Ends a browser and removes its profile.
+ *
+ * @remarks
+ * The browser's helper processes outlive it for a moment and still write into the profile, so the removal is tried
+ * again while files keep appearing. A profile that stays is only a leftover directory: it never fails a test, and it
+ * never hides the error a test failed with.
+ *
+ * @param browser - the browser's process
+ * @param profile - the profile's directory
+ */
+async function discard(browser: ChildProcess, profile: string): Promise<void> {
+  browser.kill("SIGTERM");
+  if (!(await ended(browser))) {
+    browser.kill("SIGKILL");
+    await ended(browser);
+  }
+  const deadline = performance.now() + END_TIMEOUT;
+  for (;;) {
+    try {
+      rmSync(profile, { recursive: true, force: true });
+      return;
+    } catch (error) {
+      if (performance.now() > deadline) {
+        console.warn(`The browser profile ${profile} stays behind: ${String(error)}`);
+        return;
+      }
+      await new Promise((resolve) => setTimeout(resolve, 50));
+    }
+  }
+}
+
+/**
  * Opens a URL in a fresh headless Chromium at a viewport size and evaluates an expression once the page has loaded.
  *
  * @param chromium - the executable
@@ -79,7 +143,8 @@ export async function evaluateInPage(chromium: string, url: string, width: numbe
   expression: string): Promise<unknown> {
   const profile = mkdtempSync(join(tmpdir(), "parison-chromium-"));
   const browser = spawn(chromium, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`,
-    "--no-first-run", "--allow-file-access-from-files", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
+    "--no-first-run", "--allow-file-access-from-files", ...(process.env["GITHUB_ACTIONS"] === "true" ? ["--no-sandbox"] : []),
+    "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
   try {
     let log = "";
     const endpoint = await bounded(new Promise<string>((resolve, reject) => {
@@ -145,18 +210,6 @@ export async function evaluateInPage(chromium: string, url: string, width: numbe
       socket.close();
     }
   } finally {
-    browser.kill();
-    await new Promise((resolve) => {
-      if (browser.exitCode !== null || browser.signalCode !== null) {
-        resolve(undefined);
-      } else {
-        const timer = setTimeout(resolve, 5_000);
-        browser.once("exit", () => {
-          clearTimeout(timer);
-          resolve(undefined);
-        });
-      }
-    });
-    rmSync(profile, { recursive: true, force: true });
+    await discard(browser, profile);
   }
 }

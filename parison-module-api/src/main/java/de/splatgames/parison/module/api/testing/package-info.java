@@ -20,7 +20,7 @@
  * <p>{@link ModuleTester} checks a module's declaration, runs its integrations against a target the test describes, and
  * defines the module in a class loader without the target's API, as the server does when the target is not installed.
  * The checks throw {@link AssertionError}, so they work with any test framework, and they need nothing beyond the
- * module API.
+ * module API. {@link Patience} decides how long a test waits before it gives up.
  *
  * <p>The types of the package are immutable and thread-safe.
  *

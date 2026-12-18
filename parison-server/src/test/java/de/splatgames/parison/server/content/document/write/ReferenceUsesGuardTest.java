@@ -24,6 +24,7 @@ import de.splatgames.parison.module.api.data.JsonNodeOps;
 import de.splatgames.parison.module.api.document.DocumentDefinition;
 import de.splatgames.parison.module.api.document.DocumentType;
 import de.splatgames.parison.module.api.manifest.ModuleManifest;
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.ParisonServerApplication;
 import de.splatgames.parison.server.common.web.ApiException;
 import de.splatgames.parison.server.common.web.ProblemType;
@@ -326,7 +327,7 @@ class ReferenceUsesGuardTest {
         assertThat(this.removing(this.kira(), "gone")).isEqualTo("Tag gone: 0 seen of 0, foreign false. Nothing was"
                 + " changed.");
 
-        assertThat(this.rebuild.awaitIdle(Duration.ofSeconds(60))).isTrue();
+        assertThat(this.rebuild.awaitIdle(Patience.of(Duration.ofSeconds(60)))).isTrue();
         assertThat(this.rebuild.rebuild()).isPositive();
         assertThat(this.rebuild.rebuild()).isZero();
 

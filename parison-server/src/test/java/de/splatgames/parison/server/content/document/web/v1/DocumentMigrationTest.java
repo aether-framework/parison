@@ -21,6 +21,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import de.splatgames.parison.module.api.ModuleDefinition;
 import de.splatgames.parison.module.api.StableIds;
 import de.splatgames.parison.module.api.manifest.ModuleManifest;
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.ParisonServerApplication;
 import de.splatgames.parison.server.content.document.notes.NotesModule;
 import de.splatgames.parison.server.content.document.persistence.DocumentEntity;
@@ -154,7 +155,8 @@ final class DocumentMigrationTest {
 
         final List<HttpTestClient.Answer> answers = new ArrayList<>();
         try (ExecutorService executor = Executors.newFixedThreadPool(12)) {
-            for (final Future<HttpTestClient.Answer> answer : executor.invokeAll(reads, 30, TimeUnit.SECONDS)) {
+            for (final Future<HttpTestClient.Answer> answer : executor.invokeAll(reads,
+                    Patience.seconds(30), TimeUnit.SECONDS)) {
                 answers.add(answer.get());
             }
         }

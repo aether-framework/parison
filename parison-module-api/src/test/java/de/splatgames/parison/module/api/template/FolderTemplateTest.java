@@ -21,6 +21,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import de.splatgames.parison.module.api.ModuleId;
 import de.splatgames.parison.module.api.template.TemplateProblem.Kind;
+import de.splatgames.parison.module.api.testing.Patience;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
@@ -212,7 +213,7 @@ final class FolderTemplateTest {
                 }
             }, "deep-yaml", 512L * 1024L);
             reader.start();
-            reader.join(TimeUnit.SECONDS.toMillis(30));
+            reader.join(TimeUnit.SECONDS.toMillis(Patience.seconds(30)));
 
             assertThat(reader.isAlive()).as("the reader finished").isFalse();
             assertThat(outcome.get()).isInstanceOf(FolderTemplateCheck.class);

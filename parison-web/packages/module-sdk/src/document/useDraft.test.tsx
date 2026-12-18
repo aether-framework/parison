@@ -35,6 +35,7 @@ import { ViewScopeContext } from "../host/bridge-helpers.ts";
 import { createDocumentStoreRegistry } from "../host/documents.ts";
 import type { HostDocumentStore } from "./store/store.ts";
 import { createFakeHost, fakeHostBridge } from "../testing/fakeHost.ts";
+import { patience } from "../testing/patience.ts";
 import { renderView } from "../testing/renderView.ts";
 import { seedRange, seedsTitle } from "../testing/seeds.ts";
 import { useDocument } from "./useDocument.ts";
@@ -671,4 +672,4 @@ test(`every stored or flushed value survives a reload and undo restores it, ${se
     await play(seed);
     cleanup();
   }
-}, 60_000);
+}, patience(60_000));

@@ -22,7 +22,7 @@
  */
 
 import { defineModule } from "@parison/module-sdk";
-import { createFakeHost, renderView } from "@parison/module-sdk/testing";
+import { createFakeHost, patience, renderView } from "@parison/module-sdk/testing";
 import type { FakeHost, RenderViewOptions } from "@parison/module-sdk/testing";
 import { act, cleanup, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
@@ -201,28 +201,28 @@ describe("the graph of a story", () => {
   test("a long story opens at a size titles can be read at, from its beginning; a colleague's moment does not move it", async () => {
     const host = createFakeHost();
     const view = await open(Array.from({ length: 12 }, (_unused, index) => ({ title: `Moment ${String(index)}`, threads: [{ id: "light" }] })), { host });
-    await vi.waitFor(() => expect(camera(view)).toMatch(/^translate\(16px/));
+    await vi.waitFor(() => expect(camera(view)).toMatch(/^translate\(16px/), patience(1_000));
     expect(camera(view)).toContain("scale(0.8)");
     const before = camera(view);
     host.server.add({ id: "p99", module: POINT_DOCUMENT.module, type: POINT_DOCUMENT.name, name: "Late", content: { ...EMPTY_POINT, rank: "0", title: "Late" } });
     for (let round = 0; round < 4; round += 1) await act(() => host.clock.advance(0));
-    await vi.waitFor(() => expect(view.getByText("13 moments")).toBeTruthy());
+    await vi.waitFor(() => expect(view.getByText("13 moments")).toBeTruthy(), patience(1_000));
     expect(camera(view)).toBe(before);
   });
 
   test("a picture the person zoomed is where they left it after a reload, and is not reset by a colleague's moment", async () => {
     const host = createFakeHost();
     const first = await open(THREE, { host });
-    await vi.waitFor(() => expect(camera(first)).toMatch(/^translate/));
+    await vi.waitFor(() => expect(camera(first)).toMatch(/^translate/), patience(1_000));
     await first.user.click(first.getByRole("button", { name: "Zoom in" }));
-    await vi.waitFor(() => expect(camera(first)).toContain("scale(1.25)"));
+    await vi.waitFor(() => expect(camera(first)).toContain("scale(1.25)"), patience(1_000));
     const left = camera(first);
     first.unmount();
     const [storyView] = definition.views;
     if (storyView === undefined) throw new Error("the module declares no view of the story");
     const again = await renderView(storyView, { content: STORY, module: definition, host, reopen: first.documentId });
     for (let round = 0; round < 4; round += 1) await act(() => host.clock.advance(0));
-    await vi.waitFor(() => expect(camera(again)).toBe(left));
+    await vi.waitFor(() => expect(camera(again)).toBe(left), patience(1_000));
     host.server.add({ id: "p9", module: POINT_DOCUMENT.module, type: POINT_DOCUMENT.name, name: "Late", content: { ...EMPTY_POINT, rank: "0", title: "Late" } });
     for (let round = 0; round < 4; round += 1) await act(() => host.clock.advance(0));
     expect(camera(again)).toBe(left);
@@ -231,10 +231,10 @@ describe("the graph of a story", () => {
   test.each([["de", "Die Hüterin des alten Leuchtfeuers an der nördlichen Küste"], ["ja", "北の海岸にある古い灯台を守り続けるひとりの灯台守の長い物語"]] as const)("a very long thread name in %s keeps its room above the first card and is cut with an ellipsis", async (language, name) => {
     const story = { ...STORY, threads: [{ id: "light", name, color: "ochre", question: "" }] };
     const view = await open([{ title: "A", threads: [{ id: "light" }] }, { title: "B", threads: [{ id: "light" }] }], { language, content: story });
-    await vi.waitFor(() => expect(camera(view)).toMatch(/^translate/));
+    await vi.waitFor(() => expect(camera(view)).toMatch(/^translate/), patience(1_000));
     const label = [...view.container.querySelectorAll<HTMLElement>("[data-axis=y]")].find((element) => element.textContent === name);
     expect(label).toBeTruthy();
-    await vi.waitFor(() => expect(label?.style.transform).toMatch(/^translate\(8px, [\d.]+px\)$/));
+    await vi.waitFor(() => expect(label?.style.transform).toMatch(/^translate\(8px, [\d.]+px\)$/), patience(1_000));
     const top = Number(/, ([\d.]+)px/.exec(label?.style.transform ?? "")?.[1]);
     const card = view.getByRole("button", { name: "A" });
     const cardTop = Number(/translate\([^,]+, ([\d.-]+)px\) scale\(([\d.]+)\)/.exec(camera(view))?.[1]) + parseFloat(card.style.top) * Number(/scale\(([\d.]+)\)/.exec(camera(view))?.[1]);

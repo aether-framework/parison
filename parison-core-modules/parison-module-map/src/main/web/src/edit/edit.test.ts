@@ -24,6 +24,8 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 
+import { patience } from "@parison/module-sdk/testing";
+
 import { FLIP_DIAGONAL, FLIP_HORIZONTAL, FLIP_VERTICAL } from "../render/layers/tiles.ts";
 import { MapGeometry } from "../render/orientation.ts";
 import type { Cell } from "../render/geometry.ts";
@@ -188,12 +190,15 @@ describe("shapes and areas", () => {
 
   test("a bucket fill of 50,000 cells stays quick", () => {
     const layer = layerOf({ width: 250, height: 200 });
-    const started = performance.now();
-    const outcome = planBucket({ layer, selection: CellSelection.EMPTY }, brushOf(singleStamp(3)), { x: 10, y: 10 });
-    const took = performance.now() - started;
-    assert.ok("cells" in outcome);
-    assert.equal(outcome.cells.length, 50_000);
-    assert.ok(took < 1500, `took ${took.toFixed(0)} ms`);
+    let fastest = Number.POSITIVE_INFINITY;
+    for (let run = 0; run < 3; run++) {
+      const started = performance.now();
+      const outcome = planBucket({ layer, selection: CellSelection.EMPTY }, brushOf(singleStamp(3)), { x: 10, y: 10 });
+      fastest = Math.min(fastest, performance.now() - started);
+      assert.ok("cells" in outcome);
+      assert.equal(outcome.cells.length, 50_000);
+    }
+    assert.ok(fastest < patience(1500), `took ${fastest.toFixed(0)} ms`);
   });
 
   test("a rectangle is laid with the stamp repeated from its corner, and stays inside the selection", () => {

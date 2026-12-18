@@ -32,6 +32,7 @@ import de.splatgames.parison.module.api.ParisonModule;
 import de.splatgames.parison.module.api.action.ActionRef;
 import de.splatgames.parison.module.api.document.DocumentType;
 import de.splatgames.parison.module.api.service.Services;
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.module.api.tool.ToolCaller;
 import de.splatgames.parison.module.api.tool.ToolIntent;
 import de.splatgames.parison.server.common.actor.Actor;
@@ -168,14 +169,14 @@ final class ActionCutoffTest {
                     .hasMessageContaining("did not finish");
             final long atAnswer = this.reads.get();
             running.set(false);
-            writer.get(10, TimeUnit.SECONDS);
+            writer.get(Patience.seconds(10), TimeUnit.SECONDS);
             awaitIdle(runner);
             assertThat(this.reads.get()).as("reads after the answer, at most the one under way")
                     .isLessThanOrEqualTo(atAnswer + 1);
         } finally {
             running.set(false);
             writers.shutdown();
-            assertThat(writers.awaitTermination(10, TimeUnit.SECONDS)).isTrue();
+            assertThat(writers.awaitTermination(Patience.seconds(10), TimeUnit.SECONDS)).isTrue();
         }
 
         for (long id = 100; id < 110; id++) {
@@ -268,19 +269,19 @@ final class ActionCutoffTest {
                 }));
             }
             for (final Future<?> action : actions) {
-                action.get(30, TimeUnit.SECONDS);
+                action.get(Patience.seconds(30), TimeUnit.SECONDS);
             }
             for (final ActionRunner runner : runners) {
                 awaitIdle(runner);
             }
             running.set(false);
             for (final Future<?> writer : writers) {
-                writer.get(10, TimeUnit.SECONDS);
+                writer.get(Patience.seconds(10), TimeUnit.SECONDS);
             }
         } finally {
             running.set(false);
             pool.shutdown();
-            if (!pool.awaitTermination(30, TimeUnit.SECONDS)) {
+            if (!pool.awaitTermination(Patience.seconds(30), TimeUnit.SECONDS)) {
                 fail("the runs of seed " + seed + " did not end");
             }
         }
@@ -333,7 +334,7 @@ final class ActionCutoffTest {
      * @throws InterruptedException if the test is interrupted
      */
     private static void awaitIdle(@NotNull final ActionRunner runner) throws InterruptedException {
-        final long until = System.nanoTime() + TimeUnit.SECONDS.toNanos(10);
+        final long until = System.nanoTime() + TimeUnit.SECONDS.toNanos(Patience.seconds(10));
         while (runner.busy() > 0 && System.nanoTime() < until) {
             Thread.sleep(5);
         }

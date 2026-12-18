@@ -25,6 +25,7 @@ import { clearResources, peekResource, watchResource } from "@/data/resource";
 import "@/i18n/i18n";
 import { ConsentStep } from "@/legal/ConsentStep";
 import { CONTINUE_PAUSE_MS, legalAgreementRequired, legalGateState, resetLegalGate } from "@/legal/gate";
+import { patience } from "@parison/module-sdk/testing";
 
 const api = vi.hoisted(() => ({
   getPendingAgreements: vi.fn(),
@@ -38,7 +39,7 @@ vi.mock("@/api/legal", async (original) => ({
 }));
 
 /** The bound of every wait in these tests. */
-const BOUND = { timeout: 2000 };
+const BOUND = { timeout: patience(2000) };
 
 function pending(change: Partial<PendingAgreement> = {}): PendingAgreement {
   return {

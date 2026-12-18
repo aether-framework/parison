@@ -18,6 +18,7 @@ package de.splatgames.parison.server.platform.legal.module.web.v1;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.ParisonServerApplication;
 import de.splatgames.parison.server.platform.legal.module.bard.BardJar;
 import de.splatgames.parison.server.platform.legal.module.service.ModuleLegalNotices;
@@ -55,12 +56,12 @@ final class ModuleLegalApiTest {
     /**
      * The bound of every connection attempt and request.
      */
-    private static final Duration TIMEOUT = Duration.ofSeconds(10);
+    private static final Duration TIMEOUT = Patience.of(Duration.ofSeconds(10));
 
     /**
      * The bound of a request for the OpenAPI document, which the first request builds from every controller.
      */
-    private static final Duration API_DOCS_TIMEOUT = Duration.ofSeconds(60);
+    private static final Duration API_DOCS_TIMEOUT = Patience.of(Duration.ofSeconds(60));
 
     /**
      * The reader of the answers.

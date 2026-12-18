@@ -20,6 +20,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.mock;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.common.files.DataDirectory;
 import de.splatgames.parison.server.common.web.ApiException;
 import de.splatgames.parison.server.content.blob.service.BlobHash;
@@ -141,12 +142,12 @@ final class ImagePreviewsCutoffTest {
                 }
             }
             running.set(false);
-            writer.get(10, TimeUnit.SECONDS);
+            writer.get(Patience.seconds(10), TimeUnit.SECONDS);
         } finally {
             running.set(false);
             previews.destroy();
             pool.shutdown();
-            assertThat(pool.awaitTermination(10, TimeUnit.SECONDS)).isTrue();
+            assertThat(pool.awaitTermination(Patience.seconds(10), TimeUnit.SECONDS)).isTrue();
         }
 
         assertThat(aborts).as("each timed-out decoding was asked to stop through its reader").hasValue(2);
@@ -162,7 +163,7 @@ final class ImagePreviewsCutoffTest {
         final AtomicInteger reads = new AtomicInteger();
         final ImagePreviews previews = this.previews(Duration.ofSeconds(5), Duration.ofSeconds(30),
                 (blob, size, holder) -> {
-                    final long end = System.nanoTime() + TimeUnit.SECONDS.toNanos(20);
+                    final long end = System.nanoTime() + TimeUnit.SECONDS.toNanos(Patience.seconds(20));
                     while (!release.get() && System.nanoTime() < end) {
                         this.read();
                         reads.incrementAndGet();
@@ -173,20 +174,20 @@ final class ImagePreviewsCutoffTest {
         final ExecutorService pool = Executors.newVirtualThreadPerTaskExecutor();
         try {
             final Future<?> request = pool.submit(() -> previews.preview(IMAGE, 64));
-            assertThat(reading.await(10, TimeUnit.SECONDS)).isTrue();
+            assertThat(reading.await(Patience.seconds(10), TimeUnit.SECONDS)).isTrue();
             final Future<?> stopping = pool.submit(previews::destroy);
             final int before = reads.get();
-            final long end = System.nanoTime() + TimeUnit.SECONDS.toNanos(10);
+            final long end = System.nanoTime() + TimeUnit.SECONDS.toNanos(Patience.seconds(10));
             while (reads.get() < before + 2 && System.nanoTime() < end) {
                 Thread.onSpinWait();
             }
             release.set(true);
-            stopping.get(10, TimeUnit.SECONDS);
-            request.get(10, TimeUnit.SECONDS);
+            stopping.get(Patience.seconds(10), TimeUnit.SECONDS);
+            request.get(Patience.seconds(10), TimeUnit.SECONDS);
         } finally {
             release.set(true);
             pool.shutdown();
-            assertThat(pool.awaitTermination(10, TimeUnit.SECONDS)).isTrue();
+            assertThat(pool.awaitTermination(Patience.seconds(10), TimeUnit.SECONDS)).isTrue();
         }
 
         assertThat(this.interrupted).as("a decoder thread is never interrupted").isFalse();
@@ -237,17 +238,17 @@ final class ImagePreviewsCutoffTest {
                 }));
             }
             for (final Future<?> request : requests) {
-                request.get(30, TimeUnit.SECONDS);
+                request.get(Patience.seconds(30), TimeUnit.SECONDS);
             }
             running.set(false);
             for (final Future<?> writer : writers) {
-                writer.get(10, TimeUnit.SECONDS);
+                writer.get(Patience.seconds(10), TimeUnit.SECONDS);
             }
         } finally {
             running.set(false);
             previews.destroy();
             pool.shutdown();
-            assertThat(pool.awaitTermination(30, TimeUnit.SECONDS)).as("seed %d", seed).isTrue();
+            assertThat(pool.awaitTermination(Patience.seconds(30), TimeUnit.SECONDS)).as("seed %d", seed).isTrue();
         }
 
         assertThat(this.interrupted).as("seed %d: a decoder thread is never interrupted", seed).isFalse();
@@ -276,7 +277,7 @@ final class ImagePreviewsCutoffTest {
             return null;
         }).when(reader).abort();
         holder.set(reader);
-        final long end = System.nanoTime() + TimeUnit.SECONDS.toNanos(20);
+        final long end = System.nanoTime() + TimeUnit.SECONDS.toNanos(Patience.seconds(20));
         for (int read = 0; read < reads && System.nanoTime() < end; read++) {
             if (aborted.get()) {
                 throw new IOException("The decoding was aborted");

@@ -17,6 +17,7 @@ package de.splatgames.parison.server.platform.mcp.core;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.ParisonServerApplication;
 import de.splatgames.parison.server.common.actor.Actor;
 import de.splatgames.parison.server.content.problem.service.ProblemChecks;
@@ -896,7 +897,8 @@ final class DocumentCreateToolTest {
     private JsonNode settledProblems() {
         for (int attempt = 0; attempt < 10; attempt++) {
             try {
-                assertThat(this.checks.awaitIdle(Duration.ofSeconds(20))).as("the checks settle in time").isTrue();
+                assertThat(this.checks.awaitIdle(Patience.of(Duration.ofSeconds(20))))
+                        .as("the checks settle in time").isTrue();
             } catch (final InterruptedException interrupted) {
                 Thread.currentThread().interrupt();
                 throw new AssertionError("Interrupted while waiting for the checks", interrupted);

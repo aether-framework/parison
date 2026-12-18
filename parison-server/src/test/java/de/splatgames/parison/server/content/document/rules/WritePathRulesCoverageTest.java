@@ -18,6 +18,7 @@ package de.splatgames.parison.server.content.document.rules;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.common.web.ApiException;
 import de.splatgames.parison.server.content.document.persistence.DocumentEntity;
 import de.splatgames.parison.server.content.document.rules.keyed.KeyedModule;
@@ -148,11 +149,11 @@ class WritePathRulesCoverageTest extends KeyedServer {
                 lists.add(pool.submit(() -> this.documents.list(this.projectId, this.kira())));
             }
             for (final Future<?> list : lists) {
-                list.get(60, TimeUnit.SECONDS);
+                list.get(Patience.seconds(60), TimeUnit.SECONDS);
             }
         } finally {
             pool.shutdownNow();
-            assertThat(pool.awaitTermination(30, TimeUnit.SECONDS)).isTrue();
+            assertThat(pool.awaitTermination(Patience.seconds(30), TimeUnit.SECONDS)).isTrue();
         }
         final List<UUID> almanacs = this.live(KeyedModule.ALMANACS.name());
         assertThat(almanacs).hasSize(1);
@@ -198,20 +199,20 @@ class WritePathRulesCoverageTest extends KeyedServer {
                 lists.add(pool.submit(() -> this.documents.list(this.projectId, this.kira())));
             }
             for (final Future<?> list : lists) {
-                list.get(60, TimeUnit.SECONDS);
+                list.get(Patience.seconds(60), TimeUnit.SECONDS);
             }
             for (final Future<List<DocumentEntity>> turnOn : turnOns) {
-                turnOn.get(60, TimeUnit.SECONDS);
+                turnOn.get(Patience.seconds(60), TimeUnit.SECONDS);
             }
         } finally {
             pool.shutdownNow();
-            assertThat(pool.awaitTermination(30, TimeUnit.SECONDS)).isTrue();
+            assertThat(pool.awaitTermination(Patience.seconds(30), TimeUnit.SECONDS)).isTrue();
         }
         final List<UUID> almanacs = this.live(KeyedModule.ALMANACS.name());
         assertThat(almanacs).hasSize(1);
         final List<UUID> created = new ArrayList<>();
         for (final Future<List<DocumentEntity>> turnOn : turnOns) {
-            turnOn.get(1, TimeUnit.SECONDS).forEach(document -> created.add(document.id()));
+            turnOn.get(Patience.seconds(1), TimeUnit.SECONDS).forEach(document -> created.add(document.id()));
         }
         assertThat(created).as("a turn-on returns only what it created").isSubsetOf(almanacs).hasSizeLessThan(2);
         assertThat(this.documents.plannedOnes(this.projectId, modules, null, this.kira())).isEmpty();

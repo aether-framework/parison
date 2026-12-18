@@ -26,6 +26,7 @@ import { afterEach, expect, test } from "vitest";
 
 import { defineMessages } from "../context/i18n.ts";
 import { documentType } from "../define/define.ts";
+import { patience } from "../testing/patience.ts";
 import { renderView } from "../testing/renderView.ts";
 import { useKeptEntries } from "./keptEntries.ts";
 import { useDocument } from "./useDocument.ts";
@@ -62,8 +63,8 @@ test("ten thousand entries that leave at once cost the hook well under a second,
   view.host.server.edit(view.documentId, () => ({ items: [] }));
   const started = performance.now();
   await view.document.refresh();
-  expect(performance.now() - started).toBeLessThan(1500);
-}, 60_000);
+  expect(performance.now() - started).toBeLessThan(patience(1500));
+}, patience(60_000));
 
 /**
  * Calls the hook with a copy of the handle.

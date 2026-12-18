@@ -15,6 +15,7 @@
  */
 package de.splatgames.parison.server.content.document.web.v1;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.testing.HttpTestClient;
 import java.time.Duration;
 import java.util.ArrayList;
@@ -51,7 +52,7 @@ public final class ChaosRun {
     /**
      * How long a burst may take before it counts as hanging.
      */
-    private static final Duration BOUND = Duration.ofSeconds(30);
+    private static final Duration BOUND = Patience.of(Duration.ofSeconds(30));
 
     /**
      * What the run tests, for its failure messages.

@@ -39,7 +39,7 @@
  * @packageDocumentation
  */
 
-import { seedRange, seedsTitle } from "@parison/module-sdk/testing";
+import { patience, seedRange, seedsTitle } from "@parison/module-sdk/testing";
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import type { ReactElement } from "react";
 import { MemoryRouter, Route, Routes, useParams } from "react-router";
@@ -581,11 +581,11 @@ const SEEDS = seedRange(1, 80, 10);
 const WHOLE_SEEDS = seedRange(5001, 80, 10);
 
 describe("closing tabs under chaos", () => {
-  it(`asks about every unsaved thing and closes nothing over unsaved work: ${seedsTitle(SEEDS, 80)}`, { timeout: 90_000 }, async () => {
+  it(`asks about every unsaved thing and closes nothing over unsaved work: ${seedsTitle(SEEDS, 80)}`, { timeout: patience(90_000) }, async () => {
     await chaos(SEEDS, (rng) => generate(rng), run);
   });
 
-  it(`does so while no document is stored in parts: ${seedsTitle(WHOLE_SEEDS, 80)}`, { timeout: 90_000 }, async () => {
+  it(`does so while no document is stored in parts: ${seedsTitle(WHOLE_SEEDS, 80)}`, { timeout: patience(90_000) }, async () => {
     await chaos(WHOLE_SEEDS, (rng) => generate(rng, ["partsEdit", "partsSaved", "partsFailed"]), run);
   });
 });

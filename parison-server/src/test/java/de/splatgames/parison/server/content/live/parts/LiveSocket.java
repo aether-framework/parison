@@ -16,6 +16,7 @@
 
 package de.splatgames.parison.server.content.live.parts;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.testing.HttpTestClient;
 import java.net.http.WebSocket;
 import java.util.ArrayList;
@@ -46,7 +47,7 @@ public final class LiveSocket implements AutoCloseable {
     /**
      * How long a test waits for any one message, handshake or close.
      */
-    static final long WAIT_SECONDS = 10;
+    static final long WAIT_SECONDS = Patience.seconds(10);
 
     /**
      * Reads the messages.

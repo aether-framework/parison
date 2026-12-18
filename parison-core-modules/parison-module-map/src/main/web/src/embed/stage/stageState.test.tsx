@@ -23,7 +23,7 @@
  */
 
 import { contribute, defineModule, documentType, ProvidedOutlet } from "@parison/module-sdk";
-import { createFakeHost, renderView } from "@parison/module-sdk/testing";
+import { createFakeHost, patience, renderView } from "@parison/module-sdk/testing";
 import { act, cleanup, waitFor } from "@testing-library/react";
 import { StrictMode, useState } from "react";
 import type { ReactElement } from "react";
@@ -339,7 +339,7 @@ describe("when the embedder hears that its state shows", () => {
     act(() => settle("fail"));
     await made.view.findByText("Part of the map couldn't be loaded. Trying again…");
     expect(made.told).toHaveLength(1);
-    await waitFor(() => expect(made.told).toHaveLength(2), { timeout: 6000 });
+    await waitFor(() => expect(made.told).toHaveLength(2), { timeout: patience(6000) });
     expect(made.frames.at(-1)?.["snow"]).toBe(4);
     expect(made.view.queryByText(/couldn't be loaded/)).toBeNull();
   });

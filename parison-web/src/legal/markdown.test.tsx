@@ -21,6 +21,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import "@/i18n/i18n";
 
 import { decodeEntities, LegalMarkdown, safeHref } from "@/legal/markdown";
+import { patience } from "@parison/module-sdk/testing";
 
 afterEach(cleanup);
 
@@ -140,7 +141,7 @@ describe("a legal text that Markdown cannot lay out", () => {
       const error = vi.spyOn(console, "error").mockImplementation(() => undefined);
       const started = performance.now();
       const { container } = render(<LegalMarkdown source={source} lang="en" />);
-      expect(performance.now() - started).toBeLessThan(2_000);
+      expect(performance.now() - started).toBeLessThan(patience(2_000));
       const plain = container.querySelector("[data-plain]");
       expect(plain?.textContent).toBe(source);
       expect(plain?.getAttribute("lang")).toBe("en");

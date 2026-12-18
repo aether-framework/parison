@@ -37,7 +37,7 @@
 import type { TilesetPanelContribution, TilesetPanelProps } from "@parison-api/core.map";
 import { ContributionOutlet } from "@parison/module-sdk";
 import type { ResolvedContribution } from "@parison/module-sdk";
-import { renderContribution, seedRange, seedsTitle } from "@parison/module-sdk/testing";
+import { patience, renderContribution, seedRange, seedsTitle } from "@parison/module-sdk/testing";
 import { act, cleanup, fireEvent } from "@testing-library/react";
 import { useEffect, useState } from "react";
 import type { ReactElement } from "react";
@@ -488,11 +488,11 @@ const SEEDS = seedRange(1, 150, 30);
 const KEPT_SEEDS = seedRange(4001, 150, 30);
 
 describe("the collision mask panel under chaos", () => {
-  test(`survives random interleavings of typing a kind, dragging, keys and another person's changes: ${seedsTitle(SEEDS, 150)}`, { timeout: 60_000 }, async () => {
+  test(`survives random interleavings of typing a kind, dragging, keys and another person's changes: ${seedsTitle(SEEDS, 150)}`, { timeout: patience(60_000) }, async () => {
     await chaos(SEEDS, (rng) => generate(rng), run);
   });
 
-  test(`survives the same interleavings while nobody else changes the kind or removes the mask: ${seedsTitle(KEPT_SEEDS, 150)}`, { timeout: 60_000 }, async () => {
+  test(`survives the same interleavings while nobody else changes the kind or removes the mask: ${seedsTitle(KEPT_SEEDS, 150)}`, { timeout: patience(60_000) }, async () => {
     await chaos(KEPT_SEEDS, (rng) => generate(rng, ["theirsKind", "theirsRemove", "theirsAdd"]), run);
   });
 });

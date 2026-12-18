@@ -29,6 +29,7 @@ import type { HostBridge } from "../../contracts/host.ts";
 import type { FakeHost } from "../../contracts/testing.ts";
 import { createFakeHost, FAKE_PROJECT_ID, fakeHostBridge } from "../../testing/fakeHost.ts";
 import { HEAD_CONFLICT } from "../../contracts/parts.ts";
+import { patience } from "../../testing/patience.ts";
 import { REQUEST_TIMEOUT_MS } from "../store/bounded.ts";
 import {
   mergePart,
@@ -305,7 +306,7 @@ describe("saving", () => {
     assert.deepEqual((host.server.get("board")?.content as { parts: Record<string, Cells> }).parts["cells/0"], { values: [5] });
   });
 
-  test("a save that never answers is a network failure after the bound, and the retry saves", { timeout: 10_000 }, async () => {
+  test("a save that never answers is a network failure after the bound, and the retry saves", { timeout: patience(10_000) }, async () => {
     const host = createFakeHost();
     const store = await open(host, 2);
     store.want(OWNER, ["cells/0"]);

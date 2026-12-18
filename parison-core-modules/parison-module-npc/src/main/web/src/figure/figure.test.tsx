@@ -23,7 +23,7 @@
 
 import { defineModule, documentType, ProvidedOutlet, useService } from "@parison/module-sdk";
 import type { DocumentViewDefinition } from "@parison/module-sdk";
-import { createFakeHost, fakeService, renderView } from "@parison/module-sdk/testing";
+import { createFakeHost, fakeService, patience, renderView } from "@parison/module-sdk/testing";
 import { cleanup, fireEvent, waitFor } from "@testing-library/react";
 import { useState, useSyncExternalStore } from "react";
 import type { ReactElement } from "react";
@@ -157,7 +157,7 @@ describe("the characters in another module's view", () => {
     const { host, view } = await scene(MIRA);
     await waitFor(() => expect(view.getByLabelText("state").textContent).toBe("ready look"));
     host.server.remove(MIRA);
-    await waitFor(() => expect(view.getByLabelText("state").textContent).toBe("missing"), { timeout: 5000 });
+    await waitFor(() => expect(view.getByLabelText("state").textContent).toBe("missing"), { timeout: patience(5000) });
   });
 });
 

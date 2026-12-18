@@ -22,6 +22,7 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.common.files.DataDirectory;
 import de.splatgames.parison.server.common.web.ApiException;
 import de.splatgames.parison.server.content.blob.service.BlobHash;
@@ -133,7 +134,8 @@ final class ImagePreviewsBoundsTest {
     @DisplayName("an error reading the bytes and a lack of memory are answered with 503 and tried again next time")
     void keepsNoTransientFailure() {
         final AtomicInteger calls = new AtomicInteger();
-        final ImagePreviews previews = this.previews(Duration.ofSeconds(5), Duration.ofSeconds(5),
+        final ImagePreviews previews = this.previews(Patience.of(Duration.ofSeconds(5)),
+                Patience.of(Duration.ofSeconds(5)),
                 (blob, size, holder) -> switch (calls.incrementAndGet()) {
                     case 1 -> throw new IOException("the disk hiccupped");
                     case 2 -> throw new OutOfMemoryError("test");
@@ -152,7 +154,8 @@ final class ImagePreviewsBoundsTest {
     @DisplayName("content the decoder cannot read is marked once and never decoded again")
     void keepsTheVerdictOnTheContent() {
         final AtomicInteger calls = new AtomicInteger();
-        final ImagePreviews previews = this.previews(Duration.ofSeconds(5), Duration.ofSeconds(5),
+        final ImagePreviews previews = this.previews(Patience.of(Duration.ofSeconds(5)),
+                Patience.of(Duration.ofSeconds(5)),
                 (blob, size, holder) -> {
                     calls.incrementAndGet();
                     throw new ImagePreviews.Undecodable("broken on purpose");
@@ -170,7 +173,8 @@ final class ImagePreviewsBoundsTest {
     @DisplayName("a peek never decodes: what is not made yet is pending")
     void peeksWithoutDecoding() {
         final AtomicInteger calls = new AtomicInteger();
-        final ImagePreviews previews = this.previews(Duration.ofSeconds(5), Duration.ofSeconds(5),
+        final ImagePreviews previews = this.previews(Patience.of(Duration.ofSeconds(5)),
+                Patience.of(Duration.ofSeconds(5)),
                 (blob, size, holder) -> {
                     calls.incrementAndGet();
                     return PNG;
@@ -204,11 +208,11 @@ final class ImagePreviewsBoundsTest {
                 return refusal;
             }
         });
-        assertThat(started.await(10, TimeUnit.SECONDS)).isTrue();
+        assertThat(started.await(Patience.seconds(10), TimeUnit.SECONDS)).isTrue();
 
         request.cancel(true);
         this.requests.shutdown();
-        assertThat(this.requests.awaitTermination(10, TimeUnit.SECONDS)).isTrue();
+        assertThat(this.requests.awaitTermination(Patience.seconds(10), TimeUnit.SECONDS)).isTrue();
 
         assertThat(stillInterrupted).isTrue();
         assertThat(this.store.find(IMAGE.hash(), 64)).isEmpty();
@@ -237,7 +241,7 @@ final class ImagePreviewsBoundsTest {
      * @throws IOException if the gate did not open in time
      */
     private void stubborn(@NotNull final AtomicBoolean interrupted) throws IOException {
-        final long end = System.nanoTime() + TimeUnit.SECONDS.toNanos(20);
+        final long end = System.nanoTime() + TimeUnit.SECONDS.toNanos(Patience.seconds(20));
         while (System.nanoTime() < end) {
             try {
                 if (this.gate.await(20, TimeUnit.MILLISECONDS)) {
@@ -258,7 +262,7 @@ final class ImagePreviewsBoundsTest {
      */
     @NotNull
     private ImagePreviews.Preview eventually(@NotNull final ImagePreviews previews) {
-        final long end = System.nanoTime() + TimeUnit.SECONDS.toNanos(10);
+        final long end = System.nanoTime() + TimeUnit.SECONDS.toNanos(Patience.seconds(10));
         while (true) {
             try {
                 return previews.preview(IMAGE, 64).orElseThrow();

@@ -18,6 +18,7 @@ package de.splatgames.parison.server.content.document.following;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.content.document.service.DocumentService;
 import de.splatgames.parison.server.content.history.web.v1.SettableClock;
 import de.splatgames.parison.server.identity.account.persistence.UserEntity;
@@ -70,7 +71,7 @@ abstract class StageServer {
      * How long the background work may take.
      */
     @NotNull
-    private static final Duration BOUND = Duration.ofSeconds(60);
+    private static final Duration BOUND = Patience.of(Duration.ofSeconds(60));
 
     /**
      * Builds JSON.

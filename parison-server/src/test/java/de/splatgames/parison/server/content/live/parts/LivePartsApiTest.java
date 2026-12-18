@@ -19,6 +19,7 @@ package de.splatgames.parison.server.content.live.parts;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import de.splatgames.parison.module.api.parts.grid.GridChunk;
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.ParisonServerApplication;
 import de.splatgames.parison.server.platform.modules.loading.ContributorFixture;
 import de.splatgames.parison.server.testing.HttpTestClient;
@@ -408,8 +409,8 @@ final class LivePartsApiTest {
                         grid("undo-" + round, "[" + at + "0]", undoes));
                 final Future<JsonNode> paint = this.together(threads, start, miras, canvas,
                         grid("m" + round, "[" + at + "5]", ""));
-                final JsonNode undone = undo.get(20, TimeUnit.SECONDS);
-                final JsonNode painted = paint.get(20, TimeUnit.SECONDS);
+                final JsonNode undone = undo.get(Patience.seconds(20), TimeUnit.SECONDS);
+                final JsonNode painted = paint.get(Patience.seconds(20), TimeUnit.SECONDS);
                 assertThat(undone.path("t").asString()).isEqualTo("ack");
                 assertThat(painted.path("t").asString()).isEqualTo("ack");
                 final boolean undoFirst = undone.path("seq").longValue() < painted.path("seq").longValue();
@@ -440,7 +441,7 @@ final class LivePartsApiTest {
                                       @NotNull final String canvas,
                                       @NotNull final String data) {
         return threads.submit(() -> {
-            start.await(10, TimeUnit.SECONDS);
+            start.await(Patience.seconds(10), TimeUnit.SECONDS);
             return socket.op(canvas, "grid.set", data);
         });
     }

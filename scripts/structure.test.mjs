@@ -322,8 +322,10 @@ describe("scan and the command", () => {
     mkdirSync(join(root, "scripts"));
     copyFileSync(join(dirname(fileURLToPath(import.meta.url)), "structure.mjs"), join(root, "scripts", "structure.mjs"));
 
+    // On CI the limit only ends a script that hangs, as patience of the module SDK does for the web tests.
     const run = spawnSync(process.execPath, [join(root, "scripts", "structure.mjs")], {
-      encoding: "utf8", timeout: 60_000, env: { ...process.env, GIT_CEILING_DIRECTORIES: tmpdir() },
+      encoding: "utf8", timeout: ["true", "1"].includes(process.env.CI ?? "") ? 660_000 : 60_000,
+      env: { ...process.env, GIT_CEILING_DIRECTORIES: tmpdir() },
     });
 
     assert.equal(run.status, 0);

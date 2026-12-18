@@ -20,6 +20,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import de.splatgames.parison.module.api.ModuleDefinition;
 import de.splatgames.parison.module.api.data.JsonNodeOps;
 import de.splatgames.parison.module.api.document.DocumentType;
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.common.json.JsonText;
 import de.splatgames.parison.server.content.document.following.chorus.ChorusModule;
 import de.splatgames.parison.server.content.document.following.chorus.ChorusModule.Medley;
@@ -68,7 +69,7 @@ abstract class ChorusServer {
      * How long the background work may take.
      */
     @NotNull
-    static final Duration BOUND = Duration.ofSeconds(60);
+    static final Duration BOUND = Patience.of(Duration.ofSeconds(60));
 
     /**
      * The port of the running server.

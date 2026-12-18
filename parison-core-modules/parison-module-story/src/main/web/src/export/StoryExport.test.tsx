@@ -21,7 +21,7 @@
  * @packageDocumentation
  */
 
-import { createFakeHost, renderView } from "@parison/module-sdk/testing";
+import { createFakeHost, patience, renderView } from "@parison/module-sdk/testing";
 import type { FakeHost } from "@parison/module-sdk/testing";
 import { act, cleanup, fireEvent, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
@@ -182,7 +182,7 @@ describe("the story as a file", () => {
     } else {
       await view.user.click(view.getByRole("radio", { name: next }));
     }
-    await view.findByText("Someone knocks", {}, { timeout: 5000 });
+    await view.findByText("Someone knocks", {}, { timeout: patience(5000) });
     expect(downloads).toEqual([]);
     act(() => waiting.forEach((answer) => answer()));
     await view.findByText("pitch.md is downloaded.");
@@ -197,7 +197,7 @@ describe("the story as a file", () => {
     words = "Someone knocks";
     view.host.server.edit("p1", (content) => ({ ...(content as object), title: "Someone knocks" }));
     await act(() => view.host.clock.advance(60_000));
-    await view.findByText("Someone knocks", {}, { timeout: 5000 });
+    await view.findByText("Someone knocks", {}, { timeout: patience(5000) });
   });
 
   test("a file that cannot be written is never downloaded, and the person can try again", async () => {

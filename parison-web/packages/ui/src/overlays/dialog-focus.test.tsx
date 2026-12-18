@@ -23,6 +23,7 @@
  */
 
 import type { ConfirmRequest } from "@parison/module-sdk";
+import { patience } from "@parison/module-sdk/testing";
 import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { useRef, useState, type ReactElement } from "react";
@@ -40,7 +41,7 @@ afterEach(() => {
 });
 
 /** How long a test waits for Radix's zero-delay focus timer. */
-const SETTLE = { timeout: 1_000 };
+const SETTLE = { timeout: patience(1_000) };
 
 describe("Dialog focus", () => {
   test("returns the focus to the opener when a field of the dialog has autoFocus", async () => {

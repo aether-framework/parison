@@ -18,6 +18,7 @@ package de.splatgames.parison.server.identity.account.web.v1;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.ParisonServerApplication;
 import de.splatgames.parison.server.content.history.web.v1.SettableClock;
 import de.splatgames.parison.server.testing.HttpTestClient;
@@ -413,10 +414,10 @@ final class AccountSecurityApiTest {
                                       @NotNull final Map<String, ?> body) {
         final String cookies = "XSRF-TOKEN=" + browser.cookie("XSRF-TOKEN");
         final HttpRequest request = HttpRequest.newBuilder(URI.create("http://localhost:" + this.port + path))
-                .timeout(Duration.ofSeconds(10)).header("Content-Type", "application/json")
+                .timeout(Patience.of(Duration.ofSeconds(10))).header("Content-Type", "application/json")
                 .header("Cookie", cookies).header("X-XSRF-TOKEN", String.valueOf(browser.cookie("XSRF-TOKEN")))
                 .POST(HttpRequest.BodyPublishers.ofString(HttpTestClient.json(body))).build();
-        try (HttpClient client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build()) {
+        try (HttpClient client = HttpClient.newBuilder().connectTimeout(Patience.of(Duration.ofSeconds(10))).build()) {
             return client.send(request, HttpResponse.BodyHandlers.ofString());
         } catch (final IOException exception) {
             throw new UncheckedIOException(exception);

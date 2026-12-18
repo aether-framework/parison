@@ -20,6 +20,7 @@
  * @packageDocumentation
  */
 
+import { patience } from "@parison/module-sdk/testing";
 import { act, cleanup } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
 
@@ -58,7 +59,7 @@ async function count(run: () => unknown): Promise<number> {
 
 afterEach(() => cleanup());
 
-test("walking draws two rows, and a change draws only what it changes", { timeout: 60_000 }, async () => {
+test("walking draws two rows, and a change draws only what it changes", { timeout: patience(60_000) }, async () => {
   const { view, focus, keys, colleague, ids } = await openDialog({ cast: [{ id: "m", who: { extra: "Mira" } }], nodes: NODES });
   expect(drawn.times).toBeGreaterThanOrEqual(1800);
   expect(keys().length).toBeGreaterThan(2000);

@@ -18,6 +18,7 @@ package de.splatgames.parison.server.content.document.web.v1;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.ParisonServerApplication;
 import de.splatgames.parison.server.platform.modules.loading.ContributorFixture;
 import de.splatgames.parison.server.testing.HttpTestClient;
@@ -364,7 +365,7 @@ final class DocumentPartsApiTest {
                 + "save over HTTP: median " + timings.get(timings.size() / 2) + " ms, max " + timings.getLast()
                 + " ms, first save revision " + revision);
         assertThat(total).isGreaterThan(5_000_000L);
-        assertThat(timings.get(timings.size() / 2)).isLessThan(2_000L);
+        assertThat(timings.get(timings.size() / 2)).isLessThan(Patience.of(Duration.ofSeconds(2)).toMillis());
     }
 
     /**

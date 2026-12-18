@@ -28,6 +28,7 @@ import { dirname, join } from "node:path";
 import { after, before, describe, test } from "node:test";
 import { fileURLToPath } from "node:url";
 
+import { patience } from "../packages/module-sdk/src/testing/patience.ts";
 import { build, createServer, defaultClientConditions } from "vite";
 
 import {
@@ -347,7 +348,7 @@ describe("parisonShared on a fixture shell", () => {
     resolve: { conditions: ["parison-source", ...defaultClientConditions] },
   });
 
-  test("builds the wrappers, the import map and the manifests", { timeout: 120_000 }, async () => {
+  test("builds the wrappers, the import map and the manifests", { timeout: patience(120_000) }, async () => {
     await build({ ...config(), build: { outDir: "dist", emptyOutDir: true } });
     const dist = join(fixture, "dist");
     const html = readFileSync(join(dist, "index.html"), "utf8");
@@ -383,7 +384,7 @@ describe("parisonShared on a fixture shell", () => {
     });
   });
 
-  test("serves the wrappers at fixed URLs in development", { timeout: 120_000 }, async () => {
+  test("serves the wrappers at fixed URLs in development", { timeout: patience(120_000) }, async () => {
     const server = await createServer({ ...config(), server: { middlewareMode: true, hmr: false } });
     try {
       const html = await server.transformIndexHtml("/", readFileSync(join(fixture, "index.html"), "utf8"));

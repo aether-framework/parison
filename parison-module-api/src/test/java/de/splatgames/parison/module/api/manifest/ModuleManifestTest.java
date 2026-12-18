@@ -21,6 +21,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import de.splatgames.parison.module.api.ModuleId;
 import de.splatgames.parison.module.api.ParisonModule;
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.module.api.version.SemanticVersion;
 import de.splatgames.parison.module.api.version.VersionRange;
 import java.io.FileDescriptor;
@@ -514,7 +515,7 @@ final class ModuleManifestTest {
         try (InputStream stream = process.getInputStream()) {
             output = stream.readAllBytes();
         }
-        assertThat(process.waitFor(60, TimeUnit.SECONDS)).as("the printer process ends").isTrue();
+        assertThat(process.waitFor(Patience.seconds(60), TimeUnit.SECONDS)).as("the printer process ends").isTrue();
 
         assertThat(process.exitValue()).as(new String(output, StandardCharsets.UTF_8)).isZero();
         assertThat(new String(output, StandardCharsets.UTF_8)).isEqualTo("separator=\\r\\n\n" + JSON);

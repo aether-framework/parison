@@ -32,7 +32,7 @@
  * @packageDocumentation
  */
 
-import { createFakeHost, DOCUMENT_TIMING, renderView, seedRange, seedsTitle } from "@parison/module-sdk/testing";
+import { createFakeHost, DOCUMENT_TIMING, patience, renderView, seedRange, seedsTitle } from "@parison/module-sdk/testing";
 import { cleanup, fireEvent, within } from "@testing-library/react";
 import { afterEach, describe, expect, test } from "vitest";
 
@@ -320,5 +320,5 @@ describe("names typed in the terrain panel while another person changes the terr
       cleanup();
     }
     expect(failures, failures.join("\n")).toEqual([]);
-  }, 60_000);
+  }, patience(60_000));
 });

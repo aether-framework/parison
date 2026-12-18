@@ -802,6 +802,40 @@
                 </plugins>
             </build>
         </profile>
+        <!--
+            On CI a test's time limit only ends a test that hangs, because a healthy one may take many times as long
+            there. The limits in the tests follow the class Patience; the annotation @Timeout takes constants only, so
+            it is switched off, and a test run that never ends is ended as a whole after an hour. That is far longer
+            than the longest run takes and shorter than the job's limit; -Dsurefire.timeout sets another bound, in
+            seconds.
+        -->
+        <profile>
+            <id>ci</id>
+            <activation>
+                <property>
+                    <name>env.CI</name>
+                    <value>true</value>
+                </property>
+            </activation>
+            <properties>
+                <surefire.timeout>3600</surefire.timeout>
+            </properties>
+            <build>
+                <pluginManagement>
+                    <plugins>
+                        <plugin>
+                            <groupId>org.apache.maven.plugins</groupId>
+                            <artifactId>maven-surefire-plugin</artifactId>
+                            <configuration>
+                                <systemPropertyVariables>
+                                    <junit.jupiter.execution.timeout.mode>disabled</junit.jupiter.execution.timeout.mode>
+                                </systemPropertyVariables>
+                            </configuration>
+                        </plugin>
+                    </plugins>
+                </pluginManagement>
+            </build>
+        </profile>
         <!-- -DskipTests and -Dmaven.test.skip=true skip the tests of the repository's scripts as well. -->
         <profile>
             <id>scripts-skip-tests</id>

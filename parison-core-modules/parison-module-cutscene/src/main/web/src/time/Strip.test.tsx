@@ -22,7 +22,7 @@
  * @packageDocumentation
  */
 
-import { createFakeHost, renderView } from "@parison/module-sdk/testing";
+import { createFakeHost, patience, renderView } from "@parison/module-sdk/testing";
 import { cleanup, fireEvent, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test } from "vitest";
 
@@ -82,7 +82,7 @@ async function open(): Promise<{ readonly scene: () => SceneContent; readonly gr
   const view = await renderView(entry, { content: SCENE, module: definition, host });
   fireEvent.click(await screen.findByRole("button", { name: "Show the timing" }));
   const grid = await screen.findByRole("grid", { name: "Timing" });
-  await waitFor(() => expect(grid.querySelector('[data-cell="look"]')?.getAttribute("aria-label")).toContain("0.4 s"), { timeout: 5_000 });
+  await waitFor(() => expect(grid.querySelector('[data-cell="look"]')?.getAttribute("aria-label")).toContain("0.4 s"), { timeout: patience(5_000) });
   const cell = (id: string): HTMLElement => {
     const found = grid.querySelector<HTMLElement>(`[data-cell="${id}"]`);
     if (found === null) throw new Error(`no cell ${id}`);

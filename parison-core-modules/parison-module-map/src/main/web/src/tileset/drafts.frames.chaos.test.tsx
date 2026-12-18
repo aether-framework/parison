@@ -22,7 +22,7 @@
  * @packageDocumentation
  */
 
-import { seedRange, seedsTitle } from "@parison/module-sdk/testing";
+import { patience, seedRange, seedsTitle } from "@parison/module-sdk/testing";
 import { cleanup } from "@testing-library/react";
 import { afterEach, describe, test } from "vitest";
 
@@ -41,13 +41,13 @@ describe("random sequences of typing and other people's saves", () => {
   afterEach(cleanup);
 
   for (const scenario of [ANIMATION, PROBABILITY]) {
-    test(`${scenario.name}: ${seedsTitle(SEEDS, 20)} break no rule`, { timeout: 60_000 }, async () => {
+    test(`${scenario.name}: ${seedsTitle(SEEDS, 20)} break no rule`, { timeout: patience(60_000) }, async () => {
       await hunt(scenario, SEEDS, 24);
     });
-    test(`${scenario.name}: no rule breaks while nobody removes an element, ${seedsTitle(KEPT_SEEDS, 12)}`, { timeout: 60_000 }, async () => {
+    test(`${scenario.name}: no rule breaks while nobody removes an element, ${seedsTitle(KEPT_SEEDS, 12)}`, { timeout: patience(60_000) }, async () => {
       await hunt(scenario, KEPT_SEEDS, 24, ["theyRemove", "theyRemoveEarlier"]);
     });
-    test(`${scenario.name}: no rule breaks while nobody removes an element and no arrow key is pressed, ${seedsTitle(STILL_SEEDS, 16)}`, { timeout: 60_000 }, async () => {
+    test(`${scenario.name}: no rule breaks while nobody removes an element and no arrow key is pressed, ${seedsTitle(STILL_SEEDS, 16)}`, { timeout: patience(60_000) }, async () => {
       await hunt(scenario, STILL_SEEDS, 24, ["theyRemove", "theyRemoveEarlier", "up", "down"]);
     });
   }

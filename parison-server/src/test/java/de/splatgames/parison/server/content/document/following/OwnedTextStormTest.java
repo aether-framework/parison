@@ -18,6 +18,7 @@ package de.splatgames.parison.server.content.document.following;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.content.document.web.v1.ChaosRun;
 import de.splatgames.parison.server.testing.HttpTestClient;
 import java.lang.reflect.InvocationTargetException;
@@ -252,7 +253,7 @@ final class OwnedTextStormTest extends StageServer {
     @DisplayName("a save of a scene with 5,000 written lines is answered quickly")
     void large() {
         // Only this test has requests that large: 5,000 lines of work in a few of them, on a machine that builds.
-        this.olga.allowing(Duration.ofSeconds(60));
+        this.olga.allowing(Patience.of(Duration.ofSeconds(60)));
         final int size = 5_000;
         final ObjectNode[] steps = new ObjectNode[size];
         final List<Map<String, String>> lines = new ArrayList<>();
@@ -289,7 +290,7 @@ final class OwnedTextStormTest extends StageServer {
                 + "paste of %d lines %d ms%n", same / 1_000_000, changed / 1_000_000, paste, typed / 1_000_000);
         assertThat(this.debts()).as("followed within the save").isZero();
         assertThat(this.differences(scene)).isEmpty();
-        assertThat(Duration.ofNanos(changed)).isLessThan(Duration.ofSeconds(5));
+        assertThat(Duration.ofNanos(changed)).isLessThan(Patience.of(Duration.ofSeconds(5)));
     }
 
     @Test

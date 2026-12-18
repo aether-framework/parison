@@ -18,6 +18,7 @@ package de.splatgames.parison.server.content.problem.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.ParisonServerApplication;
 import de.splatgames.parison.server.content.problem.web.v1.ProblemRig;
 import java.sql.Connection;
@@ -145,7 +146,7 @@ final class PostgresProblemDeletionTest {
     @AfterEach
     void end() throws InterruptedException {
         this.beside.shutdownNow();
-        assertThat(this.beside.awaitTermination(20, TimeUnit.SECONDS)).isTrue();
+        assertThat(this.beside.awaitTermination(Patience.seconds(20), TimeUnit.SECONDS)).isTrue();
     }
 
     @ParameterizedTest(name = "the run of the {0} check on a shelf holding {1}")
@@ -176,7 +177,7 @@ final class PostgresProblemDeletionTest {
                 deletion.setAutoCommit(true);
             }
         }
-        pass.get(20, TimeUnit.SECONDS);
+        pass.get(Patience.seconds(20), TimeUnit.SECONDS);
         this.rig.await();
 
         assertThat(this.rowsOf(shelf)).as("nothing of the document stays").isZero();
@@ -282,7 +283,7 @@ final class PostgresProblemDeletionTest {
      */
     private static void awaitDoneOrBlocked(@NotNull final Future<?> pass, @NotNull final Connection deletion)
             throws SQLException, InterruptedException {
-        final long end = System.nanoTime() + TimeUnit.SECONDS.toNanos(20);
+        final long end = System.nanoTime() + TimeUnit.SECONDS.toNanos(Patience.seconds(20));
         try (PreparedStatement waiting = deletion.prepareStatement("select count(*) from pg_locks where not granted "
                 + "and pg_backend_pid() = any(pg_blocking_pids(pid)) and clock_timestamp() - waitstart > "
                 + "? * interval '1 millisecond'")) {

@@ -26,7 +26,7 @@ import { describe, test } from "node:test";
 
 import { describeGraph, layoutFlow } from "@parison/module-sdk";
 import type { GraphModel } from "@parison/module-sdk";
-import { seedRange, seedsTitle } from "@parison/module-sdk/testing";
+import { patience, seedRange, seedsTitle } from "@parison/module-sdk/testing";
 
 import { isNode } from "../edit/place.ts";
 import { choicesOf, randomEdit } from "../edit/randomEdit.ts";
@@ -216,6 +216,6 @@ describe("the graph of a conversation", () => {
       layoutFlow(dialogGraph(made, OPTIONS));
       fastest = Math.min(fastest, performance.now() - started);
     }
-    assert.ok(fastest < 200, `${String(fastest)} ms`);
+    assert.ok(fastest < patience(200), `${String(fastest)} ms`);
   });
 });

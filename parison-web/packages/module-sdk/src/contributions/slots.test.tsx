@@ -30,6 +30,7 @@ import { defineModule, documentType } from "../define/define.ts";
 import { defineMessages } from "../context/i18n.ts";
 import { contribute, ContributionOutlet, defineSlot, useModule, useSlot } from "./slots.ts";
 import { createFakeHost } from "../testing/fakeHost.ts";
+import { patience } from "../testing/patience.ts";
 import { renderContribution } from "../testing/renderContribution.ts";
 import { renderView } from "../testing/renderView.ts";
 
@@ -267,7 +268,7 @@ describe("slots in a module view", () => {
         expect(await view.findByText("—")).toBeTruthy();
         expect(host.switchedOffContributions).toEqual([]);
       } else {
-        await vi.waitFor(() => expect(host.switchedOffContributions).toEqual(["acme.npc:spawn-point acme.tilemap/object-types@1"]));
+        await vi.waitFor(() => expect(host.switchedOffContributions).toEqual(["acme.npc:spawn-point acme.tilemap/object-types@1"]), patience(1_000));
         expect(view.getByLabelText("types").textContent).toBe("");
         expect(view.queryByText("—")).toBeNull();
       }

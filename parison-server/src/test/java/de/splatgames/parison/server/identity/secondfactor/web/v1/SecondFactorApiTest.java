@@ -18,6 +18,7 @@ package de.splatgames.parison.server.identity.secondfactor.web.v1;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.ParisonServerApplication;
 import de.splatgames.parison.server.content.history.web.v1.SettableClock;
 import de.splatgames.parison.server.identity.account.service.signin.SignInThrottle;
@@ -373,7 +374,7 @@ final class SecondFactorApiTest {
                         code("000000")).status())));
             }
             for (final Future<?> one : sent) {
-                one.get(30, TimeUnit.SECONDS);
+                one.get(Patience.seconds(30), TimeUnit.SECONDS);
             }
         }
         assertThat(statuses).hasSize(40).doesNotContain(500);

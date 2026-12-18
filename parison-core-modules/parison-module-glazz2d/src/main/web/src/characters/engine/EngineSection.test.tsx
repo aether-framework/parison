@@ -25,7 +25,7 @@
 
 import { ContributionOutlet, documentType } from "@parison/module-sdk";
 import type { ResolvedContribution } from "@parison/module-sdk";
-import { createFakeHost, renderContribution, renderView, seedRange, seedsTitle } from "@parison/module-sdk/testing";
+import { createFakeHost, patience, renderContribution, renderView, seedRange, seedsTitle } from "@parison/module-sdk/testing";
 import { act, cleanup, fireEvent, waitFor } from "@testing-library/react";
 import { useEffect, useReducer, useState } from "react";
 import type { ReactElement } from "react";
@@ -340,7 +340,7 @@ test(`a seeded walk of edits keeps the stored data equal to a model, ${seedsTitl
     }
     cleanup();
   }
-}, 60_000);
+}, patience(60_000));
 
 /**
  * Renders the section inside a view, as the Characters editor does, with a button that takes the section away.
@@ -387,7 +387,7 @@ describe("typing that is not stored yet", () => {
     act(() => view.host.emitActivity("hidden"));
     await view.host.clock.advance(0);
     expect(store.aspect.data).toEqual({ walk_speed: 70, run_speed: 150 });
-    await waitFor(() => expect(view.document.handle.saveState.status).not.toBe("pending"), { timeout: 2000 });
+    await waitFor(() => expect(view.document.handle.saveState.status).not.toBe("pending"), { timeout: patience(2000) });
   });
 
   test("is stored when the section goes away without leaving the field", async () => {
@@ -445,7 +445,7 @@ describe("typing that is not stored yet", () => {
       await Promise.resolve();
     });
     expect(store.aspect.data).toEqual({ walk_speed: 70, run_speed: 150 });
-    await waitFor(() => expect(view.document.handle.saveState.status).not.toBe("pending"), { timeout: 2000 });
+    await waitFor(() => expect(view.document.handle.saveState.status).not.toBe("pending"), { timeout: patience(2000) });
   });
 
   test("stays and is asked about when the character takes the archetype's values, until the person discards it", async () => {
@@ -482,7 +482,7 @@ describe("typing that is not stored yet", () => {
     await view.host.clock.advance(0);
     expect(store.aspect.data).toEqual({ walk_speed: 70, run_speed: 150 });
     expect(store.writes).toHaveLength(1);
-    await waitFor(() => expect(view.document.handle.saveState.status).not.toBe("pending"), { timeout: 2000 });
+    await waitFor(() => expect(view.document.handle.saveState.status).not.toBe("pending"), { timeout: patience(2000) });
   });
 
   test("leaves nothing unsaved once the change that went with the section is taken", async () => {
@@ -491,7 +491,7 @@ describe("typing that is not stored yet", () => {
     fireEvent.change(view.getByRole("textbox", { name: /Run speed/ }), { target: { value: "150" } });
     fireEvent.click(view.getByRole("button", { name: "Another tab" }));
     await view.host.clock.advance(0);
-    await waitFor(() => expect(view.document.handle.saveState.status).not.toBe("pending"), { timeout: 2000 });
+    await waitFor(() => expect(view.document.handle.saveState.status).not.toBe("pending"), { timeout: patience(2000) });
     fireEvent.click(view.getByRole("button", { name: "This tab" }));
     expect((view.getByRole("textbox", { name: /Run speed/ }) as HTMLInputElement).value).toBe("150");
     expect(store.writes).toHaveLength(1);
@@ -512,6 +512,6 @@ describe("typing that is not stored yet", () => {
       await Promise.resolve();
     });
     expect(store.aspect.data).toEqual({ run_speed: 150 });
-    await waitFor(() => expect(view.document.handle.saveState.status).not.toBe("pending"), { timeout: 2000 });
+    await waitFor(() => expect(view.document.handle.saveState.status).not.toBe("pending"), { timeout: patience(2000) });
   });
 });

@@ -21,6 +21,8 @@ import react from "@vitejs/plugin-react";
 import { defaultClientConditions } from "vite";
 import { defineConfig } from "vitest/config";
 
+import { patience } from "./packages/module-sdk/src/testing/patience.ts";
+
 /**
  * Runs the component and hook tests of the shell and its packages in happy-dom.
  *
@@ -39,8 +41,9 @@ export default defineConfig({
     include: ["src/**/*.test.tsx", "test/**/*.test.tsx", "build/**/*.test.tsx", "packages/*/src/**/*.test.tsx"],
     setupFiles: ["./vitest.setup.ts", "./test/liveCleanup.ts"],
     passWithNoTests: false,
-    testTimeout: 10_000,
-    hookTimeout: 10_000,
+    testTimeout: patience(10_000),
+    hookTimeout: patience(10_000),
+    expect: { poll: { timeout: patience(1_000) } },
     // At most six test files run at a time. Every worker starts its own happy-dom and evaluates React and the
     // module graph again, so workers beyond a few add start-up work rather than speed: in the shell, nineteen workers
     // spent about 280 CPU seconds where six spend 190 for the same tests, and the build runs these tests beside the

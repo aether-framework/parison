@@ -23,7 +23,7 @@
  * @packageDocumentation
  */
 
-import { createFakeHost, renderView } from "@parison/module-sdk/testing";
+import { createFakeHost, patience, renderView } from "@parison/module-sdk/testing";
 import type { FakeHost } from "@parison/module-sdk/testing";
 import { act, cleanup, fireEvent, waitFor, within } from "@testing-library/react";
 import type { ReactElement } from "react";
@@ -216,7 +216,7 @@ describe("layers are managed as in Tiled", () => {
     await settle(view);
     expect(stored(view, "Object Layer 2")).toBeUndefined();
     expect(stored(view, "Tile Layer 5")).toBeDefined();
-  }, 30_000);
+  }, patience(30_000));
 
   test("a double click renames in place: Enter keeps the name, Escape the old one, and F2 opens the field from the keyboard", async () => {
     const view = await renderMap();

@@ -21,6 +21,7 @@
  * @packageDocumentation
  */
 
+import { patience } from "@parison/module-sdk/testing";
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { useState, type ReactElement } from "react";
@@ -139,7 +140,7 @@ describe("Select", () => {
     await user.keyboard("{ArrowUp}");
     expect(document.activeElement).toBe(viewer);
     await user.keyboard("{Enter}");
-    await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull(), { timeout: 1_000 });
+    await waitFor(() => expect(screen.queryByRole("listbox")).toBeNull(), { timeout: patience(1_000) });
     expect(trigger.textContent).toContain("Viewer");
   });
 

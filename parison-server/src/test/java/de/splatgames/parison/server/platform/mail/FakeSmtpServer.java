@@ -16,6 +16,7 @@
 
 package de.splatgames.parison.server.platform.mail;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import jakarta.mail.MessagingException;
 import jakarta.mail.Session;
 import jakarta.mail.internet.MimeMessage;
@@ -56,7 +57,7 @@ public final class FakeSmtpServer implements AutoCloseable {
     /**
      * How long a held email waits for {@link #release()} at most, so a test that forgets it cannot hang.
      */
-    private static final Duration HOLD_LIMIT = Duration.ofSeconds(10);
+    private static final Duration HOLD_LIMIT = Patience.of(Duration.ofSeconds(10));
 
     /**
      * The socket clients connect to.

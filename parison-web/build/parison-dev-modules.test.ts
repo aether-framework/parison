@@ -28,6 +28,7 @@ import { dirname, join } from "node:path";
 import { after, before, describe, test } from "node:test";
 import { fileURLToPath } from "node:url";
 
+import { patience } from "../packages/module-sdk/src/testing/patience.ts";
 import { createServer } from "vite";
 
 import { parisonDevModules, parseDevModules, resolveDevModule } from "./parison-dev-modules.ts";
@@ -183,7 +184,7 @@ describe("parisonDevModules", () => {
       moduleServer?.once("error", reject);
       moduleServer?.listen(MODULE_PORT, "127.0.0.1", resolve);
     });
-  }, { timeout: 10_000 });
+  }, { timeout: patience(10_000) });
 
   after(async () => {
     if (previous === undefined) {
@@ -193,14 +194,14 @@ describe("parisonDevModules", () => {
     }
     await new Promise((resolve) => moduleServer?.close(resolve) ?? resolve(undefined));
     rmSync(fixture, { recursive: true, force: true });
-  }, { timeout: 10_000 });
+  }, { timeout: patience(10_000) });
 
   test("applies only to the development server", () => {
     assert.equal(parisonDevModules().apply, "serve");
   });
 
   test("serves the entries the module servers describe, without caching, and leaves out the silent ones", {
-    timeout: 60_000,
+    timeout: patience(60_000),
   }, async () => {
     process.env["PARISON_DEV_MODULES"] = `core.translation=http://127.0.0.1:${MODULE_PORT},`
       + `acme.maps=http://127.0.0.1:${CLOSED_PORT}`;
@@ -220,7 +221,7 @@ describe("parisonDevModules", () => {
       await server.listen();
       for (let round = 0; round < 2; round++) {
         const response = await fetch(`http://127.0.0.1:${PORT}/@parison-dev/modules.json?t=${round}`, {
-          signal: AbortSignal.timeout(10_000),
+          signal: AbortSignal.timeout(patience(10_000)),
         });
         assert.equal(response.status, 200);
         assert.equal(response.headers.get("content-type"), "application/json");
@@ -238,7 +239,7 @@ describe("parisonDevModules", () => {
     }
   });
 
-  test("refuses to start with an invalid value", { timeout: 60_000 }, async () => {
+  test("refuses to start with an invalid value", { timeout: patience(60_000) }, async () => {
     process.env["PARISON_DEV_MODULES"] = "translation=http://localhost:5174";
     await assert.rejects(
       createServer({ root: fixture, configFile: false, logLevel: "silent", plugins: [parisonDevModules()] }),

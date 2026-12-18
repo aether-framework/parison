@@ -33,7 +33,7 @@
  */
 
 import { defineModule, documentType, ProvidedOutlet } from "@parison/module-sdk";
-import { createFakeHost, renderView } from "@parison/module-sdk/testing";
+import { createFakeHost, patience, renderView } from "@parison/module-sdk/testing";
 import { act, cleanup, fireEvent, waitFor } from "@testing-library/react";
 import { useState } from "react";
 import type { ReactElement } from "react";
@@ -178,7 +178,7 @@ async function played(steps: readonly Step[], seed: number): Promise<Failure | n
   const { server } = view.host;
   const firstVersion = server.get(MAP_ID)?.summary.version ?? 0;
   await view.host.clock.advance(0);
-  await waitFor(() => expect(handle?.toScreen({ x: 10, y: 20 })).not.toBeNull(), { timeout: 5000 });
+  await waitFor(() => expect(handle?.toScreen({ x: 10, y: 20 })).not.toBeNull(), { timeout: patience(5000) });
 
   /**
    * Picks one of the marks the embedder has, and finds its button.
@@ -220,7 +220,7 @@ async function played(steps: readonly Step[], seed: number): Promise<Failure | n
       await waitFor(() => {
         const left = [...open].filter((id) => ended(id) !== null);
         if (left.length > 0) throw new Error(left.map((id) => `the move of ${id} is open while ${String(ended(id))}`).join("; "));
-      }, { timeout: 1500 });
+      }, { timeout: patience(1500) });
     } catch (error) {
       throw new Broken("closed", (error as Error).message);
     }
@@ -343,7 +343,7 @@ async function played(steps: readonly Step[], seed: number): Promise<Failure | n
 }
 
 // The stage's code is loaded when a stage is first shown, which takes long on a busy machine.
-beforeAll(() => import("../MapStageEmbed.tsx"), 60_000);
+beforeAll(() => import("../MapStageEmbed.tsx"), patience(60_000));
 
 afterEach(cleanup);
 
@@ -360,5 +360,5 @@ describe("the marks of an embedded stage through whatever happens", () => {
     if (failure !== null) {
       expect.fail(report("the marks of a stage", seed, failure, await shrink(steps, failure, play, 15)));
     }
-  }, 300_000);
+  }, patience(300_000));
 });

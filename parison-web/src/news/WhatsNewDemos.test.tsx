@@ -32,6 +32,7 @@ import { clearResources } from "@/data/resource";
 import "@/i18n/i18n";
 import { forgetEntries } from "@/news/gate";
 import { WhatsNewScreen } from "@/news/WhatsNew";
+import { patience } from "@parison/module-sdk/testing";
 
 const api = vi.hoisted(() => ({ news: null as unknown }));
 
@@ -123,8 +124,8 @@ describe("live demos on the page of what's new", () => {
     );
 
     const cards = await screen.findAllByRole("article");
-    await vi.waitFor(() => expect(cards[0]?.querySelector("[data-demo-player]")).not.toBeNull());
-    await vi.waitFor(() => expect(cards[1]?.querySelector("[data-demo-player]")).not.toBeNull());
+    await vi.waitFor(() => expect(cards[0]?.querySelector("[data-demo-player]")).not.toBeNull(), patience(1_000));
+    await vi.waitFor(() => expect(cards[1]?.querySelector("[data-demo-player]")).not.toBeNull(), patience(1_000));
     expect(cards[0]?.querySelector("[data-demo-player]")?.getAttribute("data-playing")).toBe("true");
     expect(cards[1]?.querySelector("[data-demo-player]")?.getAttribute("data-playing")).toBe("false");
     expect(within(cards[0] as HTMLElement).queryByTestId("illustration-activities-picture")).toBeNull();

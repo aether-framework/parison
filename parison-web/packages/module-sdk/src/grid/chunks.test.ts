@@ -25,6 +25,7 @@ import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { deflateSync, inflateSync } from "node:zlib";
 
+import { patience } from "../testing/patience.ts";
 import { bucketOf, cellIndex, chunkOf, coordinatesOf, decodeGridChunk, encodeGridChunk, GRID_CHUNK_CELLS, gridChunkKey, isLayerId, objectBucketKey } from "./chunks.ts";
 import { adler32, deflateStored, inflate } from "./zlib.ts";
 
@@ -144,6 +145,6 @@ describe("grid chunks", () => {
     const elapsed = performance.now() - start;
     process.stdout.write(`Decoded 1171 chunks in ${elapsed.toFixed(1)} ms, ${((1171 * GRID_CHUNK_CELLS * 4) / 1048576).toFixed(1)} MiB of cells\n`);
     assert.equal(filled, 1171);
-    assert.ok(elapsed < 5000, `decoding took ${elapsed} ms`);
+    assert.ok(elapsed < patience(5000), `decoding took ${elapsed} ms`);
   });
 });

@@ -19,6 +19,7 @@ package de.splatgames.parison.server.content.reference.web.v1;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.ParisonServerApplication;
 import de.splatgames.parison.server.content.document.service.DocumentMigrator;
 import de.splatgames.parison.server.content.document.service.PayloadMigrator;
@@ -402,7 +403,7 @@ final class ReferenceApiTest {
                 "document", documentId));
         assertThat(this.uses(this.owner, image).get("inUse").booleanValue()).isFalse();
 
-        assertThat(this.rebuild.awaitIdle(Duration.ofSeconds(60))).isTrue();
+        assertThat(this.rebuild.awaitIdle(Patience.of(Duration.ofSeconds(60)))).isTrue();
         assertThat(this.rebuild.rebuild()).isGreaterThanOrEqualTo(1);
         assertThat(this.rebuild.rebuild()).isZero();
 
@@ -412,7 +413,7 @@ final class ReferenceApiTest {
     @Test
     @DisplayName("a document stored in parts keeps the images of its comments when it is indexed again")
     void rebuildKeepsCommentImages() throws InterruptedException {
-        assertThat(this.rebuild.awaitIdle(Duration.ofSeconds(60))).isTrue();
+        assertThat(this.rebuild.awaitIdle(Patience.of(Duration.ofSeconds(60)))).isTrue();
         final JsonNode tile = this.upload("tile.png", 4, 4, null);
         final JsonNode shown = this.upload("shown.png", 4, 4, null);
         final String board = this.create("board", "Board", null);
@@ -588,7 +589,7 @@ final class ReferenceApiTest {
     @DisplayName("indexing a document again locks the files of all its parts in the order a save locks them")
     void rebuildLocksInOneOrder(@Autowired @NotNull final AutowireCapableBeanFactory beans)
             throws InterruptedException {
-        assertThat(this.rebuild.awaitIdle(Duration.ofSeconds(60))).isTrue();
+        assertThat(this.rebuild.awaitIdle(Patience.of(Duration.ofSeconds(60)))).isTrue();
         this.rebuild.rebuild();
         final List<JsonNode> files = Stream.of(this.upload("one.png", 4, 4, null), this.upload("two.png", 4, 4,
                 null)).sorted(Comparator.comparing(ReferenceApiTest::id)).toList();
@@ -676,21 +677,21 @@ final class ReferenceApiTest {
                             "/image", "asset", id(image), null)), "asset", Set.of());
                     locked.countDown();
                     try {
-                        assertThat(release.await(30, TimeUnit.SECONDS)).isTrue();
+                        assertThat(release.await(Patience.seconds(30), TimeUnit.SECONDS)).isTrue();
                     } catch (final InterruptedException exception) {
                         Thread.currentThread().interrupt();
                         throw new IllegalStateException(exception);
                     }
                 }));
-        assertThat(locked.await(30, TimeUnit.SECONDS)).isTrue();
+        assertThat(locked.await(Patience.seconds(30), TimeUnit.SECONDS)).isTrue();
 
         final CompletableFuture<HttpTestClient.Answer> deletion = CompletableFuture.supplyAsync(() -> this.owner
                 .send("DELETE", this.project + "/assets/" + id(image) + "?version=0", null));
         assertThatThrownBy(() -> deletion.get(300, TimeUnit.MILLISECONDS)).as("the deletion waits for the save's lock")
                 .isInstanceOf(TimeoutException.class);
         release.countDown();
-        save.get(30, TimeUnit.SECONDS);
-        final HttpTestClient.Answer answer = deletion.get(30, TimeUnit.SECONDS);
+        save.get(Patience.seconds(30), TimeUnit.SECONDS);
+        final HttpTestClient.Answer answer = deletion.get(Patience.seconds(30), TimeUnit.SECONDS);
 
         assertThat(answer.status()).as(answer.body()).isEqualTo(409);
     }
@@ -698,7 +699,7 @@ final class ReferenceApiTest {
     @Test
     @DisplayName("a saved document is marked, and running the rebuild a second time indexes nothing")
     void rebuildsNothingTwice() throws InterruptedException {
-        assertThat(this.rebuild.awaitIdle(Duration.ofSeconds(60))).isTrue();
+        assertThat(this.rebuild.awaitIdle(Patience.of(Duration.ofSeconds(60)))).isTrue();
         final String sheet = this.sheet("Steady", null);
         this.saveSheet(sheet, null, List.of(), "mia");
 

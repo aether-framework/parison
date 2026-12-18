@@ -16,6 +16,7 @@
 
 import { defineModule, defineProvidedComponent, provideComponent } from "@parison/module-sdk";
 import type { OwnedFieldProps, OwnedTextsProps, OwnedTextsSource } from "@parison-api/core.translation";
+import { patience } from "@parison/module-sdk/testing";
 import { act, cleanup, waitFor } from "@testing-library/react";
 import { useEffect, useState } from "react";
 import type { ReactElement } from "react";
@@ -194,7 +195,7 @@ describe("typed lines", () => {
     expect(document.activeElement).toBe(field("n.a"));
   });
 
-  test("a conversation at its size limit of 2,000 parts opens with a field for every text", { timeout: 60_000 }, async () => {
+  test("a conversation at its size limit of 2,000 parts opens with a field for every text", { timeout: patience(60_000) }, async () => {
     const many = Array.from({ length: 2000 }, (_each, index): NodeJson => (index % 10 === 9 ? { id: `c${index}`, kind: "choice", choice: { answers: [{ id: "x" }, { id: "y" }] } } : { id: `l${index}`, kind: "line", line: { speaker: "mira" } }));
     await open(many);
     await waitFor(() => expect(document.querySelectorAll("textarea[data-slot]")).toHaveLength(1800 + 400));

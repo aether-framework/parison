@@ -25,7 +25,7 @@
  */
 
 import { contribute, defineModule, documentType, ProvidedOutlet } from "@parison/module-sdk";
-import { createFakeHost, renderView } from "@parison/module-sdk/testing";
+import { createFakeHost, patience, renderView } from "@parison/module-sdk/testing";
 import { cleanup, fireEvent, waitFor, within } from "@testing-library/react";
 import { useState } from "react";
 import type { ReactElement } from "react";
@@ -225,10 +225,10 @@ async function renderCast(): Promise<Awaited<ReturnType<typeof renderView>>> {
  */
 async function openPicker(view: Awaited<ReturnType<typeof renderView>>): Promise<{ readonly list: HTMLElement; readonly search: HTMLElement }> {
   const field = await view.findByRole("group", { name: "Lives in" });
-  await waitFor(() => expect(within(field).getByText("House 3")).toBeTruthy(), { timeout: 5000 });
+  await waitFor(() => expect(within(field).getByText("House 3")).toBeTruthy(), { timeout: patience(5000) });
   await view.user.click(within(field).getByRole("button", { name: "Change" }));
   const list = await view.findByRole("listbox", { name: "Search places" });
-  await waitFor(() => expect(within(list).queryAllByRole("option").length).toBeGreaterThan(0), { timeout: 5000 });
+  await waitFor(() => expect(within(list).queryAllByRole("option").length).toBeGreaterThan(0), { timeout: patience(5000) });
   return { list, search: view.getByRole("combobox", { name: "Search places" }) };
 }
 
@@ -343,11 +343,11 @@ describe("the place picker on a big imported map", () => {
   test("the picker opens and filters quickly with thousands of objects", async () => {
     const view = await renderCast();
     const field = await view.findByRole("group", { name: "Lives in" });
-    await waitFor(() => expect(within(field).getByText("House 3")).toBeTruthy(), { timeout: 5000 });
+    await waitFor(() => expect(within(field).getByText("House 3")).toBeTruthy(), { timeout: patience(5000) });
     const opened = performance.now();
     fireEvent.click(within(field).getByRole("button", { name: "Change" }));
     const list = await view.findByRole("listbox", { name: "Search places" });
-    await waitFor(() => expect(within(list).queryAllByRole("option").length).toBeGreaterThan(0), { timeout: 5000 });
+    await waitFor(() => expect(within(list).queryAllByRole("option").length).toBeGreaterThan(0), { timeout: patience(5000) });
     const openTime = performance.now() - opened;
     const search = view.getByRole("combobox", { name: "Search places" });
     const times: number[] = [];
@@ -358,7 +358,7 @@ describe("the place picker on a big imported map", () => {
       times.push(performance.now() - started);
     }
     // Generous bounds for a slow test machine; the list before the change took seconds on such a map.
-    expect(openTime).toBeLessThan(3000);
-    expect(Math.max(...times)).toBeLessThan(600);
+    expect(openTime).toBeLessThan(patience(3000));
+    expect(Math.max(...times)).toBeLessThan(patience(600));
   });
 });

@@ -40,6 +40,7 @@ import type { FakeHost } from "../../contracts/testing.ts";
 import { documentType } from "../../define/define.ts";
 import { createDocumentStoreRegistry } from "../../host/documents.ts";
 import { createFakeHost, fakeHostBridge } from "../../testing/fakeHost.ts";
+import { patience } from "../../testing/patience.ts";
 import { seedRange } from "../../testing/seeds.ts";
 import { deepEqual } from "./diff.ts";
 import { REQUEST_TIMEOUT_MS } from "./store.ts";
@@ -578,7 +579,7 @@ describe("open conflicts under chaos", () => {
   const STEPS = 120;
 
   for (const seed of SEEDS) {
-    test(`seed ${String(seed)}: nothing written is lost, nothing saved is written over unseen, refusals are said, and everyone ends alike`, { timeout: 30_000 }, async () => {
+    test(`seed ${String(seed)}: nothing written is lost, nothing saved is written over unseen, refusals are said, and everyone ends alike`, { timeout: patience(30_000) }, async () => {
       const run = start(seed);
       await (run.clients[0] as Client).host.clock.advance(0);
       for (let count = 0; count < STEPS; count++) {

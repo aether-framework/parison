@@ -27,6 +27,7 @@ import de.splatgames.parison.module.api.document.write.StoredDocument;
 import de.splatgames.parison.module.api.extension.Contributed;
 import de.splatgames.parison.module.api.extension.Extensions;
 import de.splatgames.parison.module.api.reference.DocumentRef;
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.module.api.testing.Seeds;
 import de.splatgames.parison.translation.api.OwnerRef;
 import de.splatgames.parison.translation.api.TranslationApi;
@@ -35,6 +36,7 @@ import de.splatgames.parison.translation.api.owned.DocumentTexts;
 import de.splatgames.parison.translation.api.owned.OwnedSlot;
 import de.splatgames.parison.translation.api.owned.TextOwner;
 import de.splatgames.parison.translation.table.TranslationTable;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashMap;
@@ -216,7 +218,8 @@ final class OwnedTextFollowerTest {
         }
 
         assertThat(table.entries()).hasSize(5_000);
-        assertThat(best / 1_000_000).as("milliseconds for 5,000 rows").isLessThan(250);
+        assertThat(best / 1_000_000)
+                .as("milliseconds for 5,000 rows").isLessThan(Patience.of(Duration.ofMillis(250)).toMillis());
     }
 
     @ParameterizedTest(name = "seed {0}")

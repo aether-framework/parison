@@ -23,7 +23,7 @@
  */
 
 import { contribute, defineMessages, defineModule, useDraft, useLeftDraft } from "@parison/module-sdk";
-import { createFakeHost, DOCUMENT_TIMING, renderView } from "@parison/module-sdk/testing";
+import { createFakeHost, DOCUMENT_TIMING, patience, renderView } from "@parison/module-sdk/testing";
 import { act, cleanup, waitFor } from "@testing-library/react";
 import { useState } from "react";
 import type { ReactElement } from "react";
@@ -114,7 +114,7 @@ test("what waits in a module's section goes with its aspect and does not come ba
   await view.user.click(view.getByRole("button", { name: "Remove" }));
   await waitFor(() => expect(view.queryByRole("textbox", { name: "Reward" })).toBeNull());
   await act(() => view.document.handle.flush());
-  await waitFor(() => expect(view.document.handle.saveState.status).toBe("saved"), { timeout: 5000 });
+  await waitFor(() => expect(view.document.handle.saveState.status).toBe("saved"), { timeout: patience(5000) });
   act(() => void view.document.handle.change(() => MIRA));
   expect(((await view.findByRole("textbox", { name: "Reward" })) as HTMLInputElement).value).toBe("");
 });
@@ -124,7 +124,7 @@ test("what waits in a module's section goes with the person's own reset", async 
   await view.user.click(view.getByRole("button", { name: "Use Villager's again" }));
   await waitFor(() => expect((view.getByRole("textbox", { name: "Reward" }) as HTMLInputElement).value).toBe(""));
   await act(() => view.document.handle.flush());
-  await waitFor(() => expect(view.document.handle.saveState.status).toBe("saved"), { timeout: 5000 });
+  await waitFor(() => expect(view.document.handle.saveState.status).toBe("saved"), { timeout: patience(5000) });
   await view.user.click(view.getByRole("button", { name: "Customize" }));
   await waitFor(() => expect((view.getByRole("textbox", { name: "Reward" }) as HTMLInputElement).readOnly).toBe(false));
   expect((view.getByRole("textbox", { name: "Reward" }) as HTMLInputElement).value).toBe("");
@@ -154,7 +154,7 @@ for (const away of [false, true]) {
     await view.user.click(view.getByRole("button", { name: "Discard mine" }));
     expect(view.queryByRole("alert")).toBeNull();
     await act(() => view.document.handle.flush());
-    await waitFor(() => expect(view.document.handle.saveState.status).toBe("saved"), { timeout: 5000 });
+    await waitFor(() => expect(view.document.handle.saveState.status).toBe("saved"), { timeout: patience(5000) });
   });
 }
 

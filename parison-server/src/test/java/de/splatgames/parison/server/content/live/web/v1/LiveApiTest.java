@@ -19,6 +19,7 @@ package de.splatgames.parison.server.content.live.web.v1;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.fail;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.ParisonServerApplication;
 import de.splatgames.parison.server.testing.HttpTestClient;
 import java.io.ByteArrayOutputStream;
@@ -63,7 +64,7 @@ final class LiveApiTest {
     /**
      * How long a test waits for any one message, handshake or close.
      */
-    private static final long WAIT_SECONDS = 10;
+    private static final long WAIT_SECONDS = Patience.seconds(10);
 
 
     /**

@@ -22,6 +22,7 @@ import static org.junit.jupiter.params.provider.Arguments.arguments;
 import de.splatgames.parison.module.api.ModuleId;
 import de.splatgames.parison.module.api.service.ServiceDefinition;
 import de.splatgames.parison.module.api.service.ServiceRef;
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.ParisonServerApplication;
 import de.splatgames.parison.server.common.actor.Actor;
 import de.splatgames.parison.server.common.actor.AgentRef;
@@ -444,7 +445,8 @@ final class StoryAnswersTest {
     private String problems() {
         for (int attempt = 0; attempt < 10; attempt++) {
             try {
-                assertThat(this.checks.awaitIdle(Duration.ofSeconds(20))).as("the checks settle in time").isTrue();
+                assertThat(this.checks.awaitIdle(Patience.of(Duration.ofSeconds(20))))
+                        .as("the checks settle in time").isTrue();
             } catch (final InterruptedException interrupted) {
                 Thread.currentThread().interrupt();
                 throw new AssertionError("Interrupted while waiting for the checks", interrupted);

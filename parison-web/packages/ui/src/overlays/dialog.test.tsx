@@ -21,6 +21,7 @@
  */
 
 import type { ConfirmRequest } from "@parison/module-sdk";
+import { patience } from "@parison/module-sdk/testing";
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { useState, type ReactElement } from "react";
@@ -92,7 +93,7 @@ describe("Dialog", () => {
     await user.keyboard("{Escape}");
     expect(screen.queryByRole("dialog")).toBeNull();
     // Radix gives the focus back in a zero-delay timer after the dialog unmounted; waitFor bounds the wait at 1 s.
-    await waitFor(() => expect(document.activeElement).toBe(opener), { timeout: 1_000 });
+    await waitFor(() => expect(document.activeElement).toBe(opener), { timeout: patience(1_000) });
   });
 
   test("keeps the focus inside while tabbing", async () => {
@@ -207,7 +208,7 @@ describe("ConfirmDialog", () => {
     const asker = screen.getByRole("button", { name: "Remove column" });
     await user.click(asker);
     await user.click(screen.getByRole("button", { name: "Remove" }));
-    await waitFor(() => expect(document.activeElement).toBe(asker), { timeout: 1_000 });
+    await waitFor(() => expect(document.activeElement).toBe(asker), { timeout: patience(1_000) });
   });
 
   test("focuses the canceling button first for a destructive request, so Enter keeps everything", async () => {
@@ -298,7 +299,7 @@ describe("ConfirmDialog", () => {
     const asker = screen.getByRole("button", { name: "Remove column" });
     await user.click(asker);
     await user.click(screen.getByRole("button", { name: "Cancel" }));
-    await waitFor(() => expect(document.activeElement).toBe(asker), { timeout: 1_000 });
+    await waitFor(() => expect(document.activeElement).toBe(asker), { timeout: patience(1_000) });
   });
 
   test("is closed while there is no request", () => {

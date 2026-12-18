@@ -28,7 +28,7 @@
 import { afterEach, describe, test } from "vitest";
 import { cleanup } from "@testing-library/react";
 
-import { seedRange, seedsTitle } from "@parison/module-sdk/testing";
+import { patience, seedRange, seedsTitle } from "@parison/module-sdk/testing";
 
 import { chaos } from "../../chaos.test-support.ts";
 import { generate, run } from "./Focus.chaos.test-support.tsx";
@@ -41,7 +41,7 @@ afterEach(() => {
 });
 
 describe("a text written in the Work view", () => {
-  test(`survives random interleavings of typing, composing, keys, moving, other people's saves and decisions: ${seedsTitle(SEEDS, 30)}`, { timeout: 90_000 }, async () => {
+  test(`survives random interleavings of typing, composing, keys, moving, other people's saves and decisions: ${seedsTitle(SEEDS, 30)}`, { timeout: patience(90_000) }, async () => {
     await chaos(SEEDS, (rng) => generate(rng), run);
   });
 });

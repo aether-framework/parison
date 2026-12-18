@@ -22,7 +22,7 @@
  */
 
 import { defineModule, documentType, ProvidedOutlet } from "@parison/module-sdk";
-import { createFakeHost, renderView } from "@parison/module-sdk/testing";
+import { createFakeHost, patience, renderView } from "@parison/module-sdk/testing";
 import { act, cleanup, fireEvent, waitFor } from "@testing-library/react";
 import { StrictMode, useState } from "react";
 import type { ReactElement } from "react";
@@ -147,7 +147,7 @@ async function renderFigures(props: Partial<MapStageProps>, strict = false): Pro
     projectWork: [{ id: MAP_ID, module: "core.map", type: "map", name: "Village", parted: true, content: MAP_CONTENT }],
   });
   await view.host.clock.advance(0);
-  await waitFor(() => expect(handle?.toScreen({ x: 10, y: 20 })).toEqual({ x: 10, y: 20 }), { timeout: 5000 });
+  await waitFor(() => expect(handle?.toScreen({ x: 10, y: 20 })).toEqual({ x: 10, y: 20 }), { timeout: patience(5000) });
   return {
     view,
     heard,
@@ -187,7 +187,7 @@ function mouse(type: "pointerDown" | "pointerMove" | "pointerUp", element: Eleme
 }
 
 // The stage's code is loaded when a stage is first shown, which takes long on a busy machine.
-beforeAll(() => import("../MapStageEmbed.tsx"), 60_000);
+beforeAll(() => import("../MapStageEmbed.tsx"), patience(60_000));
 
 afterEach(() => {
   cleanup();

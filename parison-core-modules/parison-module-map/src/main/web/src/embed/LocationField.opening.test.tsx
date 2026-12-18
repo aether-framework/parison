@@ -24,7 +24,7 @@
  */
 
 import { defineModule, documentType, ProvidedOutlet } from "@parison/module-sdk";
-import { createFakeHost, renderView } from "@parison/module-sdk/testing";
+import { createFakeHost, patience, renderView } from "@parison/module-sdk/testing";
 import { cleanup, waitFor, within } from "@testing-library/react";
 import { useState } from "react";
 import type { ReactElement } from "react";
@@ -137,11 +137,11 @@ async function renderField(next: typeof setup, town: unknown = smallMap(301, ["m
  */
 async function openPicker(view: Awaited<ReturnType<typeof renderView>>): Promise<{ readonly dialog: HTMLElement; readonly map: HTMLElement; readonly list: HTMLElement; readonly search: HTMLElement }> {
   const field = await view.findByRole("group", { name: "Stop" });
-  const opener = await waitFor(() => within(field).getByRole("button", { name: /Choose a place|Change/ }), { timeout: 5000 });
+  const opener = await waitFor(() => within(field).getByRole("button", { name: /Choose a place|Change/ }), { timeout: patience(5000) });
   await view.user.click(opener);
   const dialog = await view.findByRole("dialog");
   const list = await within(dialog).findByRole("listbox", { name: "Search places" });
-  await waitFor(() => expect(within(list).queryAllByRole("option").length).toBeGreaterThan(0), { timeout: 5000 });
+  await waitFor(() => expect(within(list).queryAllByRole("option").length).toBeGreaterThan(0), { timeout: patience(5000) });
   return { dialog, map: within(dialog).getByRole("combobox", { name: "Map" }), list, search: within(dialog).getByRole("combobox", { name: "Search places" }) };
 }
 
@@ -177,7 +177,7 @@ describe("where the place picker opens", () => {
     const first = await renderField({ value: null, nearMaps: [WIESENTAL] });
     const { list } = await openPicker(first);
     await first.user.dblClick(within(list).getAllByRole("option")[0] as HTMLElement);
-    await waitFor(() => expect(first.getByLabelText("at").textContent).toContain(WIESENTAL), { timeout: 5000 });
+    await waitFor(() => expect(first.getByLabelText("at").textContent).toContain(WIESENTAL), { timeout: patience(5000) });
     cleanup();
 
     const second = await renderField({ value: null });
@@ -201,14 +201,14 @@ describe("what the field says of a place it cannot list", () => {
   test("an object that lost its name is still there and says so", async () => {
     const view = await renderField({ value: { map: { document: WIESENTAL }, object: idOf(301) } }, smallMap(301, ["", "well_old"]));
     const field = await view.findByRole("group", { name: "Stop" });
-    await waitFor(() => expect(field.textContent).toContain("no longer a place"), { timeout: 5000 });
+    await waitFor(() => expect(field.textContent).toContain("no longer a place"), { timeout: patience(5000) });
     expect(field.textContent).not.toContain("gone");
   });
 
   test("a deleted object is gone", async () => {
     const view = await renderField({ value: { map: { document: WIESENTAL }, object: idOf(399) } });
     const field = await view.findByRole("group", { name: "Stop" });
-    await waitFor(() => expect(field.textContent).toContain("This place is gone from its map"), { timeout: 5000 });
+    await waitFor(() => expect(field.textContent).toContain("This place is gone from its map"), { timeout: patience(5000) });
   });
 });
 
@@ -231,7 +231,7 @@ describe("places the picker lists", () => {
       "Bee house: Cell 5, 5 · Places",
       "Market stall: ",
       "Well: ",
-    ]), { timeout: 5000 });
+    ]), { timeout: patience(5000) });
     expect(within(list).getAllByRole("option", { selected: true }).length).toBe(1);
   });
 });
@@ -251,7 +251,7 @@ describe("the place picker's search", () => {
     expect(view.getByRole("dialog")).toBeTruthy();
     expect(view.getByRole("combobox", { name: "Search places" })).toHaveProperty("value", "");
     await view.user.keyboard("{Escape}");
-    await waitFor(() => expect(view.queryByRole("dialog")).toBeNull(), { timeout: 5000 });
+    await waitFor(() => expect(view.queryByRole("dialog")).toBeNull(), { timeout: patience(5000) });
     expect(view.getByLabelText("at").textContent).toBe("none");
   });
 
@@ -259,9 +259,9 @@ describe("the place picker's search", () => {
     const view = await renderField({ value: null, nearMaps: [WIESENTAL] });
     const { list, search } = await openPicker(view);
     await view.user.type(search, "Markt");
-    await waitFor(() => expect(within(list).queryAllByRole("option").map((option) => option.getAttribute("aria-label"))).toContain("Market stall"), { timeout: 5000 });
+    await waitFor(() => expect(within(list).queryAllByRole("option").map((option) => option.getAttribute("aria-label"))).toContain("Market stall"), { timeout: patience(5000) });
     await view.user.clear(search);
     await view.user.type(search, "Brunnen");
-    await waitFor(() => expect(within(list).queryAllByRole("option").map((option) => option.getAttribute("aria-label"))).toContain("Well old"), { timeout: 5000 });
+    await waitFor(() => expect(within(list).queryAllByRole("option").map((option) => option.getAttribute("aria-label"))).toContain("Well old"), { timeout: patience(5000) });
   });
 });

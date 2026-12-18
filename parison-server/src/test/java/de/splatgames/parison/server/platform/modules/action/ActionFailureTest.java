@@ -27,6 +27,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 
 import de.splatgames.parison.module.api.action.Actions;
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.common.actor.Actor;
 import de.splatgames.parison.server.common.web.ApiException;
 import de.splatgames.parison.server.platform.modules.action.dto.ActionViews;
@@ -253,7 +254,7 @@ final class ActionFailureTest {
     void stopsAtTheBudget() {
         final ActionRunner runner = this.rig.runner(Duration.ofMillis(200));
 
-        assertTimeoutPreemptively(Duration.ofSeconds(10), () ->
+        assertTimeoutPreemptively(Patience.of(Duration.ofSeconds(10)), () ->
                 assertThatThrownBy(() -> this.bench(runner, "slow", title(Workbench.BENCH_DOC, "Oak")))
                         .satisfies(thrown -> assertThat(status(thrown)).isEqualTo(HttpStatus.BAD_GATEWAY))
                         .hasMessageContaining("did not finish"));
@@ -271,7 +272,7 @@ final class ActionFailureTest {
         Workbench.RELEASE.set(false);
         final ActionRunner runner = this.rig.runner(Duration.ofMillis(50), new ActionRunner.Limits(2, 8, 32));
         try {
-            assertTimeoutPreemptively(Duration.ofSeconds(10), () -> {
+            assertTimeoutPreemptively(Patience.of(Duration.ofSeconds(10)), () -> {
                 for (int run = 0; run < 2; run++) {
                     assertThatThrownBy(() -> this.bench(runner, "spin", title(Workbench.BENCH_DOC, "Oak")))
                             .satisfies(thrown -> assertThat(status(thrown)).isEqualTo(HttpStatus.BAD_GATEWAY));
@@ -305,7 +306,7 @@ final class ActionFailureTest {
         Workbench.RELEASE.set(false);
         final ActionRunner runner = this.rig.runner(Duration.ofMillis(50), limits);
         try {
-            assertTimeoutPreemptively(Duration.ofSeconds(10), () -> {
+            assertTimeoutPreemptively(Patience.of(Duration.ofSeconds(10)), () -> {
                 assertThatThrownBy(() -> this.bench(runner, "spin", title(Workbench.BENCH_DOC, "Oak")))
                         .satisfies(thrown -> assertThat(status(thrown)).isEqualTo(HttpStatus.BAD_GATEWAY));
                 assertThatThrownBy(() -> this.bench(runner, "spin", title(Workbench.BENCH_DOC, "Oak")))
@@ -337,7 +338,7 @@ final class ActionFailureTest {
      * @throws InterruptedException if the test is interrupted
      */
     private static void awaitIdle(@NotNull final ActionRunner runner) throws InterruptedException {
-        final long until = System.nanoTime() + TimeUnit.SECONDS.toNanos(5);
+        final long until = System.nanoTime() + TimeUnit.SECONDS.toNanos(Patience.seconds(5));
         while (runner.busy() > 0 && System.nanoTime() < until) {
             Thread.sleep(5);
         }
@@ -366,7 +367,7 @@ final class ActionFailureTest {
     @Test
     @DisplayName("an action that runs itself ends at the depth bound with a refusal")
     void refusesACycle() {
-        assertTimeoutPreemptively(Duration.ofSeconds(10), () ->
+        assertTimeoutPreemptively(Patience.of(Duration.ofSeconds(10)), () ->
                 assertThatThrownBy(() -> this.bench(this.rig.runner(), "loop", title(Workbench.BENCH_DOC, "Oak")))
                         .satisfies(thrown -> assertThat(status(thrown)).isEqualTo(HttpStatus.UNPROCESSABLE_CONTENT))
                         .hasMessageContaining(String.valueOf(Actions.MAX_DEPTH)));
@@ -389,15 +390,15 @@ final class ActionFailureTest {
                 final int which = reader;
                 readers.add(pool.submit(() -> this.bench(runner, "read", title(Workbench.BENCH_DOC, "r" + which))));
             }
-            writer.get(20, TimeUnit.SECONDS);
+            writer.get(Patience.seconds(20), TimeUnit.SECONDS);
             for (int reader = 0; reader < readers.size(); reader++) {
-                final ActionViews.Answer answer = readers.get(reader).get(20, TimeUnit.SECONDS);
+                final ActionViews.Answer answer = readers.get(reader).get(Patience.seconds(20), TimeUnit.SECONDS);
                 assertThat(answer.output().get("text").asString()).isEqualTo("r" + reader + " for Aiko");
                 assertThat(answer.stored()).isZero();
             }
         } finally {
             pool.shutdownNow();
-            assertThat(pool.awaitTermination(10, TimeUnit.SECONDS)).isTrue();
+            assertThat(pool.awaitTermination(Patience.seconds(10), TimeUnit.SECONDS)).isTrue();
         }
         assertThat(this.rig.transactions.committed()).isEqualTo(20);
         assertThat(this.rig.transactions.rolledBack()).isZero();

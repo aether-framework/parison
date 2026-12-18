@@ -32,6 +32,7 @@ import { ApiError } from "@/api/client";
 import { CONFIRM_IDENTITY, type Security } from "@/api/security";
 import "@/i18n/i18n";
 import { FirstPassword } from "@/routes/account/YourAccount";
+import { patience } from "@parison/module-sdk/testing";
 
 const api = vi.hoisted(() => ({
   setFirstPassword: vi.fn<(password: string) => Promise<{ recoveryCodes: readonly string[] | null }>>(),
@@ -81,6 +82,6 @@ describe("the first password", () => {
     await userEvent.click(within(confirm).getByRole("button", { name: "Confirm" }));
     expect(api.confirmIdentity).toHaveBeenCalledWith({ code: "123456" });
     expect(api.setFirstPassword).toHaveBeenCalledTimes(2);
-    await vi.waitFor(() => expect(toastStore.getSnapshot().some((toast) => toast.message === "Your account has a password now")).toBe(true));
+    await vi.waitFor(() => expect(toastStore.getSnapshot().some((toast) => toast.message === "Your account has a password now")).toBe(true), patience(1_000));
   });
 });

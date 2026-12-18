@@ -43,6 +43,7 @@ import type { HostBridge, HostClock, HostLocks } from "../../contracts/host.ts";
 import { HEAD_CONFLICT, type PartChanges, type PartsReadRequest } from "../../contracts/parts.ts";
 import { DOCUMENT_TIMING, type ProblemResult } from "../../contracts/protocol.ts";
 import type { ReferenceUser } from "../../contracts/references.ts";
+import { patience } from "../../testing/patience.ts";
 import { seedRange, seedsTitle } from "../../testing/seeds.ts";
 import { REQUEST_TIMEOUT_MS } from "../store/bounded.ts";
 import { PartsStore, type PartsLayerKept } from "./parts.ts";
@@ -962,7 +963,7 @@ async function shrink(ops: readonly Op[]): Promise<readonly Op[]> {
 }
 
 describe(`layers in use in a head two people edit, ${seedsTitle(SEEDS, SEED_COUNT)}`, () => {
-  test("a refused deletion brings back the named layers alone, and the stored head is what both made of it", { timeout: 240_000 }, async () => {
+  test("a refused deletion brings back the named layers alone, and the stored head is what both made of it", { timeout: patience(240_000) }, async () => {
     const failures: string[] = [];
     let refusals = 0;
     for (const seed of SEEDS) {

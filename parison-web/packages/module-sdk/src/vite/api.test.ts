@@ -38,6 +38,7 @@ import { fileURLToPath } from "node:url";
 import ts from "typescript";
 
 import { installPackedModule } from "../../fixtures/support/packedModule.ts";
+import { patience } from "../testing/patience.ts";
 import { apiPackageName, checkTypesOnly, isApiPackageSpecifier } from "./api.ts";
 import { parisonModule } from "./preset.ts";
 
@@ -57,7 +58,7 @@ const VITE = join(REPOSITORY, "node_modules", "vite", "bin", "vite.js");
 const TSC = join(REPOSITORY, "node_modules", "typescript", "bin", "tsc");
 
 /** The longest a single command may take. */
-const COMMAND_TIMEOUT = 60_000;
+const COMMAND_TIMEOUT = patience(60_000);
 
 /** The outcome of a command. */
 interface Run {
@@ -231,7 +232,7 @@ describe("extension API packages in builds", () => {
 
   test("the contributor consumes the types from the workspace: it checks, rejects a wrong shape and builds", { timeout: 3 * COMMAND_TIMEOUT }, async () => {
     mkdirSync(join(contributor, "node_modules", "@parison-api"), { recursive: true });
-    symlinkSync(join(host, "target", "dist-api"), join(contributor, "node_modules", "@parison-api", "fixture.host"), "dir");
+    symlinkSync(join(host, "target", "dist-api"), join(contributor, "node_modules", "@parison-api", "fixture.host"), "junction");
 
     const typecheck = await run(contributor, TSC, ["-p", "tsconfig.json", "--noEmit"]);
     assert.equal(typecheck.code, 0, typecheck.output);
@@ -249,7 +250,7 @@ describe("extension API packages in builds", () => {
   test("a bundle that imports another module's package at run time fails, in the build and in development", { timeout: 2 * COMMAND_TIMEOUT }, async () => {
     const runtime = join(FIXTURES, "api-runtime");
     mkdirSync(join(runtime, "node_modules", "@parison-api"), { recursive: true });
-    symlinkSync(join(host, "target", "dist-api"), join(runtime, "node_modules", "@parison-api", "fixture.host"), "dir");
+    symlinkSync(join(host, "target", "dist-api"), join(runtime, "node_modules", "@parison-api", "fixture.host"), "junction");
     try {
       const build = await run(runtime, VITE, ["build"]);
       assert.notEqual(build.code, 0, build.output);

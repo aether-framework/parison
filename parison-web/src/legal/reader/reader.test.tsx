@@ -28,6 +28,7 @@ import { LegalArea, LegalHome } from "@/legal/reader/LegalHome";
 import { LegalDocumentPage, ModuleLicensePage, ModulesLegalPage } from "@/legal/reader/LegalPages";
 import { groupComponents, LicensePage, OpenSourcePage } from "@/legal/reader/OpenSource";
 import { isLegalPath, PublicLegalFrame } from "@/legal/reader/PublicLegalFrame";
+import { patience } from "@parison/module-sdk/testing";
 
 const api = vi.hoisted(() => ({
   getLegalOverview: vi.fn(),
@@ -45,7 +46,7 @@ const api = vi.hoisted(() => ({
 vi.mock("@/api/legal", async (original) => ({ ...(await original<object>()), ...api }));
 
 /** The bound of every wait in these tests. */
-const BOUND = { timeout: 2000 };
+const BOUND = { timeout: patience(2000) };
 
 function overview(change: Partial<LegalOverview> = {}): LegalOverview {
   return {

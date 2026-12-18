@@ -23,6 +23,7 @@ import de.splatgames.parison.module.api.format.ProjectDocument;
 import de.splatgames.parison.module.api.parts.PartKey;
 import de.splatgames.parison.module.api.parts.PartKind;
 import de.splatgames.parison.module.api.reference.DocumentRef;
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.content.document.notes.Notes;
 import de.splatgames.parison.server.workspace.project.permission.ModuleAccess;
 import java.time.Duration;
@@ -174,7 +175,7 @@ final class CappedDocumentsTest {
                 elsewhere.set(exception);
             }
         });
-        assertThat(other.join(Duration.ofSeconds(10))).isTrue();
+        assertThat(other.join(Patience.of(Duration.ofSeconds(10)))).isTrue();
         assertThat(elsewhere.get()).isInstanceOf(IllegalStateException.class);
         assertThat(documents.find(ShelfModule.NOTES, DocumentRef.of("not-a-document"))).isEmpty();
         lifetime.end();

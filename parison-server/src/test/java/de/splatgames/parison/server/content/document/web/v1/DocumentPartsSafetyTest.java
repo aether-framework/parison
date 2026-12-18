@@ -18,6 +18,7 @@ package de.splatgames.parison.server.content.document.web.v1;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.ParisonServerApplication;
 import de.splatgames.parison.server.common.config.SteppingClock;
 import de.splatgames.parison.server.content.document.persistence.PartRow;
@@ -525,7 +526,7 @@ final class DocumentPartsSafetyTest {
                     ? this.owner : this.editor, board, List.of(change("cells/" + index, List.of(index), 0)), null)
                     .status());
             for (final Future<Integer> status : different) {
-                assertThat(status.get(60, TimeUnit.SECONDS)).isEqualTo(200);
+                assertThat(status.get(Patience.seconds(60), TimeUnit.SECONDS)).isEqualTo(200);
             }
             final long base = this.owner.send("GET", board + "/parts?limit=1", null).tree().get("parts").get(0)
                     .get("revision").longValue();
@@ -533,14 +534,14 @@ final class DocumentPartsSafetyTest {
                     List.of(change("cells/0", List.of(100 + index), base)), null).status());
             final List<Integer> statuses = new ArrayList<>();
             for (final Future<Integer> status : same) {
-                statuses.add(status.get(60, TimeUnit.SECONDS));
+                statuses.add(status.get(Patience.seconds(60), TimeUnit.SECONDS));
             }
             assertThat(statuses).filteredOn(status -> status == 200).hasSize(1);
             assertThat(statuses).filteredOn(status -> status == 409).hasSize(5);
             assertThat(this.owner.send("GET", board + "/parts", null).tree().get("parts").size()).isEqualTo(8);
         } finally {
             pool.shutdownNow();
-            assertThat(pool.awaitTermination(30, TimeUnit.SECONDS)).isTrue();
+            assertThat(pool.awaitTermination(Patience.seconds(30), TimeUnit.SECONDS)).isTrue();
         }
     }
 
@@ -612,11 +613,11 @@ final class DocumentPartsSafetyTest {
             final int number = index;
             futures.add(pool.submit(() -> {
                 ready.countDown();
-                assertThat(start.await(30, TimeUnit.SECONDS)).isTrue();
+                assertThat(start.await(Patience.seconds(30), TimeUnit.SECONDS)).isTrue();
                 return task.apply(number);
             }));
         }
-        assertThat(ready.await(30, TimeUnit.SECONDS)).isTrue();
+        assertThat(ready.await(Patience.seconds(30), TimeUnit.SECONDS)).isTrue();
         start.countDown();
         return futures;
     }

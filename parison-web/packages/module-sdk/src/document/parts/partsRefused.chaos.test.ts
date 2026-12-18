@@ -39,6 +39,7 @@ import { HEAD_CONFLICT } from "../../contracts/parts.ts";
 import { DOCUMENT_TIMING, type UserReferenceView } from "../../contracts/protocol.ts";
 import type { FakeHost } from "../../contracts/testing.ts";
 import { createFakeHost, FAKE_PROJECT_ID, fakeHostBridge } from "../../testing/fakeHost.ts";
+import { patience } from "../../testing/patience.ts";
 import { seedRange } from "../../testing/seeds.ts";
 import { deepEqual } from "../store/diff.ts";
 import { PartsStore } from "./parts.ts";
@@ -495,7 +496,7 @@ describe("refused saves of parts under chaos", () => {
   const STEPS = 80;
 
   for (const seed of SEEDS) {
-    test(`seed ${String(seed)}: nothing typed into a part vanishes when a rule refuses it, a read-only rule takes no change, and the store ends with the server`, { timeout: 30_000 }, async () => {
+    test(`seed ${String(seed)}: nothing typed into a part vanishes when a rule refuses it, a read-only rule takes no change, and the store ends with the server`, { timeout: patience(30_000) }, async () => {
       const run = await start(seed);
       for (let count = 0; count < STEPS; count++) {
         await step(run);
@@ -505,7 +506,7 @@ describe("refused saves of parts under chaos", () => {
     });
   }
 
-  test("the sweep reaches what it is about: refused part saves, held refused versions, read-only by a module rule", { timeout: 30_000 }, async () => {
+  test("the sweep reaches what it is about: refused part saves, held refused versions, read-only by a module rule", { timeout: patience(30_000) }, async () => {
     let refusals = 0;
     let held = 0;
     let readOnly = 0;
@@ -524,7 +525,7 @@ describe("refused saves of parts under chaos", () => {
     assert.ok(readOnly >= 5, `a module rule made the store read-only after only ${String(readOnly)} steps`);
   });
 
-  test("a refused part keeps the saved version, holds Mira's as refused, survives a reload, and the other parts are saved", { timeout: 10_000 }, async () => {
+  test("a refused part keeps the saved version, holds Mira's as refused, survives a reload, and the other parts are saved", { timeout: patience(10_000) }, async () => {
     const run = await start(0);
     run.host.server.restrictParts("board", (key) => key === "cells/0");
     run.store.editPart("cells/0", () => ({ values: ["t1"] }));
@@ -550,7 +551,7 @@ describe("refused saves of parts under chaos", () => {
     await run.store.close();
   });
 
-  test("a refused head, named by its path below /head as the server names it, is held as refused and the parts are saved", { timeout: 10_000 }, async () => {
+  test("a refused head, named by its path below /head as the server names it, is held as refused and the parts are saved", { timeout: patience(10_000) }, async () => {
     const run = await start(0);
     run.host.server.restrictParts("board", (key) => key === HEAD_CONFLICT);
     run.store.editHead(() => ({ title: "Mine" }));
@@ -565,7 +566,7 @@ describe("refused saves of parts under chaos", () => {
     await run.store.close();
   });
 
-  test("a module rule that lets Mira only read turns the store read-only in place, keeps her change, and saves it once lifted", { timeout: 10_000 }, async () => {
+  test("a module rule that lets Mira only read turns the store read-only in place, keeps her change, and saves it once lifted", { timeout: patience(10_000) }, async () => {
     const run = await start(0);
     run.host.server.restrictParts("board", null);
     run.store.editPart("cells/2", () => ({ values: ["t3"] }));

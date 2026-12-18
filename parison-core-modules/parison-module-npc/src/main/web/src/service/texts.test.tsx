@@ -23,7 +23,7 @@
  */
 
 import { documentType } from "@parison/module-sdk";
-import { createFakeHost, fakeService, renderView } from "@parison/module-sdk/testing";
+import { createFakeHost, fakeService, patience, renderView } from "@parison/module-sdk/testing";
 import { act, cleanup } from "@testing-library/react";
 import type { ReactElement } from "react";
 import { afterEach, describe, expect, test, vi } from "vitest";
@@ -70,7 +70,7 @@ describe("a stored text whose read fails", () => {
       ],
     });
     const view = await renderView({ id: "t", documentType: documentType<unknown>("core.npc", "character"), load: async () => TextView }, { content: {}, host });
-    await vi.waitFor(() => expect(view.getByLabelText("text").textContent).toBe("Hello"));
+    await vi.waitFor(() => expect(view.getByLabelText("text").textContent).toBe("Hello"), patience(1_000));
 
     vi.useFakeTimers();
     answers = ["fail", "fail", "Back"];

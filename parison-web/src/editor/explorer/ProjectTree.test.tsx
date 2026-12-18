@@ -39,6 +39,7 @@ import type { Folder, FolderTree } from "@/api/folders";
 import type { DocumentSummary, ModuleInfo, Project } from "@/api/types";
 import { invalidate } from "@/data/resource";
 import i18n from "@/i18n/i18n";
+import { patience } from "@parison/module-sdk/testing";
 
 const state = vi.hoisted(() => ({
   focus: null as string | null,
@@ -473,7 +474,7 @@ describe("changing the tree", () => {
       const found = toastStore.getSnapshot().find((entry) => entry.message === "Moved “Grove” to Shared.");
       expect(found).toBeTruthy();
       return found;
-    });
+    }, patience(1_000));
     toast?.action?.run();
     await waitFor(() => expect(api.changeDocument).toHaveBeenLastCalledWith("p1", "grove", { folder: null }, 2));
   });
@@ -605,7 +606,7 @@ describe("changing the tree", () => {
       const found = toastStore.getSnapshot().find((entry) => entry.message.startsWith("Deleted the folder “Sonnenbach”"));
       expect(found).toBeTruthy();
       return found;
-    });
+    }, patience(1_000));
     toast?.action?.run();
     await waitFor(() => expect(api.undoFolderDeletion).toHaveBeenCalledWith("p1", "del-1"));
     // What was changed since the deletion stays, and the notice says so; what the person can't see is only counted.
@@ -619,6 +620,7 @@ describe("changing the tree", () => {
               "“Sonnenbach” is back. 1 item renamed since keeps its new name. 1 item moved elsewhere since stays there. 2 more items changed since aren't shown, because you can't see them or they're gone.",
           ),
       ).toBe(true),
+      patience(1_000),
     );
   });
 
@@ -1175,7 +1177,7 @@ describe("selecting several rows", () => {
       const found = toastStore.getSnapshot().find((entry) => entry.message === "Moved 2 items to Sonnenbach.");
       expect(found).toBeTruthy();
       return found;
-    });
+    }, patience(1_000));
     toast?.action?.run();
     await waitFor(() =>
       expect(api.moveEntries).toHaveBeenLastCalledWith("p1", [
@@ -1275,11 +1277,12 @@ describe("selecting several rows", () => {
       const found = toastStore.getSnapshot().find((entry) => entry.message === "Deleted 2 folders, 2 documents, and 1 file.");
       expect(found).toBeTruthy();
       return found;
-    });
+    }, patience(1_000));
     toast?.action?.run();
     await waitFor(() => expect(api.undoEntryDeletion).toHaveBeenCalledWith("p1", "del-9"));
     await vi.waitFor(() =>
       expect(toastStore.getSnapshot().some((entry) => entry.message === "Back again: 2 folders, 2 documents, and 1 file. 1 item took a number so its name stays unique.")).toBe(true),
+      patience(1_000),
     );
   });
 
@@ -1309,10 +1312,11 @@ describe("selecting several rows", () => {
       const found = toastStore.getSnapshot().find((each) => each.message === "Deleted “Cave”.");
       expect(found).toBeTruthy();
       return found;
-    });
+    }, patience(1_000));
     toast?.action?.run();
     await vi.waitFor(() =>
       expect(toastStore.getSnapshot().some((each) => each.message === "“Cave” is back. 1 document was built on something deleted since, so what it was given is now its own.")).toBe(true),
+      patience(1_000),
     );
   });
 

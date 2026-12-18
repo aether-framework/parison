@@ -30,7 +30,7 @@
 
 import type { DocumentRead, DocumentStore } from "@parison/module-sdk/host";
 import { LEGAL_AGREEMENT_REQUIRED_TYPE } from "@parison/module-sdk/host";
-import { DOCUMENT_TIMING, seedRange, seedsTitle } from "@parison/module-sdk/testing";
+import { DOCUMENT_TIMING, patience, seedRange, seedsTitle } from "@parison/module-sdk/testing";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { clearResources } from "@/data/resource";
@@ -408,7 +408,7 @@ async function run(ops: readonly Op[]): Promise<ChaosFailure | null> {
 const SEEDS = seedRange(1, 200, 25);
 
 describe("agreeing while two people write, under chaos", () => {
-  it(`loses nothing and goes on by itself: ${seedsTitle(SEEDS, 200)}`, { timeout: 90_000 }, async () => {
+  it(`loses nothing and goes on by itself: ${seedsTitle(SEEDS, 200)}`, { timeout: patience(90_000) }, async () => {
     await chaos(SEEDS, generate, run);
   });
 });

@@ -16,6 +16,7 @@
 
 package de.splatgames.parison.server.testing;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.UncheckedIOException;
@@ -57,7 +58,7 @@ public final class HttpTestClient {
     /**
      * The bound of every connection attempt and request, so a hanging server fails the test.
      */
-    private static final Duration TIMEOUT = Duration.ofSeconds(10);
+    private static final Duration TIMEOUT = Patience.of(Duration.ofSeconds(10));
 
     /**
      * The bound of a request for the OpenAPI document. The first one in a server builds the whole document from every
@@ -66,7 +67,7 @@ public final class HttpTestClient {
      * startup instead would put that second into each of the sixty-odd test servers, most of which never ask for it,
      * so the one request that builds it is bounded in proportion to that work.
      */
-    private static final Duration API_DOCS_TIMEOUT = Duration.ofSeconds(60);
+    private static final Duration API_DOCS_TIMEOUT = Patience.of(Duration.ofSeconds(60));
 
     /**
      * Parses and writes JSON.
@@ -359,7 +360,7 @@ public final class HttpTestClient {
     public CompletableFuture<HttpResponse<Stream<String>>> stream(
             @NotNull final String path) {
         final HttpRequest.Builder request = this.request("GET", path, "text/event-stream");
-        return this.client.sendAsync(request.GET().timeout(Duration.ofMinutes(1)).build(),
+        return this.client.sendAsync(request.GET().timeout(Patience.of(Duration.ofMinutes(1))).build(),
                 HttpResponse.BodyHandlers.ofLines());
     }
 

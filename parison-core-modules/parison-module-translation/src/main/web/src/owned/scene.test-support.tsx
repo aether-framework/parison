@@ -23,7 +23,7 @@
 
 import { actionRef, defineModule, documentType, ProvidedOutlet, useAction, useDocument } from "@parison/module-sdk";
 import type { FakeHost, FakeHostOptions, RenderViewResult } from "@parison/module-sdk/testing";
-import { createFakeHost, renderView } from "@parison/module-sdk/testing";
+import { createFakeHost, patience, renderView } from "@parison/module-sdk/testing";
 import { waitFor } from "@testing-library/react";
 import { useMemo, useState } from "react";
 import type { ReactElement } from "react";
@@ -239,7 +239,7 @@ export async function openScene({ reopen, host: given, loaded = true, prepare, .
   }
   prepare?.(host);
   const view = await renderView<Scene>(SceneView, { documentType: SCENE, content, module: scenes, host, reopen: reopen ?? sceneId });
-  await view.findByLabelText("title", {}, { timeout: 30_000 });
+  await view.findByLabelText("title", {}, { timeout: patience(30_000) });
   if (!loaded) {
     return view;
   }
@@ -249,6 +249,6 @@ export async function openScene({ reopen, host: given, loaded = true, prepare, .
     if (view.queryAllByRole("textbox").length < lines || view.queryAllByText("Loading the text").length > 0) {
       throw new Error("the texts are not there yet");
     }
-  }, { timeout: 30_000 });
+  }, { timeout: patience(30_000) });
   return view;
 }

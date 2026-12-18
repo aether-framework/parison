@@ -21,6 +21,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import de.splatgames.parison.module.api.ModuleId;
 import de.splatgames.parison.module.api.format.ProjectDocuments;
+import de.splatgames.parison.module.api.testing.Patience;
 import java.lang.reflect.Proxy;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
@@ -85,7 +86,7 @@ final class ServiceGuardShapesTest {
             assertThat(failure.call()).isEqualTo("stage");
             assertThat(failure.cause()).hasMessage("async boom");
         });
-        final Item later = shapes.later().get(5, TimeUnit.SECONDS);
+        final Item later = shapes.later().get(Patience.seconds(5), TimeUnit.SECONDS);
         assertThat(isGuard(later)).isTrue();
         assertThat(later.name()).isEqualTo("Later");
     }

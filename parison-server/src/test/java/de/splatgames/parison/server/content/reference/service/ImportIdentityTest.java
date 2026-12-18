@@ -18,6 +18,7 @@ package de.splatgames.parison.server.content.reference.service;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import de.splatgames.parison.module.api.StableIds;
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.ParisonServerApplication;
 import de.splatgames.parison.server.content.problem.service.ProblemChecks;
 import de.splatgames.parison.server.testing.HttpTestClient;
@@ -700,7 +701,8 @@ final class ImportIdentityTest {
      */
     private void settle() {
         try {
-            assertThat(this.checks.awaitIdle(Duration.ofSeconds(60))).as("the checks settle in time").isTrue();
+            assertThat(this.checks.awaitIdle(Patience.of(Duration.ofSeconds(60))))
+                    .as("the checks settle in time").isTrue();
         } catch (final InterruptedException interrupted) {
             Thread.currentThread().interrupt();
             throw new AssertionError("Interrupted while waiting for the checks", interrupted);

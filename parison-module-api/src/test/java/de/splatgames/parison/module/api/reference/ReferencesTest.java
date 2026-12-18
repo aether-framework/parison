@@ -29,6 +29,7 @@ import de.splatgames.parison.module.api.LocalizedText;
 import de.splatgames.parison.module.api.ModuleId;
 import de.splatgames.parison.module.api.data.JsonNodeOps;
 import de.splatgames.parison.module.api.data.RecordCodecs;
+import de.splatgames.parison.module.api.testing.Patience;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -339,7 +340,7 @@ final class ReferencesTest {
 
         assertThat(SHEET.parse(JsonNodeOps.INSTANCE, content).isSuccess()).isTrue();
 
-        assertThat(other.get(10, TimeUnit.SECONDS)).isEmpty();
+        assertThat(other.get(Patience.seconds(10), TimeUnit.SECONDS)).isEmpty();
         assertThat(References.find(SHEET, content).result().orElseThrow()).hasSize(1);
     }
 

@@ -29,6 +29,8 @@ import { dirname, join } from "node:path";
 import { after, before, describe, test } from "node:test";
 import { fileURLToPath } from "node:url";
 
+import { patience } from "../packages/module-sdk/src/testing/patience.ts";
+
 /** The script under test. */
 const SCRIPT = join(dirname(dirname(fileURLToPath(import.meta.url))), "scripts", "check-shared.mjs");
 
@@ -125,7 +127,7 @@ function check(shell: Shell, hashOf?: string): { readonly status: number | null;
     }
     writeFileSync(join(dir, "parison-shell.json"), JSON.stringify(manifest, null, 2));
   }
-  const result = spawnSync(process.execPath, [SCRIPT, dir], { encoding: "utf8", timeout: 30_000 });
+  const result = spawnSync(process.execPath, [SCRIPT, dir], { encoding: "utf8", timeout: patience(30_000) });
   return { status: result.status, stderr: result.stderr };
 }
 
@@ -256,12 +258,12 @@ describe("check-shared.mjs", () => {
   test("rejects an output without index.html", () => {
     const dir = join(base, "empty");
     mkdirSync(dir);
-    const result = spawnSync(process.execPath, [SCRIPT, dir], { encoding: "utf8", timeout: 30_000 });
+    const result = spawnSync(process.execPath, [SCRIPT, dir], { encoding: "utf8", timeout: patience(30_000) });
     assertProblem({ status: result.status, stderr: result.stderr }, "index.html does not exist");
   });
 
   test("exits with status 2 without a directory", () => {
-    const result = spawnSync(process.execPath, [SCRIPT], { encoding: "utf8", timeout: 30_000 });
+    const result = spawnSync(process.execPath, [SCRIPT], { encoding: "utf8", timeout: patience(30_000) });
     assert.equal(result.status, 2);
     assert.ok(result.stderr.includes("usage: node scripts/check-shared.mjs"));
   });

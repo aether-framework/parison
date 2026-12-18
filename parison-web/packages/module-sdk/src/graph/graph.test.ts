@@ -25,6 +25,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 
+import { patience } from "../testing/patience.ts";
 import { seedRange, seedsTitle } from "../testing/seeds.ts";
 
 import { layoutFlow } from "./flow.ts";
@@ -258,7 +259,7 @@ describe("a flow", () => {
   test("a chain of 500 and a dialog of 500 nodes take less than 100 ms", () => {
     const chain: GraphModel = { ...dialog(belowOf(1), 500), edges: Array.from({ length: 499 }, (_unused, index) => ({ id: `e${index}`, from: `n${index}`, to: `n${index + 1}`, kind: "next" })) };
     for (const [name, model] of [["chain", chain], ["dialog", dialog(belowOf(7), 500)], ["blocks", dialog(belowOf(8), 500, true)]] as const) {
-      assert.ok(fastest(() => layoutFlow(model)) < 100, name);
+      assert.ok(fastest(() => layoutFlow(model)) < patience(100), name);
     }
   });
 });
@@ -366,7 +367,7 @@ describe("a timeline", () => {
 
   test("200 nodes take less than 100 ms", () => {
     const model = story(belowOf(3), 200);
-    assert.ok(fastest(() => layoutTimeline(model)) < 100);
+    assert.ok(fastest(() => layoutTimeline(model)) < patience(100));
   });
 });
 

@@ -23,7 +23,7 @@
  */
 
 import { defineModule, documentType, ProvidedOutlet } from "@parison/module-sdk";
-import { createFakeHost, renderView } from "@parison/module-sdk/testing";
+import { createFakeHost, patience, renderView } from "@parison/module-sdk/testing";
 import { act, cleanup, fireEvent, waitFor } from "@testing-library/react";
 import { StrictMode, useState } from "react";
 import type { ReactElement } from "react";
@@ -122,7 +122,7 @@ async function renderStage(props: Partial<MapStageProps>, options: { readonly st
     projectWork: [MAP_ID, OTHER_ID].map((id) => ({ id, module: "core.map", type: "map", name: id, parted: true, content: MAP_CONTENT })),
   });
   await view.host.clock.advance(0);
-  await waitFor(() => expect(cameras.length).toBeGreaterThan(0), { timeout: 5000 });
+  await waitFor(() => expect(cameras.length).toBeGreaterThan(0), { timeout: patience(5000) });
   return { cameras, view };
 }
 
@@ -164,7 +164,7 @@ const SPOT: StageShot = { center: { x: 300, y: 250 }, zoom: 2 };
 const BACK = { name: "Back to the scene" };
 
 // The stage's code is loaded when a stage is first shown, which takes long on a busy machine.
-beforeAll(() => import("../MapStageEmbed.tsx"), 60_000);
+beforeAll(() => import("../MapStageEmbed.tsx"), patience(60_000));
 
 afterEach(() => {
   cleanup();

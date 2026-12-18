@@ -19,6 +19,18 @@ The component tests need Vitest, happy-dom, `@testing-library/react`, `@testing-
 configuration of the Translation module, `vitest.config.ts`, is a good start: the React plugin, the
 `parison-source` condition and `environment: "happy-dom"`.
 
+## Time limits
+
+A time limit in a test is there to end a test that hangs. A CI runner is many times slower than your machine, so pass
+every limit through `patience`: it returns the limit unchanged, and up to twenty times as much where the environment
+variable `CI` is set. In Java, `Patience` from the module API's testing package does the same.
+
+```ts
+import { patience } from "@parison/module-sdk/testing";
+
+await screen.findByText("Saved", undefined, { timeout: patience(5_000) });
+```
+
 ## Rendering a view
 
 ```tsx

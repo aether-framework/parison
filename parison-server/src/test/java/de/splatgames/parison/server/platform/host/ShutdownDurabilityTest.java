@@ -19,6 +19,7 @@ package de.splatgames.parison.server.platform.host;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.fail;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -54,7 +55,7 @@ final class ShutdownDurabilityTest {
     /**
      * How long the probe may take to start and to stop; a server start takes seconds, more on a busy machine.
      */
-    private static final Duration BOUND = Duration.ofMinutes(2);
+    private static final Duration BOUND = Patience.of(Duration.ofMinutes(2));
 
     /**
      * Creates the test; JUnit instantiates it.

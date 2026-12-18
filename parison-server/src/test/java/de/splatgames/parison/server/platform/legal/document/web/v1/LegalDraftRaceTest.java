@@ -17,6 +17,7 @@ package de.splatgames.parison.server.platform.legal.document.web.v1;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.ParisonServerApplication;
 import de.splatgames.parison.server.platform.legal.agreement.service.LegalGateState;
 import de.splatgames.parison.server.testing.HttpTestClient;
@@ -62,7 +63,7 @@ final class LegalDraftRaceTest {
     /**
      * The longest wait for one of the two, in seconds.
      */
-    private static final int WAIT_SECONDS = 20;
+    private static final long WAIT_SECONDS = Patience.seconds(20);
 
     /**
      * The address of the documents.

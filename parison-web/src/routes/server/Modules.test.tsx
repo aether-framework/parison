@@ -32,6 +32,7 @@ import { clearResources } from "@/data/resource";
 import "@/i18n/i18n";
 import { ServerModulesScreen } from "@/routes/server/Modules";
 import { SERVER_PLACES } from "@/routes/server/places";
+import { patience } from "@parison/module-sdk/testing";
 
 const api = vi.hoisted(() => ({
   view: null as unknown,
@@ -140,9 +141,9 @@ describe("Server → Modules", () => {
     const reads = api.reads;
     await userEvent.click(within(open).getByRole("button", { name: "Mark done" }));
     expect(api.done).toEqual([["acme.tilemap", "0.3.0", "Update the import script of your engine."]]);
-    await vi.waitFor(() => expect(api.reads).toBe(reads + 1));
+    await vi.waitFor(() => expect(api.reads).toBe(reads + 1), patience(1_000));
     // The focus goes on within the steps, never back to the start of the page.
-    await vi.waitFor(() => expect(needs.contains(document.activeElement) && document.activeElement !== document.body).toBe(true));
+    await vi.waitFor(() => expect(needs.contains(document.activeElement) && document.activeElement !== document.body).toBe(true), patience(1_000));
   });
 
   it("keeps the step open with the reason when marking it done fails", async () => {

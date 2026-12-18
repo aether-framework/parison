@@ -20,6 +20,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import de.splatgames.parison.module.api.ModuleDefinition;
 import de.splatgames.parison.module.api.manifest.ModuleManifest;
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.content.problem.fixture.LedgerModule;
 import de.splatgames.parison.server.content.problem.service.ProblemChecks;
 import de.splatgames.parison.server.testing.HttpTestClient;
@@ -335,7 +336,8 @@ public final class ProblemRig {
      */
     public void await() {
         try {
-            assertThat(this.checks.awaitIdle(Duration.ofSeconds(20))).as("the checks settle in time").isTrue();
+            assertThat(this.checks.awaitIdle(Patience.of(Duration.ofSeconds(20))))
+                    .as("the checks settle in time").isTrue();
         } catch (final InterruptedException interrupted) {
             Thread.currentThread().interrupt();
             throw new AssertionError("Interrupted while waiting for the checks", interrupted);

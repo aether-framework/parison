@@ -32,6 +32,7 @@ import type { FakeHost, FakeHostOptions } from "../../contracts/testing.ts";
 import { documentType } from "../../define/define.ts";
 import { createDocumentStoreRegistry } from "../../host/documents.ts";
 import { createFakeHost, fakeHostBridge } from "../../testing/fakeHost.ts";
+import { patience } from "../../testing/patience.ts";
 import { backupKey, readBackups } from "./backup.ts";
 import { REQUEST_TIMEOUT_MS } from "./store.ts";
 
@@ -841,7 +842,7 @@ describe("conflicts, decided by the person saving", () => {
     assert.equal(serverContent(fixture).entries[1]?.text, "My quit");
   });
 
-  test("a read that never answers holds no save behind it for longer than the bound", { timeout: 10_000 }, async () => {
+  test("a read that never answers holds no save behind it for longer than the bound", { timeout: patience(10_000) }, async () => {
     const fixture = open();
     const release = fixture.host.server.hold("read");
     void fixture.store.refresh();
@@ -852,7 +853,7 @@ describe("conflicts, decided by the person saving", () => {
     release();
   });
 
-  test("a save that never answers is a network failure after the bound, and the retry saves", { timeout: 10_000 }, async () => {
+  test("a save that never answers is a network failure after the bound, and the retry saves", { timeout: patience(10_000) }, async () => {
     const fixture = open();
     const release = fixture.host.server.hold("save");
     fixture.change(setTitle("Mine"));
@@ -908,7 +909,7 @@ describe("conflicts, decided by the person saving", () => {
     assert.equal(serverContent(fixture).title, "AB");
   });
 
-  test("a save stored in the server's own form whose answer was lost is recognized by its id, not taken for someone else's", { timeout: 10_000 }, async () => {
+  test("a save stored in the server's own form whose answer was lost is recognized by its id, not taken for someone else's", { timeout: patience(10_000) }, async () => {
     const fixture = open({ canonicalize: (content) => ({ ...(content as Table), title: (content as Table).title.trim() }) });
     const release = fixture.host.server.hold("save");
     fixture.change(setTitle("Mine  "));
@@ -923,7 +924,7 @@ describe("conflicts, decided by the person saving", () => {
     assert.deepEqual(fixture.state(), { status: "saved" });
   });
 
-  test("a move made after a save that got no answer but was stored reaches a server that knows no save ids", { timeout: 10_000 }, async () => {
+  test("a move made after a save that got no answer but was stored reaches a server that knows no save ids", { timeout: patience(10_000) }, async () => {
     // The server's own form differs from what was sent, in a place the save did not change: the stored save cannot be
     // known by its content.
     const canonicalize = (content: unknown): unknown => ({ ...(content as Table), entries: (content as Table).entries.map((entry) => (entry.id === "e2" ? { ...entry, text: "Quit." } : entry)) });
@@ -941,7 +942,7 @@ describe("conflicts, decided by the person saving", () => {
     assert.deepEqual(fixture.state(), { status: "saved" });
   });
 
-  test("what was removed after a save that got no answer but was stored stays removed", { timeout: 10_000 }, async () => {
+  test("what was removed after a save that got no answer but was stored stays removed", { timeout: patience(10_000) }, async () => {
     const canonicalize = (content: unknown): unknown => ({ ...(content as Table), entries: (content as Table).entries.map((entry) => (entry.id === "e2" ? { ...entry, text: "Quit." } : entry)) });
     const fixture = open({ canonicalize }, withoutSaveIds);
     const release = fixture.host.server.hold("save");
@@ -956,7 +957,7 @@ describe("conflicts, decided by the person saving", () => {
     assert.deepEqual(fixture.state(), { status: "saved" });
   });
 
-  test("a value typed over one that a save without an answer stored in the server's own form is kept for the decision", { timeout: 10_000 }, async () => {
+  test("a value typed over one that a save without an answer stored in the server's own form is kept for the decision", { timeout: patience(10_000) }, async () => {
     const fixture = open({ canonicalize: (content) => ({ ...(content as Table), title: (content as Table).title.trim() }) }, withoutSaveIds);
     const release = fixture.host.server.hold("save");
     fixture.change(setTitle("Mine  "));
@@ -1217,7 +1218,7 @@ describe("conflicts, decided by the person saving", () => {
     assert.equal(fixture.handle().content.entries[0]?.text, "Ada's second");
   });
 
-  test("a save that gets no answer while a conflict is open leaves the conflict as it is, and the retry saves the rest", { timeout: 10_000 }, async () => {
+  test("a save that gets no answer while a conflict is open leaves the conflict as it is, and the retry saves the rest", { timeout: patience(10_000) }, async () => {
     const fixture = open();
     fixture.change(setText("e1", "Mine"));
     fixture.host.server.edit(fixture.id, setText("e1", "Ada's") as (content: unknown) => unknown, ADA);
@@ -1234,7 +1235,7 @@ describe("conflicts, decided by the person saving", () => {
     assert.deepEqual(conflictsOf(fixture), [["menu.start · text", "Mine", "Ada's", "Ada"]]);
   });
 
-  test("Keep mine whose save gets no answer but is stored is not a conflict with oneself", { timeout: 10_000 }, async () => {
+  test("Keep mine whose save gets no answer but is stored is not a conflict with oneself", { timeout: patience(10_000) }, async () => {
     const fixture = open();
     fixture.change(setText("e1", "Mine"));
     fixture.host.server.edit(fixture.id, setText("e1", "Ada's") as (content: unknown) => unknown, ADA);
@@ -1648,7 +1649,7 @@ describe("undo", () => {
     assert.equal(fixture.handle().content.entries[0]?.text, "Ada's");
   });
 
-  test("while a revert waits for the server's content nothing is taken, and the person is told", { timeout: 10_000 }, async () => {
+  test("while a revert waits for the server's content nothing is taken, and the person is told", { timeout: patience(10_000) }, async () => {
     const fixture = open();
     fixture.change(setTitle("Dropped"));
     fixture.change(setText("e1", "Dropped too"));

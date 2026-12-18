@@ -20,6 +20,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.catchThrowableOfType;
 
 import de.splatgames.parison.module.api.StableIds;
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.ParisonServerApplication;
 import de.splatgames.parison.server.common.web.ApiException;
 import de.splatgames.parison.server.content.document.service.DocumentService;
@@ -664,13 +665,13 @@ final class HeldDocumentsTest {
             final List<Future<HttpTestClient.Answer>> sent = new ArrayList<>();
             for (final Callable<HttpTestClient.Answer> request : requests) {
                 sent.add(threads.submit(() -> {
-                    start.await(30, TimeUnit.SECONDS);
+                    start.await(Patience.seconds(30), TimeUnit.SECONDS);
                     return request.call();
                 }));
             }
             final List<HttpTestClient.Answer> answers = new ArrayList<>();
             for (final Future<HttpTestClient.Answer> answer : sent) {
-                answers.add(answer.get(60, TimeUnit.SECONDS));
+                answers.add(answer.get(Patience.seconds(60), TimeUnit.SECONDS));
             }
             return answers;
         } catch (final ExecutionException | TimeoutException failed) {

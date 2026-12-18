@@ -21,7 +21,7 @@
 import { act, cleanup, fireEvent, render } from "@testing-library/react";
 import { useEffect, useRef, useState, type ReactElement } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { seedRange, seedsTitle } from "@parison/module-sdk/testing";
+import { patience, seedRange, seedsTitle } from "@parison/module-sdk/testing";
 import { Combobox, ConfirmDialog, ContextMenu, Dialog, DropdownMenu, Popover, primitives, Select, Tooltip } from "@parison/ui";
 
 import type { PendingAgreement } from "@/api/legal";
@@ -44,7 +44,7 @@ vi.mock("@/api/legal", async (original) => ({
 }));
 
 /** The bound of every wait in these tests. */
-const BOUND = { timeout: 2000 };
+const BOUND = { timeout: patience(2000) };
 
 /** The seeds of the model. */
 const SEEDS = seedRange(1, 200, 15);

@@ -19,6 +19,7 @@ package de.splatgames.parison.server.identity.agent.authorization;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import de.splatgames.parison.module.api.data.JsonNodeOps;
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.ParisonServerApplication;
 import de.splatgames.parison.server.identity.agent.grant.ConnectionGrant;
 import de.splatgames.parison.server.testing.AgentFixtures;
@@ -202,13 +203,13 @@ final class AgentSignInHardeningTest {
                 final List<Future<HttpResponse<byte[]>>> answers = new ArrayList<>();
                 for (int racer = 0; racer < racers; racer++) {
                     answers.add(pool.submit(() -> {
-                        start.await(10, TimeUnit.SECONDS);
+                        start.await(Patience.seconds(10), TimeUnit.SECONDS);
                         return this.rig.refresh(tokens.clientId(), tokens.refresh(), null);
                     }));
                 }
                 final List<JsonNode> won = new ArrayList<>();
                 for (final Future<HttpResponse<byte[]>> answer : answers) {
-                    final HttpResponse<byte[]> response = answer.get(30, TimeUnit.SECONDS);
+                    final HttpResponse<byte[]> response = answer.get(Patience.seconds(30), TimeUnit.SECONDS);
                     if (response.statusCode() == 200) {
                         won.add(AgentSignIn.json(response));
                     } else {
@@ -227,7 +228,7 @@ final class AgentSignInHardeningTest {
             }
         } finally {
             pool.shutdownNow();
-            assertThat(pool.awaitTermination(10, TimeUnit.SECONDS)).isTrue();
+            assertThat(pool.awaitTermination(Patience.seconds(10), TimeUnit.SECONDS)).isTrue();
         }
     }
 

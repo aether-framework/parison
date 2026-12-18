@@ -30,6 +30,8 @@ import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 
+import { patience } from "../../src/testing/patience.ts";
+
 /** One entry of a version 3 lockfile's `packages`. */
 interface LockEntry {
   /** The installed version. */
@@ -72,9 +74,28 @@ interface Manifest {
 
 /**
  * Bounds every `npm` run: a run that hangs, for instance waiting on the cache another build holds, is killed after two
- * minutes, so it fails the test instead of outliving it.
+ * minutes (on CI as much later as `patience` says), so it fails the test instead of outliving it.
  */
-const BOUNDED = { timeout: 120_000, killSignal: "SIGKILL" } as const;
+const BOUNDED = { timeout: patience(120_000), killSignal: "SIGKILL" } as const;
+
+/**
+ * Runs npm: the npm that started this process, which needs no command file and so works on every platform, or the one
+ * on the path.
+ *
+ * @param args - the arguments; on Windows a run without `npm_execpath` goes through the shell, so without spaces there
+ * @param cwd - the directory it runs in
+ * @returns what it printed to its standard output
+ * @throws Error if it fails or is killed
+ */
+function npm(args: readonly string[], cwd: string): string {
+  const script = process.env["npm_execpath"];
+  const options = { cwd, encoding: "utf8", stdio: "pipe", ...BOUNDED } as const;
+  if (script !== undefined && script !== "") {
+    return execFileSync(process.execPath, [script, ...args], options);
+  }
+  const windows = process.platform === "win32";
+  return execFileSync(windows ? "npm.cmd" : "npm", args, { ...options, shell: windows });
+}
 
 /** The part of a package's `package.json` that its lockfile entry repeats. */
 type PackageManifest = Pick<LockEntry, "version" | "dependencies" | "peerDependencies" | "peerDependenciesMeta">;
@@ -105,16 +126,15 @@ const PACKED = ["@parison/module-sdk", "@parison/ui"] as const;
  */
 export function installPackedModule(repository: string, tarballs: string, moduleDirectory: string,
   others: readonly string[] = []): void {
-  const packed = JSON.parse(execFileSync("npm", ["pack", "--json", "--pack-destination", tarballs,
-    ...PACKED.flatMap((name) => ["--workspace", name])], { cwd: repository, encoding: "utf8", ...BOUNDED })) as PackResult[];
+  const packed = JSON.parse(npm(["pack", "--json", "--pack-destination", tarballs,
+    ...PACKED.flatMap((name) => ["--workspace", name])], repository)) as PackResult[];
   const workspaceLock = JSON.parse(readFileSync(join(repository, "package-lock.json"), "utf8")) as Lockfile;
   const manifestPath = join(moduleDirectory, "package.json");
   const manifest = JSON.parse(readFileSync(manifestPath, "utf8")) as Manifest;
 
   const sources = packed.map((result) => ({ result, entry: workspaceEntryOf(workspaceLock, result.name) as PackageManifest }));
   for (const other of others) {
-    const [result] = JSON.parse(execFileSync("npm", ["pack", "--json", "--pack-destination", tarballs],
-      { cwd: other, encoding: "utf8", ...BOUNDED })) as PackResult[];
+    const [result] = JSON.parse(npm(["pack", "--json", "--pack-destination", tarballs], other)) as PackResult[];
     if (result === undefined) {
       throw new Error(`npm packed nothing in ${other}.`);
     }
@@ -124,7 +144,7 @@ export function installPackedModule(repository: string, tarballs: string, module
   const packages: Record<string, LockEntry> = {};
   const pending: { readonly name: string; readonly from: string }[] = [];
   for (const { result, entry } of sources) {
-    const spec = `file:${relative(moduleDirectory, join(tarballs, result.filename))}`;
+    const spec = `file:${relative(moduleDirectory, join(tarballs, result.filename)).replaceAll("\\", "/")}`;
     manifest.dependencies[result.name] = spec;
     packages[`node_modules/${result.name}`] = {
       version: entry.version,
@@ -200,8 +220,7 @@ export function installPackedModule(repository: string, tarballs: string, module
   writeFileSync(join(moduleDirectory, "node_modules", ".package-lock.json"), `${JSON.stringify({
     name: manifest.name, version: manifest.version, lockfileVersion: 3, requires: true, packages: copied,
   }, null, 2)}\n`);
-  execFileSync("npm", ["install", "--offline", "--ignore-scripts", "--no-audit", "--no-fund"],
-    { cwd: moduleDirectory, stdio: "pipe", ...BOUNDED });
+  npm(["install", "--offline", "--ignore-scripts", "--no-audit", "--no-fund"], moduleDirectory);
 }
 
 /**

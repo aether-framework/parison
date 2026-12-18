@@ -18,6 +18,7 @@ package de.splatgames.parison.server.identity.account.web.v1;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.ParisonServerApplication;
 import de.splatgames.parison.server.testing.HttpTestClient;
 import java.util.List;
@@ -71,15 +72,16 @@ final class SetupApiTest {
         final List<HttpTestClient.Answer> answers;
         try (ExecutorService pool = Executors.newFixedThreadPool(2)) {
             final Future<HttpTestClient.Answer> one = pool.submit(() -> {
-                start.await(10, TimeUnit.SECONDS);
+                start.await(Patience.seconds(10), TimeUnit.SECONDS);
                 return first.send("POST", "/api/v1/setup", setup("erik", "http://Parison.Example.com:8080/"));
             });
             final Future<HttpTestClient.Answer> two = pool.submit(() -> {
-                start.await(10, TimeUnit.SECONDS);
+                start.await(Patience.seconds(10), TimeUnit.SECONDS);
                 return second.send("POST", "/api/v1/setup", setup("mallory", "http://evil.example"));
             });
             start.countDown();
-            answers = List.of(one.get(20, TimeUnit.SECONDS), two.get(20, TimeUnit.SECONDS));
+            answers = List.of(one.get(Patience.seconds(20), TimeUnit.SECONDS),
+                    two.get(Patience.seconds(20), TimeUnit.SECONDS));
         }
 
         assertThat(answers.stream().map(HttpTestClient.Answer::status)).containsExactlyInAnyOrder(201, 409);

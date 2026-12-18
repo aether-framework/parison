@@ -19,6 +19,7 @@ package de.splatgames.parison.server.common.actor;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.identity.account.persistence.UserEntity;
 import de.splatgames.parison.server.testing.AgentFixtures;
 import java.util.List;
@@ -118,7 +119,8 @@ final class ActingAsTest {
     void bindingStaysOnItsThread() throws Exception {
         final AgentRef claude = AgentFixtures.agent("Claude");
         final AgentRef elsewhere = ActingAs.call(new Actor(ADA, claude), () -> CompletableFuture
-                .supplyAsync(() -> ActingAs.agentFor(ADA.id())).get(10, TimeUnit.SECONDS) == null ? claude : null);
+                .supplyAsync(() -> ActingAs.agentFor(ADA.id())).get(Patience.seconds(10), TimeUnit.SECONDS)
+                == null ? claude : null);
         assertThat(elsewhere).as("the other thread saw no agent").isEqualTo(claude);
     }
 

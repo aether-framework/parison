@@ -25,7 +25,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 import { defineModule, documentType } from "@parison/module-sdk";
-import { createFakeHost, renderView } from "@parison/module-sdk/testing";
+import { createFakeHost, patience, renderView } from "@parison/module-sdk/testing";
 import { act, cleanup, fireEvent, waitFor } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, test } from "vitest";
 
@@ -64,12 +64,12 @@ async function renderScene(): Promise<Awaited<ReturnType<typeof renderView>>> {
     },
   );
   await view.host.clock.advance(0);
-  await waitFor(() => expect(view.getByRole("button", { name: "Bram turns here" })).toBeTruthy(), { timeout: 5000 });
+  await waitFor(() => expect(view.getByRole("button", { name: "Bram turns here" })).toBeTruthy(), { timeout: patience(5000) });
   return view;
 }
 
 // The stage's code is loaded when a stage is first shown, which takes long on a busy machine.
-beforeAll(() => import("../MapStageEmbed.tsx"), 60_000);
+beforeAll(() => import("../MapStageEmbed.tsx"), patience(60_000));
 
 afterEach(cleanup);
 

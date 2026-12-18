@@ -19,6 +19,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.content.document.following.chorus.ChorusModule;
 import de.splatgames.parison.server.content.document.following.chorus.ChorusModule.Score;
 import de.splatgames.parison.server.content.document.following.chorus.ChorusModule.Song;
@@ -74,7 +75,7 @@ final class FollowingHarmTest extends ChorusServer {
      * What a save may take at most on a busy machine, far below what a follower or a lock would cost.
      */
     @NotNull
-    private static final Duration PROMPT = Duration.ofSeconds(4);
+    private static final Duration PROMPT = Patience.of(Duration.ofSeconds(4));
 
     /**
      * A picture of one pixel.

@@ -18,6 +18,7 @@ package de.splatgames.parison.server.workspace.activity.web.v1;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.ParisonServerApplication;
 import de.splatgames.parison.server.content.history.web.v1.SettableClock;
 import de.splatgames.parison.server.testing.HttpTestClient;
@@ -321,13 +322,13 @@ final class ProjectVisitApiTest {
             final List<Future<Integer>> results = new ArrayList<>();
             for (int index = 0; index < threads; index++) {
                 results.add(pool.submit(() -> {
-                    assertThat(start.await(10, TimeUnit.SECONDS)).isTrue();
+                    assertThat(start.await(Patience.seconds(10), TimeUnit.SECONDS)).isTrue();
                     return this.owner.send("POST", this.project + "/visit", null).status();
                 }));
             }
             start.countDown();
             for (final Future<Integer> result : results) {
-                assertThat(result.get(30, TimeUnit.SECONDS)).isEqualTo(200);
+                assertThat(result.get(Patience.seconds(30), TimeUnit.SECONDS)).isEqualTo(200);
             }
         } finally {
             pool.shutdownNow();

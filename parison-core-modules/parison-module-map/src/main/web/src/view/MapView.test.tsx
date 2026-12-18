@@ -22,7 +22,7 @@
  */
 
 import { useDocumentParts } from "@parison/module-sdk";
-import { createFakeHost, renderView } from "@parison/module-sdk/testing";
+import { createFakeHost, patience, renderView } from "@parison/module-sdk/testing";
 import type { FakeHost } from "@parison/module-sdk/testing";
 import { cleanup, fireEvent, waitFor, within } from "@testing-library/react";
 import { type ReactElement, useState } from "react";
@@ -336,7 +336,7 @@ describe("the map view", () => {
     expect(within(panel).queryByRole("button", { name: /Far tower/ })).toBeNull();
     await view.user.type(within(panel).getByRole("textbox"), "tower");
     await view.host.clock.advance(1000);
-    expect(await within(panel).findByRole("button", { name: /Far tower/ }, { timeout: 3000 })).toBeTruthy();
+    expect(await within(panel).findByRole("button", { name: /Far tower/ }, { timeout: patience(3000) })).toBeTruthy();
   });
 
   test("speaks German", async () => {

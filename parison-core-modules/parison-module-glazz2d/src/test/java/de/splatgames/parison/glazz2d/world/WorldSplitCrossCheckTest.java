@@ -24,6 +24,7 @@ import de.splatgames.parison.map.api.tilemap.TileMap;
 import de.splatgames.parison.module.api.format.FileSet;
 import de.splatgames.parison.module.api.format.ProjectDocument;
 import de.splatgames.parison.module.api.testing.ModuleTester;
+import de.splatgames.parison.module.api.testing.Patience;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -142,7 +143,7 @@ class WorldSplitCrossCheckTest {
             return false;
         }
         process.getOutputStream().close();
-        final boolean ended = process.waitFor(120, TimeUnit.SECONDS);
+        final boolean ended = process.waitFor(Patience.seconds(120), TimeUnit.SECONDS);
         if (!ended) {
             process.destroyForcibly();
         }

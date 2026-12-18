@@ -19,6 +19,7 @@ package de.splatgames.parison.server.content.live.parts;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import de.splatgames.parison.module.api.parts.grid.GridChunk;
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.ParisonServerApplication;
 import de.splatgames.parison.server.platform.modules.loading.ContributorFixture;
 import de.splatgames.parison.server.testing.HttpTestClient;
@@ -192,8 +193,8 @@ final class LivePartsPerformanceTest {
             System.out.print(report);
             Files.writeString(Path.of("target", "live-parts-measurements.txt"), report,
                     StandardCharsets.UTF_8);
-            assertThat(median(small, 0)).isLessThan(1000.0);
-            assertThat(median(large, 0)).isLessThan(2000.0);
+            assertThat(median(small, 0)).isLessThan(Patience.seconds(1) * 1000.0);
+            assertThat(median(large, 0)).isLessThan(Patience.seconds(2) * 1000.0);
             assertThat(found).isPositive();
         }
     }
@@ -252,7 +253,8 @@ final class LivePartsPerformanceTest {
             }
             final long[] all = new long[PAINTERS * STROKES];
             for (int painter = 0; painter < PAINTERS; painter++) {
-                System.arraycopy(futures.get(painter).get(60, TimeUnit.SECONDS), 0, all, painter * STROKES, STROKES);
+                System.arraycopy(futures.get(painter).get(Patience.seconds(60), TimeUnit.SECONDS),
+                        0, all, painter * STROKES, STROKES);
             }
             return all;
         } finally {

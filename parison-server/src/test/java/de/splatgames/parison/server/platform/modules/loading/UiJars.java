@@ -17,6 +17,7 @@
 package de.splatgames.parison.server.platform.modules.loading;
 
 import de.splatgames.parison.module.api.manifest.ModuleManifest;
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.module.api.version.SemanticVersion;
 import java.io.IOException;
 import java.io.InputStream;
@@ -253,7 +254,7 @@ public final class UiJars {
                 "changeit", "-keypass", "changeit", "-alias", "module", "-keyalg", "EC", "-dname", "CN=Parison test",
                 "-validity", "2").redirectErrorStream(true).redirectOutput(ProcessBuilder.Redirect.DISCARD).start();
         try {
-            if (!keytool.waitFor(60, TimeUnit.SECONDS)) {
+            if (!keytool.waitFor(Patience.seconds(60), TimeUnit.SECONDS)) {
                 keytool.destroyForcibly();
                 throw new IOException("keytool did not finish within 60 seconds");
             }

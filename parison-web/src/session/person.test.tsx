@@ -24,7 +24,7 @@
 import { act, cleanup, render, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { seedRange, seedsTitle } from "@parison/module-sdk/testing";
+import { patience, seedRange, seedsTitle } from "@parison/module-sdk/testing";
 
 import "@/i18n/i18n";
 import { moduleRuntime, openDocument } from "@/modules/runtime/runtime";
@@ -308,17 +308,17 @@ describe("what the shell itself sends later", () => {
   const takeOver = {
     "in the same tab": async () => {
       server.session = null;
-      await waitFor(() => expect(seen.current.state.kind).toBe("anonymous"), { timeout: 10_000 });
+      await waitFor(() => expect(seen.current.state.kind).toBe("anonymous"), { timeout: patience(10_000) });
       await signIn("ben");
     },
     "in another tab": async () => {
       server.session = "ben";
-      await waitFor(() => expect(seen.current.state.kind).toBe("anonymous"), { timeout: 10_000 });
+      await waitFor(() => expect(seen.current.state.kind).toBe("anonymous"), { timeout: patience(10_000) });
     },
   };
 
   for (const [where, take] of Object.entries(takeOver)) {
-    it(`never saves a document or a preference under the name of somebody who signed in ${where}`, { timeout: 30_000 }, async () => {
+    it(`never saves a document or a preference under the name of somebody who signed in ${where}`, { timeout: patience(30_000) }, async () => {
       await load();
       await signIn("anna");
       const { bridge } = moduleRuntime();
@@ -328,7 +328,7 @@ describe("what the shell itself sends later", () => {
         summary: { id, module: "acme.maps", type: "map", name: "N", version: 1, dataVersion: 1, updatedAt: "2026-11-26T09:00:00Z", updatedBy: null, progress: [], work: [] },
         content: { title: "a" },
       }, null);
-      await waitFor(() => expect(store.getSnapshot().ownership === "owner" && store.getSnapshot().handle.canEdit).toBe(true), { timeout: 10_000 });
+      await waitFor(() => expect(store.getSnapshot().ownership === "owner" && store.getSnapshot().handle.canEdit).toBe(true), { timeout: patience(10_000) });
       server.session = null;
       act(() => {
         store.getSnapshot().handle.change(() => ({ title: "anna:document" }));
@@ -345,7 +345,7 @@ describe("what the shell itself sends later", () => {
 describe("a browser that several people use", () => {
   const SEEDS = seedRange(1, 400, 12);
 
-  it(`stores every sentence under its writer's name or not at all (${seedsTitle(SEEDS, 400)})`, { timeout: 120_000 }, async () => {
+  it(`stores every sentence under its writer's name or not at all (${seedsTitle(SEEDS, 400)})`, { timeout: patience(120_000) }, async () => {
     await load();
     for (const seed of SEEDS) {
       const random = seededRandom(seed);

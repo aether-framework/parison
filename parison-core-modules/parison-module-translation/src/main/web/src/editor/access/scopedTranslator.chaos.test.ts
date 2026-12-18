@@ -42,7 +42,7 @@ import { mayChange } from "@parison/module-sdk";
 import type { DocumentHandle, EffectiveAccessView } from "@parison/module-sdk";
 import { BACKUP_KEY_PREFIX, createDocumentStoreRegistry } from "@parison/module-sdk/host";
 import type { DocumentStore, DocumentStoreRegistry, HostBridge } from "@parison/module-sdk/host";
-import { DOCUMENT_TIMING, createFakeHost, fakeHostBridge, seedRange } from "@parison/module-sdk/testing";
+import { createFakeHost, DOCUMENT_TIMING, fakeHostBridge, patience, seedRange } from "@parison/module-sdk/testing";
 import type { FakeHost } from "@parison/module-sdk/testing";
 
 import { random } from "../../chaos.test-support.ts";
@@ -576,7 +576,7 @@ describe("a translator limited to some languages, while the rules change mid-edi
   const STEPS = 120;
 
   for (const seed of SEEDS) {
-    test(`seed ${String(seed)}: nothing she typed vanishes, refusals never name her, the view agrees with the server, everyone ends alike`, { timeout: 30_000 }, async () => {
+    test(`seed ${String(seed)}: nothing she typed vanishes, refusals never name her, the view agrees with the server, everyone ends alike`, { timeout: patience(30_000) }, async () => {
       const run = start(seed);
       await (run.clients[0] as Client).host.clock.advance(0);
       for (let count = 0; count < STEPS; count++) {
@@ -587,7 +587,7 @@ describe("a translator limited to some languages, while the rules change mid-edi
     });
   }
 
-  test("the sweep reaches what it is about: typing on after the rule changed, refused saves and held refused texts", { timeout: 60_000 }, async () => {
+  test("the sweep reaches what it is about: typing on after the rule changed, refused saves and held refused texts", { timeout: patience(60_000) }, async () => {
     let refusals = 0;
     let held = 0;
     let typedIntoLost = 0;
@@ -611,7 +611,7 @@ describe("a translator limited to some languages, while the rules change mid-edi
     assert.ok(newTextsHeld >= 3, `a refused new text was held whole after only ${String(newTextsHeld)} steps in six runs`);
   });
 
-  test("the first text of a language, refused, is held whole: nothing partial is stored and the save never breaks", { timeout: 10_000 }, async () => {
+  test("the first text of a language, refused, is held whole: nothing partial is stored and the save never breaks", { timeout: patience(10_000) }, async () => {
     const run = start(0);
     const mira = run.clients[0] as Client;
     const clock = mira.host.clock;
@@ -642,7 +642,7 @@ describe("a translator limited to some languages, while the rules change mid-edi
     assert.equal(textOf(parseTable(mira.host.server.get(DOCUMENT)?.content).entries[3] as never, "de"), "t1xy");
   });
 
-  test("a text typed on after the rule took its language away is held as refused, kept across a reload, and stored once she may again", { timeout: 10_000 }, async () => {
+  test("a text typed on after the rule took its language away is held as refused, kept across a reload, and stored once she may again", { timeout: patience(10_000) }, async () => {
     const run = start(0);
     const mira = run.clients[0] as Client;
     const clock = mira.host.clock;

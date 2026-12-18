@@ -33,6 +33,7 @@ import type { AgentReference } from "../contracts/agents.ts";
 import type { FakeLivePeer } from "../contracts/testing.ts";
 import { documentType } from "../define/define.ts";
 import { createFakeHost } from "../testing/fakeHost.ts";
+import { patience } from "../testing/patience.ts";
 import { renderView } from "../testing/renderView.ts";
 import { seedRange } from "../testing/seeds.ts";
 import { decodeGridChunk } from "./chunks.ts";
@@ -219,7 +220,7 @@ async function play(seed: number): Promise<Outcome> {
 }
 
 describe("agents painting beside a person, chaos", () => {
-  test("painting stays last-writer-wins, notices name the agent, undo leaves the agents' cells, and the view ends with the server", { timeout: 60_000 }, async () => {
+  test("painting stays last-writer-wins, notices name the agent, undo leaves the agents' cells, and the view ends with the server", { timeout: patience(60_000) }, async () => {
     const problems: string[] = [];
     let ownAgentNotices = 0;
     let undosBesideAgents = 0;

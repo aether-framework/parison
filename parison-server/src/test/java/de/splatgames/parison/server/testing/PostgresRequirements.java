@@ -16,6 +16,7 @@
 
 package de.splatgames.parison.server.testing;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -197,7 +198,7 @@ public final class PostgresRequirements implements ExecutionCondition {
         try {
             final Process process = new ProcessBuilder("tar", "--version").redirectErrorStream(true).start();
             final String version = new String(process.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
-            if (!process.waitFor(10, TimeUnit.SECONDS)) {
+            if (!process.waitFor(Patience.seconds(10), TimeUnit.SECONDS)) {
                 process.destroyForcibly();
                 return false;
             }

@@ -25,6 +25,7 @@ import de.splatgames.parison.module.api.document.DocumentDefinition;
 import de.splatgames.parison.module.api.document.DocumentPath;
 import de.splatgames.parison.module.api.document.write.EditSource;
 import de.splatgames.parison.module.api.manifest.ModuleManifest;
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.module.api.testing.Seeds;
 import de.splatgames.parison.server.ParisonServerApplication;
 import de.splatgames.parison.server.common.actor.Actor;
@@ -1070,8 +1071,8 @@ class OwnedRowsWriteTest {
                 final Future<Boolean> lena = pool.submit(() -> this.writeAt(start, this.lena(), lenaWrites, version));
                 final Future<Boolean> kira = pool.submit(() -> this.writeAt(start, this.kira(), kiraWrites, version));
                 start.countDown();
-                final boolean lenaWon = lena.get(30, TimeUnit.SECONDS);
-                final boolean kiraWon = kira.get(30, TimeUnit.SECONDS);
+                final boolean lenaWon = lena.get(Patience.seconds(30), TimeUnit.SECONDS);
+                final boolean kiraWon = kira.get(Patience.seconds(30), TimeUnit.SECONDS);
                 assertThat(lenaWon ^ kiraWon).as("seed %d round %d: exactly one write wins", seed, round).isTrue();
                 model = lenaWon ? expected(model, lenaWrites, true) : expected(model, kiraWrites, false);
                 assertThat(this.storedLedger().rows()).as("seed %d round %d: the winner's ledger with every row", seed,
@@ -1079,7 +1080,7 @@ class OwnedRowsWriteTest {
             }
         } finally {
             pool.shutdownNow();
-            assertThat(pool.awaitTermination(30, TimeUnit.SECONDS)).isTrue();
+            assertThat(pool.awaitTermination(Patience.seconds(30), TimeUnit.SECONDS)).isTrue();
         }
     }
 
@@ -1097,7 +1098,7 @@ class OwnedRowsWriteTest {
                             @NotNull final UserEntity user,
                             @NotNull final List<LedgerModule.Row> rowsOf,
                             final long version) throws InterruptedException {
-        assertThat(start.await(30, TimeUnit.SECONDS)).isTrue();
+        assertThat(start.await(Patience.seconds(30), TimeUnit.SECONDS)).isTrue();
         try {
             this.documents.replace(this.projectId, this.ledger, ledger(new LedgerModule.Ledger(rowsOf)), 1, version,
                     ContentChangeKind.EDIT, false, null, null, user);

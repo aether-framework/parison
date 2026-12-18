@@ -37,7 +37,7 @@
  */
 
 import { createDocumentStoreRegistry, type DocumentStore, type HostBridge } from "@parison/module-sdk/host";
-import { createFakeHost, DOCUMENT_TIMING, fakeHostBridge, seedRange, seedsTitle, type FakeHost } from "@parison/module-sdk/testing";
+import { createFakeHost, DOCUMENT_TIMING, type FakeHost, fakeHostBridge, patience, seedRange, seedsTitle } from "@parison/module-sdk/testing";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { useSyncExternalStore, type ReactElement } from "react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
@@ -326,7 +326,7 @@ async function run(ops: readonly Op[]): Promise<ChaosFailure | null> {
 const SEEDS = seedRange(1, 120, 15);
 
 describe("close and decide later, under chaos", () => {
-  it(`restores every conflict a document was closed with: ${seedsTitle(SEEDS, 120)}`, { timeout: 90_000 }, async () => {
+  it(`restores every conflict a document was closed with: ${seedsTitle(SEEDS, 120)}`, { timeout: patience(90_000) }, async () => {
     await chaos(SEEDS, generate, run);
   });
 });

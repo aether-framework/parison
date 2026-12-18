@@ -20,6 +20,7 @@
  * @packageDocumentation
  */
 
+import { patience } from "@parison/module-sdk/testing";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import type { ReactElement } from "react";
@@ -42,7 +43,7 @@ afterEach(() => {
 });
 
 /** How long a test waits for an overlay to appear or go. */
-const SETTLE = { timeout: 1_000 };
+const SETTLE = { timeout: patience(1_000) };
 
 describe("Tooltip", () => {
   test("shows its hint on keyboard focus, describes the control by it and hides on Escape", async () => {

@@ -23,7 +23,7 @@
  */
 
 import type { EffectiveAccessView } from "@parison/module-sdk";
-import { seedRange, seedsTitle } from "@parison/module-sdk/testing";
+import { patience, seedRange, seedsTitle } from "@parison/module-sdk/testing";
 import { languageName } from "@parison/ui";
 import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
@@ -223,7 +223,7 @@ const SEEDS = seedRange(1, 200, 40);
 const PICKER_SEEDS = seedRange(1001, 40, 4);
 
 describe("what can Aiko do here, for random rule sets", () => {
-  it(`says for every turned-on module exactly what the server answers: ${seedsTitle(SEEDS, 200)}`, { timeout: 120_000 }, async () => {
+  it(`says for every turned-on module exactly what the server answers: ${seedsTitle(SEEDS, 200)}`, { timeout: patience(120_000) }, async () => {
     for (const seed of SEEDS) {
       const { fake, enabled, aiko } = randomProject(generator(seed));
       server.current = fake;
@@ -235,7 +235,7 @@ describe("what can Aiko do here, for random rule sets", () => {
     }
   });
 
-  it(`keeps saying what the server answers while the pickers change Aiko's rules: ${seedsTitle(PICKER_SEEDS, 40)}`, { timeout: 120_000 }, async () => {
+  it(`keeps saying what the server answers while the pickers change Aiko's rules: ${seedsTitle(PICKER_SEEDS, 40)}`, { timeout: patience(120_000) }, async () => {
     for (const seed of PICKER_SEEDS) {
       const random = generator(seed);
       const { fake, enabled, aiko } = randomProject(random);

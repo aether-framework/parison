@@ -31,6 +31,7 @@ import { beforeAll, describe, expect, test } from "vitest";
 
 import type { DocumentOwnership, HostChannel } from "../../contracts/host.ts";
 import { DOCUMENT_TIMING } from "../../contracts/protocol.ts";
+import { patience } from "../../testing/patience.ts";
 import { DocumentTabs, type TabMember, type TabMembership } from "./tabs.ts";
 
 /** The seeds of the chaos runs. */
@@ -452,7 +453,7 @@ beforeAll(async () => {
       failures.set(violation.kind, [...(failures.get(violation.kind) ?? []), seed]);
     }
   }
-}, 60_000);
+}, patience(60_000));
 
 describe("three tabs of one person on one document, 300 seeds of 60 operations, without Web Locks", () => {
   test("a tab with unsaved changes is asked to save them before it turns read-only", async () => {

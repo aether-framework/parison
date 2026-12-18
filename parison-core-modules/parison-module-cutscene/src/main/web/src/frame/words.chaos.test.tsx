@@ -22,7 +22,7 @@
  */
 
 import type { ModuleUiDefinition } from "@parison/module-sdk";
-import { createFakeHost, renderView } from "@parison/module-sdk/testing";
+import { createFakeHost, patience, renderView } from "@parison/module-sdk/testing";
 import { act, cleanup, fireEvent } from "@testing-library/react";
 import { afterEach, beforeAll, beforeEach, expect, test, vi } from "vitest";
 
@@ -754,4 +754,4 @@ test("no typed word is lost, doubled or misplaced between two people and a bad n
   }
   const firstLines = failures.map((failure) => failure.split("\n", 1)[0]);
   expect(firstLines, failures[0]).toEqual([]);
-}, 2_400_000);
+}, patience(2_400_000));

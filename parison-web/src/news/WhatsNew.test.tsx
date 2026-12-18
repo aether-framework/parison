@@ -34,6 +34,7 @@ import { clearResources } from "@/data/resource";
 import "@/i18n/i18n";
 import { forgetEntries } from "@/news/gate";
 import { WhatsNewScreen } from "@/news/WhatsNew";
+import { patience } from "@parison/module-sdk/testing";
 
 const api = vi.hoisted(() => ({
   news: null as unknown,
@@ -196,7 +197,7 @@ describe("the page of what's new", () => {
     expect(within(cards[1] as HTMLElement).getByText("Maps")).toBeTruthy();
     expect(screen.getByText(/Parison and Maps changed since your last visit/)).toBeTruthy();
     expect(screen.getByText(/2 more changes are in the full list/)).toBeTruthy();
-    await vi.waitFor(() => expect(api.seen).toEqual([[...NEWS.owners]]));
+    await vi.waitFor(() => expect(api.seen).toEqual([[...NEWS.owners]]), patience(1_000));
     expect(api.how).toEqual([{ project: "p1", highlights: true }]);
     // The page keeps what it read, though the server's news is now empty.
     expect(screen.getAllByRole("article")).toHaveLength(3);

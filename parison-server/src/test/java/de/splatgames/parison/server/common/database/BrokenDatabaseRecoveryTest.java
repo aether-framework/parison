@@ -20,6 +20,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import com.zaxxer.hikari.HikariDataSource;
 import com.zaxxer.hikari.SQLExceptionOverride;
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.testing.FileDatabase;
 import java.io.IOException;
 import java.io.InputStream;
@@ -124,7 +125,7 @@ final class BrokenDatabaseRecoveryTest {
                 }));
             }
             for (final Thread worker : workers) {
-                worker.join(TimeUnit.SECONDS.toMillis(30));
+                worker.join(TimeUnit.SECONDS.toMillis(Patience.seconds(30)));
                 assertThat(worker.isAlive()).as("%s ended", worker.getName()).isFalse();
             }
             assertThat(failures).as("reads and writes of interrupted threads that failed").isEmpty();
@@ -344,10 +345,10 @@ final class BrokenDatabaseRecoveryTest {
         }
         running.set(false);
         for (final Thread reader : readers) {
-            reader.join(TimeUnit.SECONDS.toMillis(20));
+            reader.join(TimeUnit.SECONDS.toMillis(Patience.seconds(20)));
             assertThat(reader.isAlive()).as("%s ended", reader.getName()).isFalse();
         }
-        writer.join(TimeUnit.SECONDS.toMillis(20));
+        writer.join(TimeUnit.SECONDS.toMillis(Patience.seconds(20)));
         assertThat(writer.isAlive()).as("the writer ended").isFalse();
         return failures.get();
     }

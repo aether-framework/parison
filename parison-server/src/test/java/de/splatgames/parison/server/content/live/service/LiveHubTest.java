@@ -19,6 +19,7 @@ package de.splatgames.parison.server.content.live.service;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.content.live.service.LiveTestKit.FakeAccess;
 import de.splatgames.parison.server.content.live.service.LiveTestKit.FakeTransport;
 import de.splatgames.parison.server.content.live.service.LiveTestKit.ManualScheduler;
@@ -434,7 +435,7 @@ final class LiveHubTest {
         assertThat(bobs.subscribe(this.doc).path("t").asString()).isEqualTo("subscribed");
         bobs.send(presence(this.doc, "{\"cursor\":1}"));
         this.release.countDown();
-        sender.join(TimeUnit.SECONDS.toMillis(10));
+        sender.join(TimeUnit.SECONDS.toMillis(Patience.seconds(10)));
         assertThat(sender.isAlive()).as("the operation finished").isFalse();
         assertThat(adas.transport.drain("ack")).hasSize(1);
         assertThat(bobs.transport.drain("op")).hasSize(1);
@@ -885,8 +886,8 @@ final class LiveHubTest {
                     racing.close(connection, 1000, "gone");
                 });
                 go.countDown();
-                subscribing.get(10, TimeUnit.SECONDS);
-                closing.get(10, TimeUnit.SECONDS);
+                subscribing.get(Patience.seconds(10), TimeUnit.SECONDS);
+                closing.get(Patience.seconds(10), TimeUnit.SECONDS);
                 members += racing.members(document).contains(connection) ? 1 : 0;
                 watchers += racing.watching(this.project).contains(connection) ? 1 : 0;
             }
@@ -1091,7 +1092,7 @@ final class LiveHubTest {
             }
             go.countDown();
             for (final Future<?> future : opened) {
-                future.get(10, TimeUnit.SECONDS);
+                future.get(Patience.seconds(10), TimeUnit.SECONDS);
             }
             assertThat(this.hub.connectionCount()).isEqualTo(16);
             assertThat(this.hub.admits(this.ada.id())).isFalse();
@@ -1108,7 +1109,7 @@ final class LiveHubTest {
      */
     private static void await(@NotNull final CountDownLatch latch) {
         try {
-            if (!latch.await(10, TimeUnit.SECONDS)) {
+            if (!latch.await(Patience.seconds(10), TimeUnit.SECONDS)) {
                 throw new IllegalStateException("The start signal did not come within ten seconds");
             }
         } catch (final InterruptedException exception) {

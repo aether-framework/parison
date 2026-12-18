@@ -22,7 +22,7 @@
  */
 
 import type { HistorySource, ModuleUiDefinition } from "@parison/module-sdk";
-import { createFakeHost, renderView } from "@parison/module-sdk/testing";
+import { createFakeHost, patience, renderView } from "@parison/module-sdk/testing";
 import type { FakeHost, RenderViewResult } from "@parison/module-sdk/testing";
 import { act, cleanup, fireEvent, within } from "@testing-library/react";
 import { afterEach, beforeAll, beforeEach, expect, test, vi } from "vitest";
@@ -383,7 +383,7 @@ test("nothing leaves the field while Japanese is being composed, and Enter only 
   expect(field.isConnected).toBe(true);
   fireEvent.change(field, { target: { value: "こんにちは" } });
   fireEvent.compositionEnd(field);
-  await poll(() => words.rows.get("step.a.text"), { timeout: 3_000 }).toBe("こんにちは");
+  await poll(() => words.rows.get("step.a.text"), { timeout: patience(3_000) }).toBe("こんにちは");
   act(() => end().focus());
   fireEvent.compositionStart(end());
   fireEvent.change(end(), { target: { value: "さようなら" } });
@@ -402,13 +402,13 @@ test("sending the words of one line leaves the Japanese being composed in anothe
   fireEvent.change(field, { target: { value: "こんに" } });
   words.net = "up";
   // The retry of the first line goes out through the page's save while the second is still being composed.
-  await poll(() => words.rows.get("step.a.text"), { timeout: 5_000 }).toBe("first step.a.text!");
+  await poll(() => words.rows.get("step.a.text"), { timeout: patience(5_000) }).toBe("first step.a.text!");
   await pass(3_000);
   expect(words.rows.get("step.b.text")).toBe("first step.b.text");
   expect(field.value).toBe("こんに");
   fireEvent.change(field, { target: { value: "こんにちは" } });
   fireEvent.compositionEnd(field);
-  await poll(() => words.rows.get("step.b.text"), { timeout: 3_000 }).toBe("こんにちは");
+  await poll(() => words.rows.get("step.b.text"), { timeout: patience(3_000) }).toBe("こんにちは");
 });
 
 test("a hundred pasted lines of plain text are all there after Enter", async () => {
@@ -495,7 +495,7 @@ test("who loses the right to edit while typing keeps their words in sight", asyn
   words.net = "up";
   act(() => view.host.setRole("ADMIN"));
   expect(end().value).toBe("Not a line yet");
-  await poll(() => words.rows.get("step.a.text"), { timeout: 3_000 }).toBe("first step.a.text and mine");
+  await poll(() => words.rows.get("step.a.text"), { timeout: patience(3_000) }).toBe("first step.a.text and mine");
 });
 
 test("a moment without a network does not switch Translation off for the whole scene", async () => {
@@ -569,7 +569,7 @@ test("words of a deleted line that were stored already are still offered after a
   const first = await open();
   await first.view.findByText("first step.a.text");
   await first.view.user.type(await first.write("a"), " and mine");
-  await poll(() => words.rows.get("step.a.text"), { timeout: 3_000 }).toBe("first step.a.text and mine");
+  await poll(() => words.rows.get("step.a.text"), { timeout: patience(3_000) }).toBe("first step.a.text and mine");
   await first.colleague((steps) => steps.filter((step) => step.id !== "a"));
   expect(first.view.getByDisplayValue("first step.a.text and mine")).toBeTruthy();
   const second = await reopened(first);

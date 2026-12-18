@@ -45,7 +45,7 @@
 import { afterEach, describe, expect, test } from "vitest";
 import { act, cleanup, fireEvent } from "@testing-library/react";
 
-import { DOCUMENT_TIMING, seedRange, seedsTitle } from "@parison/module-sdk/testing";
+import { DOCUMENT_TIMING, patience, seedRange, seedsTitle } from "@parison/module-sdk/testing";
 
 import { chaos } from "../chaos.test-support.ts";
 import { cell, conflictsOf, editorField, generateHard, id, renderGrid, run, serverTable, textIn, theySave } from "./Grid.chaos.test-support.tsx";
@@ -58,7 +58,7 @@ afterEach(() => {
 });
 
 describe("a text typed into a cell of the grid", () => {
-  test(`survives them with an input method composing, unread saves, and saves that fail, lose their answer or get it late: ${seedsTitle(SEEDS, 60)}`, { timeout: 60_000 }, async () => {
+  test(`survives them with an input method composing, unread saves, and saves that fail, lose their answer or get it late: ${seedsTitle(SEEDS, 60)}`, { timeout: patience(60_000) }, async () => {
     await chaos(SEEDS, (rng) => generateHard(rng), run);
   });
 });

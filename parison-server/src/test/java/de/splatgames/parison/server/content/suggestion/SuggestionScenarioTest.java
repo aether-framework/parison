@@ -18,6 +18,7 @@ package de.splatgames.parison.server.content.suggestion;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.ParisonServerApplication;
 import de.splatgames.parison.server.common.actor.Actor;
 import de.splatgames.parison.server.common.actor.AgentRef;
@@ -665,7 +666,7 @@ final class SuggestionScenarioTest {
      * @param status the status
      */
     private void awaitStatus(@NotNull final UUID id, @NotNull final SuggestionStatus status) {
-        final Instant deadline = Instant.now().plus(Duration.ofSeconds(10));
+        final Instant deadline = Instant.now().plus(Patience.of(Duration.ofSeconds(10)));
         while (true) {
             final String now = this.jdbc.queryForObject("select status from suggestion where id = ?", String.class,
                     id);

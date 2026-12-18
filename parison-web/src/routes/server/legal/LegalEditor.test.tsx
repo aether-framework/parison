@@ -26,6 +26,7 @@ import { clearResources } from "@/data/resource";
 import "@/i18n/i18n";
 import { LegalDocumentEditor } from "@/routes/server/legal/LegalEditor";
 import { publishErrorsOf } from "@/routes/server/legal/publishProblems";
+import { patience } from "@parison/module-sdk/testing";
 
 const api = vi.hoisted(() => ({
   getAdminDocuments: vi.fn(),
@@ -40,7 +41,7 @@ const api = vi.hoisted(() => ({
 vi.mock("@/api/legal", async (original) => ({ ...(await original<object>()), ...api }));
 
 /** The bound of every wait in these tests. */
-const BOUND = { timeout: 2000 };
+const BOUND = { timeout: patience(2000) };
 
 function version(change: Partial<AdminVersion>): AdminVersion {
   return {

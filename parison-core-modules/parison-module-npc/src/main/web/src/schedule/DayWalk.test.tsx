@@ -27,7 +27,7 @@ import type { MapPainter, MapStageCamera, MapSummary, StageCameraState, StageFig
 import type { WorldClock, WorldMoment } from "@parison-api/core.world";
 import { defineModule, defineProvidedComponent, defineService, documentType, provideComponent } from "@parison/module-sdk";
 import type { ProvidedProps } from "@parison/module-sdk";
-import { createFakeHost, renderView } from "@parison/module-sdk/testing";
+import { createFakeHost, patience, renderView } from "@parison/module-sdk/testing";
 import { act, cleanup, fireEvent, waitFor, within } from "@testing-library/react";
 import type { ReactElement } from "react";
 import { afterEach, describe, expect, test } from "vitest";
@@ -279,7 +279,7 @@ async function stageOn(map: string): Promise<void> {
   await waitFor(() => {
     expect(stage.map).toBe(map);
     expect(figure(0)).toBeDefined();
-  }, { timeout: 3000 });
+  }, { timeout: patience(3000) });
 }
 
 afterEach(() => {
@@ -334,7 +334,7 @@ describe("the day on the map", () => {
     const rows = within(steps).getAllByRole("button");
     expect(rows.map((row) => row.getAttribute("aria-current"))).toEqual(["step", null, null]);
     act(() => clock.go(700));
-    await waitFor(() => expect(rows.map((row) => row.getAttribute("aria-current"))).toEqual([null, null, "step"]), { timeout: 3000 });
+    await waitFor(() => expect(rows.map((row) => row.getAttribute("aria-current"))).toEqual([null, null, "step"]), { timeout: patience(3000) });
     expect(rows[2]?.textContent).toContain("Selling");
     expect(rows[2]?.textContent).toContain("Market");
   });
@@ -350,7 +350,7 @@ describe("the day on the map", () => {
     expect(view.queryByRole("button", { name: "Follow Mira" })).toBeNull();
     // Once the stage shows her close, the zoom is the person's: the wheel zooms without taking the camera.
     act(() => stage.onCamera?.({ center: { x: 24, y: 32 }, zoom: 2, view: { x: 0, y: 0, width: 160, height: 120 }, by: "shot" }));
-    await waitFor(() => expect(stage.shot?.(frameAt(0))).toEqual({ center: { x: 24, y: 32 }, zoom: "keep" }), { timeout: 3000 });
+    await waitFor(() => expect(stage.shot?.(frameAt(0))).toEqual({ center: { x: 24, y: 32 }, zoom: "keep" }), { timeout: patience(3000) });
     act(() => clock.go(430));
     await stageOn(HOME);
     expect(stage.shot?.(frameAt(0))).toEqual({ center: { x: 40, y: 32 }, zoom: "keep" });
@@ -362,9 +362,9 @@ describe("the day on the map", () => {
     await stageOn(HOME);
     expect(stage.playing).toBe(false);
     act(() => clock.go(431, true));
-    await waitFor(() => expect(stage.playing).toBe(true), { timeout: 3000 });
+    await waitFor(() => expect(stage.playing).toBe(true), { timeout: patience(3000) });
     act(() => clock.go(432, false));
-    await waitFor(() => expect(stage.playing).toBe(false), { timeout: 3000 });
+    await waitFor(() => expect(stage.playing).toBe(false), { timeout: patience(3000) });
   });
 
   test("a character without a drawable look still stands on the stage, as a figure without a picture and with her name", async () => {

@@ -69,7 +69,8 @@ jobs:
   verify:
     name: Verify
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    # As long as the build in build.yml: only a build that hangs reaches it.
+    timeout-minutes: 120
     outputs:
       version: ${{ steps.resolve.outputs.version }}
       prerelease: ${{ steps.resolve.outputs.prerelease }}

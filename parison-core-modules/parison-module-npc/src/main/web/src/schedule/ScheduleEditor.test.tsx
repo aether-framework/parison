@@ -25,7 +25,7 @@
 
 import { defineModule, defineProvidedComponent, documentType, provideComponent } from "@parison/module-sdk";
 import type { ProvidedProps } from "@parison/module-sdk";
-import { createFakeHost, renderView } from "@parison/module-sdk/testing";
+import { createFakeHost, patience, renderView } from "@parison/module-sdk/testing";
 import { act, cleanup, waitFor, within } from "@testing-library/react";
 import { useEffect, useState } from "react";
 import type { ReactElement } from "react";
@@ -471,7 +471,7 @@ describe("ScheduleEditor", () => {
     act(() => {
       view.host.server.edit(TOM, (content) => ({ ...(content as object), values: { schedule: TOM_SCHEDULE, homes: [] } }));
     });
-    await waitFor(() => expect(runs.count).toBeGreaterThan(before), { timeout: 3000 });
+    await waitFor(() => expect(runs.count).toBeGreaterThan(before), { timeout: patience(3000) });
   });
 
   test("a plan set's condition carries one heading, its own question", async () => {

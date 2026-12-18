@@ -23,6 +23,8 @@
 import assert from "node:assert/strict";
 import { beforeEach, describe, it } from "node:test";
 
+import { patience } from "@parison/module-sdk/testing";
+
 import {
   forgetText, forgetTexts, keepText, keepTextFor, keptNames, keptText, reminderName, unsavedTexts,
 } from "./keptText.ts";
@@ -222,7 +224,7 @@ describe("kept text in several tabs", () => {
     stop();
   });
 
-  it("of a tab that sleeps is asked about at the sign-out and then gone, also when somebody else signs in there", { timeout: 5000 }, async () => {
+  it("of a tab that sleeps is asked about at the sign-out and then gone, also when somebody else signs in there", { timeout: patience(5000) }, async () => {
     const open = browser();
     const one = await open();
     const two = await open();
@@ -243,7 +245,7 @@ describe("kept text in several tabs", () => {
     assert.deepEqual([...again.entries.values()].filter((value) => value.includes("secret")), []);
   });
 
-  it("of a sleeping tab is no longer asked about once it was saved there, also after a reload", { timeout: 5000 }, async () => {
+  it("of a sleeping tab is no longer asked about once it was saved there, also after a reload", { timeout: patience(5000) }, async () => {
     const open = browser();
     const one = await open();
     const two = await open();
@@ -259,7 +261,7 @@ describe("kept text in several tabs", () => {
     assert.equal(await one.as(() => one.text.unsavedTextsInAllTabs()), 0);
   });
 
-  it("of a tab stays counted when a copy of the tab saves its own", { timeout: 5000 }, async () => {
+  it("of a tab stays counted when a copy of the tab saves its own", { timeout: patience(5000) }, async () => {
     const open = browser();
     const one = await open();
     const two = await open();
@@ -294,7 +296,7 @@ describe("kept text in several tabs", () => {
     assert.deepEqual([...again.entries.values()].filter((value) => value.includes("secret")), []);
   });
 
-  it("typed while the tab's storage is full is no longer asked about once it is saved", { timeout: 5000 }, async () => {
+  it("typed while the tab's storage is full is no longer asked about once it is saved", { timeout: patience(5000) }, async () => {
     const open = browser();
     const one = await open();
     const two = await open();
@@ -362,7 +364,7 @@ describe("kept text in several tabs", () => {
     stop();
   });
 
-  it("is counted over all tabs before the person signs out, each text once and no reminder", { timeout: 5000 }, async () => {
+  it("is counted over all tabs before the person signs out, each text once and no reminder", { timeout: patience(5000) }, async () => {
     const open = browser();
     const one = await open();
     const two = await open();

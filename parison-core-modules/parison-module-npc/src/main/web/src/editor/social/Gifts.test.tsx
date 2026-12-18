@@ -21,7 +21,7 @@
  * @packageDocumentation
  */
 
-import { createFakeHost, DOCUMENT_TIMING, renderView } from "@parison/module-sdk/testing";
+import { createFakeHost, DOCUMENT_TIMING, patience, renderView } from "@parison/module-sdk/testing";
 import type { FakeHost } from "@parison/module-sdk/testing";
 import { act, cleanup, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, test } from "vitest";
@@ -113,7 +113,7 @@ describe("the gifts", () => {
     expect(items(view)).toEqual(["apple", "bread", "copper ore"]);
     expect(fields(view)[3]?.value).toBe("");
     await act(() => view.document.handle.flush());
-    await waitFor(() => expect(view.document.handle.saveState.status).toBe("saved"), { timeout: 5000 });
+    await waitFor(() => expect(view.document.handle.saveState.status).toBe("saved"), { timeout: patience(5000) });
   });
 
   test("a gift renamed to an item already listed keeps the typed text with the reason, also in another section", async () => {
@@ -157,7 +157,7 @@ describe("the gifts", () => {
     act(() => void view.document.handle.change(() => withGifts(GIFTS.slice(1))));
     await act(() => view.document.handle.flush());
     await view.user.click(view.getByRole("tab", { name: "Social" }));
-    await waitFor(() => expect(view.document.handle.saveState.status).toBe("saved"), { timeout: 5000 });
+    await waitFor(() => expect(view.document.handle.saveState.status).toBe("saved"), { timeout: patience(5000) });
   });
 
   test("a gift typed before going back to the archetype's values can be dropped", async () => {
@@ -176,7 +176,7 @@ describe("the gifts", () => {
     expect(view.queryByRole("textbox", { name: "Item" })).toBeNull();
     expect(document.activeElement).toBe(view.getByRole("heading", { name: "Social" }));
     await act(() => view.document.handle.flush());
-    await waitFor(() => expect(view.document.handle.saveState.status).toBe("saved"), { timeout: 5000 });
+    await waitFor(() => expect(view.document.handle.saveState.status).toBe("saved"), { timeout: patience(5000) });
   });
 
   test("a gift typed before going back to the archetype's values is there to add after customizing", async () => {
@@ -228,7 +228,7 @@ describe("the gifts", () => {
      */
     async function saved(view: View): Promise<void> {
       await act(() => view.document.handle.flush());
-      await waitFor(() => expect(view.document.handle.saveState.status).toBe("saved"), { timeout: 5000 });
+      await waitFor(() => expect(view.document.handle.saveState.status).toBe("saved"), { timeout: patience(5000) });
     }
 
     test("is asked about, and stored only on the person's word", async () => {

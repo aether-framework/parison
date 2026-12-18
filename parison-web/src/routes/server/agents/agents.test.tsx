@@ -32,6 +32,7 @@ import { clearResources, invalidate } from "@/data/resource";
 import "@/i18n/i18n";
 import { AgentOverviewScreen } from "@/routes/server/agents/AgentOverview";
 import { AgentSettingsSection, limitValue } from "@/routes/server/agents/AgentSettings";
+import { patience } from "@parison/module-sdk/testing";
 
 /**
  * Builds an agent of the overview.
@@ -126,7 +127,7 @@ describe("the overview of agents", () => {
     expect(within(question).getByText("Its next call fails and its keys stop working. Undoing its work is up to Jonas.")).toBeTruthy();
     await user.click(within(question).getByRole("button", { name: "Revoke" }));
     expect(api.revoke).toHaveBeenCalledWith("a-1");
-    await vi.waitFor(() => expect(screen.queryByRole("button", { name: "Revoke Lektor-Bot" })).toBeNull(), { timeout: 2000 });
+    await vi.waitFor(() => expect(screen.queryByRole("button", { name: "Revoke Lektor-Bot" })).toBeNull(), { timeout: patience(2000) });
   });
 });
 
@@ -197,13 +198,13 @@ describe("the agents part of the Server settings", () => {
     await user.type(calls(), "30");
     api.settings = { ...api.settings, writesPerHour: 500, redirectAllowlist: [...api.settings.redirectAllowlist, "https://theirs.example.com/cb"] };
     act(() => invalidate(agentKeys.settings));
-    await screen.findByText("https://theirs.example.com/cb", {}, { timeout: 3000 });
+    await screen.findByText("https://theirs.example.com/cb", {}, { timeout: patience(3000) });
     expect(calls().value).toBe("30");
     expect(screen.getByLabelText<HTMLInputElement>("New address").value).toBe("https://studio.example.com/cb");
     cleanup();
     clearResources();
     open();
-    await screen.findByText("https://theirs.example.com/cb", {}, { timeout: 3000 });
+    await screen.findByText("https://theirs.example.com/cb", {}, { timeout: patience(3000) });
     expect(calls().value).toBe("30");
     await user.click(screen.getByRole("button", { name: "Save agent settings" }));
     expect(api.change).toHaveBeenCalledWith({

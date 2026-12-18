@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-import { createFakeHost, renderView } from "@parison/module-sdk/testing";
+import { createFakeHost, patience, renderView } from "@parison/module-sdk/testing";
 import { act, cleanup, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, test } from "vitest";
 
@@ -206,7 +206,7 @@ describe("the world settings", () => {
     view.host.server.edit(view.documentId, (content) => theirs(content as WorldSettingsJson));
     release();
     await view.document.handle.flush();
-    await waitFor(() => expect(view.document.handle.saveState.status).toBe("saved"), { timeout: 5000 });
+    await waitFor(() => expect(view.document.handle.saveState.status).toBe("saved"), { timeout: patience(5000) });
     return view.host.server.get(view.documentId)?.content as WorldSettingsJson;
   }
 
@@ -237,13 +237,13 @@ describe("the world settings", () => {
     });
     release();
     await view.document.handle.flush();
-    await waitFor(() => expect(view.document.handle.saveState.status).toBe("review"), { timeout: 5000 });
+    await waitFor(() => expect(view.document.handle.saveState.status).toBe("review"), { timeout: patience(5000) });
     expect(JSON.stringify(view.document.review)).toContain("met_mayor");
     const mine = view.getAllByLabelText("Name in code").at(0) as HTMLInputElement;
     await view.user.clear(mine);
     await view.user.type(mine, "met_smith");
     await view.document.handle.flush();
-    await waitFor(() => expect(view.document.handle.saveState.status).toBe("saved"), { timeout: 5000 });
+    await waitFor(() => expect(view.document.handle.saveState.status).toBe("saved"), { timeout: patience(5000) });
     const world = view.host.server.get(view.documentId)?.content as WorldSettingsJson;
     expect(world.flags.map((flag) => flag.key).sort()).toEqual(["met_mayor", "met_smith"]);
   });
@@ -265,11 +265,11 @@ describe("the world settings", () => {
         view.host.server.edit(view.documentId, (content) => change(content as WorldSettingsJson, theirs));
         release();
         await act(() => view.document.handle.flush());
-        await waitFor(() => expect(view.document.handle.conflicts).toHaveLength(1), { timeout: 5000 });
+        await waitFor(() => expect(view.document.handle.conflicts).toHaveLength(1), { timeout: patience(5000) });
         expect(view.queryByText(/does not know/u)).toBeNull();
         act(() => (choice === "mine" ? view.document.handle.conflicts[0]?.keepMine() : view.document.handle.conflicts[0]?.takeTheirs()));
         await act(() => view.document.handle.flush());
-        await waitFor(() => expect(view.document.handle.saveState.status).toBe("saved"), { timeout: 5000 });
+        await waitFor(() => expect(view.document.handle.saveState.status).toBe("saved"), { timeout: patience(5000) });
         const stored = view.host.server.get(view.documentId)?.content as WorldSettingsJson;
         expect(stored.variables).toEqual([choice === "mine" ? mine : theirs, { ...other, start: { integer: 7 } }]);
       });

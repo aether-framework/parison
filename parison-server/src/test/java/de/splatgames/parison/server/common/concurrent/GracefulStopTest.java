@@ -19,6 +19,7 @@ package de.splatgames.parison.server.common.concurrent;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import java.time.Duration;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
@@ -49,7 +50,7 @@ final class GracefulStopTest {
         final AtomicBoolean delayedRan = new AtomicBoolean();
         final Future<?> running = executor.submit(() -> {
             started.countDown();
-            final long end = System.nanoTime() + TimeUnit.SECONDS.toNanos(10);
+            final long end = System.nanoTime() + TimeUnit.SECONDS.toNanos(Patience.seconds(10));
             while (release.getCount() > 0 && System.nanoTime() < end) {
                 if (Thread.currentThread().isInterrupted()) {
                     interrupted.set(true);
@@ -61,25 +62,25 @@ final class GracefulStopTest {
             // Never starts.
         });
         final ScheduledFuture<?> delayed = executor.schedule(() -> delayedRan.set(true), 50, TimeUnit.MILLISECONDS);
-        assertThat(started.await(10, TimeUnit.SECONDS)).isTrue();
+        assertThat(started.await(Patience.seconds(10), TimeUnit.SECONDS)).isTrue();
 
         final ExecutorService stopper = Executors.newSingleThreadExecutor();
         try {
             final Future<Boolean> stopped = stopper.submit(() -> GracefulStop.stop(executor, "test",
-                    Duration.ofSeconds(10)));
-            final long end = System.nanoTime() + TimeUnit.SECONDS.toNanos(10);
+                    Patience.of(Duration.ofSeconds(10))));
+            final long end = System.nanoTime() + TimeUnit.SECONDS.toNanos(Patience.seconds(10));
             while (!executor.isShutdown() && System.nanoTime() < end) {
                 Thread.onSpinWait();
             }
             release.countDown();
-            assertThat(stopped.get(10, TimeUnit.SECONDS)).isTrue();
+            assertThat(stopped.get(Patience.seconds(10), TimeUnit.SECONDS)).isTrue();
         } finally {
             release.countDown();
             stopper.shutdown();
-            assertThat(stopper.awaitTermination(10, TimeUnit.SECONDS)).isTrue();
+            assertThat(stopper.awaitTermination(Patience.seconds(10), TimeUnit.SECONDS)).isTrue();
         }
 
-        running.get(1, TimeUnit.SECONDS);
+        running.get(Patience.seconds(1), TimeUnit.SECONDS);
         assertThat(interrupted).as("the running task was never interrupted").isFalse();
         assertThat(queued.isCancelled()).as("a queued task's future ends as cancelled").isTrue();
         assertThat(delayed.isCancelled() || delayed.isDone()).isTrue();
@@ -96,20 +97,20 @@ final class GracefulStopTest {
         final Future<?> late = executor.submit(() -> {
             started.countDown();
             try {
-                if (!release.await(10, TimeUnit.SECONDS)) {
+                if (!release.await(Patience.seconds(10), TimeUnit.SECONDS)) {
                     throw new IllegalStateException("never released");
                 }
             } catch (final InterruptedException exception) {
                 interrupted.set(true);
             }
         });
-        assertThat(started.await(10, TimeUnit.SECONDS)).isTrue();
+        assertThat(started.await(Patience.seconds(10), TimeUnit.SECONDS)).isTrue();
 
         assertThat(GracefulStop.stop(executor, "test", Duration.ofMillis(50))).isFalse();
         assertThat(executor.isTerminated()).isFalse();
         release.countDown();
-        assertThat(executor.awaitTermination(10, TimeUnit.SECONDS)).isTrue();
-        late.get(1, TimeUnit.SECONDS);
+        assertThat(executor.awaitTermination(Patience.seconds(10), TimeUnit.SECONDS)).isTrue();
+        late.get(Patience.seconds(1), TimeUnit.SECONDS);
         assertThat(interrupted).isFalse();
     }
 

@@ -18,6 +18,7 @@ package de.splatgames.parison.server.identity.provider.web.v1;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.ParisonServerApplication;
 import de.splatgames.parison.server.identity.provider.FakeProvider;
 import de.splatgames.parison.server.identity.secondfactor.service.Totp;
@@ -78,7 +79,8 @@ final class ProviderSignInApiTest {
     /**
      * Follows the provider's redirects like a browser would, without cookies of the server.
      */
-    private static final HttpClient BROWSER = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10))
+    private static final HttpClient BROWSER = HttpClient.newBuilder()
+            .connectTimeout(Patience.of(Duration.ofSeconds(10)))
             .followRedirects(HttpClient.Redirect.NEVER).build();
 
     /**
@@ -1011,7 +1013,7 @@ final class ProviderSignInApiTest {
         assertThat(toProvider).startsWith(provider.base());
         try {
             final HttpResponse<String> answer = BROWSER.send(HttpRequest.newBuilder(URI.create(toProvider))
-                    .timeout(Duration.ofSeconds(10)).GET().build(), HttpResponse.BodyHandlers.ofString());
+                    .timeout(Patience.of(Duration.ofSeconds(10))).GET().build(), HttpResponse.BodyHandlers.ofString());
             assertThat(answer.statusCode()).as(answer.body()).isEqualTo(302);
             return answer.headers().firstValue("Location").orElseThrow();
         } catch (final IOException exception) {
@@ -1047,7 +1049,8 @@ final class ProviderSignInApiTest {
     private int logout(@NotNull final String path, @NotNull final String token) {
         try {
             return BROWSER.send(HttpRequest.newBuilder(URI.create("http://localhost:" + this.port + path))
-                    .timeout(Duration.ofSeconds(10)).header("Content-Type", "application/x-www-form-urlencoded")
+                    .timeout(Patience.of(Duration.ofSeconds(10)))
+                    .header("Content-Type", "application/x-www-form-urlencoded")
                     .POST(HttpRequest.BodyPublishers.ofString("logout_token=" + URLEncoder.encode(token,
                             StandardCharsets.UTF_8))).build(), HttpResponse.BodyHandlers.ofString()).statusCode();
         } catch (final IOException exception) {

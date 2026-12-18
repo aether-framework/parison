@@ -19,6 +19,7 @@ package de.splatgames.parison.server.content.blob.service;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.ParisonServerApplication;
 import de.splatgames.parison.server.common.web.ApiException;
 import de.splatgames.parison.server.common.web.ProblemType;
@@ -285,14 +286,14 @@ final class BlobServiceTest {
             final List<Future<BlobService.Blob>> stored = new ArrayList<>();
             for (int upload = 0; upload < uploads; upload++) {
                 stored.add(pool.submit(() -> {
-                    assertThat(start.await(30, TimeUnit.SECONDS)).isTrue();
+                    assertThat(start.await(Patience.seconds(30), TimeUnit.SECONDS)).isTrue();
                     return this.blobs.store(new ByteArrayInputStream(bytes));
                 }));
             }
             start.countDown();
             final Set<BlobHash> hashes = new HashSet<>();
             for (final Future<BlobService.Blob> each : stored) {
-                hashes.add(each.get(60, TimeUnit.SECONDS).hash());
+                hashes.add(each.get(Patience.seconds(60), TimeUnit.SECONDS).hash());
             }
 
             assertThat(hashes).hasSize(1);
@@ -302,7 +303,7 @@ final class BlobServiceTest {
             assertThat(this.store.contains(hash)).isTrue();
         } finally {
             pool.shutdownNow();
-            assertThat(pool.awaitTermination(30, TimeUnit.SECONDS)).isTrue();
+            assertThat(pool.awaitTermination(Patience.seconds(30), TimeUnit.SECONDS)).isTrue();
         }
     }
 
@@ -318,18 +319,18 @@ final class BlobServiceTest {
                 final UUID owner = UUID.randomUUID();
                 final CountDownLatch start = new CountDownLatch(1);
                 final Future<?> collecting = pool.submit(() -> {
-                    assertThat(start.await(30, TimeUnit.SECONDS)).isTrue();
+                    assertThat(start.await(Patience.seconds(30), TimeUnit.SECONDS)).isTrue();
                     return this.collector.collect();
                 });
                 final Future<?> using = pool.submit(() -> {
-                    assertThat(start.await(30, TimeUnit.SECONDS)).isTrue();
+                    assertThat(start.await(Patience.seconds(30), TimeUnit.SECONDS)).isTrue();
                     this.blobs.use(this.project, "file-revision", owner, blob.hash());
                     return null;
                 });
                 start.countDown();
-                collecting.get(60, TimeUnit.SECONDS);
+                collecting.get(Patience.seconds(60), TimeUnit.SECONDS);
                 try {
-                    using.get(60, TimeUnit.SECONDS);
+                    using.get(Patience.seconds(60), TimeUnit.SECONDS);
                 } catch (final ExecutionException lost) {
                     assertThat(lost.getCause()).isInstanceOfAny(IllegalArgumentException.class,
                             DataAccessException.class);
@@ -344,7 +345,7 @@ final class BlobServiceTest {
             }
         } finally {
             pool.shutdownNow();
-            assertThat(pool.awaitTermination(30, TimeUnit.SECONDS)).isTrue();
+            assertThat(pool.awaitTermination(Patience.seconds(30), TimeUnit.SECONDS)).isTrue();
         }
     }
 

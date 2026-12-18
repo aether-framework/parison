@@ -33,6 +33,7 @@ import { invalidate } from "@/data/resource";
 import "@/i18n/i18n";
 import { dayName, found, loginNameOf, matches, needOf, PeopleScreen, removable, untilTime } from "@/routes/server/People";
 import { isLocal } from "@/routes/server/ServerSettings";
+import { patience } from "@parison/module-sdk/testing";
 
 const NOW = Date.parse("2026-11-27T12:00:00Z");
 
@@ -238,7 +239,7 @@ describe("PeopleScreen", () => {
     expect(within(dialog).getByText(/The invitation of Ben is canceled/)).toBeTruthy();
     expect(within(dialog).getByText(/You become the owner of Starfall/)).toBeTruthy();
     await userEvent.click(within(dialog).getByRole("button", { name: "Remove 2 people" }));
-    await vi.waitFor(() => expect(api.deletePerson).toHaveBeenCalledWith("ben"));
+    await vi.waitFor(() => expect(api.deletePerson).toHaveBeenCalledWith("ben"), patience(1_000));
     expect(api.removePerson).toHaveBeenCalledWith("aiko");
   });
 

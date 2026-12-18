@@ -29,6 +29,7 @@ import type { Project } from "@/api/types";
 import { clearResources } from "@/data/resource";
 import "@/i18n/i18n";
 import { ProjectAgentsSection } from "@/routes/project/places/ProjectAgents";
+import { patience } from "@parison/module-sdk/testing";
 
 const PROJECT: Project = {
   id: "0193a1b2-0000-7000-8000-00000000000a",
@@ -113,8 +114,8 @@ describe("the project's agents", () => {
   it("leave the section out on a server that does not list a project's agents", async () => {
     server.status = 405;
     const { container } = render(<ProjectAgentsSection project={PROJECT} />);
-    await vi.waitFor(() => expect(server.asked).toHaveLength(1), { timeout: 2000 });
-    await vi.waitFor(() => expect(container.querySelector("section")).toBeNull(), { timeout: 2000 });
+    await vi.waitFor(() => expect(server.asked).toHaveLength(1), { timeout: patience(2000) });
+    await vi.waitFor(() => expect(container.querySelector("section")).toBeNull(), { timeout: patience(2000) });
     expect(container.textContent).toBe("");
   });
 });

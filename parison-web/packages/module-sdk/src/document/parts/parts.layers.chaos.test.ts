@@ -34,6 +34,7 @@ import { describe, test } from "node:test";
 import type { HostBridge, HostClock } from "../../contracts/host.ts";
 import { HEAD_CONFLICT, type PartChanges, type PartsRead, type PartsReadRequest, type PartsSaved } from "../../contracts/parts.ts";
 import type { ProblemResult } from "../../contracts/protocol.ts";
+import { patience } from "../../testing/patience.ts";
 import { seedRange, seedsTitle } from "../../testing/seeds.ts";
 import { PartsStore } from "./parts.ts";
 
@@ -669,7 +670,7 @@ async function run(seed: number): Promise<{ readonly violations: readonly string
 }
 
 describe(`a tree of layers in a head, three people, a chaotic network, ${seedsTitle(SEEDS, SEED_COUNT)} of 50 operations`, () => {
-  test("the tree stays whole, no save takes away a name its sender never saw, no name is lost, and everyone converges", { timeout: 240_000 }, async () => {
+  test("the tree stays whole, no save takes away a name its sender never saw, no name is lost, and everyone converges", { timeout: patience(240_000) }, async () => {
     const failures: string[] = [];
     for (const seed of SEEDS) {
       const { violations } = await run(seed);

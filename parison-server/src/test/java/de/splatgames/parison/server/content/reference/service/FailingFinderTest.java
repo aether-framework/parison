@@ -20,6 +20,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import de.splatgames.parison.module.api.ModuleDefinition;
 import de.splatgames.parison.module.api.manifest.ModuleManifest;
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.ParisonServerApplication;
 import de.splatgames.parison.server.content.reference.signs.SignModule;
 import de.splatgames.parison.server.testing.HttpTestClient;
@@ -123,7 +124,7 @@ final class FailingFinderTest {
     @BeforeEach
     void createProject() throws InterruptedException {
         System.clearProperty(SignModule.BROKEN);
-        assertThat(this.rebuild.awaitIdle(Duration.ofSeconds(60))).isTrue();
+        assertThat(this.rebuild.awaitIdle(Patience.of(Duration.ofSeconds(60)))).isTrue();
         this.rebuild.rebuild();
         this.http = new HttpTestClient(this.port).loginAsAdministrator();
         this.project = this.http.send("POST", "/api/v1/projects", HttpTestClient.json(Map.of("name",

@@ -28,7 +28,7 @@
 import { afterEach, describe, test } from "vitest";
 import { cleanup } from "@testing-library/react";
 
-import { seedRange, seedsTitle } from "@parison/module-sdk/testing";
+import { patience, seedRange, seedsTitle } from "@parison/module-sdk/testing";
 
 import { chaos } from "../chaos.test-support.ts";
 import { generate, run } from "./Grid.chaos.test-support.tsx";
@@ -41,7 +41,7 @@ afterEach(() => {
 });
 
 describe("a text typed into a cell of the grid", () => {
-  test(`survives the same interleavings while nobody removes a string: ${seedsTitle(SEEDS, 30)}`, { timeout: 60_000 }, async () => {
+  test(`survives the same interleavings while nobody removes a string: ${seedsTitle(SEEDS, 30)}`, { timeout: patience(60_000) }, async () => {
     await chaos(SEEDS, (rng) => generate(rng, ["theirsDelete"]), run);
   });
 });

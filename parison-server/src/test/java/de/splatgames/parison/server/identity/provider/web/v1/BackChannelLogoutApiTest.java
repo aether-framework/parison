@@ -18,6 +18,7 @@ package de.splatgames.parison.server.identity.provider.web.v1;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.ParisonServerApplication;
 import de.splatgames.parison.server.identity.account.service.signin.SignInThrottle;
 import de.splatgames.parison.server.identity.provider.FakeProvider;
@@ -63,7 +64,8 @@ final class BackChannelLogoutApiTest {
     /**
      * Sends the provider's requests.
      */
-    private static final HttpClient CLIENT = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build();
+    private static final HttpClient CLIENT = HttpClient.newBuilder().connectTimeout(Patience.of(Duration.ofSeconds(10)))
+            .build();
 
     /**
      * The provider inside the test.
@@ -167,7 +169,8 @@ final class BackChannelLogoutApiTest {
     private int logout(@NotNull final String path, @NotNull final String token) {
         try {
             return CLIENT.send(HttpRequest.newBuilder(URI.create("http://localhost:" + this.port + path))
-                    .timeout(Duration.ofSeconds(10)).header("Content-Type", "application/x-www-form-urlencoded")
+                    .timeout(Patience.of(Duration.ofSeconds(10)))
+                    .header("Content-Type", "application/x-www-form-urlencoded")
                     .POST(HttpRequest.BodyPublishers.ofString("logout_token=" + URLEncoder.encode(token,
                             StandardCharsets.UTF_8))).build(), HttpResponse.BodyHandlers.ofString()).statusCode();
         } catch (final IOException exception) {

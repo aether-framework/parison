@@ -19,6 +19,7 @@ package de.splatgames.parison.server.content.document.rules;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import de.splatgames.parison.module.api.document.DocumentType;
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.common.web.ApiException;
 import de.splatgames.parison.server.content.document.persistence.DocumentEntity;
 import de.splatgames.parison.server.content.document.rules.keyed.KeyedModule;
@@ -143,11 +144,11 @@ class UniqueKeyRaceTest extends KeyedServer {
                 running.add(pool.submit(writer::run));
             }
             for (final Future<?> writer : running) {
-                writer.get(120, TimeUnit.SECONDS);
+                writer.get(Patience.seconds(120), TimeUnit.SECONDS);
             }
         } finally {
             pool.shutdownNow();
-            assertThat(pool.awaitTermination(30, TimeUnit.SECONDS)).as("the writers stop").isTrue();
+            assertThat(pool.awaitTermination(Patience.seconds(30), TimeUnit.SECONDS)).as("the writers stop").isTrue();
         }
 
         final Set<UUID> live = new LinkedHashSet<>(this.live(KeyedModule.CARDS.name()));

@@ -42,7 +42,7 @@
 import { afterEach, describe, expect, test } from "vitest";
 import { act, cleanup, fireEvent } from "@testing-library/react";
 
-import { DOCUMENT_TIMING, seedRange, seedsTitle } from "@parison/module-sdk/testing";
+import { DOCUMENT_TIMING, patience, seedRange, seedsTitle } from "@parison/module-sdk/testing";
 
 import { chaos } from "../../chaos.test-support.ts";
 import { conflictsOf, field, generateHard, id, renderWork, run, serverTable, textIn, theySave } from "./Focus.chaos.test-support.tsx";
@@ -55,7 +55,7 @@ afterEach(() => {
 });
 
 describe("a text written in the Work view", () => {
-  test(`survives them with unread saves, and saves that fail, lose their answer or get it late: ${seedsTitle(SEEDS, 60)}`, { timeout: 90_000 }, async () => {
+  test(`survives them with unread saves, and saves that fail, lose their answer or get it late: ${seedsTitle(SEEDS, 60)}`, { timeout: patience(90_000) }, async () => {
     await chaos(SEEDS, (rng) => generateHard(rng), run);
   });
 

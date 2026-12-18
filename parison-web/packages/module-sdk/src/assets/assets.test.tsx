@@ -34,6 +34,7 @@ import { useDocument } from "../document/useDocument.ts";
 import { HostProvider } from "../host/provider.ts";
 import { SlotsProvider } from "../host/slots.ts";
 import { createFakeHost, FAKE_PROJECT_ID, fakeHostBridge, fakeHostSlots } from "../testing/fakeHost.ts";
+import { patience } from "../testing/patience.ts";
 import { renderView } from "../testing/renderView.ts";
 
 afterEach(() => {
@@ -195,7 +196,7 @@ describe("useAssetBitmaps", () => {
       return <output aria-label="sheet">{state.status === "failed" ? `failed:${state.reason}` : state.status}</output>;
     }
     const view = await renderView(viewOf(Sheet), { content: { name: "Forest", image: null }, host });
-    await waitFor(() => expect(view.getByLabelText("sheet").textContent).toBe("failed:error"), { timeout: 4000 });
+    await waitFor(() => expect(view.getByLabelText("sheet").textContent).toBe("failed:error"), { timeout: patience(4000) });
   });
 });
 
@@ -349,7 +350,7 @@ describe("the bitmap cache", () => {
       return <output aria-label="sheet">{state.status === "failed" ? `failed:${state.reason}` : state.status}</output>;
     }
     const view = await renderView(viewOf(Sheet), { content: { name: "Forest", image: null }, host });
-    await waitFor(() => expect(view.getByLabelText("sheet").textContent).toBe("failed:error"), { timeout: 4000 });
+    await waitFor(() => expect(view.getByLabelText("sheet").textContent).toBe("failed:error"), { timeout: patience(4000) });
     expect(host.assets.batches).toHaveLength(2);
   });
 });

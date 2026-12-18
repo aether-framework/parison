@@ -24,7 +24,7 @@
 import { act, cleanup, fireEvent } from "@testing-library/react";
 import { afterEach, expect, test } from "vitest";
 
-import { seedRange, seedsTitle } from "@parison/module-sdk/testing";
+import { patience, seedRange, seedsTitle } from "@parison/module-sdk/testing";
 
 import { random } from "./outbox.test-support.ts";
 import { openScene, reloadScene, row, storedText, TABLE_ID } from "./scene.test-support.tsx";
@@ -150,7 +150,7 @@ async function run(seed: number): Promise<number> {
   return answered;
 }
 
-test(`no word typed into a line is lost, ${seedsTitle(SEEDS, 120)}`, { timeout: 600_000 }, async () => {
+test(`no word typed into a line is lost, ${seedsTitle(SEEDS, 120)}`, { timeout: patience(600_000) }, async () => {
   let answered = 0;
   for (const seed of SEEDS) {
     answered += await run(seed);

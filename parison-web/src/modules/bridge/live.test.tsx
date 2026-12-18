@@ -20,7 +20,7 @@
  * @packageDocumentation
  */
 
-import { createFakeHost } from "@parison/module-sdk/testing";
+import { createFakeHost, patience } from "@parison/module-sdk/testing";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { setLegalAgreementHandler } from "@/api/client";
@@ -176,7 +176,7 @@ describe("shell live channel", () => {
     expect(typed).toBeDefined();
 
     first?.onclose?.({ code: 4401 });
-    await vi.waitFor(() => expect(asked).toEqual(["agreement"]), { timeout: 2000 });
+    await vi.waitFor(() => expect(asked).toEqual(["agreement"]), { timeout: patience(2000) });
     expect(sockets).toHaveLength(1);
 
     agreed = true;

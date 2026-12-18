@@ -20,7 +20,8 @@
  * @remarks
  * The checks of a web package (license headers, ESLint, the type check, the tests and the builds) do not depend on each
  * other, so running them one after the other wastes most of the machine. Every argument is one lane; a lane runs its
- * scripts, separated by commas, in order, and stops at the first that fails. All lanes start together:
+ * scripts, separated by commas, in order, and stops at the first that fails. At most one lane for every two cores runs
+ * at a time, because most scripts keep more than one core busy; with enough cores all lanes start together:
  *
  * ```
  * node scripts/run-lanes.mjs check:headers lint typecheck build:packages,docs test:node test:dom build
@@ -35,6 +36,7 @@
  */
 
 import { spawn } from "node:child_process";
+import { availableParallelism } from "node:os";
 import { performance } from "node:perf_hooks";
 
 const lanes = process.argv.slice(2).map((lane) => lane.split(",").filter((script) => script.length > 0));
@@ -90,7 +92,24 @@ async function runLane(lane) {
   return true;
 }
 
-const results = await Promise.all(lanes.map(runLane));
-if (results.includes(false)) {
+/** The lanes that have not started yet, in the order they were given. */
+const waiting = [...lanes];
+
+/** Whether every lane so far succeeded. */
+let succeeded = true;
+
+/**
+ * Runs one waiting lane after another until none is left.
+ */
+async function work() {
+  for (let lane = waiting.shift(); lane !== undefined; lane = waiting.shift()) {
+    if (!(await runLane(lane))) {
+      succeeded = false;
+    }
+  }
+}
+
+await Promise.all(Array.from({ length: Math.max(1, Math.floor(availableParallelism() / 2)) }, work));
+if (!succeeded) {
   process.exitCode = 1;
 }

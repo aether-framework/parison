@@ -20,6 +20,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import java.io.IOException;
 import java.nio.channels.FileChannel;
 import java.nio.channels.FileLock;
@@ -88,7 +89,7 @@ final class TestPostgresTest {
     void removeBase() throws Exception {
         for (final Process process : this.started) {
             process.destroyForcibly();
-            process.onExit().get(30, TimeUnit.SECONDS);
+            process.onExit().get(Patience.seconds(30), TimeUnit.SECONDS);
         }
         TestPostgres.delete(this.base);
     }
@@ -165,7 +166,7 @@ final class TestPostgresTest {
         assertThat(server.isAlive()).as("a reused pid is never stopped").isTrue();
         writePidFile(claimed.resolve("data").resolve("postmaster.pid"), server.pid(), data, serverStart);
         TestPostgres.stopLeftoverServer(root, claimed, data);
-        assertThat(server.onExit().get(30, TimeUnit.SECONDS).isAlive()).isFalse();
+        assertThat(server.onExit().get(Patience.seconds(30), TimeUnit.SECONDS).isAlive()).isFalse();
         assertThat(outsider.isAlive()).isTrue();
     }
 
@@ -328,7 +329,7 @@ final class TestPostgresTest {
             final List<Future<?>> runs = new ArrayList<>();
             for (int thread = 0; thread < threads; thread++) {
                 runs.add(pool.submit(() -> {
-                    if (!go.await(30, TimeUnit.SECONDS)) {
+                    if (!go.await(Patience.seconds(30), TimeUnit.SECONDS)) {
                         throw new IllegalStateException("the race did not start");
                     }
                     action.run();
@@ -338,7 +339,7 @@ final class TestPostgresTest {
             go.countDown();
             for (final Future<?> run : runs) {
                 try {
-                    run.get(60, TimeUnit.SECONDS);
+                    run.get(Patience.seconds(60), TimeUnit.SECONDS);
                 } catch (final ExecutionException exception) {
                     failures.add(exception.getCause());
                 }

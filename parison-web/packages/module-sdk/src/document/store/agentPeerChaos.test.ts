@@ -41,6 +41,7 @@ import type { FakeHost } from "../../contracts/testing.ts";
 import { documentType } from "../../define/define.ts";
 import { createDocumentStoreRegistry } from "../../host/documents.ts";
 import { createFakeHost, fakeHostBridge } from "../../testing/fakeHost.ts";
+import { patience } from "../../testing/patience.ts";
 import { seedRange } from "../../testing/seeds.ts";
 import { deepEqual } from "./diff.ts";
 
@@ -429,7 +430,7 @@ describe("agents as peers under chaos", () => {
   const STEPS = 100;
 
   for (const seed of SEEDS) {
-    test(`seed ${String(seed)}: nothing Mira typed is lost to an agent, conflicts name the agent, and her own agent is never her`, { timeout: 30_000 }, async () => {
+    test(`seed ${String(seed)}: nothing Mira typed is lost to an agent, conflicts name the agent, and her own agent is never her`, { timeout: patience(30_000) }, async () => {
       const run = start(seed);
       await run.host.clock.advance(0);
       for (let count = 0; count < STEPS; count++) {
@@ -440,7 +441,7 @@ describe("agents as peers under chaos", () => {
     });
   }
 
-  test("the sweep reaches what it is about: conflicts held against each agent", { timeout: 30_000 }, async () => {
+  test("the sweep reaches what it is about: conflicts held against each agent", { timeout: patience(30_000) }, async () => {
     const named = new Set<string>();
     for (let seed = 1; seed <= 10; seed++) {
       const run = start(seed);
@@ -456,7 +457,7 @@ describe("agents as peers under chaos", () => {
     assert.deepEqual([...named].sort(), ["c-claude", "c-lektor"]);
   });
 
-  test("an unsaved value of Mira's that her own agent changes meanwhile is held as a conflict naming the agent", { timeout: 10_000 }, async () => {
+  test("an unsaved value of Mira's that her own agent changes meanwhile is held as a conflict naming the agent", { timeout: patience(10_000) }, async () => {
     const run = start(0);
     handleOf(run).change((table) => ({ ...table, title: "t1" }));
     run.host.server.edit("d1", (content) => ({ ...(content as Table), title: "t2" }), AGENTS[0]);
@@ -467,7 +468,7 @@ describe("agents as peers under chaos", () => {
     assert.deepEqual(conflict?.by?.agent, CLAUDE);
   });
 
-  test("an undo that skips what Mira's own agent changed since names the agent, not someone else", { timeout: 10_000 }, async () => {
+  test("an undo that skips what Mira's own agent changed since names the agent, not someone else", { timeout: patience(10_000) }, async () => {
     const run = start(0);
     handleOf(run).change((table) => ({ ...table, title: "t1" }));
     await handleOf(run).flush();

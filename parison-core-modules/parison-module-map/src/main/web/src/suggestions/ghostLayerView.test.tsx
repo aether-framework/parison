@@ -23,7 +23,7 @@
  * @packageDocumentation
  */
 
-import { seedRange, seedsTitle } from "@parison/module-sdk/testing";
+import { patience, seedRange, seedsTitle } from "@parison/module-sdk/testing";
 import { act, cleanup, fireEvent, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, test } from "vitest";
 
@@ -78,7 +78,7 @@ describe("the ghost layer in the map view", () => {
     expect(live.has(GROUND_GHOSTS)).toBe(true);
   });
 
-  test(`toggling suggestions and layers, panning, reloading and suggestions coming and going never lose the remembered view, ${seedsTitle(SEEDS, 24)}`, { timeout: 120_000 }, async () => {
+  test(`toggling suggestions and layers, panning, reloading and suggestions coming and going never lose the remembered view, ${seedsTitle(SEEDS, 24)}`, { timeout: patience(120_000) }, async () => {
     for (const seed of SEEDS) {
       let state = seed * 2_654_435_761 >>> 0;
       const random = (bound: number): number => {

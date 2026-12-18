@@ -23,7 +23,7 @@
  */
 
 import { defineModule, documentType, ProvidedOutlet } from "@parison/module-sdk";
-import { createFakeHost, renderView } from "@parison/module-sdk/testing";
+import { createFakeHost, patience, renderView } from "@parison/module-sdk/testing";
 import { act, cleanup, fireEvent, waitFor } from "@testing-library/react";
 import { StrictMode, useState } from "react";
 import type { ReactElement } from "react";
@@ -272,7 +272,7 @@ describe("a map that cannot be read again", () => {
     await settle();
     expect(frames.at(-1)?.ground).toBe(3);
     expect(view.getByRole("application", { name: "Stage" })).toBeTruthy();
-    await waitFor(() => expect(frames.at(-1)?.ground).toBe(7), { timeout: 6000 });
+    await waitFor(() => expect(frames.at(-1)?.ground).toBe(7), { timeout: patience(6000) });
   });
 
   test("says that it is gone once it was deleted", async () => {

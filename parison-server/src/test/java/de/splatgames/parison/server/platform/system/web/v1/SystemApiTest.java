@@ -18,6 +18,7 @@ package de.splatgames.parison.server.platform.system.web.v1;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.ParisonServerApplication;
 import de.splatgames.parison.server.platform.modules.loading.ModuleRegistry;
 import de.splatgames.parison.server.platform.system.service.ModulesHash;
@@ -53,13 +54,13 @@ final class SystemApiTest {
     /**
      * The bound of every connection attempt and request, so a hanging server fails the test instead of the build.
      */
-    private static final Duration TIMEOUT = Duration.ofSeconds(10);
+    private static final Duration TIMEOUT = Patience.of(Duration.ofSeconds(10));
 
     /**
      * The bound of a request for the OpenAPI document, which the first request builds from every controller and
      * record: a second on an idle machine, above ten while the build runs both test runs beside each other.
      */
-    private static final Duration API_DOCS_TIMEOUT = Duration.ofSeconds(60);
+    private static final Duration API_DOCS_TIMEOUT = Patience.of(Duration.ofSeconds(60));
 
     /**
      * The port the server under test listens on.

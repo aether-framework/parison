@@ -19,6 +19,7 @@ package de.splatgames.parison.server.platform.host.service;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import de.splatgames.parison.module.api.testing.Patience;
 import de.splatgames.parison.server.ParisonServerApplication;
 import de.splatgames.parison.server.common.web.ApiException;
 import de.splatgames.parison.server.identity.account.persistence.UserEntity;
@@ -186,17 +187,18 @@ final class HostCommandsTest {
         final List<Integer> statuses;
         try (ExecutorService pool = Executors.newFixedThreadPool(2)) {
             final Future<Integer> one = pool.submit(() -> {
-                start.await(10, TimeUnit.SECONDS);
+                start.await(Patience.seconds(10), TimeUnit.SECONDS);
                 return admin.send("PATCH", "/api/v1/users/ada", HttpTestClient.json(Map.of("administrator", false,
                         "version", adaVersion))).status();
             });
             final Future<Integer> two = pool.submit(() -> {
-                start.await(10, TimeUnit.SECONDS);
+                start.await(Patience.seconds(10), TimeUnit.SECONDS);
                 return ada.send("PATCH", "/api/v1/users/admin", HttpTestClient.json(Map.of("administrator", false,
                         "version", adminVersion))).status();
             });
             start.countDown();
-            statuses = List.of(one.get(20, TimeUnit.SECONDS), two.get(20, TimeUnit.SECONDS));
+            statuses = List.of(one.get(Patience.seconds(20), TimeUnit.SECONDS),
+                    two.get(Patience.seconds(20), TimeUnit.SECONDS));
         }
 
         assertThat(statuses.stream().filter(status -> status == 200)).hasSize(1);
