@@ -122,7 +122,7 @@
         <jetbrains-annotations.version>26.1.0</jetbrains-annotations.version>
         <!-- The YAML parser below Jackson's YAML format; named directly because folder templates read its nodes and
              their positions. Kept at the version Jackson's YAML format depends on. -->
-        <snakeyaml-engine.version>3.0.1</snakeyaml-engine.version>
+        <snakeyaml-engine.version>3.2</snakeyaml-engine.version>
         <jazzer.version>0.30.0</jazzer.version>
         <!-- Decodes WebP for the server's image previews; the JDK decodes PNG, JPEG and GIF itself. -->
         <twelvemonkeys.version>3.15.3</twelvemonkeys.version>
