@@ -144,7 +144,7 @@
         <plugin.site.version>3.22.0</plugin.site.version>
         <plugin.enforcer.version>3.6.3</plugin.enforcer.version>
         <plugin.checkstyle.version>3.6.0</plugin.checkstyle.version>
-        <checkstyle.version>14.1.0</checkstyle.version>
+        <checkstyle.version>14.5.0</checkstyle.version>
         <plugin.javadoc.version>3.12.0</plugin.javadoc.version>
         <plugin.source.version>3.4.0</plugin.source.version>
         <plugin.exec.version>3.7.0</plugin.exec.version>
