@@ -4,7 +4,7 @@
 #   docker compose up -d
 #
 # docs/docker.md describes the setup, upgrades, backups, HTTPS and modules of your own.
-name: parison
+version: "2.4"
 
 services:
 

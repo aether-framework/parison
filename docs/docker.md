@@ -40,6 +40,13 @@ administrator exists, the setup is closed for good, and you can open the server 
 `.env` and another `docker compose up -d`. Docker opens published ports past firewalls such as `ufw`, so do not rely
 on one to hide the port.
 
+### Portainer
+
+Create a stack named `parison` from `compose.yaml` (paste it, or point the stack at this repository) and set
+`POSTGRES_PASSWORD` and the other values of `.env.example` as its environment variables. The file names Compose
+format 2.4, which the older Compose of Portainer reads as well as today's `docker compose` does. The stack's name is
+the Compose project and names the volumes, `parison_data` and `parison_database`.
+
 ## Settings
 
 `.env` holds what most servers change:
@@ -73,6 +80,9 @@ image relies on them.
 |---|---|
 | `parison_database` | The PostgreSQL database |
 | `parison_data`, at `/opt/parison/data` | Stored files, and `secret.key`, the key that encrypts stored secrets such as the email server's password |
+
+The names come from the Compose project, `parison`: `.env` sets it with `COMPOSE_PROJECT_NAME`, and without that
+line Compose takes the name of the folder. Keep it, or Compose starts a new, empty server beside the old volumes.
 
 `docker compose down` keeps both. **`docker compose down --volumes` deletes them.**
 
