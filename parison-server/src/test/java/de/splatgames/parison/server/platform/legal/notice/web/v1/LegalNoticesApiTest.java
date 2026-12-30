@@ -103,7 +103,7 @@ final class LegalNoticesApiTest {
         final JsonNode own = JSON.readTree(parison.body());
         assertThat(own.path("language").asString()).isEqualTo("de");
         assertThat(own.path("publisher").asString()).isEqualTo("Splatgames.de Software");
-        assertThat(own.path("version").asString()).isEqualTo("0.1.0");
+        assertThat(own.path("version").asString()).isEqualTo("0.1.1");
         assertThat(own.path("scope").asString()).contains("Splatgames.de Software");
         assertThat(own.path("licenseText").asString()).contains("Apache License");
 

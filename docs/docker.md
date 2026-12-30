@@ -14,8 +14,8 @@ together with PostgreSQL. You need Docker Engine 25 or newer with the Compose pl
 
 ```bash
 mkdir parison && cd parison
-curl -fsSLO https://raw.githubusercontent.com/aether-framework/parison/v0.1.0/compose.yaml
-curl -fsSL https://raw.githubusercontent.com/aether-framework/parison/v0.1.0/.env.example -o .env
+curl -fsSLO https://raw.githubusercontent.com/aether-framework/parison/v0.1.1/compose.yaml
+curl -fsSL https://raw.githubusercontent.com/aether-framework/parison/v0.1.1/.env.example -o .env
 chmod 600 .env
 ```
 
