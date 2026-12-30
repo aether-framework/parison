@@ -5,17 +5,15 @@
 # it; everything else goes to `develop` first. That is written down in CONTRIBUTING.md, and a rule
 # that lives only in a document is a rule somebody works around by accident.
 #
-# This workflow does not run on `opened`. Retargeting owns that moment — a pull request aimed at
-# `main` by mistake is moved to `develop` rather than failed, which is a better first experience
-# than a red cross. What is left for this check is the case retargeting cannot catch: a base
-# branch changed to `main` after the fact, or a pull request pushed to or reopened while it still
-# sits there.
+# `develop` is the default branch, so a new pull request is offered `develop` as its base. This
+# check catches the rest: a pull request opened against `main` on purpose, a base branch changed
+# to `main` after the fact, or a pull request pushed to or reopened while it still sits there.
 # ---------------------------------------------------------------------------------------------
 name: Block main merges from non-release branches
 
 on:
   pull_request:
-    types: [ reopened, synchronize, edited ]
+    types: [ opened, reopened, synchronize, edited ]
     branches: [ main ]
 
 permissions:

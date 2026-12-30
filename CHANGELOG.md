@@ -5,6 +5,31 @@ All notable changes to Parison are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and Parison adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.1] - 2026-12-30
+
+### 🔒 Security
+
+- Aether Datafixers 1.0.0-rc.2, which fixes the security advisories
+  [GHSA-gx87-5wwq-25c4](https://github.com/aether-framework/aether-datafixers/security/advisories/GHSA-gx87-5wwq-25c4) and
+  [GHSA-hr4x-mqh2-ggcv](https://github.com/aether-framework/aether-datafixers/security/advisories/GHSA-hr4x-mqh2-ggcv):
+  data whose lists and maps occur in many places or are nested very deeply could exhaust the memory or the stack of
+  the server. Everyone running 0.1.0 should update. Stored documents load exactly as before.
+
+### ✨ Added
+
+- A Docker image, `ghcr.io/aether-framework/parison`, for amd64 and arm64 with every module, and a `compose.yaml` that
+  runs it with PostgreSQL ([docs/docker.md](https://github.com/aether-framework/parison/blob/main/docs/docker.md)).
+  The file names Compose format 2.4, so Portainer and older versions of Compose load it as well.
+
+### 🔄 Changed
+
+- Spring Boot 4.2.1, springdoc 3.3.0, SnakeYAML Engine 3.2 and the MCP SDK 2.2.1.
+
+### 🐛 Fixed
+
+- A recovery command on the host no longer removes the temporary files of a server running beside it.
+- Stored files and previews are replaced in one step on Windows as well.
+
 ## [0.1.0] - 2026-12-18
 
 The first public release.
@@ -14,8 +39,6 @@ The first public release.
 🖥️ **Server and installation**
 
 - One executable jar that serves the browser application, the REST API and the MCP endpoint; Java 25.
-- A Docker image, `ghcr.io/aether-framework/parison`, for amd64 and arm64 with every module, and a `compose.yaml` that
-  runs it with PostgreSQL ([docs/docker.md](https://github.com/aether-framework/parison/blob/main/docs/docker.md)).
 - Built-in H2 database for a start without any service; PostgreSQL for production. The schema is created and updated
   at start-up.
 - One-time setup of the first administrator in the browser, and recovery commands on the host
@@ -120,4 +143,5 @@ The first public release.
 - When a second tab of the same person stores exactly the same content as this tab's unanswered save, the two are
   treated as one save.
 
+[0.1.1]: https://github.com/aether-framework/parison/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/aether-framework/parison/releases/tag/v0.1.0
