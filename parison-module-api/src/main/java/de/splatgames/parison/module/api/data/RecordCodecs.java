@@ -363,16 +363,11 @@ public final class RecordCodecs {
          */
         @NotNull
         private static Codec<Object> lenientCodec(@NotNull final Shape.ScalarKind kind) {
-            return castCodec(switch (kind) {
-                case BOOLEAN -> Codecs.BOOL;
-                case BYTE -> Codecs.BYTE;
-                case SHORT -> Codecs.SHORT;
-                case INT -> Codecs.INT;
-                case LONG -> Codecs.LONG;
-                case FLOAT -> Codecs.FLOAT;
-                case DOUBLE -> Codecs.DOUBLE;
-                case STRING -> Codecs.STRING;
-            });
+            return switch (kind) {
+                case BOOLEAN -> castCodec(Codecs.BOOL);
+                case STRING -> castCodec(Codecs.STRING);
+                default -> new LenientNumberCodec(kind);
+            };
         }
 
         /**
@@ -406,6 +401,73 @@ public final class RecordCodecs {
                                   @NotNull MethodHandle accessor,
                                   @NotNull Codec<Object> codec,
                                   @NotNull RecordShape.FieldKind kind) {
+    }
+
+    /**
+     * Encodes and decodes a number of a stored document: any JSON number converts to the Java type as
+     * {@link Number#intValue()} and its siblings do, so a fraction is cut and a number outside the type's range wraps,
+     * as documents written by earlier versions expect. The number codecs of Aether Datafixers refuse both, which would
+     * leave such documents unreadable.
+     *
+     * @param kind the number type
+     * @author Erik Pförtner
+     * @since 0.1.0
+     */
+    private record LenientNumberCodec(@NotNull Shape.ScalarKind kind) implements Codec<Object> {
+
+        /**
+         * Encodes a number in the Java type.
+         *
+         * @param <T>    the data representation
+         * @param input  the number
+         * @param ops    the operations of the data representation
+         * @param prefix ignored, as for every complete value
+         * @return the encoded number, or an error if the input is no number
+         */
+        @NotNull
+        @Override
+        public <T> DataResult<T> encode(@NotNull final Object input,
+                                        @NotNull final DynamicOps<T> ops,
+                                        @NotNull final T prefix) {
+            if (!(input instanceof final Number number)) {
+                return DataResult.error("Not a number: " + input);
+            }
+            return DataResult.success(switch (this.kind) {
+                case BYTE -> ops.createByte(number.byteValue());
+                case SHORT -> ops.createShort(number.shortValue());
+                case INT -> ops.createInt(number.intValue());
+                case LONG -> ops.createLong(number.longValue());
+                case FLOAT -> ops.createFloat(number.floatValue());
+                default -> ops.createDouble(number.doubleValue());
+            });
+        }
+
+        /**
+         * Decodes any number and converts it to the Java type.
+         *
+         * @param <T>   the data representation
+         * @param ops   the operations of the data representation
+         * @param input the encoded number
+         * @return the number in the Java type, or an error if the input is no number
+         */
+        @NotNull
+        @Override
+        public <T> DataResult<Pair<Object, T>> decode(@NotNull final DynamicOps<T> ops, @NotNull final T input) {
+            final DataResult<Number> read = ops.getNumberValue(input);
+            if (read.isError()) {
+                return DataResult.error(read.error().orElse("Not a number"));
+            }
+            final Number number = read.result().orElseThrow();
+            final Object converted = switch (this.kind) {
+                case BYTE -> number.byteValue();
+                case SHORT -> number.shortValue();
+                case INT -> number.intValue();
+                case LONG -> number.longValue();
+                case FLOAT -> number.floatValue();
+                default -> number.doubleValue();
+            };
+            return DataResult.success(Pair.of(converted, ops.empty()));
+        }
     }
 
     /**
