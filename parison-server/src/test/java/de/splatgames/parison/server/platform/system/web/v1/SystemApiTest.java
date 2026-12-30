@@ -81,7 +81,7 @@ final class SystemApiTest {
 
         assertThat(response.statusCode()).isEqualTo(200);
         assertThat(response.headers().firstValue("Content-Type")).hasValue("application/json");
-        assertThat(response.body()).matches("\\{\"name\":\"Parison\",\"version\":\"0\\.1\\.0\","
+        assertThat(response.body()).matches("\\{\"name\":\"Parison\",\"version\":\"0\\.1\\.1\","
                 + "\"bootId\":\"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\","
                 + "\"modulesHash\":\"[0-9a-f]{64}\","
                 + "\"history\":\\{\"retentionDays\":365,\"maxEntriesPerPath\":200}}");

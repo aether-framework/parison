@@ -63,6 +63,70 @@ public class ParisonReleases implements ShellReleases {
     public void declare(@NotNull final ReleaseNotesSpec spec) {
         Objects.requireNonNull(spec, "spec");
         declareFirstRelease(spec);
+        declareSecurityRelease(spec);
+    }
+
+    /**
+     * Declares the patch release that closes two weaknesses in the library that reads stored documents, and adds the
+     * Docker image.
+     *
+     * <p>A patch release has no highlights, so every change is an entry; the administrators find them on the server's
+     * page of modules, the weaknesses apart from the rest.
+     *
+     * @param spec the specification to declare into
+     */
+    private static void declareSecurityRelease(@NotNull final ReleaseNotesSpec spec) {
+        spec.release("0.1.1")
+                .on("2026-12-30")
+                .headline("Two weaknesses closed, and a Docker image")
+                .headline("de", "Zwei Schwachstellen geschlossen und ein Docker-Image")
+                .headline("ja", "2つの脆弱性の修正と Docker イメージ")
+                .lead("Data that is nested very deeply or repeats its parts very often can no longer exhaust the "
+                        + "server, and Parison now runs from a Docker image as well.")
+                .lead("de", "Sehr tief verschachtelte Daten oder Daten, die ihre Teile sehr oft wiederholen, "
+                        + "können den Server nicht mehr erschöpfen, und Parison läuft jetzt auch aus einem "
+                        + "Docker-Image.")
+                .lead("ja", "非常に深く入れ子になったデータや、同じ部分を非常に多く繰り返すデータでサーバーが"
+                        + "枯渇することはなくなりました。Parison は Docker イメージからも動かせます。")
+                .entry(ChangeKind.SECURITY, "deep-data")
+                    .title("Deeply nested data")
+                    .title("de", "Tief verschachtelte Daten")
+                    .title("ja", "深く入れ子になったデータ")
+                    .in("server")
+                    .text("Data whose lists and maps are nested very deeply or repeat very often could exhaust the "
+                            + "server's memory or stack. Anyone who could send data to the server could cause it.")
+                    .text("de", "Sehr tief verschachtelte oder sich sehr oft wiederholende Daten konnten den "
+                            + "Speicher oder den Stack des Servers erschöpfen, ausgelöst von jedem, der ihm Daten "
+                            + "schicken konnte.")
+                    .text("ja", "リストやマップが非常に深く入れ子になったり非常に多く繰り返されたりするデータで、"
+                            + "サーバーのメモリやスタックが枯渇するおそれがありました。サーバーにデータを送れる人なら"
+                            + "誰でも引き起こせました。")
+                    .forAdministrators()
+                .and()
+                .entry(ChangeKind.NEW, "docker-image")
+                    .title("A Docker image")
+                    .title("de", "Ein Docker-Image")
+                    .title("ja", "Docker イメージ")
+                    .in("server")
+                    .text("Run Parison with PostgreSQL from the image ghcr.io/aether-framework/parison and the "
+                            + "compose.yaml beside it, in Portainer as well.")
+                    .text("de", "Starte Parison mit PostgreSQL aus dem Image ghcr.io/aether-framework/parison und der "
+                            + "compose.yaml daneben, auch in Portainer.")
+                    .text("ja", "イメージ ghcr.io/aether-framework/parison と付属の compose.yaml で、Parison を "
+                            + "PostgreSQL とともに動かせます。Portainer でも使えます。")
+                    .forAdministrators()
+                .and()
+                .entry(ChangeKind.FIXED, "recovery-beside")
+                    .title("Recovery beside a running server")
+                    .title("de", "Wiederherstellung neben einem laufenden Server")
+                    .title("ja", "稼働中のサーバーの横での復旧")
+                    .in("server")
+                    .text("A recovery command on the host no longer removes the temporary files of a server running "
+                            + "beside it.")
+                    .text("de", "Ein Wiederherstellungsbefehl auf dem Host entfernt nicht mehr die temporären Dateien "
+                            + "eines Servers, der daneben läuft.")
+                    .text("ja", "ホストでの復旧コマンドが、横で稼働中のサーバーの一時ファイルを削除しなくなりました。")
+                    .forAdministrators();
     }
 
     /**
