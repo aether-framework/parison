@@ -62,7 +62,7 @@
     </issueManagement>
 
     <properties>
-        <aether-datafixers.version>1.0.0-rc.1</aether-datafixers.version>
+        <aether-datafixers.version>1.0.0-rc.2</aether-datafixers.version>
         <jetbrains-annotations.version>26.1.0</jetbrains-annotations.version>
     </properties>
 
