@@ -23,7 +23,7 @@ permissions:
 
 env:
   MAVEN_ARGS: -B -ntp -e
-  DEPENDENCY_CHECK_VERSION: 13.0.0
+  DEPENDENCY_CHECK_VERSION: 13.1.0
 
 jobs:
   dependency-check:
@@ -41,11 +41,15 @@ jobs:
           java-version: '25'
           cache: maven
 
-      - name: Cache the vulnerability database
-        uses: actions/cache@v6
+      # The database is restored and saved in separate steps. A run that finds a vulnerability ends
+      # red, and a combined cache step would then throw the database away, so every following run
+      # downloaded the whole NVD again and broke off at its rate limit. Saved on every outcome, the
+      # database is downloaded in full once and only updated after that.
+      - name: Restore the vulnerability database
+        uses: actions/cache/restore@v6
         with:
           path: ~/.m2/repository/org/owasp/dependency-check-data
-          key: depcheck-${{ runner.os }}-${{ hashFiles('**/pom.xml') }}
+          key: depcheck-${{ runner.os }}-${{ github.run_id }}
           restore-keys: |
             depcheck-${{ runner.os }}-
 
@@ -59,6 +63,14 @@ jobs:
           org.owasp:dependency-check-maven:${{ env.DEPENDENCY_CHECK_VERSION }}:aggregate
           -DnvdApiKey="$NVD_API_KEY" -DfailBuildOnCVSS=7 -Dformats=HTML,JSON
           -DnodeAnalyzerEnabled=false -DnodeAuditAnalyzerEnabled=false
+          -DnvdMaxRetryCount=30 -DnvdApiDelay=6000
+
+      - name: Save the vulnerability database
+        if: always()
+        uses: actions/cache/save@v6
+        with:
+          path: ~/.m2/repository/org/owasp/dependency-check-data
+          key: depcheck-${{ runner.os }}-${{ github.run_id }}
 
       - name: Upload the report
         if: always()
