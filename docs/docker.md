@@ -14,8 +14,8 @@ together with PostgreSQL. You need Docker Engine 25 or newer with the Compose pl
 
 ```bash
 mkdir parison && cd parison
-curl -fsSLO https://raw.githubusercontent.com/aether-framework/parison/v0.1.0/compose.yaml
-curl -fsSL https://raw.githubusercontent.com/aether-framework/parison/v0.1.0/.env.example -o .env
+curl -fsSLO https://raw.githubusercontent.com/aether-framework/parison/v0.1.1/compose.yaml
+curl -fsSL https://raw.githubusercontent.com/aether-framework/parison/v0.1.1/.env.example -o .env
 chmod 600 .env
 ```
 
@@ -39,6 +39,13 @@ administrator exists, the setup is closed for good, and you can open the server 
 [behind a reverse proxy](#https-with-a-reverse-proxy), or inside a trusted network with `PARISON_BIND=0.0.0.0` in
 `.env` and another `docker compose up -d`. Docker opens published ports past firewalls such as `ufw`, so do not rely
 on one to hide the port.
+
+### Portainer
+
+Create a stack named `parison` from `compose.yaml` (paste it, or point the stack at this repository) and set
+`POSTGRES_PASSWORD` and the other values of `.env.example` as its environment variables. The file names Compose
+format 2.4, which the older Compose of Portainer reads as well as today's `docker compose` does. The stack's name is
+the Compose project and names the volumes, `parison_data` and `parison_database`.
 
 ## Settings
 
@@ -73,6 +80,9 @@ image relies on them.
 |---|---|
 | `parison_database` | The PostgreSQL database |
 | `parison_data`, at `/opt/parison/data` | Stored files, and `secret.key`, the key that encrypts stored secrets such as the email server's password |
+
+The names come from the Compose project, `parison`: `.env` sets it with `COMPOSE_PROJECT_NAME`, and without that
+line Compose takes the name of the folder. Keep it, or Compose starts a new, empty server beside the old volumes.
 
 `docker compose down` keeps both. **`docker compose down --volumes` deletes them.**
 

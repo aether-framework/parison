@@ -20,7 +20,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>de.splatgames.parison</groupId>
     <artifactId>parison-parent</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
     <packaging>pom</packaging>
     <name>Parison</name>
     <description>
@@ -117,7 +117,7 @@
         <!-- Platform and runtime dependency versions -->
         <spring-boot.version>4.2.1</spring-boot.version>
         <springdoc.version>3.3.0</springdoc.version>
-        <aether-datafixers.version>1.0.0-rc.1</aether-datafixers.version>
+        <aether-datafixers.version>1.0.0-rc.2</aether-datafixers.version>
         <pf4j.version>3.16.1</pf4j.version>
         <jetbrains-annotations.version>26.1.0</jetbrains-annotations.version>
         <!-- The YAML parser below Jackson's YAML format; named directly because folder templates read its nodes and

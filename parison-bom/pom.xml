@@ -25,7 +25,7 @@
     -->
     <groupId>de.splatgames.parison</groupId>
     <artifactId>parison-bom</artifactId>
-    <version>0.1.0</version>
+    <version>0.1.1</version>
     <packaging>pom</packaging>
     <name>Parison BOM</name>
     <description>Versions of the Parison artifacts and of the libraries the Parison host shares with modules.</description>
@@ -62,7 +62,7 @@
     </issueManagement>
 
     <properties>
-        <aether-datafixers.version>1.0.0-rc.1</aether-datafixers.version>
+        <aether-datafixers.version>1.0.0-rc.2</aether-datafixers.version>
         <jetbrains-annotations.version>26.1.0</jetbrains-annotations.version>
     </properties>
 

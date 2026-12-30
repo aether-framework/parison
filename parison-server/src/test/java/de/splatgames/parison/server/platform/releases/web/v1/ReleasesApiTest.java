@@ -21,6 +21,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import de.splatgames.parison.module.api.ModuleApi;
 import de.splatgames.parison.module.api.ParisonPlace;
 import de.splatgames.parison.module.api.release.ChangeKind;
+import de.splatgames.parison.module.api.release.ReleaseSpec;
 import de.splatgames.parison.server.ParisonServerApplication;
 import de.splatgames.parison.server.common.config.ForwardClock;
 import de.splatgames.parison.server.common.config.SteppingClock;
@@ -85,6 +86,13 @@ final class ReleasesApiTest {
      * The version Parison runs in the tests, without its snapshot marker.
      */
     private static final String SHELL = ModuleApi.compatibilityVersion().toString();
+
+    /**
+     * The minor release the test declaration of Parison's news belongs to: the running version with its patch number
+     * at zero, because a patch release has no highlights and the tests read the shell's highlight.
+     */
+    private static final String SHELL_RELEASE = ModuleApi.compatibilityVersion().major() + "."
+            + ModuleApi.compatibilityVersion().minor() + ".0";
 
     /**
      * Makes the names of every test unique, because the tests share one database.
@@ -440,8 +448,14 @@ final class ReleasesApiTest {
 
         final JsonNode news = person.send("GET", project + "/news", null).tree();
 
-        assertThat(ids(news.get("highlights"))).as("the release before the running one was the last one heard")
-                .containsExactly("shell:shell-news", "acme.herald:pages");
+        // Parison's release before the running one is the news release itself when Parison runs a patch release.
+        if (SHELL.equals(SHELL_RELEASE)) {
+            assertThat(ids(news.get("highlights"))).as("the release before the running one was the last one heard")
+                    .containsExactly("shell:shell-news", "acme.herald:pages");
+        } else {
+            assertThat(ids(news.get("highlights"))).as("the release before the running one was the last one heard")
+                    .containsExactly("acme.herald:pages");
+        }
         assertThat(this.seen("lars")).doesNotContainEntry("acme.herald", "1.2.0");
     }
 
@@ -548,8 +562,14 @@ final class ReleasesApiTest {
         assertThat(latest.get("entries").get(1).get("audience").toString()).isEqualTo("{\"activities\":[],"
                 + "\"documentTypes\":[],\"administrators\":true,\"everyone\":false}");
         assertThat(this.admin.send("GET", "/api/v1/releases/acme.nothing", null).status()).isEqualTo(404);
-        assertThat(this.admin.send("GET", "/api/v1/releases/shell", null).tree().get("releases").get(0)
-                .get("highlights").get(0).get("illustration").get("url").stringValue())
+        JsonNode shellNews = null;
+        for (final JsonNode release : this.admin.send("GET", "/api/v1/releases/shell", null).tree().get("releases")) {
+            if (SHELL_RELEASE.equals(release.get("version").stringValue())) {
+                shellNews = release;
+            }
+        }
+        assertThat(shellNews).as("Parison's news release").isNotNull();
+        assertThat(shellNews.get("highlights").get(0).get("illustration").get("url").stringValue())
                 .isEqualTo("/api/v1/releases/shell/illustrations/news-shell");
     }
 
@@ -939,14 +959,16 @@ final class ReleasesApiTest {
         ShellReleases shellNews() {
             return spec -> {
                 spec.illustration("news-shell");
-                spec.release(SHELL)
+                final ReleaseSpec news = spec.release(SHELL_RELEASE)
                         .highlight("shell-news").title("Sign in with your company account")
                         .title("de", "Mit dem Firmenkonto anmelden").title("ja", "会社のアカウントでサインイン")
                         .text("Administrators connect a sign-in provider under Server.")
                         .text("de", "Administratoren verbinden einen Anbieter unter Server.")
                         .text("ja", "サーバー管理者がサーバーでプロバイダーを接続します。")
-                        .illustration("news-shell").forEveryone().opens(ParisonPlace.ACCOUNT).and()
-                        .entry(ChangeKind.ACTION_NEEDED, "shell-admin").text("Set the public address.")
+                        .illustration("news-shell").forEveryone().opens(ParisonPlace.ACCOUNT).and();
+                // The entry to act on belongs to the running version, the only one this server ever ran.
+                final ReleaseSpec running = SHELL.equals(SHELL_RELEASE) ? news : spec.release(SHELL);
+                running.entry(ChangeKind.ACTION_NEEDED, "shell-admin").text("Set the public address.")
                         .forAdministrators().opens(ParisonPlace.SERVER_SETTINGS);
             };
         }

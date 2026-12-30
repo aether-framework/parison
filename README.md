@@ -114,8 +114,8 @@ The image `ghcr.io/aether-framework/parison` holds the server, every module abov
 [compose.yaml](compose.yaml) it runs together with PostgreSQL:
 
 ```bash
-curl -fsSLO https://raw.githubusercontent.com/aether-framework/parison/v0.1.0/compose.yaml
-curl -fsSL https://raw.githubusercontent.com/aether-framework/parison/v0.1.0/.env.example -o .env
+curl -fsSLO https://raw.githubusercontent.com/aether-framework/parison/v0.1.1/compose.yaml
+curl -fsSL https://raw.githubusercontent.com/aether-framework/parison/v0.1.1/.env.example -o .env
 # set POSTGRES_PASSWORD in .env, then
 docker compose up -d --wait
 ```
